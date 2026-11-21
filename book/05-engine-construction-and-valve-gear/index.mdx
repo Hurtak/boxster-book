@@ -93,9 +93,9 @@ The crankcase locates the cylinders, carries the crankshaft bearings and contain
 
 The crankshaft is forged and runs in eight main-bearing positions. The connecting rods are forged too. Their big ends are fracture-split, which leaves each rod and its cap with matching surfaces, and each big end carries replaceable bearing shells. The pistons are forged light alloy, each with a pack of three rings and a pin held by securing rings. Porsche distinguishes the conventional crown of the port-injected 2.9 from the crown shape that the S engine needs for direct injection.[^rotating]
 
-<Figure src={crankshaftParts} alt="Exploded crankshaft drawing with a separate connecting rod and cap, bearing shells, end seals, flywheel and pulley." width="520px">
+<Figure src={crankshaftParts} alt="Exploded crankshaft drawing with a connecting rod with its cap fitted, detached bearing shells, end seals, flywheel and pulley." width="520px">
 
-The crankshaft (1), a connecting rod (6), the bearing shells (9–12) and the flywheel (14). The rod's big end is drawn opened to show its separate cap and shells. The catalogue draws one rod; the engine has six. Factory drawing: Porsche AG, [PET 102-000, PDF p. 39](https://www.porsche-preparation.com/downloaded/pet-porsche/boxster-2009-2012-type-987.pdf#page=39).
+The crankshaft (1), a connecting rod (6), the bearing shells (9–12) and the flywheel (14). The rod’s cap remains in place; its two big-end bearing shells (9) are drawn separately to the right. The catalogue draws one rod; the engine has six. Factory drawing: Porsche AG, [PET 102-000, PDF p. 39](https://www.porsche-preparation.com/downloaded/pet-porsche/boxster-2009-2012-type-987.pdf#page=39).
 
 </Figure>
 
@@ -133,20 +133,6 @@ The chain links carry the force, the guides fix the route, and the tensioners pr
 
 The new drive does without the earlier **intermediate shaft** and its bearing arrangement, but its own chains, guides, bearings and seals are still working parts, and they still wear.
 
-## The external accessory drive
-
-The belt visible outside the engine is not a camshaft timing belt; it drives the accessories. This **double-sided six-rib poly-V belt** takes drive from the crankshaft pulley, which incorporates a torsional vibration damper, to the alternator, steering pump, air-conditioning compressor and coolant pump. Ribs on both faces let it reach the surrounding pulleys.[^accessory-drive]
-
-<AnnotatedFigure src={illustration6} alt={"Porsche’s exploded accessory-drive drawing identifies the belt, alternator, four main pulleys and hydraulic tensioner with numbered callouts."} title="The factory accessory-drive arrangement" crop={{"x":290,"y":375,"width":750,"height":1040}} annotations={[{"id": "7", "label": "Double-sided poly-V belt"}, {"id": "8", "label": "Alternator"}, {"id": "9", "label": "Coolant-pump pulley"}, {"id": "10", "label": "Steering-pump pulley"}, {"id": "11", "label": "Crankshaft pulley / damper"}, {"id": "12", "label": "A/C compressor pulley"}, {"id": "1–3", "label": "Tensioner and rollers"}]}>
-
-One belt drives the four accessory loads. The factory perspective makes the pulley relationships visible; separation is for identification, not a belt-fitting route. Drawing: Porsche AG, [PET 101-010, PDF p. 37](https://www.porsche-preparation.com/downloaded/pet-porsche/boxster-2009-2012-type-987.pdf#page=37).
-
-</AnnotatedFigure>
-
-The tensioner keeps the belt loaded and its damping limits flutter. Because the belt drives by grip, its condition and tension affect several systems at once. A turning pulley does not prove the unit behind it is working: the [clutchless A/C compressor](../15-cabin-seating-and-climate/index.mdx#two-heat-circuits-one-stream-of-cabin-air) can turn while delivering no useful cooling.
-
-The **vacuum pump is camshaft-driven**, outside the belt circuit. Its role is explained with [the brake booster](../13-brakes-and-stability-systems/index.mdx#where-brake-assistance-comes-from).[^accessory-drive]
-
 ## VarioCam Plus: timing and lift
 
 VarioCam Plus is standard on the 2.9. It makes two separate inlet-side adjustments: **timing**, when the inlet valves open and close relative to the crankshaft, and **lift**, how far they open.[^variocam]
@@ -180,7 +166,7 @@ Photos: [Wolf Auto Parts, inlet follower 9A1 105 070 03, stock PS60678](https://
 <li><strong>Internal return spring:</strong> shown inside the tappet, separate from the valve's own spring below this cutaway.</li>
 </ol>
 
-Original teaching cutaways: visible proportions follow the photographs above; the mechanism was cross-checked against [Porsche’s earlier tappet cutaway](https://souzaweb.com/caymanregister/downloads/54580-General_Porsche_Repair_%28P001_-_Book_5-07%29.pdf#page=48). Both show a common base-circle position; the numbers are peak valve lifts, not movement shown in these views. Cam profiles, oil control and internal clearances are schematic. Timing adjustment remains separate at the camshaft drive.[^lift]
+Original teaching cutaways: visible proportions follow the photographs above; the mechanism was cross-checked against [Porsche’s earlier tappet cutaway](https://souzaweb.com/caymanregister/downloads/54580-General_Porsche_Repair_%28P001_-_Book_5-07%29.pdf#page=48). Both show a common base-circle position (the cam’s circular, non-lifting region, with the valve closed here); the numbers are peak valve lifts, not movement shown in these views. Cam profiles, oil control and internal clearances are schematic. Timing adjustment remains separate at the camshaft drive.[^lift]
 
 </ImageComparison>
 
@@ -189,6 +175,20 @@ Original teaching cutaways: visible proportions follow the photographs above; th
 *Timing moves the whole valve event earlier or later; lift changes its height. The curves are illustrative, not a measured Porsche valve map.*
 
 The controller chooses a combination according to operating conditions, including speed, load and temperature. Porsche describes low lift with advanced timing at low and medium loads, and high lift for high torque and output. High lift can also be used, with different timing, while the engine warms up. There is no single rpm at which “VarioCam comes on”.[^variocam]
+
+## The external accessory drive
+
+The belt visible outside the engine is not a camshaft timing belt; it drives the accessories. This **double-sided six-rib poly-V belt** takes drive from the crankshaft pulley, which incorporates a torsional vibration damper, to the alternator, steering pump, air-conditioning compressor and coolant pump. Ribs on both faces let it reach the surrounding pulleys.[^accessory-drive]
+
+<AnnotatedFigure className="parts-figure" src={illustration6} alt={"Porsche’s exploded accessory-drive drawing identifies the belt, alternator, four main pulleys and hydraulic tensioner with numbered callouts."} title="The factory accessory-drive arrangement" crop={{"x":290,"y":375,"width":750,"height":1040}} annotations={[{"id": "7", "label": "Double-sided poly-V belt"}, {"id": "8", "label": "Alternator"}, {"id": "9", "label": "Power-steering pump pulley"}, {"id": "10", "label": "A/C compressor pulley"}, {"id": "11", "label": "Crankshaft pulley / damper"}, {"id": "12", "label": "Coolant-pump pulley"}, {"id": "1–3", "label": "Tensioner and rollers"}]}>
+
+One belt drives the four accessory loads. The factory perspective makes the pulley relationships visible; separation is for identification, not a belt-fitting route. Drawing: Porsche AG, [PET 101-010, PDF p. 37](https://www.porsche-preparation.com/downloaded/pet-porsche/boxster-2009-2012-type-987.pdf#page=37).
+
+</AnnotatedFigure>
+
+The tensioner keeps the belt loaded and its damping limits flutter. Because the belt drives by grip, its condition and tension affect several systems at once. A turning pulley does not prove the unit behind it is working: the [clutchless A/C compressor](../15-cabin-seating-and-climate/index.mdx#two-heat-circuits-one-stream-of-cabin-air) can turn while delivering no useful cooling.
+
+The **vacuum pump is camshaft-driven**, outside the belt circuit. Its role is explained with [the brake booster](../13-brakes-and-stability-systems/index.mdx#where-brake-assistance-comes-from).[^accessory-drive]
 
 ## Options on the 2010 2.9
 

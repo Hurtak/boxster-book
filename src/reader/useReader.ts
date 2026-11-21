@@ -24,9 +24,10 @@ export function useReader(chapters: Chapter[]) {
         /* malformed fragment */
       }
       destination.current = id;
-      scrollBehavior.current = behavior;
       const owner = document.getElementById(id)?.closest('section.level2')?.id;
       const next = id === 'book' ? currentId.current : chapters.some((c) => c.id === owner) ? owner! : null;
+      // Only smooth-scroll within the active chapter; chapter switches and cover transitions jump immediately.
+      scrollBehavior.current = next !== null && next === currentId.current ? behavior : 'instant';
       if (next !== currentId.current || !document.documentElement.classList.contains('reader-enhanced'))
         document.documentElement.dataset.readerPending = 'true';
       currentId.current = next;

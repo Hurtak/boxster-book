@@ -153,3 +153,9 @@ The schematic `underbody-locator.svg` has been replaced by original PET image ob
 Both factory image objects are displayed in full, preserving every part outline and callout without clipping adjacent components. Labels are HTML keys using the existing printed callouts, with no replacement numbers or added arrows over the drawings.
 
 PET 801-070 p. 258 confirms covers 1/3/4/5, heat insulation 13, transverse tunnel strut 15, **four** M10 × 25 bolts with washers 16, and two cover brackets 7. PET 801-020 p. 245 confirms the floor and handed seat-support frames. No installed dimensions, relative scale between the plates, fastener torque, load analysis, removal order or jacking points are inferred. Original Porsche artwork retains Porsche's copyright; the React composition and explanatory key are project work.
+
+## Final review implementation — 14 November 2026
+
+Joined the existing windscreen perimeter to the lower chapter-owned shell, restored the six-category material key as real text using the source swatches, distinguished filling from electronic oil-level measurement, corrected floor-cover identities and moved both underbody/floor plates beside their discussion.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

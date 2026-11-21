@@ -105,3 +105,9 @@ Freshly read Continental's component guide and Hankook's structure guide; inspec
 Corrected the schematic's square sidewalls and solid-bar rim, adding a modestly crowned tread, separate belt layers, casing turn-ups, bead wire cores and a drop-centre rim profile. The overall section height/width is 220/400 = 55%, guided by the already sourced standard front 205/55 size; nominal 7-inch flange spacing is scaled against 205 mm section width. No actual tread width, inflated contour or layer thickness is claimed. The cap band, cord count, bead filler and flange details remain generic. A technical cross-section makes different materials visible by thickening them; it is not a tyre-fitting or damage assessment guide.
 
 Replaced detached label-line tails and endpoint dots with arrowheads ending on the named material. Each leader begins exactly on the perimeter of its centred number. Native HTML provides the five label descriptions through `AnnotatedFigure`, retaining the same generic/supplier qualification and static/print accessibility. No changes to the 3D wheel, tyre calculators or grip model.
+
+## Final review implementation — 14 November 2026
+
+Replaced the solid torus with a hollow tyre casing wrapped around the existing bead cores, preserved the nominal size/location, moved the slip-angle label clear, clarified tyre load/speed/date markings and narrowed the annual-evidence pointer.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

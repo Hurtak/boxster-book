@@ -3,7 +3,7 @@ import { assembly, beam, box, materials, mesh, part } from '../../../../interact
 import type { ExplorerConfig } from '../../../../interactive/types';
 
 import { palette } from '../../../../interactive/models/boxster/surfaces.ts';
-import { windscreenFrame } from '../../../../interactive/models/boxster/windscreen.ts';
+import { windscreenFrame, windscreenPoint } from '../../../../interactive/models/boxster/windscreen.ts';
 
 export const config: ExplorerConfig = {
   id: 'body-explorer',
@@ -280,5 +280,13 @@ export function createAssembly() {
     'The windscreen frame contains a reinforced steel element and continues into the front cabin structure. Its outer shape is shared with the car; the internal steel reinforcement is not separately sectioned. Glass stays with the fading car context. This is not a folding roof bow.',
   );
   windscreenFrame(frame, palette());
+  for (const side of [-1, 1]) {
+    const base = windscreenPoint(side < 0 ? 0 : 1, 0);
+    // Continue each pillar into the sill/bulkhead junction, without moving glass.
+    beam(frame, base, [side * 0.705, 0.52, 0.81], 0.036, m.green);
+    beam(frame, [side * 0.705, 0.52, 0.81], [side * 0.705, 0.34, 0.72], 0.04, m.green);
+    beam(front, [side * 0.705, 0.235, -0.065], [side * 0.57, 0.32, -0.16], 0.032, m.metal);
+  }
+  beam(front, [-0.57, 0.32, -0.16], [0.57, 0.32, -0.16], 0.034, m.green);
   return root;
 }

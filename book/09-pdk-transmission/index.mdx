@@ -40,6 +40,8 @@ Hydraulic actuators select the gears through synchronisers and sliding sleeves, 
 
 ## What happens during a shift
 
+When moving off, the controller progressively closes the first-gear clutch. Slip allows the idling engine and initially stationary gearbox input to run at different speeds; controlled engagement can also produce low-speed creep. Continued slip generates heat, linking these low-speed functions to the oil circuit described below. The [brake-operated hill hold](../13-brakes-and-stability-systems/index.mdx#preparing-for-an-urgent-stop) is a separate function.[^clutches][^operation]
+
 When the car accelerates in first, K1 is closed and first is driving. Second can already be engaged on the even shaft with K2 open: its gear train turns with the moving gearbox, but the open clutch leaves it free to run at a different speed from the engine. "Ready" means a fully engaged gear behind a disconnected clutch.
 
 When the controller calls for second, it reduces K1's grip while increasing K2's. Controlled slip during this handover lets the engine speed settle towards what second needs. Once K2 carries the drive, K1 opens, and the unloaded odd shaft can release first and prepare third. A downshift reverses the direction of the ratio change, with engine-speed coordination helping the incoming gear take over smoothly.[^overlap]
@@ -78,7 +80,7 @@ The optional three-spoke paddle wheel and the PDK selector. Photo: Porsche AG, *
 
 </Figure>
 
-A steering-wheel request can temporarily override D. In M, the controller still checks that the requested gear suits road and engine speed and refuses changes outside the permitted range; it also changes down by itself to stop the engine speed falling too low, and kickdown still works. In manual mode the driver chooses the gear, but the clutches always operate automatically.[^operation]
+A steering-wheel request can temporarily override D. In M, the controller still checks that the requested gear suits road and engine speed and refuses changes outside the permitted range; it also changes down by itself to stop the engine speed falling too low, and kickdown still works: pressing through the accelerator’s resistance point requests strong acceleration and a suitable lower ratio. In manual mode the driver chooses the gear, but the clutches always operate automatically.[^operation]
 
 ## Hydraulics, feedback and heat
 
@@ -120,7 +122,7 @@ The optional paddle wheel is **840**. PASM and the mechanical differential are s
 
 ## Changes in other 2.9 model years
 
-PDK replaced the Tiptronic S automatic at the 2009 facelift. The January 2010 UK catalogue documents the optional paddle wheel. Later ratios, and the limits of the annual UK evidence, are collected in the [annual matrix](../19-reference-atlas-and-index/index.mdx#annual-equipment-matrix).[^years]
+PDK replaced the Tiptronic S automatic at the 2009 facelift. The January 2010 UK catalogue documents the optional paddle wheel. Later transmission choices and the limits of the annual UK evidence are collected in the [annual matrix](../19-reference-atlas-and-index/index.mdx#annual-equipment-matrix).[^years]
 
 ## The S, Spyder and Black Edition
 

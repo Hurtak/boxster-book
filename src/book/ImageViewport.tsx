@@ -14,8 +14,10 @@ export interface ImageViewportProps {
   alt: string;
   crop?: ImageCrop;
   mirrored?: boolean;
+  /** Visible polygon in crop-relative percentages, excluding detached page parts. */
+  mask?: readonly (readonly [number, number])[];
 }
-export function ImageViewport({ src, alt, crop, mirrored }: ImageViewportProps) {
+export function ImageViewport({ src, alt, crop, mirrored, mask }: ImageViewportProps) {
   const size = useContext(ImageSizes)[src];
   if (crop && !size) throw Error(`Cannot crop an image without intrinsic dimensions: ${src}`);
   const style = {
@@ -23,7 +25,10 @@ export function ImageViewport({ src, alt, crop, mirrored }: ImageViewportProps) 
   };
   return (
     <div className={`image-viewport${crop ? ' is-cropped' : ''}`} style={style} data-mirrored={mirrored || undefined}>
-      <div className="image-pixels">
+      <div
+        className="image-pixels"
+        style={mask ? { clipPath: `polygon(${mask.map(([x, y]) => `${x}% ${y}%`).join(',')})` } : undefined}
+      >
         <BookImage
           src={src}
           alt={alt}

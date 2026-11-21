@@ -1,7 +1,7 @@
 import visualvehicledatafieldssvg from "./images/vehicle-data-fields.svg";
 import dimensionsSide from "../01-the-2010-boxster-2-9-in-the-987-2-family/part-reference/family-layout-refinement/uk-01-10-pdf-p5-side-000.jpg";
 import dimensionsFront from "../16-lighting-electrical-systems-and-security/images/porsche-front-lights.jpg";
-import { DimensionedFigure, Diagram, Figure, Heading } from '../../src/book/components';
+import { DimensionedFigure, Diagram, Figure, Heading, ResponsiveFigure } from '../../src/book/components';
 import illustration0 from "./images/gearbox-acceleration.svg";
 import illustration1 from "./diagrams/specification-option-links/poster.svg";
 import illustration3 from "./images/specification-weight-bases.svg";
@@ -9,40 +9,9 @@ import illustration4 from "./images/boxster-personalised-cabin.jpg";
 
 # The 2010 Boxster 2.9 specification and options
 
-Every 2010 European Boxster 2.9 has the same published engine output, with either the standard six-speed manual or the optional seven-speed PDK. Around that common base, buyers could combine wheels, suspension, seats, lighting and communication systems in very different ways.
+Porsche’s January 2010 UK catalogue gives the Boxster 2.9 one published engine output, with either the standard six-speed manual or the optional seven-speed PDK. Around that common base, buyers could combine wheels, suspension, seats, lighting and communication systems in very different ways.
 
 This chapter is the quick reference for the 2.9, taken from Porsche's January 2010 UK brochure. It describes what the catalogue offered; a car's own factory record shows which options it received.[^scope]
-
-<DimensionedFigure
-  title="Length and wheelbase"
-  src={dimensionsSide}
-  alt="Original Porsche side photograph of a red Boxster S, with separate overlays locating bumper-to-bumper length and the distance between the axle centres."
-  inset={{ top: 10, right: 80, bottom: 400, left: 80 }}
-  dimensions={[
-    { label: 'Wheelbase 2,415 mm', axis: 'horizontal', from: [500, 535], to: [1705, 535], at: 860, labelAt: [1102.5, 860] },
-    { label: 'Overall length 4,342 mm', axis: 'horizontal', from: [155, 565], to: [2205, 565], at: 1040, labelAt: [1180, 1040] },
-  ]}
->
-
-Length uses the body ends; wheelbase uses the axle centres. Photo: Porsche AG, *The Boxster*, UK 01/10, PDF p. 5; the pictured S has optional equipment and illustrates the shared body envelope. The labels give the reference 2.9's catalogue dimensions; perspective makes this a locator, not a scaled measurement drawing.[^dimensions]
-
-</DimensionedFigure>
-
-<DimensionedFigure
-  title="Width and height · roof raised"
-  src={dimensionsFront}
-  alt="Original Porsche front photograph with the fabric roof raised, with overlays distinguishing body width, mirror-tip width and roof-to-ground height."
-  inset={{ top: 35, right: 160, bottom: 70, left: 20 }}
-  dimensions={[
-    { label: 'Mirrors 1,952 mm', axis: 'horizontal', from: [70, 112], to: [331, 112], at: 24, labelAt: [200.5, 0] },
-    { label: 'Body 1,801 mm', axis: 'horizontal', from: [64, 180], to: [340, 180], at: 300, labelAt: [202, 330] },
-    { label: 'Height 1,292 mm', axis: 'vertical', from: [191, 72], to: [191, 252], at: 385, labelAt: [435, 160] },
-  ]}
->
-
-Use mirror-tip width for a gateway and body width for the smaller envelope; height is quoted with the roof raised and standard chassis. Photo: Porsche AG, UK 01/10, printed p. 65 (PDF p. 30), with optional bi-xenon lights. The original photograph is unchanged; dimension lines and text are separate overlays. Perspective means the two widths cannot be compared by their pixel lengths.[^dimensions]
-
-</DimensionedFigure>
 
 ## The reference specification
 
@@ -59,6 +28,7 @@ The first table applies whichever gearbox the car has. [Engine construction and 
 | Drive | Rear-wheel drive |
 | Standard wheels | Front 7 J × 17; rear 8.5 J × 17 |
 | Standard tyres | Front 205/55 ZR 17; rear 235/50 ZR 17 |
+| Suspension | Front and rear independent struts; standard passive damping |
 | Steering | Hydraulic assistance; variable ratio |
 | Turning circle | 11.1 m |
 | Brakes | Four-piston aluminium fixed calipers; ventilated, cross-drilled discs |
@@ -109,6 +79,37 @@ The [manual transmission](../08-manual-transmission-and-clutch/index.mdx) and [P
 
 For a narrow garage or gateway, use the width including mirrors; the body width is a smaller envelope. The wheelbase is the distance between the axle centres, not the length of the cabin or boots. The published height is for the catalogue car, and PASM lowers the suspension by 10 mm.[^dimensions]
 
+<DimensionedFigure
+  title="Length and wheelbase"
+  src={dimensionsSide}
+  alt="Original Porsche side photograph of a red Boxster S, with separate overlays locating bumper-to-bumper length and the distance between the axle centres."
+  inset={{ top: 10, right: 80, bottom: 400, left: 80 }}
+  dimensions={[
+    { label: 'Wheelbase 2,415 mm', axis: 'horizontal', from: [500, 535], to: [1705, 535], at: 860, labelAt: [1102.5, 860] },
+    { label: 'Overall length 4,342 mm', axis: 'horizontal', from: [155, 565], to: [2205, 565], at: 1040, labelAt: [1180, 1040] },
+  ]}
+>
+
+Length uses the body ends; wheelbase uses the axle centres. Photo: Porsche AG, *The Boxster*, UK 01/10, PDF p. 5; the pictured S has optional equipment and illustrates the shared body envelope. The labels give the reference 2.9's catalogue dimensions; perspective makes this a locator, not a scaled measurement drawing.[^dimensions]
+
+</DimensionedFigure>
+
+<DimensionedFigure
+  title="Width and height · roof raised"
+  src={dimensionsFront}
+  alt="Original Porsche front photograph with the fabric roof raised, with overlays distinguishing body width, mirror-tip width and roof-to-ground height."
+  inset={{ top: 35, right: 160, bottom: 70, left: 20 }}
+  dimensions={[
+    { label: 'Mirrors 1,952 mm', axis: 'horizontal', from: [70, 112], to: [331, 112], at: 24, labelAt: [200.5, 0] },
+    { label: 'Body 1,801 mm', axis: 'horizontal', from: [64, 180], to: [340, 180], at: 300, labelAt: [202, 330] },
+    { label: 'Height 1,292 mm', axis: 'vertical', from: [191, 72], to: [191, 252], at: 385, labelAt: [435, 160] },
+  ]}
+>
+
+Use mirror-tip width for a gateway and body width for the smaller envelope; height is quoted with the roof raised and standard chassis. Photo: Porsche AG, UK 01/10, printed p. 65 (PDF p. 30), with optional bi-xenon lights. The original photograph is unchanged; dimension lines and text are separate overlays. Perspective means the two widths cannot be compared by their pixel lengths.[^dimensions]
+
+</DimensionedFigure>
+
 The two luggage figures are for separate compartments, both usable with the roof down. Their shapes and access are covered in [body structure and packaging](../04-body-structure-and-packaging/index.mdx#two-boots-with-different-shapes).[^luggage]
 
 The manual car weighs 1,335 kg DIN or 1,410 kg EC; the 75 kg difference is the EC allowance of **68 kg for a driver and 7 kg for luggage**. PDK adds 30 kg on either basis. These are catalogue comparisons, not weighbridge readings of a loaded, optioned car.[^technical]
@@ -128,7 +129,7 @@ The standard car is already a complete roadster. The brochure lists 17-inch whee
 | Group | Useful catalogue examples | What to distinguish |
 | --- | --- | --- |
 | Transmission and response | [PDK](../09-pdk-transmission/index.mdx) **250**; Sport Chrono **639** or Plus **640**; [sports exhaust](../07-lubrication-cooling-and-exhaust/index.mdx) **XLF** | Gearbox, control package and exhaust are separate choices |
-| Chassis and traction | [PASM](../11-suspension-and-wheel-geometry/index.mdx#options-on-the-2010-2.9) **475**; [locking rear differential](../10-differential-driveshafts-and-mounts/index.mdx) **220**; [18- or 19-inch wheels](../12-steering-wheels-and-tyres/index.mdx) | Damping, differential action and wheel size change different systems |
+| Chassis and traction | [Porsche Active Suspension Management (PASM)](../11-suspension-and-wheel-geometry/index.mdx#options-on-the-2010-2.9) **475**; [locking rear differential](../10-differential-driveshafts-and-mounts/index.mdx) **220**; [18- or 19-inch wheels](../12-steering-wheels-and-tyres/index.mdx) | Damping, differential action and wheel size change different systems |
 | Light and visibility | [Bi-xenon/cornering lights](../16-lighting-electrical-systems-and-security/index.mdx) **P75**; dimming mirrors/rain sensor **P12**; ParkAssist **635** | Lamp equipment, automatic functions and rear parking aid |
 | Weather and touring | [Climate control](../15-cabin-seating-and-climate/index.mdx) **573**; cruise **454**; [wind deflector](../14-roof-glass-seals-and-drainage/index.mdx) **551**; hardtop **550** | Standard air conditioning does not establish these extras |
 | Seating and trim | [Comfort seats](../15-cabin-seating-and-climate/index.mdx) **P15**; sports seats **P77**; adaptive sports seats **P01**; buckets **P03**; heating **342** | Seat construction, adjustment and heating are separate questions |
@@ -146,7 +147,7 @@ An optioned cabin with Macassar trim and a manual gear lever. Photo: Porsche AG,
 
 Some options can only be ordered together. Sport Chrono Plus requires PCM, and Launch Control requires both PDK and Sport Chrono; PASM is a separate choice. The [complete function matrix](../18-occupant-protection-and-system-integration/index.mdx#options-on-the-2010-2.9) sets out the dependencies.[^chrono]
 
-The locking differential's January 2010 entry requires **18- or 19-inch wheels**, so it cannot simply be added to a car on the standard 17s. The August 2008 launch catalogue had planned it for **May 2009 at the earliest, with manual transmission**. The January 2010 edition drops both the date and the transmission condition, but that omission alone does not prove it could be ordered with PDK, or show when anything changed. [The differential chapter](../10-differential-driveshafts-and-mounts/index.mdx#changes-in-other-2.9-model-years) compares the two editions.[^differential]
+The locking differential requires **18- or 19-inch wheels**, so the standard 17s do not meet its catalogue prerequisite. Gearbox eligibility also needs dated evidence: the January 2010 entry’s omission of the launch catalogue’s manual-only condition does not by itself establish PDK availability. [The differential chapter](../10-differential-driveshafts-and-mounts/index.mdx#changes-in-other-2.9-model-years) compares the editions and their planned dates.[^differential]
 
 <Diagram id="specification-option-links" poster={illustration1} alt={"PDK plus Sport Chrono supplies Launch Control and the Sport Plus shift strategy. Sport Chrono Plus needs PCM; the locking differential needs 18- or 19-inch wheels. These are distinct option relationships."} />
 
@@ -160,11 +161,20 @@ Establish the car's identity first, then its equipment. Porsche's contemporary h
 
 Porsche's PET spare-parts catalogue uses a second set of identifiers. Its 2010 rows give the 2.9 engine as **A120**, the manual gearbox as **G8710** and PDK as **CG200**, and its equipment key uses **480** for the six-speed manual and **250** for PDK. These identify assemblies or production equipment; a UK sales code such as **P23** for PCM/navigation belongs to a different list. Match the assembly type and equipment conditions before comparing part numbers. The saved catalogue is a 2018 replacement-parts snapshot, so it cannot show the original UK option price or order date.[^record]
 
-<Figure src={visualvehicledatafieldssvg} alt="An anonymised example distinguishes VIN, type, engine and gearbox, paint and trim, and equipment fields.">
+<ResponsiveFigure src={visualvehicledatafieldssvg} alt="An anonymised example distinguishes VIN, type, engine and gearbox, paint and trim, and equipment fields." phone={<>
+  <p className="image-plate-title">Reading a vehicle-data record</p>
+  <dl className="field-guide">
+    <div><dt>VIN · WP0 … [identity omitted]</dt><dd>Vehicle identity, not its first-registration date.</dd></div>
+    <div><dt>Type · 987 / Boxster</dt><dd>The model/type record.</dd></div>
+    <div><dt>Engine / gearbox · MA120 / G87/10</dt><dd>Engine and transmission identification; this is the manual example. PET writes A120 and G8710 for these families, while MA120 and G87/10 are alternative notations.</dd></div>
+    <div><dt>Paint / trim · [car-specific codes]</dt><dd>Colour and interior identification.</dd></div>
+    <div><dt>Equipment · [car-specific PR codes]</dt><dd>Decode each code separately. Sales option codes and PET production codes are different lists.</dd></div>
+  </dl>
+</>}>
 
 An illustrative field guide, with identity and option values omitted. It is not a reproduction of an individual car’s sticker. Porsche’s handbook lists these five groups.[^record]
 
-</Figure>
+</ResponsiveFigure>
 
 For a UK car, check that the VIN on the documents matches the car, then copy the data label carefully. Keep leading zeros and letters: **P75**, **250** and **XLF** are different kinds of identifier. Look each up in a source for the right model, market and date, because a generic decoder may give a plausible name while missing a package condition or a change between generations.
 

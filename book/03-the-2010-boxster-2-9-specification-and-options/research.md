@@ -123,3 +123,9 @@ Original diagrams using UK01/10 technical tables pp126–127 and North American 
 ## Photograph-based dimensions revision — 13 November 2026
 
 Replaced the drawn dimensions plate with original Porsche side and roof-up front photographs, using independent React/SVG/HTML overlays. The UK 01/10 dimensions (4,342 mm length; 2,415 mm wheelbase; 1,292 mm height; 1,801 mm body and 1,952 mm mirror width) are unchanged. The open-roof S profile only locates length/wheelbase. The front view locates roof-up height and the two width definitions. Source-pixel coordinates scale with the original images; captions explicitly distinguish catalogue dimensions from perspective-dependent photo spans. No measured CAD or claim about photographed equipment is introduced. See [image credits](images/credits.md) for the unchanged source assets.
+
+## Final review implementation — 14 November 2026
+
+Narrowed the opening output statement to the dated UK evidence, moved both dimension-photo overlays beside their table, shortened the duplicated differential chronology while preserving its prerequisites/PDK caveat, and added readable native narrow-screen vehicle-data fields.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

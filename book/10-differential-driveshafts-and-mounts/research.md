@@ -100,3 +100,9 @@ Chapter-only checks passed: four JavaScript syntax checks; eight-group construct
 ## Visual review integration — 13 November 2026
 
 Original uncalibrated wheel/joint demonstration. Existing Porsche PET501-005 and GKN mechanism references govern articulation/plunge. Inboard housing remains fixed, outboard components follow the hub, and the bar geometry/scale remains rigid. The joint demonstration suppresses motion in exploded view; imposed paths are not a Porsche suspension travel curve or joint limit. See [image credits](images/credits.md) for asset provenance. Existing factual qualifications remain.
+
+## Final review implementation — 14 November 2026
+
+Preserved installed geometry while changing the explanatory view and engine separation so both rear drive branches and labels are visible.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

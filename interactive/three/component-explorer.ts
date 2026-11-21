@@ -52,6 +52,14 @@ export function geometryCorners(root: THREE.Object3D<THREE.Object3DEventMap>) {
   return points;
 }
 
+export function inspectionBounds(object: THREE.Object3D) {
+  object.updateWorldMatrix(true, true);
+  const local = object.userData.inspectionBounds as { min: number[]; max: number[] } | undefined;
+  return local
+    ? new THREE.Box3(new THREE.Vector3(...local.min), new THREE.Vector3(...local.max)).applyMatrix4(object.matrixWorld)
+    : new THREE.Box3().setFromObject(object);
+}
+
 export function frameBounds(
   box: THREE.Box3,
   camera: THREE.PerspectiveCamera,
@@ -315,7 +323,7 @@ export async function mountExplorer(
           { at: 100, ...frameBounds(explodedBox, camera, direction, 1.18, explodedCorners) },
         ];
         const pose = state.focusPart
-          ? frameBounds(new THREE.Box3().setFromObject(selected.object), camera, direction, 1.4)
+          ? frameBounds(inspectionBounds(selected.object), camera, direction, 1.4)
           : sampleTimeline(progress, timeline);
         if (amount === 1) {
           camera.position.fromArray(pose.position);

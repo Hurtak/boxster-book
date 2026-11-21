@@ -18,7 +18,7 @@ The 2.9 makes its torque by drawing in air, adding the right amount of petrol an
 
 On the 2010 Boxster 2.9, fuel is sprayed into the **inlet ports**, ahead of the inlet valves; the contemporary S injects directly into the cylinders.[^controller] [Engine construction and valve gear](../05-engine-construction-and-valve-gear/index.mdx) explains the mechanical engine and the VarioCam Plus hardware. This chapter is about how the engine's electronics decide what that hardware does.
 
-<Diagram id="intake-explorer" poster={illustration0} alt={"The left side inlet feeds the air cleaner, air-mass sensor and throttle above the rear-mounted engine. Two-bank runners lead to six port injectors; the DME separately controls the throttle, injectors and six coil-and-plug units."} />
+<Diagram id="intake-explorer" poster={illustration0} alt={"The left side inlet feeds the air cleaner, air-mass sensor and throttle above the mid-mounted engine. Two-bank runners lead to six port injectors; the DME separately controls the throttle, injectors and six coil-and-plug units."} />
 
 ## Following the air
 
@@ -30,13 +30,13 @@ Air passes the filter, MAF, throttle and resonance intake before reaching the in
 
 </Figure>
 
-The intake manifold also exploits the pressure waves set up by the engine's stop-start breathing. Its connected passages and switchable flaps change how the air columns behave as engine speed rises. Rubber sleeves and clamps join the two bank distributors to the centre tube, and two vacuum units, switched by electrically controlled change-over valves, work the flaps. Porsche's 2.9 training material gives the switching points: the distribution-pipe flap opens above 3,800 rpm and the tuning flap above 5,500 rpm, and both are held closed by vacuum at idle. It also describes a redesigned upper resonance chamber that suppresses unwanted resonance noise at high speed. These flaps are separate from the main throttle: the throttle meters the load the driver asks for, while the flaps change how the intake is tuned.[^intake]
-
 <Figure src={airCleanerParts} alt="Exploded air-cleaner housing with a cylindrical filter element, removable cover, airflow meter and flexible outlet duct." width="540px">
 
 The cylindrical filter element (8) enters the shaped housing through cover (3) and is held by retainer (9); the airflow meter (14) and flexible duct (16) carry the air on towards the engine. Factory drawing: Porsche AG, [PET 106-000, PDF p. 85](https://www.porsche-preparation.com/downloaded/pet-porsche/boxster-2009-2012-type-987.pdf#page=85).
 
 </Figure>
+
+The intake manifold also exploits the pressure waves set up by the engine's stop-start breathing. Its connected passages and switchable flaps change how the air columns behave as engine speed rises. Rubber sleeves and clamps join the two bank distributors to the centre tube, and two vacuum units, switched by electrically controlled change-over valves, work the flaps. Porsche's 2.9 training material gives the switching points: the distribution-pipe flap opens above 3,800 rpm and the tuning flap above 5,500 rpm, and both are held closed by vacuum at idle. It also describes a redesigned upper resonance chamber that suppresses unwanted resonance noise at high speed. These flaps are separate from the main throttle: the throttle meters the load the driver asks for, while the flaps change how the intake is tuned.[^intake]
 
 <ImageComparison title="The intake behind the switching diagram" alt="A complete 2.9 intake beside a detached centre distributor, showing the curved bank runners, oval joints and divided centre opening." stackOnPhone>
   <ComparisonImage src={completeIntake} alt="Complete 2.9 intake with three curved runners on each bank and a ribbed centre distributor between them." label="Complete 2.9 assembly" note="Six curved runners surround the broad centre housing; oval sleeves and clamps join the mouldings." />
@@ -55,7 +55,6 @@ The accelerator pedal measures its own movement and sends the signal to the engi
 Inside the electronic throttle body, an electric motor turns a butterfly valve, and a position sensor reports its actual angle so that the controller can compare it with the command. Opening the valve reduces the restriction in the intake. At a given engine speed and operating condition, that generally lets more air into the cylinders and produces more torque. Pedal position, throttle angle and percentage of maximum torque are three different quantities, and the relationship between them also depends on engine speed.[^throttle]
 
 The same arrangement lets other systems influence engine output. Idle control can admit enough air to keep the engine running with no foot on the pedal. A gearbox can coordinate a shift with the engine, and stability control can ask for a change in output. The 2.9's controller specifically supports communication with the optional PDK. [PDK transmission](../09-pdk-transmission/index.mdx) covers the gearbox's side, and [Brakes and stability systems](../13-brakes-and-stability-systems/index.mdx) the driving-dynamics side.[^controller][^throttle]
-
 
 ## Supplying and metering the fuel
 
@@ -150,7 +149,7 @@ During suitable warm, steady running, feedback compares the measured mixture wit
 
 *An illustrative model, not measured Porsche behaviour. Everything except the leak and the correction is held steady.*
 
-A real engine is rarely that steady: it is starting, accelerating, changing temperature or entering overrun, and its target and available feedback depend on that state. A fuel correction therefore shows that the control has responded, not which part has failed. An air leak, a fuel-delivery fault or misleading sensor information can all disturb the same relationship.
+A real engine is rarely that steady: it is starting, accelerating, changing temperature or entering overrun (when the moving car drives the engine with the accelerator released), and its target and available feedback depend on that state. A fuel correction therefore shows that the control has responded, not which part has failed. An air leak, a fuel-delivery fault or misleading sensor information can all disturb the same relationship.
 
 ## Cold running and emissions
 

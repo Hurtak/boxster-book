@@ -54,7 +54,7 @@ The original embedded monochrome bitmaps were extracted with Poppler `pdfimages`
 
 `AnnotatedFigure` for the factory accessory drive; the revised paired tappet sections for original mechanism artwork
 
-The shared React figure displays a layout crop of the saved PET101-010 p37 drawing:7 belt,8 alternator,9 coolant pulley,10 steering pulley,11 crank pulley,12 compressor,1–3 tensioner/rollers; the actual callout drawing replaces guessed belt geometry. The revised tappet comparison and its archived source images are documented below.
+The shared React figure displays a layout crop of the saved PET101-010 p37 drawing:7 belt,8 alternator,9 power-steering pump pulley,10 A/C compressor pulley,11 crank pulley,12 coolant-pump pulley,1–3 tensioner/rollers; the actual callout drawing replaces guessed belt geometry. The revised tappet comparison and its archived source images are documented below.
 
 Factory material retains Porsche’s original rights; React composition/labels and original teaching drawings are original project work. No generative alteration of documentary photographs.
 

@@ -145,3 +145,9 @@ Uses unchanged existing PET905-000 p552 halogen drawing beside the existing UK01
 Replaced the mismatched PET-drawing/photograph comparison with two frontal photographs. The new original Cameron Sports Cars image **IMG_32632-large.jpg**, from its advertised2010 Boxster2.9 manual U1674, shows the standard lower rectangular fog reflectors and upper halogen arrangement. Identity follows the visible lower hardware checked against Porsche UK01/10 printed64–65 and PET905-000, not projector appearance alone or the dealer's ambiguous “LED Daytime Running Lights” wording. No original build record or all-standard car is inferred from the sales listing.
 
 Both photographs remain original files. React viewports use the same aspect ratio and focus on the main and lower lamps; no composite bitmap or recolouring. The night-time P75 photo remains the existing Porsche original; different ambient illumination is not beam-output or colour-temperature evidence. PET905-000 remains above as the dedicated assembly drawing. Source and crop details: [halogen-photo reference](part-reference/halogen-photo/README.md).
+
+## Final review implementation — 14 November 2026
+
+Added distinct rectangular fog and LED position-light internals to the actual fitted shared lower lamp surfaces, reused by the electrical tour; no geometry swap or new mismatch at the car-to-part transition.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

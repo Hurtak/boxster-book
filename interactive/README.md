@@ -176,3 +176,11 @@ Run `npm run model:posters` after changing a procedural model or its configurati
 - `npm run validate` checks formatting, lint and strict TypeScript, builds the Pages edition, then runs Vitest. CI uses this command.
 
 React, D3 and Three.js are bundled locally; reading uses no CDN or external model service. Vite+ supplies development, builds, tests, type checks, lint and formatting. The model preview and poster authoring tools still use esbuild; the book itself uses Vite+. The former imperative reader and Pandoc builder are retired. Add tests for new calculations or meaningful interaction contracts; retain browser checks for loading, fallbacks and a narrow reading column.
+
+### Narrow compositions and source-photo annotations
+
+`ResponsiveFigure` keeps the full original desktop/print artwork and supplies a readable native-text or panel composition at narrow widths. `Diagram` accepts an optional `posterNarrow` asset for the same purpose; its title, alternative text and static-view controls remain shared. Discrete state figures can supply matching `narrowFrames`, with one frame per state. Resizing changes only the composition, preserving the selected state. The oil-pump authoring script generates its narrow frames from a clipped enlargement of the existing section.
+
+Photographic annotations can supply a separate `target: [x, y]` in displayed-image percentages. Keep that target on the named visible component; the numbered badge's `x`/`y` can then sit clear of crowded hardware. The source pixels remain untouched. A layout `mask` polygon can exclude unrelated page furniture while retaining the complete source asset and useful seat/part silhouette.
+
+A part may define local `userData.inspectionBounds = { min: [x,y,z], max: [x,y,z] }` when a long attached pipe would otherwise make its named hardware unreadably small in selection. This affects selected camera sizing only, follows the part's world transform and leaves the full assembly and connections intact. The default remains the complete group's bounds.

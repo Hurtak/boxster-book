@@ -40,7 +40,7 @@ The spring surrounds the damper, but they do different jobs, and the whole strut
 
 No driveshaft reaches the front hub, which has a central retaining bolt and nut. A wheel-speed sensor on the carrier feeds the [braking and stability systems](../13-brakes-and-stability-systems/index.mdx).
 
-<AnnotatedFigure src={frontAxlePhoto} alt="Factory front axle with numbered strut, lower wishbone, guide link, steering track rod and carrier." title="Front axle · identify the load paths" annotations={[{"id": "1", "label": "Strut / upper body mounting", "x": 23.64, "y": 35.63}, {"id": "2", "label": "Lower wishbone", "x": 31.17, "y": 69.54}, {"id": "3", "label": "Forward guide link", "x": 36.36, "y": 81.61}, {"id": "4", "label": "Steering track rod", "x": 33.77, "y": 56.32}, {"id": "5", "label": "Axle carrier / body attachment", "x": 63.12, "y": 68.39}]}>
+<AnnotatedFigure src={frontAxlePhoto} alt="Factory front axle with numbered strut, lower wishbone, guide link, steering track rod and carrier." title="Front axle · identify the load paths" annotations={[{"id": "1", "label": "Strut / upper body mounting", "x": 25.5, "y": 40}, {"id": "2", "label": "Lower wishbone", "x": 20, "y": 82, "target": [29.2, 76.4]}, {"id": "3", "label": "Forward guide link", "x": 40, "y": 94, "target": [32.8, 84]}, {"id": "4", "label": "Steering track rod", "x": 40, "y": 55, "target": [37.7, 70]}, {"id": "5", "label": "Axle carrier / body attachment", "x": 62, "y": 84, "target": [55, 80]}]}>
 
 Front axle with editorial component markers. Factory illustration depicts the **Boxster S**; it explains the shared layout, not identical 2.9 brakes or part numbers. Illustration: Porsche AG, *The Boxster* (UK, 01/10), p. 50. [Source](https://mrsportscars.com/wp-content/uploads/2019/11/Porsche-Boxster-987-Gen-2-Sales-Brochure-UK-US-2010-2011.pdf#page=23).
 
@@ -56,7 +56,7 @@ The rear suspension mounts on side pieces, a crossmember and bracing. Eccentric 
 
 The [hub bearing](../10-differential-driveshafts-and-mounts/index.mdx#driveshaft-joints-plunge-and-the-hub) lets the wheel spin; the ball joints let the guiding links change angle.
 
-<AnnotatedFigure src={rearAxlePhoto} alt="Factory rear axle with numbered strut, lower arm, guide link, toe link and drive shaft." title="Rear axle · support, toe control and drive" annotations={[{"id": "1", "label": "Spring strut", "x": 26.75, "y": 41.95}, {"id": "2", "label": "Lower arm", "x": 33.51, "y": 78.74}, {"id": "3", "label": "Guide / locating link", "x": 42.86, "y": 83.91}, {"id": "4", "label": "Toe-control link", "x": 39.22, "y": 68.39}, {"id": "5", "label": "Drive shaft to hub", "x": 70.65, "y": 57.47}]}>
+<AnnotatedFigure src={rearAxlePhoto} alt="Factory rear axle with numbered strut, lower arm, guide link, toe link and drive shaft." title="Rear axle · support, toe control and drive" annotations={[{"id": "1", "label": "Spring strut", "x": 26, "y": 36}, {"id": "2", "label": "Lower arm", "x": 23, "y": 77, "target": [29, 79]}, {"id": "3", "label": "Guide / locating link", "x": 40, "y": 95, "target": [34.5, 88]}, {"id": "4", "label": "Toe-control link", "x": 38, "y": 57, "target": [33.5, 67]}, {"id": "5", "label": "Drive shaft to hub", "x": 68, "y": 55, "target": [70, 66]}]}>
 
 Rear axle with editorial markers. The **Boxster S** illustration separates wheel-location links from the drive shaft; it does not establish identical base-model parts. Illustration: Porsche AG, *The Boxster* (UK, 01/10), p. 50. [Source](https://mrsportscars.com/wp-content/uploads/2019/11/Porsche-Boxster-987-Gen-2-Sales-Brochure-UK-US-2010-2011.pdf#page=23).
 
@@ -64,7 +64,7 @@ Rear axle with editorial markers. The **Boxster S** illustration separates wheel
 
 <Figure src={illustration6} alt={"A conceptual Boxster suspension corner routes vertical load through its coil-over strut and reacts tyre forces through the carrier, lower arm, guide and body. A key distinguishes the front steering tie rod from the rear toe-control link."}>
 
-How loads travel through one corner: the car's weight down through the coil-over strut, and tyre forces through the carrier, lower arm and guide into the body. This is a force-path guide, not a measured drawing. The fore-and-aft links, front tie rod and rear toe link appear in the key rather than in this simplified front view.
+How loads travel through one corner: orange arrows trace upward support from the road, through the tyre, carrier and coil-over strut into the body; other tyre forces pass through the carrier, lower arm and guide. The body applies the corresponding load in the opposite direction. This is a force-path guide, not a measured drawing. The fore-and-aft links, front tie rod and rear toe link appear in the key rather than in this simplified front view.
 
 </Figure>
 
@@ -132,6 +132,10 @@ Suspension travel changes the geometry and tyre forces flex the bushes, so an al
 
 Uneven tread wear is a clue, not a diagnosis: camber, toe, pressure, road use and worn parts can all contribute. Correcting a number on an alignment screen cannot remove play from a joint or repair a damaged arm.
 
+## Options on the 2010 2.9
+
+The January 2010 UK catalogue lists **Porsche Active Suspension Management, code 475**, for both Boxster and S. On the ordinary models it combines electronically controlled damping with a ride height **10 mm lower** than the standard chassis.[^suspension-options]
+
 <ImageComparison title="The real front dampers" alt="Unretouched manufacturer photographs of a passive front strut and a PASM front strut, showing their slender bodies, broad spring seats, polished rods and the PASM electrical lead." stackOnPhone>
   <ComparisonImage src={passiveDamperPhoto} alt="Bilstein B4 22-147578 front damper with a threaded upper stem, polished rod, broad bowl-shaped spring seat and slender black body with welded brackets." label="Standard chassis · passive" note="B4 replacement example: 22-147578. The coil spring, bellows, stop and top mount are not fitted in this photograph." />
   <ComparisonImage src={pasmDamperPhoto} alt="Bilstein B4 DampTronic 22-147592 front damper with an electrical lead emerging at the top of the rod, a broad spring seat and a long black tube." label="Optional PASM · electrical lead" note="B4 DampTronic replacement example: 22-147592. The cable supplies the internal control valve; it is not a hydraulic hose." />
@@ -158,10 +162,6 @@ Both dampers turn motion into heat in the oil. Blue arrows illustrate **rebound*
 
 </ImageComparison>
 
-## Options on the 2010 2.9
-
-The January 2010 UK catalogue lists **Porsche Active Suspension Management, code 475**, for both Boxster and S. On the ordinary models it combines electronically controlled damping with a ride height **10 mm lower** than the standard chassis.[^suspension-options]
-
 The driver selects **Normal** or **Sport**. Neither is a fixed setting: each is a range within which the controller varies damping at individual wheels according to the car's movement and the driving conditions. Sport generally asks for firmer control but can soften on rough surfaces, while Normal can firm up in harder driving.
 
 The button changes hydraulic damping force, not spring rate or static ride height. The lower height comes from the factory PASM car's own matched suspension, and still depends on load.[^suspension-pasm]
@@ -176,7 +176,7 @@ Changes in other 2.9 model years
 
 </Heading>
 
-The 2009 facelift, which preceded the reference car, kept the strut layout but revised the springs, dampers, anti-roll bars and tuning, including the rear rebound stops and spring pads.[^suspension-rear] Later US corroboration of the layout, and the UK annual details still unresolved, are in the [annual matrix](../19-reference-atlas-and-index/index.mdx#annual-equipment-matrix).[^suspension-later]
+The 2009 facelift, which preceded the reference car, kept the strut layout but revised the springs, dampers, anti-roll bars and tuning, including the rear rebound stops and spring pads.[^suspension-rear] Later UK component and calibration histories remain unverified, as recorded in the [annual matrix](../19-reference-atlas-and-index/index.mdx#annual-equipment-matrix).[^suspension-later]
 
 <Heading level={2} id="s-spyder-and-black-edition">
 
@@ -186,7 +186,7 @@ The S, Spyder and Black Edition
 
 The S shares the 2.9's basic layout and was also offered PASM in the 2010 UK catalogue. Spring, damper and anti-roll-bar specifications depend on the model, transmission and equipment.
 
-The **Boxster Spyder** is different. Its UK brochure specifies shorter, stiffer springs, anti-roll bars at both axles and dampers tuned for firm compression and rebound, with the body **20 mm lower at both axles than the standard Boxster S**. This fixed sports suspension is neither the ordinary models' adaptive PASM option nor a third PASM setting.[^suspension-spyder]
+The **Boxster Spyder** has fixed sports suspension, 20 mm lower than the standard S, with its own springs, anti-roll bars and damper tuning. It is separate from optional PASM.[^suspension-spyder]
 
 <Figure src={illustration8} alt={"A white 987 Boxster Spyder cornering in Porsche's period catalogue photograph, showing its 19-inch wheels and distinctive rear bodywork."}>
 

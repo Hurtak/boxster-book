@@ -231,7 +231,13 @@ export function createAssembly() {
     const outer = [side * 0.56, 0.49, -0.1];
     const lower = [side * 0.6, 0.45, -0.65];
     ribbon(belts, lower, upper, p.dark);
-    ribbon(belts, upper, buckle, p.dark);
+    // The guide is behind the backrest. Bring the shoulder run forward over
+    // the shoulder, then across the occupant-facing surface towards the buckle.
+    const shoulder = [side * 0.48, 0.98, -0.34];
+    const chest = [side * 0.31, 0.77, -0.17];
+    ribbon(belts, upper, shoulder, p.dark);
+    ribbon(belts, shoulder, chest, p.dark);
+    ribbon(belts, chest, buckle, p.dark);
     ribbon(belts, buckle, outer, p.dark);
     ribbon(belts, outer, [side * 0.65, 0.36, -0.16], p.dark);
     box(belts, [0.054, 0.08, 0.04], p.black, buckle);

@@ -27,7 +27,7 @@ The chapter's separate [factory parts-reference archive](../part-reference/READM
 
 `ImageComparison` with four separately imported original photographs
 
-The front comparison uses the unchanged predecessor Porsche JPEG from *Boxster*, 05/07, WVK 310 320 08 E/WW, PDF5 object17 (printed10), and the existing 2010 ordinary Boxster front photograph. The predecessor front is mirrored only by CSS to match the revised car’s direction; this is stated in the caption. Original source: https://xr793.com/wp-content/uploads/2022/01/2008-Porsche-Boxter.pdf . The earlier low-resolution rear-light crops have been replaced by the original-resolution photographs documented below. The React layout keeps all four image files separate. Angles and options differ, so these show styling rather than photogrammetry.
+The front comparison uses the unchanged predecessor Porsche JPEG from *Boxster*, 05/07, WVK 310 320 08 E/WW, PDF5 object16 (printed10), and the existing 2010 ordinary Boxster front photograph. The predecessor front is mirrored only by CSS to match the revised car’s direction; this is stated in the caption. Original source: https://xr793.com/wp-content/uploads/2022/01/2008-Porsche-Boxter.pdf . The earlier low-resolution rear-light crops have been replaced by the original-resolution photographs documented below. The React layout keeps all four image files separate. Angles and options differ, so these show styling rather than photogrammetry.
 
 Factory material retains Porsche’s original rights; React composition/labels and original teaching drawings are original project work. No generative alteration of documentary photographs.
 
@@ -35,9 +35,9 @@ Factory material retains Porsche’s original rights; React composition/labels a
 
 These replace the small rear-light crops. Downloaded unchanged from the original-file links; the React viewport crops the display and mirrors the predecessor rear-light photograph horizontally to match the revised lamp’s direction. The file pages identify the photographer, date and reuse terms. Visible styling is compared with Porsche’s period publications; these photographs alone do not prove original equipment on an individual vehicle.
 
-### `9871-rear-original.jpg`
+### `9871-rear-original.jpg` · retired 986 reference
 
-- Title: *Porsche Boxster rear 20070323.jpg*. Photographer: Rudolf Stricker.
+- Subject: 986, not 987.1. This file is no longer published in the comparison. Title: *Porsche Boxster rear 20070323.jpg*. Photographer: Rudolf Stricker.
 - Source and reuse terms: [Public domain](https://commons.wikimedia.org/wiki/File:Porsche_Boxster_rear_20070323.jpg).
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/9/9d/Porsche_Boxster_rear_20070323.jpg>. Dimensions: 1880 × 994.
 - SHA-256: `4588db5092d2a5791057120aa26350390de6e1189925949a63f521593e73c64d`.
@@ -50,3 +50,7 @@ These replace the small rear-light crops. Downloaded unchanged from the original
 - Original file: <https://upload.wikimedia.org/wikipedia/commons/d/d2/Porsche_Boxster_%28987%29_Facelift_rear_20100724.jpg>. Dimensions: 2182 × 1236.
 - SHA-256: `ae681a8138e68c758bcdcd1fa46e5443b01212a265d28bb0f51ba20d99253baf`.
 - Preparation: original downloaded JPEG retained byte-for-byte. No pixel crop, compositing or annotation baked into the file.
+
+## Final review correction — 14 November 2026
+
+The comparison now uses the verified factory 987.1 lamp, `9871-tail-lamp-period.jpg`, extracted unchanged from Porsche *Boxster*, 05/07, printed p. 17 / PDF p. 7, object 23, 525 × 260 pixels; SHA-256 `20fd63bf2995b5587256c6319b08cd3a738cc74fb3a070ae1f48352d6f526f77`. React mirrors it for the comparison. The former `9871-rear-original.jpg` is a 986 reference and is no longer used or claimed to depict a 987.1. The predecessor front is PDF p. 5 object 16, not object 17.

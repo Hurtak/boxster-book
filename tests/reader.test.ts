@@ -1231,15 +1231,15 @@ test('static diagrams remain readable without JavaScript or WebGL', async () => 
   try {
     const page = await context.newPage();
     (await page.goto(preview))!;
-    for (const figure of await page.locator('[data-diagram]').all()) {
-      assert.equal(await figure.locator('img').isVisible(), true);
-      assert.ok(
-        await figure
-          .locator('img')
-          .evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0),
-      );
-      assert.equal(await figure.locator('canvas').count(), 0);
-      assert.equal(await figure.locator('.diagram-view-controls').count(), 0);
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const figure of await page.locator('[data-diagram]').all()) {
+        const poster = figure.locator('img:visible');
+        assert.equal(await poster.count(), 1, 'Exactly one responsive fallback is exposed');
+        assert.ok(await poster.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0));
+        assert.equal(await figure.locator('canvas').count(), 0);
+        assert.equal(await figure.locator('.diagram-view-controls').count(), 0);
+      }
     }
   } finally {
     await context.close();
@@ -1287,10 +1287,12 @@ test('source-preserving image layouts retain their pixels and annotation positio
     await comparison
       .locator('img')
       .evaluateAll((images: HTMLImageElement[]) => Promise.all(images.map((i) => i.decode())));
-    assert.ok(
-      (await comparison.locator('img').evaluateAll((images: HTMLImageElement[]) => images.map((i) => i.naturalWidth)))
-        .slice(2)
-        .every((width) => width >= 1800),
+    assert.deepEqual(
+      (
+        await comparison.locator('img').evaluateAll((images: HTMLImageElement[]) => images.map((i) => i.naturalWidth))
+      ).slice(2),
+      [525, 2182],
+      'The verified factory 987.1 lamp and revised lamp retain their original image dimensions',
     );
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     assert.equal(await comparison.getByRole('button').count(), 0);
@@ -1583,7 +1585,7 @@ test.each(
   },
 );
 test.each([390, 1024, 1440])(
-  'chapter menus scroll smoothly after layout, respect reduced motion and retain history (%i px)',
+  'chapter menus scroll smoothly within a chapter, jump cleanly between chapters, respect reduced motion and retain history (%i px)',
   async (width) => {
     const chapter = 'brakes';
     for (const reducedMotion of ['no-preference', 'reduce'] as const) {
@@ -1641,10 +1643,28 @@ test.each([390, 1024, 1440])(
         await page.evaluate(() => scrollTo(0, 800));
         if (width === 390) await page.getByRole('button', { name: 'Contents', exact: true }).click();
         const contents = width === 390 ? page.locator('.contents-dialog') : page.locator('.book-sidebar');
-        await contents.getByRole('link', { name: 'Steering, wheels and tyres', exact: true }).click();
+        const switchLink = contents.getByRole('link', { name: 'Steering, wheels and tyres', exact: true });
+        const switchStart = await page.evaluate(() => {
+          window.__menuScroll = [scrollY];
+          return scrollY;
+        });
+        await switchLink.click();
         await page.getByRole('heading', { level: 1, name: 'Steering, wheels and tyres', exact: true }).waitFor();
         await page.waitForFunction(
           () => !document.documentElement.hasAttribute('data-reader-pending') && scrollY < 100,
+        );
+        const switchResult = await page.evaluate(() => ({
+          end: scrollY,
+          samples: window.__menuScroll!,
+        }));
+        assert.ok(Math.abs(switchResult.end - switchStart) > 200, 'Chapter switch starts well below the top');
+        const switchIntermediate = switchResult.samples.filter(
+          (y) => y > Math.min(switchStart, switchResult.end) + 2 && y < Math.max(switchStart, switchResult.end) - 2,
+        );
+        assert.equal(
+          switchIntermediate.length,
+          0,
+          'Switching whole chapters must jump directly to the destination without smooth scrolling',
         );
         assert.equal(await page.locator('dialog[open]').count(), 0);
         assert.equal(
@@ -1850,7 +1870,10 @@ test('browser PDF export includes the cover, contents, every chapter, sources an
         assert.equal(await chapter.isVisible(), true);
       for (const notes of await page.locator('.chapter-notes ol, .technical-detail > :not(summary)').all())
         assert.equal(await notes.isVisible(), true);
-      for (const image of await page.locator('.diagram-static img').all()) assert.equal(await image.isVisible(), true);
+      for (const poster of await page.locator('.diagram-static').all()) {
+        assert.equal(await poster.locator('img:visible').count(), 1, 'Each printed diagram has one visible fallback');
+        assert.equal(await poster.locator('.figure-narrow:visible').count(), 0, 'Print uses the full-width artwork');
+      }
       assert.equal(await page.locator('.viewer-bar').isVisible(), false);
       assert.equal(await page.locator('.diagram-view-controls:visible').count(), 0);
       const clipped = await page.locator('#book table').evaluateAll((tables) =>
@@ -2636,7 +2659,15 @@ test('the reference atlas and optional calculations print without losing disclos
     const chapter = page.locator('#book > .level2:not([hidden])');
     assert.equal(await chapter.locator('.reference-atlas.wheels figure').count(), 10);
     assert.equal(await chapter.locator('.reference-atlas.seats figure').count(), 5);
-    assert.equal(await chapter.locator('.reference-atlas.swatches figure').count(), 31);
+    assert.equal(await chapter.locator('.reference-atlas.swatches figure').count(), 26);
+    assert.equal(await chapter.locator('.reference-atlas.hood-colours figure').count(), 5);
+    const roofFit = await chapter
+      .locator('.reference-atlas.hood-colours img')
+      .evaluateAll((images) => images.map((image) => getComputedStyle(image).objectFit));
+    assert.ok(
+      roofFit.every((fit) => fit === 'contain'),
+      'Preserve the complete roof outlines in colour references',
+    );
     for (const image of await chapter.locator('.reference-atlas img').all()) {
       assert.ok(await image.evaluate((element: HTMLImageElement) => element.complete && element.naturalWidth > 0));
       // Layout crops deliberately extend the original image behind a clipped viewport.
@@ -2649,7 +2680,10 @@ test('the reference atlas and optional calculations print without losing disclos
       assert.ok(bounds.width >= 100 && bounds.x >= 0 && bounds.x + bounds.width <= 390);
     }
     assert.match(await chapter.innerText(), /September 2010 at the earliest/);
-    assert.match(await chapter.innerText(), /U · annual UK component revisions/);
+    assert.match(
+      await chapter.innerText(),
+      /UK component, calibration, option-ordering and palette histories remain U/,
+    );
     await chapter.getByRole('link', { name: 'PDK', exact: true }).first().click();
     await page.getByRole('heading', { level: 1, name: 'PDK transmission', exact: true }).waitFor();
     await page.locator('.book-name').click();
@@ -3027,6 +3061,78 @@ test('roof illustrations separate opening sequence from drainage and retain clea
         'Tall fallback artwork must fit a printed page',
       );
     }
+  } finally {
+    await page.close();
+  }
+});
+
+test('narrow field and ABS figures use readable native layouts and retain wide print artwork', async () => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(preview);
+    const fields = page.locator('#specifications .responsive-figure');
+    assert.ok(await fields.locator('.figure-narrow').isVisible());
+    assert.equal(await fields.locator('.field-guide dt').count(), 5);
+    assert.equal(await fields.locator('.figure-wide').isVisible(), false);
+    const sizes = await fields
+      .locator('dt,dd')
+      .evaluateAll((nodes) => nodes.map((n) => parseFloat(getComputedStyle(n).fontSize)));
+    assert.ok(sizes.every((size) => size >= 16));
+    const abs = page.locator('#brakes .responsive-figure');
+    assert.equal(await abs.locator('.pressure-state:visible').count(), 3);
+    assert.match(await abs.innerText(), /Apply[\s\S]*Hold[\s\S]*Release/);
+    await page.emulateMedia({ media: 'print' });
+    for (const figure of [fields, abs]) {
+      assert.ok(await figure.locator('.figure-wide').isVisible());
+      assert.equal(await figure.locator('.figure-narrow').isVisible(), false);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+test('the oil-pump composition changes width without losing its selected state or revealing cropped labels', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 1000 }, reducedMotion: 'reduce' });
+  try {
+    await page.goto(preview);
+    const figure = await ready(page, 'oil-pump-delivery');
+    await figure.getByRole('button', { name: 'Less overlap', exact: true }).click();
+    const live = figure.locator('.diagram-stage > svg');
+    await page.waitForFunction(
+      () =>
+        document.querySelector<SVGSVGElement>('[data-diagram="oil-pump-delivery"] .diagram-stage > svg')?.viewBox
+          .baseVal.width === 360,
+    );
+    assert.equal(
+      await live.locator('svg').count(),
+      0,
+      'A nested viewport must not escape the crop through shared SVG CSS',
+    );
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await page.waitForFunction(
+      () =>
+        document.querySelector<SVGSVGElement>('[data-diagram="oil-pump-delivery"] .diagram-stage > svg')?.viewBox
+          .baseVal.width === 800,
+    );
+    assert.equal(
+      await figure.getByRole('button', { name: 'Less overlap', exact: true }).getAttribute('aria-pressed'),
+      'true',
+    );
+    assert.match(
+      (await live.getAttribute('aria-label')) ?? (await live.locator('title').textContent()) ?? '',
+      /less.*overlap/i,
+    );
+    await page.setViewportSize({ width: 320, height: 844 });
+    await page.waitForFunction(
+      () =>
+        document.querySelector<SVGSVGElement>('[data-diagram="oil-pump-delivery"] .diagram-stage > svg')?.viewBox
+          .baseVal.width === 360,
+    );
+    assert.equal(
+      await figure.getByRole('button', { name: 'Less overlap', exact: true }).getAttribute('aria-pressed'),
+      'true',
+    );
   } finally {
     await page.close();
   }

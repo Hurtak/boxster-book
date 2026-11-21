@@ -295,10 +295,43 @@ export function createAssembly() {
     [0.95, 0.06, 0.15],
     'The nominal 205/55 front tyre seats on a 17-inch rim. Reinforced beads locate its inner edges; the sidewall flexes and the tread meets the road. This unladen geometric model does not predict loaded radius, grip or an exact footprint.',
   );
-  const casing = new THREE.TorusGeometry(0.272275, 0.056375, 16, 72);
-  casing.rotateY(Math.PI / 2);
-  casing.scale(0.205 / 0.11275, 1, 1);
-  mesh(tyre, casing, m.black);
+  // [radial distance, axial distance], in metres. Outer/inner skins meet
+  // around each bead; the air cavity is open towards the rim, not filled rubber.
+  const section = [
+    [0.216, -0.077],
+    [0.209, -0.083],
+    [0.212, -0.09],
+    [0.226, -0.096],
+    [0.265, -0.1025],
+    [0.303, -0.096],
+    [0.323, -0.075],
+    [0.32865, -0.05],
+    [0.32865, 0.05],
+    [0.323, 0.075],
+    [0.303, 0.096],
+    [0.265, 0.1025],
+    [0.226, 0.096],
+    [0.212, 0.09],
+    [0.209, 0.083],
+    [0.216, 0.077],
+    [0.226, 0.085],
+    [0.265, 0.094],
+    [0.3, 0.087],
+    [0.314, 0.068],
+    [0.316, 0.047],
+    [0.316, -0.047],
+    [0.314, -0.068],
+    [0.3, -0.087],
+    [0.265, -0.094],
+    [0.226, -0.085],
+    [0.216, -0.077],
+  ];
+  const casing = new THREE.LatheGeometry(
+    section.map(([r, x]) => new THREE.Vector2(r, x)),
+    96,
+  );
+  casing.rotateZ(-Math.PI / 2);
+  mesh(tyre, casing, m.black).name = 'hollow-tyre-casing';
   for (const x of [-0.083, 0.083]) {
     const bead = new THREE.TorusGeometry(0.216, 0.0045, 8, 64);
     bead.rotateY(Math.PI / 2);

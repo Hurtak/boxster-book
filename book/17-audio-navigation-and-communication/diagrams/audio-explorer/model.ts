@@ -140,7 +140,9 @@ function driver(parent: THREE.Object3D, radius: number, m: ReturnType<typeof mat
     0.25,
     Math.PI * 1.5,
   );
-  mesh(unit, cone, m.black, [0, 0, 0], [Math.PI / 2, 0, 0]).name = 'diaphragm-section';
+  const diaphragmMaterial = m.black.clone();
+  diaphragmMaterial.side = THREE.DoubleSide;
+  mesh(unit, cone, diaphragmMaterial, [0, 0, 0], [Math.PI / 2, 0, 0]).name = 'diaphragm-section';
   if (tweeter)
     mesh(
       unit,

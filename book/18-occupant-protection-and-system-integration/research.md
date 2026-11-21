@@ -97,3 +97,9 @@ The operating principles and Sport Chrono/PCM/PDK/PASM dependencies retain their
 ## Visual review integration — 13 November 2026
 
 Existing Porsche factory inflated-airbag illustration from UK01/10 p67 remains unchanged beneath editorial module-location markers. Two front, two seat-thorax and two door-head modules; S depiction remains labelled. Not an actual crash, timing sequence or instruction to deploy all modules together. See [image credits](images/credits.md) for asset provenance. Existing factual qualifications remain.
+
+## Final review implementation — 14 November 2026
+
+Routed shoulder belts through forward shoulder/chest waypoints clear of the seat backs, retained anchors/seat geometry, re-anchored the airbag photo pins with visible/concealed labels and leaders, retained LHD/RHD qualifications and made later restraint uncertainty local rather than promising an absent matrix row.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

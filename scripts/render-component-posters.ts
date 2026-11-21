@@ -9,7 +9,10 @@ import { chromium } from 'playwright-core';
 const root = resolve(import.meta.dirname, '..');
 const requested = new Set(process.argv.slice(2));
 const models = [];
-for (const chapter of (await readdir(join(root, 'book'))).sort()) {
+for (const chapter of (await readdir(join(root, 'book'), { withFileTypes: true }))
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort()) {
   const directory = join(root, 'book', chapter, 'diagrams');
   for (const entry of await readdir(directory).catch((error) =>
     error.code === 'ENOENT' ? [] : Promise.reject(error),
@@ -81,7 +84,7 @@ try {
     const overview = wrap(config.overview, 43);
     const height = overviewY + overview.length * 31 + 85;
     const focusNumber = parts.find((p) => p.name === config.focus)!.number;
-    const pinX = 100 + installed[0] * 40,
+    const pinX = 100 - installed[0] * 40,
       pinY = planY + 108 - installed[2] * 36;
     let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="${height}" viewBox="0 0 600 ${height}" role="img" aria-labelledby="title desc"><title id="title">${escape(config.title)}</title><desc id="desc">${escape(`${config.location} ${config.overview} Numbered parts: ${parts.map((p) => `${p.number} ${p.label}`).join('; ')}. Explanatory separation, not a workshop sequence.`)}</desc><rect width="600" height="${height}" fill="#f2f4f7"/><g font-family="Arial,sans-serif" fill="#263f35">`;
     svg += textLines(config.title, 20, 38, 36, 28, 32);

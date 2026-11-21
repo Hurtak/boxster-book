@@ -98,7 +98,11 @@ test('the actual shipped GLB has the named parts and the stated front-disc envel
   const { scene } = await new GLTFLoader().parseAsync(buffer, '');
   const { parts } = config;
   for (const { name } of parts) assert.ok(modelPart(scene, name), `Missing ${name}`);
-  const dimensions = new Box3().setFromObject(modelPart(scene, 'disc')).getSize(new Vector3());
+  // The hat stands proud of the friction ring; 28 mm describes the two
+  // braking faces and ventilation gap, not the complete disc's axial height.
+  const friction = new Box3().setFromObject(modelPart(scene, 'inner-friction-ring'));
+  friction.union(new Box3().setFromObject(modelPart(scene, 'outer-friction-ring')));
+  const dimensions = friction.getSize(new Vector3());
   for (const [axis, metres] of [
     ['x', 0.028],
     ['y', 0.318],

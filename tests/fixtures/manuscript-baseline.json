@@ -1,5 +1,6 @@
 {
-  "revision": "e54ccfa4b468f0b6f74de719f19590ef5d3f51b0",
+  "revision": "1adc73bfe108f885887b611c4d3668e975fb358b",
+  "review": "Final review corrections, 14 November 2026; uncommitted working tree",
   "chapters": [
     {
       "id": "overview",
@@ -41,10 +42,10 @@
           "captionHash": "65a1407f1d459afed36c18e6f580f9ff5e23ab3cd17fec4587e91bf41784c239"
         },
         {
-          "alt": "The reference Boxster 2.9 has 188 kW / 255 PS, multipoint injection and a powered fabric roof. The selector compares the S and later derivatives against that baseline.",
+          "alt": "The static example compares the 2.9: port injection, 188 kW / 255 PS, with the S 3.4: direct injection, 228 kW / 310 PS. Both have powered fabric roofs; bars share a 0–320 PS scale. The live selector also offers Spyder and Black Edition comparisons.",
           "width": "600",
           "style": null,
-          "captionHash": "66b7a113247dbce8bc1494eff1b9cce28a9a84532523bb21de595524a9e51360"
+          "captionHash": "7b99d0d8c9695c3592a3b398eeae0fad3b1332b33086492611e24491d935e75d"
         },
         {
           "alt": "The ordinary green Boxster seen from behind on a road, showing the two-seat cabin, rear deck and central exhaust outlet.",
@@ -116,7 +117,7 @@
         }
       ],
       "diagrams": ["family-variant-selector"],
-      "textHash": "842b701ee4fdc07e720e82a25ddb82061e6d5ce3ba4cb5bc7e393bbb6c64c824"
+      "textHash": "198ee9e5e75af849176c940c33191dc8915102bbc1294dcda16ecedb666354e9"
     },
     {
       "id": "timeline",
@@ -160,16 +161,10 @@
           "captionHash": "8d5835926a8f85b8b74a2932dc3abeee247e7ba8a2e83ca245d290728a2ee226"
         },
         {
-          "alt": "The initial timeline selects 2010: a January UK reference brochure and the February Spyder introduction planned in Porsche's Dutch announcement. Porsche Classic's later 2011 heading is a separate label.",
-          "width": "400",
-          "style": null,
-          "captionHash": "7cffc3e31bfe2ee51c8b32e0a05b952c53e2345382458c2c97a4adbacf7782d9"
-        },
-        {
           "alt": "Blue original 987 front with its earlier lower bumper openings; mirrored in the layout to face right.",
           "width": "513",
           "style": null,
-          "captionHash": "75ff242bcb771f4cb6db03f38b8f8851ade4b0b41892d06ecac410349bc5c47d"
+          "captionHash": "f2c1dd556268de1b8492256683740b2b96d3912d7bc7b03e313452059c02f452"
         },
         {
           "alt": "A red facelift Boxster S in side profile in Porsche's contemporary launch photography, showing the revised front bumper and lights and the familiar 987 body proportions.",
@@ -184,10 +179,16 @@
           "captionHash": "3b28e96eef48543a270c001422479d3555b7da052dce5d5d915be26749905645"
         },
         {
-          "alt": "Two specification columns distinguish the outgoing 987.2 base Boxster, with a 2.9-litre port-injected engine and 188 kW, from the incoming 981 base Boxster, with a 2.7-litre direct-injected engine and 195 kW. A 2012 registration alone cannot choose between them.",
+          "alt": "Two stacked specification panels distinguish the outgoing 987.2 base Boxster, with a 2.9-litre port-injected engine and 188 kW, from the incoming 981 base Boxster, with a 2.7-litre direct-injected engine and 195 kW. A 2012 registration alone cannot choose between them.",
           "width": "600",
           "style": null,
           "captionHash": "7cffb13f56dd6a71a124cc7fd7a3f2157a2b8848828a4c53e29dc18ca22646e7"
+        },
+        {
+          "alt": "The initial timeline selects 2010: a January UK reference brochure and the February Spyder introduction planned in Porsche's Dutch announcement. Porsche Classic's later 2011 heading is a separate label.",
+          "width": "400",
+          "style": null,
+          "captionHash": "7cffc3e31bfe2ee51c8b32e0a05b952c53e2345382458c2c97a4adbacf7782d9"
         }
       ],
       "notes": [
@@ -220,6 +221,11 @@
           "id": "timeline/sources/timeline-launch/2",
           "reference": "timeline/references/timeline-launch/2",
           "textHash": "b1c9c68152532077191eabb7a7b8dbd202ce6d6973e8c5772d0b478d157c5d58"
+        },
+        {
+          "id": "timeline/sources/timeline-cabin",
+          "reference": "timeline/references/timeline-cabin/1",
+          "textHash": "c1715cf1cf2ca6423ab0e8556944863bbf77271c0d62a7835dad9ff860abce91"
         },
         {
           "id": "timeline/sources/timeline-launch-options",
@@ -288,7 +294,7 @@
         }
       ],
       "diagrams": ["timeline-evidence"],
-      "textHash": "0bc1209026379ecf34a02981221bfa9fd65ed5b8f85de7a9f19405227a287e05"
+      "textHash": "e4cff065874247edaa9dab937e6916c5e171c99ec9482d556f2a7791c5e4d222"
     },
     {
       "id": "specifications",
@@ -324,12 +330,18 @@
         }
       ],
       "tables": [
-        "276a0c594aa6e2ed3994e8067347c5b96a1832933daf19ef9427c53708cfa71c",
+        "d4ae0e5ce10e00675438a3985f19269debaea86ca00cbad6edb6e5886bf59303",
         "4b1b4b1df23d7f0d5de119ed325cbae3aa1812e88c232939f8a6121875fbb6f9",
         "ed842db6ec277af631664f52a31ef6b9da0fa4cb71a6414e216553dde5c54f23",
-        "bfbb127f635534d454b7d9fc3a3c4c4b8dfb96742ac7d0700717a4b7a023590a"
+        "71a5dedd1b6c838748137a01ad7c734a11dca45db376179d5b7492f7a2d4b66d"
       ],
       "figures": [
+        {
+          "alt": "Zero-based bars compare manual 5.9 seconds, PDK 5.8 and PDK with Sport Plus 5.6 to 100 km/h.",
+          "width": "800",
+          "style": null,
+          "captionHash": "2e9fcb51913877de9d9b75b0cd660d3e3031fadc054dc1acc9dc9403b0b9286a"
+        },
         {
           "alt": "Original Porsche side photograph of a red Boxster S, with separate overlays locating bumper-to-bumper length and the distance between the axle centres.",
           "width": "2365",
@@ -341,12 +353,6 @@
           "width": "381",
           "style": null,
           "captionHash": "fcf7740c6e20ed1bf8fea90caaf41de7e4448d10459fad2207da86f7c434dfc7"
-        },
-        {
-          "alt": "Zero-based bars compare manual 5.9 seconds, PDK 5.8 and PDK with Sport Plus 5.6 to 100 km/h.",
-          "width": "800",
-          "style": null,
-          "captionHash": "2e9fcb51913877de9d9b75b0cd660d3e3031fadc054dc1acc9dc9403b0b9286a"
         },
         {
           "alt": "Manual weight references: 1,335 kg DIN; add the EC allowance of 68 kg driver and 7 kg luggage to obtain 1,410 kg EC. The separately quoted permissible gross weight is 1,635 kg.",
@@ -380,16 +386,6 @@
           "textHash": "4ec7020f4b52aa38e7f7ee0108c4de73396608c79fc4ce66306fefca459974c0"
         },
         {
-          "id": "specifications/sources/dimensions",
-          "reference": "specifications/references/dimensions/1",
-          "textHash": "ab94716ae889362614c32b328ecd7bc811bca7392ced6160c4f2825a76781208"
-        },
-        {
-          "id": "specifications/sources/dimensions/2",
-          "reference": "specifications/references/dimensions/2",
-          "textHash": "ab94716ae889362614c32b328ecd7bc811bca7392ced6160c4f2825a76781208"
-        },
-        {
           "id": "specifications/sources/engine",
           "reference": "specifications/references/engine/1",
           "textHash": "2a44dd55027522961b55105f75a0bdb044f54820277e1eb52f508311c26f4781"
@@ -413,6 +409,16 @@
           "id": "specifications/sources/chrono",
           "reference": "specifications/references/chrono/1",
           "textHash": "a446f3abdcddf29b0ae924b72dd0e19c39d48c7056e09f83581249471c9ae767"
+        },
+        {
+          "id": "specifications/sources/dimensions",
+          "reference": "specifications/references/dimensions/1",
+          "textHash": "ab94716ae889362614c32b328ecd7bc811bca7392ced6160c4f2825a76781208"
+        },
+        {
+          "id": "specifications/sources/dimensions/2",
+          "reference": "specifications/references/dimensions/2",
+          "textHash": "ab94716ae889362614c32b328ecd7bc811bca7392ced6160c4f2825a76781208"
         },
         {
           "id": "specifications/sources/dimensions/3",
@@ -476,7 +482,7 @@
         }
       ],
       "diagrams": ["specification-option-links"],
-      "textHash": "bb9409da2cabc79f474dacf11ad6031a3c8bf17170ca88a353034675219ca5e3"
+      "textHash": "d59e07ea20a74e07af3f31dd8db59cac1ae8133ed7317b49564d2927a70aad62"
     },
     {
       "id": "body",
@@ -654,7 +660,7 @@
         }
       ],
       "diagrams": ["body-explorer", "body-packaging-layers"],
-      "textHash": "7f67ded78829ba2c1a1f665193b525f63ecfa5681912ad25a8adea5e4621a635"
+      "textHash": "20e4b31e434a1f2d365433007dae0a4b27024dca44fe8f0e6cc692a452e1c310"
     },
     {
       "id": "engine",
@@ -689,12 +695,12 @@
           "title": "Chains drive the camshafts"
         },
         {
-          "id": "engine/the-external-accessory-drive",
-          "title": "The external accessory drive"
-        },
-        {
           "id": "engine/variocam-plus-timing-and-lift",
           "title": "VarioCam Plus: timing and lift"
+        },
+        {
+          "id": "engine/the-external-accessory-drive",
+          "title": "The external accessory drive"
         },
         {
           "id": "engine/options-on-the-2010-2-9",
@@ -740,10 +746,10 @@
           "captionHash": "4493b78361097a2b65a4ff566fd4d1fef3c785b437a68c7f4a8127974ebce59b"
         },
         {
-          "alt": "Exploded crankshaft drawing with a separate connecting rod and cap, bearing shells, end seals, flywheel and pulley.",
+          "alt": "Exploded crankshaft drawing with a connecting rod with its cap fitted, detached bearing shells, end seals, flywheel and pulley.",
           "width": "520",
           "style": null,
-          "captionHash": "6651c057da2dd5672db2acfd1a98013abb000850f45a72ba1319e6a04a6d27c7"
+          "captionHash": "ef238e3115cd75bb1d4b1ab5bc132d2266c9df0a886c16251d1f98dae2fd8d1f"
         },
         {
           "alt": "Exploded piston group showing three separate rings, a hollow piston pin and two retaining clips.",
@@ -758,12 +764,6 @@
           "captionHash": "83235bb896479d8b576dc09739ac08bf928b16c9a115dc5a58866f3a86fdecfd"
         },
         {
-          "alt": "Porsche’s exploded accessory-drive drawing identifies the belt, alternator, four main pulleys and hydraulic tensioner with numbered callouts.",
-          "width": "1273",
-          "style": "width:169.73333333333335%;left:-38.666666666666664%;top:-36.05769230769231%",
-          "captionHash": "7fc3004cb18b74aefd81d031e58ceac2c3969b2ae608c0cd7df0610aa724a72c"
-        },
-        {
           "alt": "A used 9A1 105 070 03 inlet tappet viewed from above, with a circular central contact pad inside the outer contact face.",
           "width": "800",
           "style": "width:181.8181818181818%;left:-38.63636363636363%;top:-14.772727272727273%",
@@ -773,13 +773,19 @@
           "alt": "Uncoupled cutaway: the coupling pin stays inside the inner member, allowing the outer ring to move separately. The small central cam track controls valve lift.",
           "width": "480",
           "style": null,
-          "captionHash": "8df50cc6a92941d475bb946c271c5305b7d41daab859cb08c26ef096169137da"
+          "captionHash": "d7947f127b4782e36df084a4be706c1bab2207f81328d1672823d926fc7b505d"
         },
         {
           "alt": "Moving a valve event earlier changes its timing, while switching from 3.6 to 10.0 millimetres changes peak inlet lift. Curves and durations are illustrative, not a measured Porsche valve map.",
           "width": "420",
           "style": null,
           "captionHash": "d954e416dc9c2cb6522c06bed1d8f02703bf282ec8dc39057c2149c98befbbb3"
+        },
+        {
+          "alt": "Porsche’s exploded accessory-drive drawing identifies the belt, alternator, four main pulleys and hydraulic tensioner with numbered callouts.",
+          "width": "1273",
+          "style": "width:169.73333333333335%;left:-38.666666666666664%;top:-36.05769230769231%",
+          "captionHash": "7fc3004cb18b74aefd81d031e58ceac2c3969b2ae608c0cd7df0610aa724a72c"
         },
         {
           "alt": "Porsche's period photograph of the 3.4-litre Boxster S engine, viewed from its accessory-drive end, showing pulleys above and around the crankshaft pulley.",
@@ -860,16 +866,6 @@
           "textHash": "924763335265b52b72892a003a1651345ff684967e7f6dcc33dfb8befcf61ed8"
         },
         {
-          "id": "engine/sources/accessory-drive",
-          "reference": "engine/references/accessory-drive/1",
-          "textHash": "0651a8cdbb026fcfabc901cc5db801bf131680e3277bf802f874820663afc927"
-        },
-        {
-          "id": "engine/sources/accessory-drive/2",
-          "reference": "engine/references/accessory-drive/2",
-          "textHash": "0651a8cdbb026fcfabc901cc5db801bf131680e3277bf802f874820663afc927"
-        },
-        {
           "id": "engine/sources/variocam",
           "reference": "engine/references/variocam/1",
           "textHash": "fb01f2208fc5eb3db1f3508f1f1eff2315910240054e9f3e4cc3e0e1335ca42f"
@@ -893,6 +889,16 @@
           "id": "engine/sources/variocam/2",
           "reference": "engine/references/variocam/2",
           "textHash": "fb01f2208fc5eb3db1f3508f1f1eff2315910240054e9f3e4cc3e0e1335ca42f"
+        },
+        {
+          "id": "engine/sources/accessory-drive",
+          "reference": "engine/references/accessory-drive/1",
+          "textHash": "0651a8cdbb026fcfabc901cc5db801bf131680e3277bf802f874820663afc927"
+        },
+        {
+          "id": "engine/sources/accessory-drive/2",
+          "reference": "engine/references/accessory-drive/2",
+          "textHash": "0651a8cdbb026fcfabc901cc5db801bf131680e3277bf802f874820663afc927"
         },
         {
           "id": "engine/sources/options",
@@ -926,7 +932,7 @@
         }
       ],
       "diagrams": ["engine-explorer", "engine-four-stroke", "engine-timing-lift"],
-      "textHash": "5ddf7eb7e4fbd500e661343c0b96d0c57ba1bede2bc4ef34bf3dc6c271e6d044"
+      "textHash": "8b12572e0837bbca0e4d1847c53451228699f882ed93e0702fdb5219437e6bba"
     },
     {
       "id": "engine-control",
@@ -988,10 +994,10 @@
       "tables": ["d69e4cb15f846899e87d1b8e2d2bb05edc1a860340dd807a4c8ee9e6658e6f68"],
       "figures": [
         {
-          "alt": "The left side inlet feeds the air cleaner, air-mass sensor and throttle above the rear-mounted engine. Two-bank runners lead to six port injectors; the DME separately controls the throttle, injectors and six coil-and-plug units.",
+          "alt": "The left side inlet feeds the air cleaner, air-mass sensor and throttle above the mid-mounted engine. Two-bank runners lead to six port injectors; the DME separately controls the throttle, injectors and six coil-and-plug units.",
           "width": "600",
           "style": null,
-          "captionHash": "12626c280a54cd99a7784a3c63af87027778fd78435b6c0557875fd65f327ea4"
+          "captionHash": "e750ffbcd2611ec5afbb484eeadd946c3f8880d454c1680b0572eee69eec2720"
         },
         {
           "alt": "Schematic flow from air filter through MAF and throttle to the resonance intake and the cylinders’ inlet ports.",
@@ -1252,7 +1258,7 @@
         }
       ],
       "diagrams": ["intake-explorer", "intake-resonance-states", "engine-mixture-feedback"],
-      "textHash": "af5a52c76b29f70cc723221f95e09cf7454ff87ee40d0f1e63798f33f550c072"
+      "textHash": "7bcaf15992f709118fa8c117267aa9ac799f9bdce6530760cd267ae46d5f8d10"
     },
     {
       "id": "fluids-and-exhaust",
@@ -1472,7 +1478,7 @@
         }
       ],
       "diagrams": ["fluids-explorer", "oil-pump-delivery", "fluid-cooling-path"],
-      "textHash": "c128793dafdfba93092eb7b30ee3531390155c64af61280a82dce03a77e86add"
+      "textHash": "9f76e3032add8aac0b45eb8d57668e101d4b181291164dde3e86cdcc801fbfca"
     },
     {
       "id": "manual-transmission",
@@ -1524,12 +1530,6 @@
           "captionHash": "2dbc0625f461c7bc5fd2162a52ee6d3c9e3b11769ac94fcade2705a718a61375"
         },
         {
-          "alt": "Two clutch sections compare the pedal-up state, with the friction plate clamped, against the pedal-down state, with pressure relieved. A separate path shows pedal force reaching the release mechanism through the master cylinder, fluid and slave cylinder.",
-          "width": "600",
-          "style": null,
-          "captionHash": "2d047f0a1616196e46d9e4ea4a7bba50b9a3427b6520a3e3954fd8fd300e3c9a"
-        },
-        {
           "alt": "The flywheel has a broad machined contact ring, smaller inner windows and ten crankshaft mounting holes around the centre.",
           "width": "800",
           "style": "width:219.17808219178082%;left:-24.65753424657534%;top:-55.39358600583091%",
@@ -1542,14 +1542,20 @@
           "captionHash": "acf6e7650b36279acfd005adf862b2e62de6f14fd10ad2b8aab7d312783648a4"
         },
         {
+          "alt": "Two clutch sections compare the pedal-up state, with the friction plate clamped, against the pedal-down state, with pressure relieved. A separate path shows pedal force reaching the release mechanism through the master cylinder, fluid and slave cylinder.",
+          "width": "600",
+          "style": null,
+          "captionHash": "2d047f0a1616196e46d9e4ea4a7bba50b9a3427b6520a3e3954fd8fd300e3c9a"
+        },
+        {
           "alt": "Clutch exploded drawing separating the pressure assembly and driven plate from the release lever, bearing and guide sleeve.",
           "width": "560",
           "style": null,
-          "captionHash": "1cffa4c7c0447f09fccf6f112e2b8a70bcd5ba8807ff835308d187cc2f2ef342"
+          "captionHash": "ba72487dad17a181e87979871288d7ec89abbaef4710b0461001de1fa82b820d"
         },
         {
           "alt": "Porsche's period close-up of the six-speed manual gear lever in a tan centre console.",
-          "width": "255",
+          "width": "295",
           "style": null,
           "captionHash": "5dd67854233fbd4c62eb780d662f77afd66036f15d0a7e5cc176b42f35bc3d76"
         },
@@ -1669,7 +1675,7 @@
         }
       ],
       "diagrams": ["manual-explorer", "manual-ratio-explorer"],
-      "textHash": "d5baa8fd7b65a7bb58f26c386fd8bd8b536b38a2a6be267f4145017ac8ddafc4"
+      "textHash": "698ed0e061e3c4152f392c8d19515f9d0ef81633763ed293d3cf5b8497152741"
     },
     {
       "id": "pdk",
@@ -1785,13 +1791,23 @@
           "textHash": "292e64f552ea58b8d62454c8aaaec7fa37090df6463e1ddc934f00a198447e1e"
         },
         {
+          "id": "pdk/sources/clutches/2",
+          "reference": "pdk/references/clutches/2",
+          "textHash": "ce7003ab8f213aa6f23b0965fcc22b6c8bb8c640bddedadb6d8c12e08d6f6138"
+        },
+        {
+          "id": "pdk/sources/operation",
+          "reference": "pdk/references/operation/1",
+          "textHash": "d29da4f7588107eb9bec468c9e941a6a98de684bc69f4c8d563c40c3f40fd790"
+        },
+        {
           "id": "pdk/sources/overlap",
           "reference": "pdk/references/overlap/1",
           "textHash": "e6ab1533c372cd81a0e7e43df7b8bac4884bd69193ccd75aa62a66c6a251f071"
         },
         {
-          "id": "pdk/sources/operation",
-          "reference": "pdk/references/operation/1",
+          "id": "pdk/sources/operation/2",
+          "reference": "pdk/references/operation/2",
           "textHash": "d29da4f7588107eb9bec468c9e941a6a98de684bc69f4c8d563c40c3f40fd790"
         },
         {
@@ -1800,8 +1816,8 @@
           "textHash": "8af102b14c823de821003caf7c16c018579de54eb62a00f2ae5be8a88c763025"
         },
         {
-          "id": "pdk/sources/operation/2",
-          "reference": "pdk/references/operation/2",
+          "id": "pdk/sources/operation/3",
+          "reference": "pdk/references/operation/3",
           "textHash": "d29da4f7588107eb9bec468c9e941a6a98de684bc69f4c8d563c40c3f40fd790"
         },
         {
@@ -1871,7 +1887,7 @@
         }
       ],
       "diagrams": ["pdk-explorer", "pdk-power-path"],
-      "textHash": "90b7c478a32716e29f3e8871c48d6cbb9bc3abcc3eb154d69fca585f51cf8087"
+      "textHash": "0edccf774c6a8cf79a8922e0a020b70938b1229e0501aba63cd64e97169f959a"
     },
     {
       "id": "drivetrain",
@@ -2045,7 +2061,7 @@
         }
       ],
       "diagrams": ["drivetrain-explorer", "drivetrain-open-differential"],
-      "textHash": "e88d718d454a1207e36fe61051e8916f573057f76f6cf5a1545f61abcfd816de"
+      "textHash": "ee5982be9b9c9cbf1e283116a549c75a95789e11527ae51e5108175b8052d11d"
     },
     {
       "id": "suspension",
@@ -2126,7 +2142,7 @@
           "alt": "A conceptual Boxster suspension corner routes vertical load through its coil-over strut and reacts tyre forces through the carrier, lower arm, guide and body. A key distinguishes the front steering tie rod from the rear toe-control link.",
           "width": "360",
           "style": null,
-          "captionHash": "03907c5d12615588666bf84630c2e77b1965c790d6e80039e8ff24f2b7ede933"
+          "captionHash": "c031f390b17fd49826c3dca083e9be0cb7aa86b08f0dfce4c63afe223d78aeff"
         },
         {
           "alt": "Front strut separated into damper, coil spring, protective bellows, auxiliary stop, bearing and upper mount, with optional PASM electronics beside it.",
@@ -2254,7 +2270,7 @@
         }
       ],
       "diagrams": ["suspension-explorer", "suspension-spring-damper", "suspension-anti-roll"],
-      "textHash": "8bee6c2d7aaf998700b45a1bc3ffe726ed9104452750c113fddb9adf02fe90ad"
+      "textHash": "b34cbaacaeb37e8ca17486cd5609ce3f1485af17adc5d424586b780bc55d618b"
     },
     {
       "id": "steering-and-tyres",
@@ -2494,7 +2510,7 @@
         }
       ],
       "diagrams": ["steering-explorer", "tyre-grip-budget", "tyres-rolling-size"],
-      "textHash": "201d77b479fd31b3c2b845b38b83ff33c6bf5a121980b038cc3b531aa508f6a8"
+      "textHash": "7c0a01db720e9319d6b534f477550ac8050d95c63114f8bff1574126f3eecce4"
     },
     {
       "id": "brakes",
@@ -2529,6 +2545,10 @@
           "title": "Why the front and rear brakes differ"
         },
         {
+          "id": "brakes/the-parking-brake-has-its-own-job",
+          "title": "The parking brake has its own job"
+        },
+        {
           "id": "brakes/abs-and-psm",
           "title": "ABS and PSM"
         },
@@ -2543,10 +2563,6 @@
         {
           "id": "brakes/preparing-for-an-urgent-stop",
           "title": "Preparing for an urgent stop"
-        },
-        {
-          "id": "brakes/the-parking-brake-has-its-own-job",
-          "title": "The parking brake has its own job"
         },
         {
           "id": "brakes/options-on-the-2010-2-9",
@@ -2619,12 +2635,6 @@
           "captionHash": "5670f60ffb4ec4d092921e743dee744eb889c1e57e5150f4db12e4cc10d13c50"
         },
         {
-          "alt": "Apply, hold and release states in a simplified single wheel-brake circuit.",
-          "width": "800",
-          "style": null,
-          "captionHash": "238c50e02a984bfbbe9264945b696ffe6f51e2e33dc3e25b9c7668eb03d62df8"
-        },
-        {
           "alt": "Two curved parking-brake shoes separated from their adjuster, return and retaining springs, and expanding mechanism.",
           "width": "560",
           "style": null,
@@ -2635,6 +2645,12 @@
           "width": "400",
           "style": null,
           "captionHash": "fe69a5ea1a642f0772fe16e71758ff4c7dbf64baa104de97b0a3270f87e7d7e0"
+        },
+        {
+          "alt": "Apply, hold and release states in a simplified single wheel-brake circuit.",
+          "width": "800",
+          "style": null,
+          "captionHash": "8a2b047f4c0bb47bb2ce165d92729caa04eea6c5562bcac24199d8f9b6a0661a"
         }
       ],
       "notes": [
@@ -2661,7 +2677,7 @@
         {
           "id": "brakes/sources/booster-principle",
           "reference": "brakes/references/booster-principle/1",
-          "textHash": "6fbd94bd5de5048f91339299351324dafa6e55b4e6f58cc49f46c73a8c29bc99"
+          "textHash": "7d915da4da98a0b5ff51316ff987129c4ea0b553689101491f60c6aec2ce3441"
         },
         {
           "id": "brakes/sources/calipers",
@@ -2682,6 +2698,11 @@
           "id": "brakes/sources/brochure",
           "reference": "brakes/references/brochure/1",
           "textHash": "d9c7bcdbfc0124415119589c3a323678587608ba9ab51a637d5483feeaa94b21"
+        },
+        {
+          "id": "brakes/sources/parking",
+          "reference": "brakes/references/parking/1",
+          "textHash": "8b88ef0ab506b0964279afc95b4ac6f237881920383bb7f8d05be0d1e5dc93eb"
         },
         {
           "id": "brakes/sources/abs",
@@ -2712,11 +2733,6 @@
           "id": "brakes/sources/hill",
           "reference": "brakes/references/hill/1",
           "textHash": "6e2f09dc0d2da6e3c6a54ca00dbf0b3842249abc7c50f9a22ae7928414b69e2f"
-        },
-        {
-          "id": "brakes/sources/parking",
-          "reference": "brakes/references/parking/1",
-          "textHash": "8b88ef0ab506b0964279afc95b4ac6f237881920383bb7f8d05be0d1e5dc93eb"
         },
         {
           "id": "brakes/sources/options",
@@ -2764,6 +2780,11 @@
           "textHash": "23e727febfb71b8ae1a1ce8ff672c7e4b049c70fa5132e72580bbc55a28d9911"
         },
         {
+          "id": "brakes/sources/pccb/2",
+          "reference": "brakes/references/pccb/2",
+          "textHash": "23e727febfb71b8ae1a1ce8ff672c7e4b049c70fa5132e72580bbc55a28d9911"
+        },
+        {
           "id": "brakes/sources/handbook/4",
           "reference": "brakes/references/handbook/4",
           "textHash": "f4da879b4de9e19fefc7408635a2657253c67b3ab758d19a3907329df6ee4425"
@@ -2785,7 +2806,7 @@
         }
       ],
       "diagrams": ["brake-explorer", "caliper-pressure", "braking-energy"],
-      "textHash": "9d9327108e54ded2431fb3d2e2168d4f5fee71f5a4c7e2ecb73cb0f801f5018d"
+      "textHash": "670dc150da551505c8481e81e671e4239a6d8ed139486335ae9f584225694dfe"
     },
     {
       "id": "roof",
@@ -3056,7 +3077,7 @@
         }
       ],
       "diagrams": ["roof-explorer", "roof-opening", "roof-drainage"],
-      "textHash": "9c3ee979b8d97db125da3eb8a725117e69d71067ea6a0fdecdc0c177b23c157a"
+      "textHash": "bf7c29e4ef4309df08e1a672ec3783575d6a708d321046b68b747ce68709e8d7"
     },
     {
       "id": "cabin",
@@ -3389,7 +3410,7 @@
           "alt": "Halogen headlamp assembly with H7 and H9 bulbs, indicator bulb, covers and carrier separated; the lower front light and side repeater appear below.",
           "width": "540",
           "style": null,
-          "captionHash": "6590ac694052f0d69dd375afa368579f190cedf54f66e64f1276b44d91932463"
+          "captionHash": "e57a06869d2b58c25da3434eb5df22e105c096b913ae963ce39fd6f6c0e5aeb4"
         },
         {
           "alt": "The standard front arrangement uses halogen headlamps and a separate fog-lamp and LED-position-light module. The optional arrangement adds bi-xenon road lighting, beam levelling and dynamic cornering, with dedicated LED daytime running lights below.",
@@ -3401,7 +3422,7 @@
           "alt": "A red Boxster 2.9 photographed from the front with the halogen lighting arrangement: upper road headlamps and rectangular fog-lamp reflectors in the lower modules.",
           "width": "1280",
           "style": "width:149.70760233918128%;left:-24.795321637426902%;top:-64.1891891891892%",
-          "captionHash": "2849cfea448797b0d8d335678e5ae6bf06c2550e62355c33fb57677ad5ea0a65"
+          "captionHash": "3d8fde4df18896aa25d34602e0ea98d1c06ae890e338f15f26b7b5e0274b6493"
         },
         {
           "alt": "The rear of a red Boxster S shows illuminated rear light signatures, one on each side of the luggage lid.",
@@ -3578,7 +3599,7 @@
         }
       ],
       "diagrams": ["electrical-explorer", "electrical-current-path"],
-      "textHash": "439d393025a999e49ecb8ff375838aa722c777dff8c928eaca01bd58ce27b0f0"
+      "textHash": "7ed41b25d436cded78b3ce85d7c40891c451e5de3ebc11aac39d0b775dca39a3"
     },
     {
       "id": "audio",
@@ -3636,10 +3657,10 @@
           "captionHash": "725d70a7bcbcdaeb844c17c3d3645986065501b334624b72eece423dab692db2"
         },
         {
-          "alt": "Compare the dashboard and door speaker housings across the standard four-speaker and seven-speaker Sound Package Plus systems, and the eleven-speaker BOSE system with its four-driver rear enclosure.",
+          "alt": "The static example shows the standard four-speaker layout: two outer dashboard tweeters and one bass driver in each door, with no rear enclosure. The live selector also shows Sound Package Plus with seven speakers and BOSE with eleven; their hardware is explained below.",
           "width": "600",
           "style": null,
-          "captionHash": "13e8602190e7aa202b94f9516d8a4ab4ad666f7d047e2580445b3b61bf0fbe49"
+          "captionHash": "aeaf2867f073f1763fd282950baa969ca6363a3c8a792c209616377b189632db"
         },
         {
           "alt": "The CDR-30’s monochrome screen and surrounding physical controls in Porsche’s period photograph.",
@@ -3660,16 +3681,16 @@
           "captionHash": "8fd53e715d7cb503a8173988dcd82d00ff7e28b48693cc86135ce31508363415"
         },
         {
-          "alt": "Open console compartment showing Porsche’s optional PCM universal interface with AUX, USB and iPod connections.",
-          "width": "385",
-          "style": null,
-          "captionHash": "6dae20a07baaf2227ce07f09239e38e5736254da21799daa8c3bfd4a198a0920"
-        },
-        {
           "alt": "The initial example follows FM radio through CDR-30 and its output stages to the standard four speakers. Other sources require their corresponding interfaces, while the sound package determines the amplification route.",
           "width": "360",
           "style": null,
           "captionHash": "37fbe35a6c29e23d9fb4f9f6f3dc9a53596a6c909ca37ad88bd9ef26dcb95e16"
+        },
+        {
+          "alt": "Open console compartment showing Porsche’s optional PCM universal interface with AUX, USB and iPod connections.",
+          "width": "385",
+          "style": null,
+          "captionHash": "6dae20a07baaf2227ce07f09239e38e5736254da21799daa8c3bfd4a198a0920"
         },
         {
           "alt": "Three telephone arrangements distinguish the device that actually connects to the mobile network: the mobile phone in HFP mode without an aerial-connected cradle, or the PCM telephone module with a direct SIM or compatible SAP connection.",
@@ -3773,10 +3794,15 @@
           "id": "audio/sources/black",
           "reference": "audio/references/black/1",
           "textHash": "cf908bbab1c33e7c4c1559d1076b0d130cd37fafacaf93ee183623a9555e6067"
+        },
+        {
+          "id": "audio/sources/pccm-2026",
+          "reference": "audio/references/pccm-2026/1",
+          "textHash": "22d35fa98b0f05889934c43eebfe789c7e1233aa6eb645a243551732a34ded63"
         }
       ],
       "diagrams": ["audio-explorer", "speaker-package-locator", "audio-source-path"],
-      "textHash": "edde90f24d96aaea6237fab83be6a2c68f6052e39cdc9947ee735758929c27d7"
+      "textHash": "653eaa199a8224b7f28736215eac16375184d8e182111aa1cf1c3a872af7d85f"
     },
     {
       "id": "occupant-protection",
@@ -3846,10 +3872,10 @@
           "captionHash": "69b64cf23ff16be55b6ea36e4e411982e3f94a1bd99748e512296180fdf0cd43"
         },
         {
-          "alt": "Porsche’s illustrative inflated-airbag view marked as two front, two seat-thorax and two door-head airbag locations.",
+          "alt": "Left-hand-drive Boxster S with two front, two door-head and two seat-thorax module positions; the near seat-thorax module is concealed.",
           "width": "524",
           "style": null,
-          "captionHash": "17701fc463f806193080a9e9dd62402778b4039943c070fe78357d3740fa38f6"
+          "captionHash": "49a5735a90ec2b2ae90d7c509f58778167d4a8fa0c30c70a533549c60b66011d"
         },
         {
           "alt": "Acceleration in the standard manual car: pedal and engine information goes to DME, which controls throttle, injection and ignition. The driver's clutch and gear selection carry torque through the manual transmission. Fixed structure remains present and the crash restraint controller assesses its own inputs.",
@@ -3956,7 +3982,7 @@
         }
       ],
       "diagrams": ["protection-explorer", "protection-system-scenarios"],
-      "textHash": "921d019a1db7a49cbdc91a532a871108042ccffe208941e841e6d0c3a85478e8"
+      "textHash": "de4991b3ae3aa0af4a35ae55b4bdd4a2835692e3130c0f90de3c8de8e6b61575"
     },
     {
       "id": "reference",
@@ -4012,7 +4038,7 @@
         }
       ],
       "tables": [
-        "c7c0dabc8e5b8f05728222791e9d5734d31035e31d5aa50de4e54000e3d0eae9",
+        "63cd994819429f66ad181b0589a3e568ca7839fca48d2d2cd2e6ab77546db641",
         "6864cc2c96dd7ff894c1af0845b1d1e1a57dc931a719bf46ef6d4320ff97a722",
         "a0d0ebbd2efed21dec346448c743f568f1fcb2cde885fd2e5df9dec2273d3134",
         "3e8444cf1c233e9e90eff40a20817d96b32d773bf9d29e09361cfaaf3031f4f7",
@@ -4083,22 +4109,16 @@
           "captionHash": "ab3fba245bae31d989eab6b1552046834f43fce3bc36356a3960cf77ead7ae8f"
         },
         {
-          "alt": "The baseline seat’s frame, cushion and runners, with separate fore/aft, height and backrest adjustments. Original schematic; it does not depict a particular leather colour.",
-          "width": "480",
-          "style": null,
-          "captionHash": "2f404776a715daf6f95175f66ff12c68c3320e2231648e241ff496b9f6c0cff4"
-        },
-        {
           "alt": "Factory line drawing of the standard seat family, with integrated head restraint and smaller side bolsters.",
           "width": "1273",
           "style": "width:215.76271186440675%;left:-48.30508474576271%;top:-47.5609756097561%",
           "captionHash": "3c59f05232dda7af8ce7588aa6eb0e111fe55c0be8ebc338a4ef086e682dc709"
         },
         {
-          "alt": "Factory line drawing of the ordinary sports seat, with more pronounced backrest and cushion bolsters.",
-          "width": "1273",
-          "style": "width:169.73333333333335%;left:-29.333333333333332%;top:-21.649484536082475%",
-          "captionHash": "e3ce88d394c12e22f35d8e59514b867252ecaed72d1dc564cc31c2a76333c141"
+          "alt": "Porsche catalogue photograph of the ordinary sports seat, with integrated head restraint and pronounced backrest and cushion bolsters.",
+          "width": "255",
+          "style": null,
+          "captionHash": "18a89248ccfb50d2f1891ec25378ce740ad5095c146561f4a1213c0f61c49abb"
         },
         {
           "alt": "Comfort seat · P15: catalogue seat photograph.",
@@ -4113,10 +4133,16 @@
           "captionHash": "79a3414e68b44c2b8ee95e33ab095bef51d8a780f9fc0d556a5ea43db4d3a78d"
         },
         {
-          "alt": "Sports bucket seat · P03: catalogue seat photograph.",
+          "alt": "Sports bucket seat with a high composite shell, opening below the integrated head restraint, deep bolsters and exposed runners.",
           "width": "165",
           "style": null,
           "captionHash": "e0b8f0c601f57f09a14a0610558888d9e687e8cc5c4496ef7ff83341f89ee220"
+        },
+        {
+          "alt": "The baseline seat’s frame, cushion and runners, with separate fore/aft, height and backrest adjustments. Original schematic; it does not depict a particular leather colour.",
+          "width": "480",
+          "style": null,
+          "captionHash": "2f404776a715daf6f95175f66ff12c68c3320e2231648e241ff496b9f6c0cff4"
         },
         {
           "alt": "Black: catalogue colour sample.",
@@ -4363,7 +4389,7 @@
         }
       ],
       "diagrams": [],
-      "textHash": "7a1bf777fb17014de8aa84cecfca325b493f6bcea2926ac4cf712c19e51b4f8f"
+      "textHash": "a643368ed373082ca8ea3a4d008f42e9f0a85c4ce3e023d14210c2a06b962ef9"
     }
   ]
 }

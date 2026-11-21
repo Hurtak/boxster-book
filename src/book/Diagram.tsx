@@ -1,14 +1,16 @@
 import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import { Diagrams } from './context';
-import { Figure } from './Figure';
+import { Figure, BookImage } from './Figure';
+import { ResponsiveFigure } from './ResponsiveFigure';
 
 export interface DiagramProps {
   id: string;
   poster: string;
+  posterNarrow?: string;
   alt: string;
   anchor?: string;
 }
-export function Diagram({ id, poster, alt, anchor }: DiagramProps) {
+export function Diagram({ id, poster, posterNarrow, alt, anchor }: DiagramProps) {
   const registry = useContext(Diagrams);
   const outer = useRef<HTMLDivElement>(null),
     host = useRef<HTMLDivElement>(null);
@@ -243,9 +245,21 @@ export function Diagram({ id, poster, alt, anchor }: DiagramProps) {
             </button>
           </p>
         )}
-        <Figure src={poster} alt={alt} className="diagram-static" hidden={!showPoster && status === 'ready'}>
-          {alt}
-        </Figure>
+        {posterNarrow ? (
+          <ResponsiveFigure
+            src={poster}
+            alt={alt}
+            phone={<BookImage src={posterNarrow} alt={alt} />}
+            className="diagram-static"
+            hidden={!showPoster && status === 'ready'}
+          >
+            {alt}
+          </ResponsiveFigure>
+        ) : (
+          <Figure src={poster} alt={alt} className="diagram-static" hidden={!showPoster && status === 'ready'}>
+            {alt}
+          </Figure>
+        )}
         <span className="diagram-loading" role="status" aria-label={`Loading interactive diagram. ${alt}`} />
         <div ref={host} className="diagram-interactive" hidden={showPoster} />
       </div>

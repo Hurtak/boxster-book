@@ -133,3 +133,9 @@ Replaced the coarse dashboard/climate schematic with an unmodified real RHD2.9 c
 The photograph establishes actual visible proportions and component locations; it is not an all-standard equipment or original-build-record claim. Black dials and CDR-30 fascia were visually checked; the latter was compared with Porsche's existing UK01/10 p82 original radio photograph. The third marker names climate-panel position, without inferring a powered-off system's version from its blank LCD. The photo is genuinely RHD; the former blanket statement that UK driving controls mirror the complete LHD diagram was removed from the reader-facing figure.
 
 Freshly read handbook printed106–111 and inspected both actual panel illustrations: F temperature, K fan, G AC max on manual versus G AUTO on automatic. Standard temperature bars and automatic target/AUTO behaviour remain distinct. Factory display windows are unlit; no numerical or bar readout has been composited. Air distribution, demist, sensor grille, AC OFF and recirculation controls are visible in their real positions. Surrounding optional PCM/PDK/Chrono or seat controls are not imported into baseline UK equipment. Existing UK brochure76/110–111 remains the availability authority; no annual change or new option dependency is added.
+
+## Final review implementation — 14 November 2026
+
+Corrected the shared poster locator projection also affecting this chapter; kept its accurate installed seat/cabin geometry and the restored atlas seat-support schematic.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

@@ -222,7 +222,7 @@ export function createAssembly() {
     'Pump and thermostat',
     [0.37, 0.49, -0.44],
     [0.44, 0.05, 0.36],
-    'The pulley drives a separate coolant pump. A distinct thermostat insert sits in its own neighbouring housing, connected by water guides and pipes. The exposed impeller and spring explain those different jobs; vane count, spring form and routing are schematic.',
+    'The pulley drives a separate coolant pump. A distinct thermostat insert sits in its own neighbouring housing, connected by water guides and pipes. The impeller is shown outside the pump casing; the thermostat spring remains enclosed in its separate housing. Vane count and routing are schematic.',
   );
   cylinder(pump, 0.09, 0.1, m.metal, [0, 0, 0], zAxis);
   cylinder(pump, 0.065, 0.018, m.dark, [0, 0, 0.065], zAxis);

@@ -83,10 +83,16 @@ Replacement-part distinctions between A120 and A121 now support the comparison p
 
 ## Visual review integration — 13 November 2026
 
-The shared React figure displays a layout crop of the saved PET101-010 p37 drawing:7 belt,8 alternator,9 coolant pulley,10 steering pulley,11 crank pulley,12 compressor,1–3 tensioner/rollers; the actual callout drawing replaces guessed belt geometry. The revised tappet comparison and its archived source images are documented below. See [image credits](images/credits.md) for asset provenance. Existing factual qualifications remain.
+The shared React figure displays a layout crop of the saved PET101-010 p37 drawing:7 belt,8 alternator,9 power-steering pump pulley,10 A/C compressor pulley,11 crank pulley,12 coolant-pump pulley,1–3 tensioner/rollers; the actual callout drawing replaces guessed belt geometry. The revised tappet comparison and its archived source images are documented below. See [image credits](images/credits.md) for asset provenance. Existing factual qualifications remain.
 
 ## Tappet proportion and detail revision — 14 November 2026
 
 The former rectangular, two-profile `variocam-tappet.svg` has been replaced by paired cylindrical cutaways (`variocam-tappet-uncoupled.svg` / `variocam-tappet-coupled.svg`) and two original Wolf Auto Parts photographs of listed inlet tappet **9A1 105 070 03**, stock PS60678. The external envelope and central-pad ratio follow the visible part; the factory UK 01/10 VarioCam illustration establishes three neighbouring cam tracks. The new sections distinguish the outer ring, inner tappet, lateral coupling pin, internal return spring and hydraulic clearance compensation. The valve stem is broken off graphically so a compressed full valve is not presented as a scale part.
 
 All originals, source URLs, native dimensions, processing, hashes and the comparison with PET 103-010 and Porsche training are recorded in [the refinement reference](part-reference/tappet-refinement/README.md). Photographs remain unchanged; crops are layout viewports. Both modes use the same body proportions and show a common base-circle position, not their peak displacements. The baseline **3.6 / 10.0 mm** figures remain unchanged. The older P001 cutaway supplies only mechanism context; unknown MA120 clearances, oil drillings and internal dimensions remain explicitly schematic. Detailed comparisons stack on phones and remain side by side on wider screens.
+
+## Final review implementation — 14 November 2026
+
+Corrected the PET 101-010 key to 9 steering pump / 10 compressor / 12 coolant pump across manuscript and credits/research. Added bounded parts-figure printing, corrected the rod-cap/bearing-shell account, defined base circle and kept chain drive → phase/lift continuous before the accessory section.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

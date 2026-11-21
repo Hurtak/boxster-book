@@ -35,11 +35,11 @@
 <path id="piston-valve" d="M212 297H374V325H212Z" fill="#94b19c" stroke="#365d47" stroke-width="2"/>
 <rect x="212" y="297" width="5" height="28" fill="#536f5c"/><rect x="369" y="297" width="5" height="28" fill="#536f5c"/>
 <path d="M236 297V325M350 297V325" stroke="#fff" stroke-width="11"/>
-<path id="piston-valve-discs" d="M219 329H256L250 334H225ZM332 329H367L362 334H337Z" fill="#bc7d43" stroke="#875a32" stroke-width="1.5"/>
+<path id="piston-valve-discs" d="M253 329L219 337L221 342L254 334ZM333 329L367 337L365 342L332 334Z" fill="#bc7d43" stroke="#875a32" stroke-width="1.5"/>
 <path d="M219 293H253M333 293H367" stroke="#875a32" stroke-width="2"/>
-<path d="M236 254V321L243 339V377M350 254V321L343 339V377" fill="none" stroke="#2c7895" stroke-width="2.5" marker-end="url(#flow)"/>
+<path d="M236 254V321L216 336V347Q216 356 236 362V377M350 254V321L370 336V347Q370 356 350 362V377" fill="none" stroke="#2c7895" stroke-width="2.5" marker-end="url(#flow)"/>
 <path d="M283 325V354H303V325" fill="#b3c5b9" stroke="#5e7968" stroke-width="1.5"/>
-<path d="M293 239V360" stroke="#f5f9f7" stroke-width="16"/><path d="M293 244V354" stroke="#2c7895" stroke-width="2.5" marker-end="url(#flow)"/><path d="M262 242H291M301 242H324" stroke="#829c8b" stroke-width="10"/><rect id="bypass-valve" x="279" y="248" width="28" height="22" rx="3" fill="#bc7d43" stroke="#875a32" stroke-width="2"/><path d="M293 248V270" stroke="#f5f9f7" stroke-width="9"/><path d="M293 248V270" stroke="#2c7895" stroke-width="2.5"/><path d="M289 225V232M297 225V232" stroke="#243e34" stroke-width="2"/>
+<path id="bypass-upper-inlet" d="M342 230H293V360" fill="none" stroke="#f5f9f7" stroke-width="12"/><path d="M342 230H293V354" fill="none" stroke="#2c7895" stroke-width="2.5" marker-end="url(#flow)"/><path d="M262 242H291M301 242H324" stroke="#829c8b" stroke-width="10"/><rect id="bypass-valve" x="279" y="248" width="28" height="22" rx="3" fill="#bc7d43" stroke="#875a32" stroke-width="2"/><path d="M293 248V270" stroke="#f5f9f7" stroke-width="9"/><path d="M293 248V270" stroke="#2c7895" stroke-width="2.5"/><path d="M289 225V232M297 225V232" stroke="#243e34" stroke-width="2"/>
 <text x="293" y="414" text-anchor="middle" font-size="17" fill="#2c7895">Oil crosses the piston</text>
 </g>
 <g data-callout="1" data-target="exposed-rod"><path d="M132 109L82 153" fill="none" stroke="#81998a" stroke-width="1.6"/><circle data-endpoint="true" cx="82" cy="153" r="3" fill="#176b53"/><circle cx="132" cy="109" r="12" fill="#fff" stroke="#176b53" stroke-width="1.6"/><text x="132" y="109" text-anchor="middle" dominant-baseline="central" fill="#176b53" font-size="18">1</text></g>

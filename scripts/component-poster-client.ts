@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { frameBounds, geometryCorners } from '../interactive/three/component-explorer';
-import { disposeObject, loadModel } from '../interactive/three/scene';
+import { disposeObject, loadModel, opacity } from '../interactive/three/scene';
 import { installAssembly } from '../interactive/three/installed-assembly';
 import { surfaceAnchor } from '../interactive/three/anchors';
 import reference from '../interactive/models/reference-car.glb';
@@ -47,7 +47,10 @@ export function initializePosterRenderer(models: Record<string, PosterModel>) {
     const focus = model.getObjectByName(config.focus);
     if (!focus) throw new Error(`Missing poster focus: ${config.focus}`);
     const installed = new THREE.Box3().setFromObject(focus).getCenter(new THREE.Vector3());
-    for (const p of parts) p.position.add(new THREE.Vector3(...(p.userData.explode as number[])));
+    for (const p of parts) {
+      p.position.add(new THREE.Vector3(...(p.userData.explode as number[])));
+      if (config.ghostParts?.includes(p.name)) opacity(p, 0.16);
+    }
     const camera = new THREE.PerspectiveCamera(36, 1.5, 0.01, 60);
     const direction = new THREE.Vector3(...(config.direction ?? [1.25, 0.85, 1.65])).normalize();
     const pose = frameBounds(new THREE.Box3().setFromObject(model), camera, direction, 1.12, geometryCorners(model));

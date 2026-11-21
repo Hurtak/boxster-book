@@ -28,7 +28,7 @@ export function referenceCar() {
       const hub = group(`brake-${z > 0 ? 'f' : 'r'}${side > 0 ? 'l' : 'r'}`, chassis, [side * 0.76, 0.329, z]);
       hub.userData.carPart = true;
       cylinder(hub, z > 0 ? 0.159 : 0.1495, z > 0 ? 0.028 : 0.024, p.silver);
-      box(hub, [0.065, 0.14, 0.055], p.black, [0, 0, 0.13]);
+      box(hub, [0.065, 0.14, 0.055], p.black, [0, 0, z > 0 ? -0.13 : 0.13]);
       tube(
         chassis,
         [

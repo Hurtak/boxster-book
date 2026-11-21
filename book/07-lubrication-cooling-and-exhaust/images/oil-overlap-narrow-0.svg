@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="515" viewBox="0 0 360 515" role="img" aria-labelledby="title desc">
+<title id="title">More gear overlap</title><desc id="desc">Both gears remain mechanically driven. A hydraulic pressure difference moves the lower gear and its pistons axially, changing engaged width and spring compression. Cropped enlargement of the same schematic section.</desc>
+<rect width="360" height="515" fill="white"/><defs><clipPath id="oil-detail-clip"><rect x="10" y="75" width="340" height="243"/></clipPath></defs><g clip-path="url(#oil-detail-clip)"><g transform="translate(-71.6 -49.6) scale(.68)">
+
+
+<rect width="800" height="715" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#243e34">
+
+
+
+<rect data-label-box="dme" x="608" y="102" width="148" height="54" rx="3" fill="#f0f4f1" stroke="#7b9484" stroke-width="2"/>
+
+<path d="M756 129H771V591H749" fill="none" stroke="#a9632a" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path d="M128 242H453" fill="none" stroke="#81988a" stroke-width="17" stroke-linecap="round"/>
+<path d="M128 238H453" fill="none" stroke="#c1cfc5" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="142" cy="242" rx="8" ry="39" fill="#657f6d" stroke="#2d4a39" stroke-width="2"/>
+<path d="M135 211L143 209" stroke="#e8eeea" stroke-width="3"/>
+<path d="M135 222L143 220" stroke="#e8eeea" stroke-width="3"/>
+<path d="M135 233L143 231" stroke="#e8eeea" stroke-width="3"/>
+<path d="M135 244L143 242" stroke="#e8eeea" stroke-width="3"/>
+<path d="M135 255L143 253" stroke="#e8eeea" stroke-width="3"/>
+<path d="M135 266L143 264" stroke="#e8eeea" stroke-width="3"/>
+<ellipse cx="145" cy="242" rx="7" ry="14" fill="#a7bbad" stroke="#2d4a39" stroke-width="2"/>
+
+
+
+
+
+<g data-pump-part="pressure-bore"><path d="M164 293H646V401H164Z" fill="#edf2ee" stroke="#a0b4a6" stroke-width="2"/><path d="M164 300H646 M164 394H646" fill="none" stroke="#c5d2c9" stroke-width="2"/><rect x="164" y="293" width="10" height="108" fill="#bdcfc3" stroke="#7b9484" stroke-width="2"/><rect x="636" y="293" width="10" height="108" fill="#bdcfc3" stroke="#7b9484" stroke-width="2"/></g>
+<rect x="174" y="300" width="41" height="94" fill="#dfeef4"/><rect x="441" y="300" width="195" height="94" fill="#e1eee5"/>
+<g data-pump-part="fixed-gear" transform="translate(0 0)">
+<ellipse cx="315" cy="242" rx="12.77" ry="56" fill="#6e957d" stroke="#365640" stroke-width="2"/>
+<path d="M315 186H411V298H315Z" fill="#c4d8cb" stroke="#6e957d" stroke-width="2"/>
+<path d="M315 188H411" stroke="#6e957d" stroke-width="6"/>
+<path d="M317 193H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 202H411" stroke="#6e957d" stroke-width="4"/>
+<path d="M317 207H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 221H411" stroke="#6e957d" stroke-width="6"/>
+<path d="M317 226H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 242H411" stroke="#6e957d" stroke-width="4"/>
+<path d="M317 247H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 263H411" stroke="#6e957d" stroke-width="6"/>
+<path d="M317 268H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 282H411" stroke="#6e957d" stroke-width="4"/>
+<path d="M317 287H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 296H411" stroke="#6e957d" stroke-width="6"/>
+<path d="M422.50 242.00L423.77 249.31L423.44 256.49L421.62 261.13L420.96 267.00L421.22 276.09L420.11 281.60L418.00 281.67L416.75 285.30L415.93 293.74L414.33 296.09L412.50 291.57L411.00 292.00L409.32 297.52L407.67 296.09L406.60 288.19L405.25 285.30L403.16 286.43L401.89 281.60L401.88 272.44L401.04 267.00L399.10 263.43L398.56 256.49L399.60 248.53L399.50 242.00L398.23 234.69L398.56 227.51L400.38 222.87L401.04 217.00L400.78 207.91L401.89 202.40L404.00 202.33L405.25 198.70L406.07 190.26L407.67 187.91L409.50 192.43L411.00 192.00L412.68 186.48L414.33 187.91L415.40 195.81L416.75 198.70L418.84 197.57L420.11 202.40L420.12 211.56L420.96 217.00L422.90 220.57L423.44 227.51L422.40 235.47Z" fill="#6e957d" stroke="#365640" stroke-width="1.8"/>
+<ellipse cx="411" cy="242" rx="6" ry="22" fill="#c4d8cb" stroke="#365640" stroke-width="2"/>
+</g>
+<g data-pump-part="sliding-piston" transform="translate(0 0)"><path d="M251 347H447" stroke="#7d9a86" stroke-width="18"/><rect x="215" y="296" width="90" height="102" rx="4" fill="#adc7b7" stroke="#41664e" stroke-width="2"/><path d="M225 297V397 M234 297V397 M289 297V397" fill="none" stroke="#577b64" stroke-width="4"/><path d="M219 306H301" stroke="#dfebe2" stroke-width="3"/><rect x="411" y="301" width="30" height="92" rx="2" fill="#adc7b7" stroke="#41664e" stroke-width="2"/><path d="M431 302V392" stroke="#577b64" stroke-width="4"/></g>
+<g data-pump-part="sliding-gear" transform="translate(0 0)">
+<ellipse cx="315" cy="347" rx="12.77" ry="56" fill="#b37d4c" stroke="#365640" stroke-width="2"/>
+<path d="M315 291H411V403H315Z" fill="#e3c9a5" stroke="#b37d4c" stroke-width="2"/>
+<path d="M315 293H411" stroke="#b37d4c" stroke-width="6"/>
+<path d="M317 298H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 307H411" stroke="#b37d4c" stroke-width="4"/>
+<path d="M317 312H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 326H411" stroke="#b37d4c" stroke-width="6"/>
+<path d="M317 331H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 347H411" stroke="#b37d4c" stroke-width="4"/>
+<path d="M317 352H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 368H411" stroke="#b37d4c" stroke-width="6"/>
+<path d="M317 373H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 387H411" stroke="#b37d4c" stroke-width="4"/>
+<path d="M317 392H410" stroke="#f3f5ed" stroke-width="2"/>
+<path d="M315 401H411" stroke="#b37d4c" stroke-width="6"/>
+<path d="M422.50 347.00L423.77 354.31L423.44 361.49L421.62 366.13L420.96 372.00L421.22 381.09L420.11 386.60L418.00 386.67L416.75 390.30L415.93 398.74L414.33 401.09L412.50 396.57L411.00 397.00L409.32 402.52L407.67 401.09L406.60 393.19L405.25 390.30L403.16 391.43L401.89 386.60L401.88 377.44L401.04 372.00L399.10 368.43L398.56 361.49L399.60 353.53L399.50 347.00L398.23 339.69L398.56 332.51L400.38 327.87L401.04 322.00L400.78 312.91L401.89 307.40L404.00 307.33L405.25 303.70L406.07 295.26L407.67 292.91L409.50 297.43L411.00 297.00L412.68 291.48L414.33 292.91L415.40 300.81L416.75 303.70L418.84 302.57L420.11 307.40L420.12 316.56L420.96 322.00L422.90 325.57L423.44 332.51L422.40 340.47Z" fill="#b37d4c" stroke="#365640" stroke-width="1.8"/>
+<ellipse cx="411" cy="347" rx="6" ry="22" fill="#e3c9a5" stroke="#365640" stroke-width="2"/>
+</g>
+<g data-pump-part="spring">
+<path d="M444 347H588" fill="none" stroke="#849a8b" stroke-width="10"/>
+<path d="M444.00 347.00L445.20 332.48L446.40 319.37L447.60 308.98L448.80 302.30L450.00 300.00L451.20 302.30L452.40 308.98L453.60 319.37L454.80 332.48L456.00 347.00L457.20 361.52L458.40 374.63L459.60 385.02L460.80 391.70L462.00 394.00L463.20 391.70L464.40 385.02L465.60 374.63L466.80 361.52L468.00 347.00L469.20 332.48L470.40 319.37L471.60 308.98L472.80 302.30L474.00 300.00L475.20 302.30L476.40 308.98L477.60 319.37L478.80 332.48L480.00 347.00L481.20 361.52L482.40 374.63L483.60 385.02L484.80 391.70L486.00 394.00L487.20 391.70L488.40 385.02L489.60 374.63L490.80 361.52L492.00 347.00L493.20 332.48L494.40 319.37L495.60 308.98L496.80 302.30L498.00 300.00L499.20 302.30L500.40 308.98L501.60 319.37L502.80 332.48L504.00 347.00L505.20 361.52L506.40 374.63L507.60 385.02L508.80 391.70L510.00 394.00L511.20 391.70L512.40 385.02L513.60 374.63L514.80 361.52L516.00 347.00L517.20 332.48L518.40 319.37L519.60 308.98L520.80 302.30L522.00 300.00L523.20 302.30L524.40 308.98L525.60 319.37L526.80 332.48L528.00 347.00L529.20 361.52L530.40 374.63L531.60 385.02L532.80 391.70L534.00 394.00L535.20 391.70L536.40 385.02L537.60 374.63L538.80 361.52L540.00 347.00L541.20 332.48L542.40 319.37L543.60 308.98L544.80 302.30L546.00 300.00L547.20 302.30L548.40 308.98L549.60 319.37L550.80 332.48L552.00 347.00L553.20 361.52L554.40 374.63L555.60 385.02L556.80 391.70L558.00 394.00L559.20 391.70L560.40 385.02L561.60 374.63L562.80 361.52L564.00 347.00L565.20 332.48L566.40 319.37L567.60 308.98L568.80 302.30L570.00 300.00L571.20 302.30L572.40 308.98L573.60 319.37L574.80 332.48L576.00 347.00L577.20 361.52L578.40 374.63L579.60 385.02L580.80 391.70L582.00 394.00L583.20 391.70L584.40 385.02L585.60 374.63L586.80 361.52L588.00 347.00" fill="none" stroke="#45614d" stroke-width="6" stroke-linejoin="round"/>
+<rect x="588" y="296" width="20" height="102" rx="2" fill="#c4d2c8" stroke="#5d7b67" stroke-width="2"/><path d="M599 297V397" stroke="#eef3ee" stroke-width="3"/></g>
+<rect data-active-width="true" x="315" y="294" width="96" height="9" fill="#2c7895" fill-opacity=".35"/>
+<path data-width-bracket="true" d="M315 408V421H411V408" fill="none" stroke="#2c7895" stroke-width="3"/>
+<text x="363.0" y="452" text-anchor="middle" font-size="23" fill="#2c7895" font-weight="400" >Active tooth width</text>
+<g data-motion-arrow="true"><path d="M312 487H414" stroke="#ac602c" stroke-width="3"/><path d="M310 487L324 480V494Z M416 487L402 480V494Z" fill="#ac602c"/></g>
+<text x="363" y="521" text-anchor="middle" font-size="23" fill="#ac602c" font-weight="400" data-motion-label="true">Axial movement</text>
+<circle cx="262" cy="330" r="4" fill="#176b53"/>
+
+<path d="M563 429L402 390" fill="none" stroke="#82988b" stroke-width="2"/><circle cx="402" cy="390" r="4" fill="#176b53"/><circle cx="563" cy="429" r="17" fill="#fff" stroke="#176b53" stroke-width="2"/>
+<text x="563" y="437" text-anchor="middle" font-size="24" fill="#176b53" font-weight="400" >2</text>
+<circle cx="516.0" cy="347" r="4" fill="#176b53"/>
+
+<path d="M160 591H581 M180 591V347H215" fill="none" stroke="#2c7895" stroke-width="5" stroke-linejoin="round"/>
+<path d="M622 581V549H646V347H609" fill="none" stroke="#176b53" stroke-width="5" stroke-linejoin="round"/>
+<rect data-label-box="supply" x="28" y="555" width="132" height="72" rx="3" fill="#edf4f7" stroke="#2c7895" stroke-width="2"/>
+
+
+
+<g data-pump-part="control-valve"><path d="M581 581H697V601H581Z" fill="#c2d0c7" stroke="#577b64" stroke-width="2"/><ellipse cx="581" cy="591" rx="5" ry="10" fill="#90aa98" stroke="#577b64" stroke-width="2"/><path d="M596 580V602 M604 580V602 M636 580V602 M643 580V602 M679 580V602" stroke="#577b64" stroke-width="3"/><path d="M608 583H631 M648 583H675" stroke="#f0f4ee" stroke-width="2"/><rect x="697" y="573" width="15" height="36" rx="2" fill="#bbcdbf" stroke="#577b64" stroke-width="2"/><path d="M712 579H744V603H712Z" fill="#3b5143"/><path d="M719 580V602 M725 580V602" stroke="#92a999" stroke-width="2"/><path d="M744 583H751V598H744" fill="#728e7b"/></g>
+
+</g></g></g>
+  <g fill="white" stroke="#176b53" stroke-width="1.5"><path d="M35 200L106.6 174.8M295 122L279.3 186.4" fill="none"/><circle cx="35" cy="200" r="12"/><circle cx="295" cy="122" r="12"/></g><g fill="#176b53" font-family="Arial,sans-serif" font-size="16" text-anchor="middle" dominant-baseline="central"><text x="35" y="200">1</text><text x="295" y="122">3</text></g>
+<g font-family="Arial,sans-serif" fill="#243e34" font-size="16">
+<text x="16" y="29" font-size="23" font-weight="bold">More overlap</text>
+<text x="16" y="53">Both gears still turn.</text>
+<text x="176" y="72" font-size="14" text-anchor="middle">Fixed gear</text>
+<text x="16" y="349">1 Control piston · 2 Sliding gear</text>
+<text x="16" y="375">3 Spring piston and spring</text>
+<text x="16" y="415" fill="#ad622d">DME → valve → pressure difference</text>
+<text x="16" y="445">Pump pressure and regulated pressure</text>
+<text x="16" y="469">act on opposite sides of the assembly.</text>
+<text x="16" y="501" fill="#526b5d">Housing, passages and travel illustrative.</text>
+</g></svg>

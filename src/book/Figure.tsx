@@ -12,12 +12,13 @@ export interface FigureProps {
   hidden?: boolean;
   crop?: ImageCrop;
   mirrored?: boolean;
+  mask?: readonly (readonly [number, number])[];
 }
-export function Figure({ src, alt, children, width, className, hidden, crop, mirrored }: FigureProps) {
+export function Figure({ src, alt, children, width, className, hidden, crop, mirrored, mask }: FigureProps) {
   const numericWidth = width && !String(width).endsWith('%') ? parseFloat(String(width)) : undefined;
   const image =
-    crop || mirrored ? (
-      <ImageViewport src={src} alt={alt} crop={crop} mirrored={mirrored} />
+    crop || mirrored || mask ? (
+      <ImageViewport src={src} alt={alt} crop={crop} mirrored={mirrored} mask={mask} />
     ) : (
       <BookImage
         src={src}

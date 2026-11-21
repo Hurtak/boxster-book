@@ -283,7 +283,13 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       badges.forEach(([x, y], i) => {
         // Numeric keys keep full-size labels away from moving geometry on phones.
         const marker = markers[i];
-        const bx = offset + marker[0] * scale;
+        // Keep the three low Stowed badges apart in screen pixels. Their
+        // component targets stay unchanged as the composition gets narrower.
+        const stowedOffsets: Record<number, number> = { 0: -1, 2: 0, 4: 1 };
+        const slot = stowedOffsets[i];
+        const centre = offset + 424 * scale;
+        const bx =
+          s === 4 && slot !== undefined ? centre + slot * Math.max(24, 42 * scale) : offset + marker[0] * scale;
         const by = top + marker[1] * scale;
         svg
           .append('path')

@@ -43,7 +43,7 @@
         <circle cx="272" cy="270" r="3"/><circle cx="284" cy="282" r="3"/>
         <circle cx="296" cy="314" r="3"/><circle cx="316" cy="345" r="3"/><circle cx="343" cy="347" r="3"/>
       </g>
-      <path d="M45 246H177Q231 246 264 286L288 316Q300 349 345 349H420" fill="none" stroke="#276950" stroke-width="5" marker-end="url(#injection-air-arrow)"/>
+      <path d="M45 246H177Q220 246 252 265L295 288Q310 297 304 318Q298 349 345 349H420" fill="none" stroke="#276950" stroke-width="5" marker-end="url(#injection-air-arrow)"/>
       <text x="37" y="235" font-size="26" fill="#276950">Air</text>
       <text x="26" y="123" font-size="26">Injector</text>
       <path d="M129 117H146L162 147" fill="none" stroke="#526159" stroke-width="2"/>
@@ -76,7 +76,7 @@
         <circle cx="427" cy="268" r="3"/><circle cx="404" cy="269" r="3"/><circle cx="396" cy="281" r="3"/>
         <circle cx="419" cy="283" r="3"/><circle cx="409" cy="298" r="3"/><circle cx="382" cy="292" r="3"/>
       </g>
-      <path d="M45 246H177Q231 246 264 286L288 316Q300 349 345 349H420" fill="none" stroke="#276950" stroke-width="5" marker-end="url(#injection-air-arrow)"/>
+      <path d="M45 246H177Q220 246 252 265L295 288Q310 297 304 318Q298 349 345 349H420" fill="none" stroke="#276950" stroke-width="5" marker-end="url(#injection-air-arrow)"/>
       <text x="37" y="235" font-size="26" fill="#276950">Air only</text>
       <text x="324" y="123" font-size="26">Injector</text>
       <path d="M425 117H444L466 148" fill="none" stroke="#526159" stroke-width="2"/>

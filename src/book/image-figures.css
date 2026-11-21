@@ -190,3 +190,109 @@
     print-color-adjust: exact;
   }
 }
+
+/* These replacements are ordinary prerendered content: no viewport JS or second
+   hydration tree. Full artwork remains available in print and on wide pages. */
+.responsive-figure {
+  container: readable-figure / inline-size;
+}
+.figure-narrow {
+  display: none;
+}
+.field-guide {
+  margin: 0;
+}
+.field-guide > div {
+  margin-block: 0 22px;
+}
+.field-guide dt {
+  font-weight: 650;
+}
+.field-guide dd {
+  margin: 5px 0 0;
+}
+.pressure-state + .pressure-state {
+  margin-top: 24px;
+}
+.pressure-state p {
+  margin: 0 0 8px;
+}
+.pressure-state svg {
+  background: var(--illustration-paper, #f1f3f2);
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.material-key {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  gap: 10px 18px;
+  margin: 16px 0;
+  padding: 0;
+}
+.material-key li {
+  display: flex;
+  align-items: baseline;
+  gap: 9px;
+  font: 0.95em/1.4 var(--ui);
+}
+.material-key-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.annotation-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.annotation-leaders path {
+  stroke: #176b53;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+.annotation-target {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #176b53;
+  border: 1px solid #fff;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+@container readable-figure (max-width: 560px) {
+  .figure-wide {
+    display: none;
+  }
+  .figure-narrow {
+    display: block;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 600px) {
+  .material-key {
+    grid-template-columns: 1fr;
+  }
+}
+@media print {
+  .material-reference {
+    break-inside: avoid;
+  }
+  .material-key-swatch,
+  .annotation-target {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .figure-wide {
+    display: block;
+  }
+  .figure-narrow {
+    display: none;
+  }
+}

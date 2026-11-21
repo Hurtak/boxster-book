@@ -3,7 +3,7 @@
     { "at": 0, "position": [3.5, 2.2, 4.5], "target": [0, 0.56, 0] },
     { "at": 30, "position": [3.4, 3.2, 4.4], "target": [0, 0.5, 0.2] },
     { "at": 65, "position": [2.033, 1.062, 2.453], "target": [0.86, 0.329, 1.2075] },
-    { "at": 100, "position": [3, 1.18, 2.4], "target": [1.38, 0.2, 1.14] }
+    { "at": 100, "position": [3.05, 1.22, 2.25], "target": [1.28, 0.22, 1.02] }
   ],
   "stages": [
     {
@@ -55,13 +55,13 @@
     {
       "name": "caliper",
       "label": "Caliper body",
-      "offset": [0, 0.02, 0.36],
+      "offset": [0, 0.02, -0.36],
       "text": "The black aluminium monobloc body stays in one piece. Fixed to the wheel carrier, it does not rotate with the disc or slide across it. It supports the pads and carries their braking reaction into the suspension. The small upper fitting represents its bleed valve; internal fluid passages are omitted."
     },
     {
       "name": "pistons",
       "label": "Four pistons",
-      "offset": [0.04, 0.23, 0.06],
+      "offset": [0.04, 0.23, -0.06],
       "text": "Two pistons act on each pad, one pair on each side of the disc. Hydraulic pressure pushes both pairs towards the disc through the pad backing plates. Their real working movement is small; this lifted group only exposes their arrangement."
     },
     {
@@ -73,25 +73,25 @@
     {
       "name": "cover-plate",
       "label": "Cover plate",
-      "offset": [-0.15, 0, -0.1],
+      "offset": [-0.15, 0, 0.1],
       "text": "The factory parts drawing places a separate cover plate behind the disc. It is stationary with the wheel carrier, unlike the rotating friction ring. This simplified open sector shows its identity and position; its exact outline, mounting points and clearances are not modelled."
     },
     {
       "name": "pad-retainers",
       "label": "Pad retaining hardware",
-      "offset": [0.18, 0.17, 0.24],
+      "offset": [0.18, 0.17, -0.24],
       "text": "A retaining pin, spring and securing hardware keep the pads located in the fixed caliper. These are separate from the hydraulic pistons that apply clamping force. The factory lists them as a fastener repair set; the simplified pieces are not a fitting sequence."
     },
     {
       "name": "wear-lead",
       "label": "Pad-wear lead",
-      "offset": [0.15, 0.27, 0.09],
+      "offset": [0.15, 0.27, -0.09],
       "text": "An electrical sender lead serves the pads' wear indicators and connects to the vehicle wiring. It carries no brake fluid and is separate from the wheel-speed sensor used by ABS/PSM. Green identifies this signal lead in the schematic; routing and connector shape are illustrative."
     },
     {
       "name": "brake-hose",
       "label": "Brake pipe and hose",
-      "offset": [-0.13, 0.12, 0.17],
+      "offset": [-0.13, 0.12, -0.17],
       "text": "A short rigid brake pipe joins the caliper to a flexible hose, then the body-side pipework. The flexible section accommodates steering and suspension movement. This group carries hydraulic pressure, unlike the wear-indicator lead. Bends, lengths and fittings are illustrative, not a routing template."
     }
   ]

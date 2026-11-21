@@ -13,14 +13,14 @@ Baseline: copied original chapter12 `boxster-iii-17-inch.jpg`, PDF24 object’s 
 | cayman-ii-17 | 0 | 272 / 165×138 |
 | cayman-s-ii-18 | 1 | 273 / 165×138 |
 | boxster-s-ii-18 | 2 | 274 / 165×138 |
-| carrera-s-ii-19 | 3 | 275 / 165×138 |
+| carrera-s-ii-19 | 5 | 277 / 165×138 |
 | carrera-classic-19 | 4 | 276 / 165×138 |
-| sportdesign-19 | 5 | 277 / 165×138 |
+| sportdesign-19 | 3 | 275 / 165×138 |
 | carrera-sport-19 | 6 | 278 / 165×138 |
 | 911-turbo-19 | 7 | 279 / 165×138 |
 | 911-turbo-ii-19 | 8 | 280 / 346×301 |
 
-The extracted image order is CaymanII, CaymanSII, BoxsterSII, CarreraSII, CarreraClassic, SportDesign, CarreraSport, 911Turbo, 911TurboII. All are offered on the ordinary2.9 in this dated UK table.
+The extracted image order is CaymanII, CaymanSII, BoxsterSII, SportDesign, CarreraClassic, CarreraSII, CarreraSport, 911Turbo, 911TurboII. All are offered on the ordinary2.9 in this dated UK table.
 
 ## Seats
 
@@ -84,3 +84,9 @@ Factory material retains Porsche’s original rights; React composition/labels a
 ## Source-preserving React layout — 13 November 2026
 
 The former SVG image wrapper has been removed. Imported originals are displayed by the shared `Figure`, `AnnotatedFigure` or `ImageComparison` components. Crops are CSS viewports; editorial numbers and legends are separate HTML elements. The same composition is retained in enlargement, no-JavaScript and print views. Source image bytes have not been retouched or re-exported.
+
+## Final review corrections — 14 November 2026
+
+Wheel image bindings now follow the complete printed 108–109 spread: Carrera S II is PDF50 object277/index5; SportDesign is object275/index3. Original pixels were swapped to their correct filenames without re-exporting. The extraction sequence is not the page reading order.
+
+`sports-seat-p77.jpg` is the unchanged 255 × 228 original JPEG from the rightmost explicitly labelled Sports seat on printed111/PDF51, object286/index3. It replaces the appearance-focused PET sports-seat excerpt; PET817-015 remains the PR-family evidence. The standard-seat PET layout masks only the unrelated locator corner and detached lower-right cover; the original complete page, full seat, head restraint and runners are retained. Roof photographs use contained natural-aspect framing.

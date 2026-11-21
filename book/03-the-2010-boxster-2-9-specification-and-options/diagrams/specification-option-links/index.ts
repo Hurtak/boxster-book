@@ -33,7 +33,7 @@ const relationships = [
     result: ['Larger wheels alone', 'do not establish option 220'],
     caution: true,
     explanation:
-      'The January 2010 UK catalogue requires 18- or 19-inch wheels for differential 220. The 08/08 launch edition planned availability from May 2009 at the earliest with manual transmission. January 2010 omits both qualifiers; that omission does not prove PDK compatibility or eligibility for every build date. Check the individual factory record and the applicable dated specification.',
+      'The January 2010 UK catalogue requires 18- or 19-inch wheels for differential 220. Larger wheels do not prove the differential is fitted, and the omission of an earlier manual-only condition does not establish PDK eligibility. Check the dated specification and factory record; the differential chapter owns the publication-by-publication comparison.',
   },
 ];
 

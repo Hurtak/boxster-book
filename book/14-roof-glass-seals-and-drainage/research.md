@@ -90,3 +90,9 @@ The existing rotary-drive schematic, short-drop schematic, five opening stages a
 ## Visual review integration — 13 November 2026
 
 Unchanged copy of the already archived Porsche TI29/09 ENU5393 Figure1, SHA-25614f72938823a46041bf0ea22fd47a51aedb8298bc066fc287dc554a622217fc2. Full source and retrieval limitations remain in part-reference/roof-drainage-refinement/provenance.md. Explicitly a workshop line drawing, not a photograph. It locates the opening/filter by the mechanism; no unseen downstream pipe route is drawn. See [image credits](images/credits.md) for asset provenance. Existing factual qualifications remain.
+
+## Final review implementation — 14 November 2026
+
+Kept Stowed roof badges at least 24 screen pixels apart with component targets unchanged. Restored the handbook’s direct prohibition on high-pressure equipment/hot-wax treatment on the hood.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

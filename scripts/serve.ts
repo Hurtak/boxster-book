@@ -40,7 +40,13 @@ const server = createServer(async (request, response) => {
       response.writeHead(403).end();
       return;
     }
-    if ((await stat(file)).isDirectory()) file = resolve(file, 'index.html');
+    if ((await stat(file)).isDirectory()) {
+      if (!url.pathname.endsWith('/')) {
+        response.writeHead(302, { Location: `${url.pathname}/${url.search}` }).end();
+        return;
+      }
+      file = resolve(file, 'index.html');
+    }
     file = await realpath(file);
     if (!file.startsWith(folder + sep)) {
       response.writeHead(403).end();

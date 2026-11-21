@@ -108,18 +108,6 @@ export function BookApp({
                     : 'An illustrated draft with chapter source notes.'}
                 </p>
               </div>
-              <section className="cover-author" aria-labelledby="cover-author-title">
-                <h2 id="cover-author-title">By Petr Hurtak</h2>
-                <nav className="cover-author-links" aria-label="Author and project links">
-                  <a href="https://petrhurtak.com/" rel="author">
-                    Website
-                  </a>
-                  <a href="https://x.com/PetrHurtak" rel="me">
-                    X
-                  </a>
-                  <a href="https://github.com/Hurtak/boxster-book">GitHub</a>
-                </nav>
-              </section>
               <section
                 className="available-chapters enhanced-only"
                 data-written-chapters
@@ -139,6 +127,23 @@ export function BookApp({
                       </li>
                     ))}
                   </ol>
+                </nav>
+              </section>
+              <section className="cover-author" aria-labelledby="cover-author-title">
+                <div className="cover-author-identity">
+                  <p className="cover-author-label">Written by</p>
+                  <h2 id="cover-author-title">Petr Hurtak</h2>
+                </div>
+                <nav className="cover-author-links" aria-label="Author and project links">
+                  <a href="https://petrhurtak.com/" rel="author">
+                    Website <span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="https://x.com/PetrHurtak" rel="me">
+                    X <span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="https://github.com/Hurtak/boxster-book">
+                    GitHub <span aria-hidden="true">↗</span>
+                  </a>
                 </nav>
               </section>
             </header>

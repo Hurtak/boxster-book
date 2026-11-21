@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { group, mesh } from '../geometry.ts';
 import type { ShellSurface } from './shell';
 import type { Palette } from './surfaces';
-import { line3, rounded } from './surfaces.ts';
+import { line3, patch, rounded } from './surfaces.ts';
 
 const ahead = [0, 0, -1],
   behind = [0, 0, 1];
@@ -106,17 +106,44 @@ export function frontDetails(parent: THREE.Object3D, p: Palette, surface: ShellS
     slats(parent, p, surface, frontIntakeOutline(side), [0.343, 0.303, 0.263]);
     const details = group(`lower-light-details-${side}`, parent);
     details.userData.carPart = true;
-    // Daytime-running LED strip in the outer lamp section, then the indicator divider.
-    const strip = [];
-    for (let i = 0; i <= 12; i++)
-      strip.push(surface.on([side * (0.54 + (0.2 * i) / 12), 0.408 - 0.004 * (i / 12), 3], ahead, -0.014));
-    line3(details, strip, 0.0045, led);
+    // Standard halogen layout: a distinct fog reflector and an adjacent
+    // LED position-light zone, seated behind the existing curved clear cover.
+    const fog = group(`lower-fog-reflector-${side}`, details);
+    patch(
+      fog,
+      `rectangular-fog-bowl-${side}`,
+      (u, v) => {
+        const x = side * (0.545 + u * 0.19);
+        const y = 0.402 + v * 0.031;
+        const depth = -0.01 - 0.017 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
+        return surface.on([x, y, 3], ahead, depth);
+      },
+      24,
+      10,
+      p.chrome,
+    );
+    for (let i = 1; i <= 4; i++) {
+      const x = side * (0.545 + i * 0.038);
+      line3(
+        fog,
+        [0.402, 0.433].map((y) => surface.on([x, y, 3], ahead, -0.008)),
+        0.0012,
+        p.silver,
+      );
+    }
+    const position = group(`lower-led-position-${side}`, details);
+    for (let i = 0; i < 4; i++) {
+      const x = side * (0.47 + i * 0.016);
+      line3(
+        position,
+        [0.405, 0.419].map((y) => surface.on([x, y, 3], ahead, -0.009)),
+        0.003,
+        led,
+      );
+    }
     line3(
       details,
-      [
-        [0.52, 0.43],
-        [0.52, 0.372],
-      ].map(([x, y]) => surface.on([side * x, y, 3], ahead, -0.006)),
+      [0.398, 0.439].map((y) => surface.on([side * 0.535, y, 3], ahead, -0.006)),
       0.0018,
       p.chrome,
     );

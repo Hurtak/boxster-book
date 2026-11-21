@@ -125,3 +125,9 @@ The family selector's Spyder roof row now names its **two-piece manual roof**, a
 Two catalogue traps were recorded rather than imported into the manuscript: **p.1** uses broad **08/10** mounting-time rows for both later derivatives, and **p.2** prints the higher-output **235 kW** engine as **319 Hp**. The dated Spyder/Black Edition announcements and original sales publications remain the authorities for prospective introduction dates and **320 PS**. Catalogue engine/transmission applications on **pp.6–7** corroborate 2010 Boxster **A120, G8710/CG200** versus S **A121, G8740/CG220**; they do not establish original parts interchangeability. No chronology, retail availability or market equipment claim was changed from PET.
 
 Reopened Porsche Classic, the 2008 facelift release, 2009 Spyder release, 2011 Black Edition release, 2012 successor release, UK ordinary/Spyder PDFs and 2010 technical sheet. Re-inspected the ordinary brochure's front/rear photo spreads, luggage spread and hood spread. The existing photo files were checked against freshly extracted originals. The direct ManualsLib and Dropbox requests remain blocked; the UK Black Edition scan supplies its powered-hood listing and SPEC independently supplies MPI/DFI. There is no new explorer, animation or model geometry in this context chapter.
+
+## Final review implementation — 14 November 2026
+
+Added the S/Spyder outputs in ordinary prose for static readers and made the selector alt describe its actual S comparison; clarified PDK briefly.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

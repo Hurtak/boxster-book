@@ -24,20 +24,6 @@ The clutch lets the engine run while the car stands still. The 2.9 manual uses a
 
 The flywheel is attached to the crankshaft, and its spinning mass carries the engine smoothly between firing pulses. A dual-mass flywheel splits that mass into an engine-side mass and a gearbox-side mass joined through a spring damper. The two can twist a little relative to each other, so the springs reduce how much of the engine's torsional vibration reaches the gearbox. This is not clutch slip: the flywheel remains a drive connection while it damps the variations in it.[^dmf]
 
-The clutch's driven plate has friction linings on both faces and a hub splined to the gearbox input shaft. A spring-loaded pressure plate squeezes it against the flywheel's friction face, and once it is clamped without slipping it turns with the flywheel and carries the engine's torque. The spring does the clamping, so with your foot off the pedal the drive stays connected without effort.[^clutch-principle]
-
-<Figure src={illustration2} alt={"Two clutch sections compare the pedal-up state, with the friction plate clamped, against the pedal-down state, with pressure relieved. A separate path shows pedal force reaching the release mechanism through the master cylinder, fluid and slave cylinder."}>
-
-Pedal up, the spring clamps the friction plate; pedal down, the clamping pressure is relieved. Below, the reservoir feeds the master cylinder, and pedal pressure reaches the release mechanism through a separate slave cylinder.
-
-</Figure>
-
-Pressing the pedal moves the release bearing against the diaphragm spring, letting the pressure plate back off enough to free the driven plate. The flywheel keeps turning while the input shaft slows or turns at another speed; the bearing lets the release force act on the spinning clutch.
-
-Between fully released and fully clamped, the clutch passes torque while its two sides still turn at different speeds. That controlled slip lets you move off without the engine being dragged down to zero rpm, but it makes heat. The heating rate depends on the torque passed multiplied by the difference in rotational speed. Once both sides turn together, that source of friction heat falls away. Prolonged slipping therefore heats the clutch more than a brief, smooth engagement.
-
-"Dry" means the friction surfaces are not bathed in oil. The gearbox has its own lubricating oil, and the clutch release its own hydraulic circuit.
-
 <ImageComparison title="The flywheel is one compact assembly" alt="The exposed flywheel face beside the flywheel with the clutch bolted to it." stackOnPhone>
   <ComparisonImage src={flywheelFacePhoto} crop={{x:90,y:190,width:365,height:343}} alt="The flywheel has a broad machined contact ring, smaller inner windows and ten crankshaft mounting holes around the centre." label="Flywheel face" note="The clutch contacts the broad machined ring; the centre mounting is much smaller than the overall diameter." />
   <ComparisonImage src={flywheelAssemblyPhoto} alt="The complete flywheel and clutch stack, with the diaphragm-spring cover above and the starter ring teeth visible at the edge." label="With the clutch bolted on" note="The clutch cover hides the working face. The starter ring gear is visible around the flywheel’s outer edge." />
@@ -62,13 +48,27 @@ The two masses remain coaxial. Relative twist loads the arc springs through the 
 
 </ImageComparison>
 
+The clutch's driven plate has friction linings on both faces and a hub splined to the gearbox input shaft. A spring-loaded pressure plate squeezes it against the flywheel's friction face, and once it is clamped without slipping it turns with the flywheel and carries the engine's torque. The spring does the clamping, so with your foot off the pedal the drive stays connected without effort.[^clutch-principle]
+
+<Figure src={illustration2} alt={"Two clutch sections compare the pedal-up state, with the friction plate clamped, against the pedal-down state, with pressure relieved. A separate path shows pedal force reaching the release mechanism through the master cylinder, fluid and slave cylinder."}>
+
+Pedal up, the spring clamps the friction plate; pedal down, the clamping pressure is relieved. Below, the reservoir feeds the master cylinder, and pedal pressure reaches the release mechanism through a separate slave cylinder.
+
+</Figure>
+
+Pressing the pedal moves the release bearing against the diaphragm spring, letting the pressure plate back off enough to free the driven plate. The flywheel keeps turning while the input shaft slows or turns at another speed; the bearing lets the release force act on the spinning clutch.
+
+Between fully released and fully clamped, the clutch passes torque while its two sides still turn at different speeds. That controlled slip lets you move off without the engine being dragged down to zero rpm, but it makes heat. The heating rate depends on the torque passed multiplied by the difference in rotational speed. Once both sides turn together, that source of friction heat falls away. Prolonged slipping therefore heats the clutch more than a brief, smooth engagement.
+
+"Dry" means the friction surfaces are not bathed in oil. The gearbox has its own lubricating oil, and the clutch release its own hydraulic circuit.
+
 ## How the pedal releases the clutch
 
 The clutch pedal pushes a piston in a **master cylinder**, sending fluid through a pipe and hose to a **slave cylinder** on the gearbox. The slave cylinder pushes a pivoted release lever, which moves the release bearing along a guide sleeve around the input shaft that keeps it square to the clutch. Porsche's parts catalogue lists these as separate components for the G87/10, so the diagram shows a slave cylinder and lever rather than an integrated concentric release unit.[^release]
 
 <Figure src={clutchParts} alt="Clutch exploded drawing separating the pressure assembly and driven plate from the release lever, bearing and guide sleeve." width="560px">
 
-The clutch set (1) groups the pressure assembly and single driven plate; the release lever (3) moves the bearing (4) along the guide sleeve (5). The plate is shared with S applications, but that does not make the S's self-adjusting clutch standard on the 2.9. Factory drawing: Porsche AG, [PET 301-000, PDF p. 109](https://www.porsche-preparation.com/downloaded/pet-porsche/boxster-2009-2012-type-987.pdf#page=109).
+The clutch set (1) groups the pressure assembly and single driven plate; the release lever (3) moves the bearing (4) along the guide sleeve (5). This catalogue drawing covers both 2.9 and S applications, with separately listed clutch sets; it establishes neither a shared driven-disc part nor the S’s self-adjusting clutch as standard on the 2.9. Factory drawing: Porsche AG, [PET 301-000, PDF p. 109](https://www.porsche-preparation.com/downloaded/pet-porsche/boxster-2009-2012-type-987.pdf#page=109).
 
 </Figure>
 
@@ -135,7 +135,7 @@ At an illustrative **200 Nm and 3,000 rpm**, first's overall reduction gives abo
 
 The explorer assumes an illustrative **2.10 m rolling circumference**, no clutch or tyre slip, equal rear-wheel speeds and no transmission losses. Wheel speed is engine rpm divided by the overall reduction; road speed is wheel rpm multiplied by the circumference, converted from minutes to hours. The torque shown is the **total after the final drive**, before it is shared between the wheels.
 
-It shows how an upshift at fixed road speed lowers the engine speed, but does not predict acceleration: real engine torque varies with speed and throttle, tyres deflect under load, and the car must overcome inertia and road resistance. [Steering, wheels and tyres](../12-steering-wheels-and-tyres/index.mdx) explains the tyres' part.
+At a fixed engine rpm, selecting a higher gear raises the calculated road speed and reduces torque multiplication. The controls compare ratios at that engine speed; they do not simulate a shift at fixed road speed or predict acceleration: real engine torque varies with speed and throttle, tyres deflect under load, and the car must overcome inertia and road resistance. [Steering, wheels and tyres](../12-steering-wheels-and-tyres/index.mdx) explains the tyres' part.
 
 ## Options on the 2010 2.9
 
@@ -147,7 +147,7 @@ A short shifter shortens the lever's travel, not the gearing. Porsche's contempo
 
 ## Changes in other 2.9 model years
 
-The six-speed G87/10 arrived with the 2009 revision, together with a revised housing and engine flange and a changed fifth ratio, so the earlier base car's five-speed gearing does not apply.[^manual-id] The January 2010 UK catalogue still lists six speeds. The [annual matrix](../19-reference-atlas-and-index/index.mdx#annual-equipment-matrix) separates later US evidence on gearing from UK revisions that remain unresolved.
+The six-speed G87/10 arrived with the 2009 revision, together with a revised housing and engine flange and a changed fifth ratio, so the earlier base car's five-speed gearing does not apply.[^manual-id] The January 2010 UK catalogue still lists six speeds. The [annual matrix](../19-reference-atlas-and-index/index.mdx#annual-equipment-matrix) separates later US corroboration of manual and PDK availability from UK revisions that remain unresolved.
 
 The parts catalogue records one smaller change: clutch tube item 10 has one listing up to model year 2009 and another from model year 2010. The feed pipes and forward clutch tube also differ between left- and right-hand drive. These are plumbing differences; the catalogue says nothing about a change in pedal feel or clutch capacity.[^later]
 

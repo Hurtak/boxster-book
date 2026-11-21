@@ -87,7 +87,17 @@ This pass preserves the current manuscript's **19 footnote-reference occurrences
 
 ## Visual review integration — 13 November 2026
 
-The front comparison uses the unchanged predecessor Porsche JPEG from *Boxster*, 05/07, WVK 310 320 08 E/WW, PDF5 object17 (printed10), and the existing 2010 ordinary Boxster front photograph. The predecessor front is mirrored only by CSS to match the revised car’s direction; this is stated in the caption. Original source: https://xr793.com/wp-content/uploads/2022/01/2008-Porsche-Boxter.pdf . The earlier low-resolution rear-light crops have been replaced by the original-resolution photographs documented below. The React layout keeps all four image files separate. Angles and options differ, so these show styling rather than photogrammetry.
+The front comparison uses the unchanged predecessor Porsche JPEG from *Boxster*, 05/07, WVK 310 320 08 E/WW, PDF5 object16 (printed10), and the existing 2010 ordinary Boxster front photograph. The predecessor front is mirrored only by CSS to match the revised car’s direction; this is stated in the caption. Original source: https://xr793.com/wp-content/uploads/2022/01/2008-Porsche-Boxter.pdf . The earlier low-resolution rear-light crops have been replaced by the original-resolution photographs documented below. The React layout keeps all four image files separate. Angles and options differ, so these show styling rather than photogrammetry.
 ## Rear-light image replacement — 13 November 2026
 
 Both original-resolution source photographs were visually inspected and their lamp designs compared with the already verified predecessor and facelift publications. The newer photograph clearly shows the red upper lens and clear lower strip. Photographer, original-file URL, dimensions, reuse terms and SHA-256 are in [the image credits](images/credits.md). CSS controls the viewport and horizontal mirroring of both predecessor photographs; none of the source photographs has been re-exported. These are visual styling references, not original-equipment certificates.
+
+## Final review correction — 14 November 2026
+
+The comparison now uses the verified factory 987.1 lamp, `9871-tail-lamp-period.jpg`, extracted unchanged from Porsche *Boxster*, 05/07, printed p. 17 / PDF p. 7, object 23, 525 × 260 pixels; SHA-256 `20fd63bf2995b5587256c6319b08cd3a738cc74fb3a070ae1f48352d6f526f77`. React mirrors it for the comparison. The former `9871-rear-original.jpg` is a 986 reference and is no longer used or claimed to depict a 987.1. The predecessor front is PDF p. 5 object 16, not object 17.
+
+## Final review implementation — 14 November 2026
+
+Replaced the mislabeled 986 lamp with the verified 987.1 factory original, corrected PDF5 object16 provenance, retained the separate four-photo React layout and mirrored orientation, and moved the timeline to a chronological recap. Added the brief CDR-24/CDR-30/PCM cabin comparison with dated sources.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

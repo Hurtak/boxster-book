@@ -17,6 +17,7 @@
     "scripts/**/*.ts",
     "interactive/**/*.ts",
     "book/**/diagrams/**/*.ts",
+    "book/**/components/**/*.tsx",
     "tests/**/*.ts",
     "vite.config.ts"
   ]

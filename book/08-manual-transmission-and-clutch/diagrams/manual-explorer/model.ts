@@ -207,6 +207,7 @@ export function createAssembly() {
     'The pedal drives the master cylinder; a separate feed supplies brake-reservoir fluid and a pressure line reaches the slave. The pedal also has an assist spring. PET 702-000/008; LHD position and pipe paths are illustrative.',
     [0, 0.1, 0.16],
   );
+  pedal.userData.inspectionBounds = { min: [-0.09, -0.16, -0.07], max: [0.1, 0.35, 0.25] };
   beam(pedal, [0, 0.13, 0.08], [0, -0.12, -0.025], 0.012, m.metal);
   cylinder(pedal, 0.018, 0.08, m.dark, [0, 0.13, 0.08]);
   box(pedal, [0.07, 0.055, 0.018], m.black, [0, -0.12, -0.025], [-0.25, 0, 0]);

@@ -44,3 +44,9 @@ Scoped checks pass: MDX compilation with the repository's MDX/GFM packages; unch
 ## Visual review integration — 13 November 2026
 
 CSS layout crops of the unchanged saved factory PET817-000 p443 and817-015 p467, standard PR369/370 and ordinary sports PR375/376. They fill previously unillustrated families with verified drawings, explicitly not photographs. Existing three seat photos retained. Restored the shared chapter 15 seat-support schematic in the atlas at the reader’s request; the chapter link remains. Drawings do not establish upholstery, ventilation or original package by themselves. See [image credits](images/credits.md) for asset provenance. Existing factual qualifications remain.
+
+## Final review implementation — 14 November 2026
+
+Corrected the Carrera S II/SportDesign native photo assignments and object provenance; retained their correct codes/eligibility. Replaced the ordinary sports-seat appearance drawing with the verified UK 01/10 p. 111 photo; masked unrelated standard-seat page fragments in layout only, preserved full source/seat/runners and matched seat frames. Kept the restored support schematic after identification. Contained roof photos without cover cropping, narrowed unsupported colour-combination claims and simplified repeated annual U cells into explicit UK gaps plus dated US corroboration.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

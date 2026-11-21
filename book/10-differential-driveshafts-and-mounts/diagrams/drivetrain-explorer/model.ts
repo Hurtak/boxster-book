@@ -25,7 +25,7 @@ export const config: ExplorerConfig = {
     'The cutaway case, differential, shafts and hubs separate to reveal the drive path and its supports. These offsets illustrate relationships, not a removal order or suspension movement.',
   focus: 'differential',
   hideCarParts: ['engine', 'gearbox', 'chassis'],
-  direction: [1.4, 0.95, 1.35],
+  direction: [1.25, 1.35, -1.6],
   note: 'Manual baseline with a generic open differential. Gear teeth, bearing sections, mount shapes and positions are illustrative; the PDK has different internals and supports.',
   connections: [
     {
@@ -192,7 +192,7 @@ export function createAssembly() {
     'engine',
     'Engine',
     [0, 0.48, -0.78],
-    [0, 0.3, 0.3],
+    [0, 0.55, 0.85],
     'The flat-six sits ahead of the rear axle. Its crankshaft supplies the clutch and gearbox; the bolted engine and transmission housings move together on compliant supports.',
   );
   box(engine, [0.48, 0.23, 0.49], m.metal);

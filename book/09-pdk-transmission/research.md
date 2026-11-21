@@ -122,3 +122,9 @@ Scoped checks preserve **21 footnote-reference occurrences / 17 definitions** an
 ## Visual review integration — 13 November 2026
 
 The existing factory PDK cutaway remains unchanged beneath separate editorial markers for nested pack, gearing and final drive. The outer K1/inner K2 distinction is explained in the caption and existing concentric-input figure, not guessed from hidden pixels. Switch-wheel photograph extracted unchanged from UK01/10 PDF21 object75,294×228, printed46; the same page explicitly describes push-up/pull-down with either hand and right-up/left-down paddles. Existing paddle photo retained. See [image credits](images/credits.md) for asset provenance. Existing factual qualifications remain.
+
+## Final review implementation — 14 November 2026
+
+Added moving-off/clutch-slip/creep and kickdown definitions using existing operation/training evidence, with hill-hold linked separately; repaired the annual matrix pointer’s promise.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.

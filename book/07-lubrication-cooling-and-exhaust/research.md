@@ -106,3 +106,9 @@ The electrical DME command and physical hydraulic control valve are now drawn se
 Visually rechecked the original Porsche *Boxster, Boxster S Owner’s Manual*, **WKD 987 021 10, 5/09**, printed **pp. 157–158 / PDF pp. 159–160**, against the retained full-page audit renderings. The handbook uses a vertical segment scale; its maximum is the top line, and the minimum indication is the lowest filled segment. The previous horizontal six-cell teaching display therefore obscured the meaning of “upper” and placed its arrow on an unmarked part of the display.
 
 The replacement uses four vertical segments, a marked MAX line at the top and MIN beside the lowest segment. Two lower segments are filled to make the example distinct from the maximum. The maximum arrow terminates exactly at the MAX tick; a separate leader terminates at the top of the filled example. This is an explanatory redraw, not a facsimile or a new calibrated quantity scale. No per-segment volume or top-up amount is added. Measurement conditions remain stationary, level, idling and at least 60 °C, as already sourced to the handbook.
+
+## Final review implementation — 14 November 2026
+
+Added condenser/refrigerant versus radiator/coolant context and the physical purpose of pressure. Scoped the thermostat model’s description to its actual enclosed spring. The oil-pump states and fallback now have a dedicated narrow composition, using a clipped enlargement of the same geometry with readable labels; desktop/print retain the full section.
+
+Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.
