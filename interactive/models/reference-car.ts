@@ -14,7 +14,7 @@ export function referenceCar() {
     reference: '2010 Boxster 2.9',
     paint: 'deep metallic green',
     interior: 'tan',
-    revision: 4,
+    revision: 5,
   };
   const p = palette();
   const body = exterior(car, p);

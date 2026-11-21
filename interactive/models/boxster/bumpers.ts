@@ -19,34 +19,33 @@ function mount(parent: THREE.Object3D, name: string, hit: NonNullable<ReturnType
 // the LED lamp, a rounded outboard side, and an inboard edge stepping in below
 // the lamp's pointed tip. The centre intake is a wide slot below the plate.
 const intake = [
-  [0.712, 0.437],
-  [0.6, 0.438],
-  [0.51, 0.428],
-  [0.462, 0.405],
-  [0.425, 0.36],
-  [0.385, 0.325],
-  [0.39, 0.28],
-  [0.425, 0.245],
-  [0.5, 0.228],
-  [0.6, 0.226],
-  [0.665, 0.23],
-  [0.718, 0.255],
-  [0.755, 0.305],
-  [0.766, 0.37],
-  [0.757, 0.425],
+  [0.707, 0.416],
+  [0.627, 0.411],
+  [0.525, 0.397],
+  [0.44, 0.373],
+  [0.4, 0.35],
+  [0.365, 0.322],
+  [0.38, 0.282],
+  [0.419, 0.252],
+  [0.49, 0.239],
+  [0.58, 0.239],
+  [0.653, 0.249],
+  [0.685, 0.28],
+  [0.71, 0.323],
+  [0.723, 0.374],
 ];
 // Slightly proud of the intake's top edge, so no sliver of opening shows above it.
 const lamp = [
-  [0.742, 0.44],
-  [0.62, 0.448],
-  [0.52, 0.447],
-  [0.45, 0.432],
-  [0.411, 0.404],
-  [0.43, 0.393],
-  [0.53, 0.4],
-  [0.65, 0.403],
-  [0.746, 0.398],
-  [0.773, 0.405],
+  [0.703, 0.445],
+  [0.63, 0.449],
+  [0.542, 0.436],
+  [0.478, 0.42],
+  [0.43, 0.404],
+  [0.395, 0.377],
+  [0.454, 0.379],
+  [0.552, 0.39],
+  [0.641, 0.397],
+  [0.718, 0.402],
 ];
 const centre = [
   [-0.25, 0.293],
@@ -80,17 +79,23 @@ function span(points: number[][], y: number, inset: number) {
   return [Math.min(...xs) + inset, Math.max(...xs) - inset];
 }
 
-function slats(parent: THREE.Object3D, p: Palette, surface: ShellSurface, outline: number[][], heights: number[]) {
+function slats(
+  parent: THREE.Object3D,
+  surface: ShellSurface,
+  outline: number[][],
+  heights: number[],
+  finish: THREE.Material,
+) {
   for (const y of heights) {
-    const [x0, x1] = span(outline, y, 0.012);
-    const points = [];
-    for (let i = 0; i <= 12; i++) points.push(surface.on([x0 + ((x1 - x0) * i) / 12, y, 3], ahead, -0.02));
-    line3(parent, points, 0.0055, p.black);
-    line3(
+    const [x0, x1] = span(outline, y, 0.008);
+    // Sloped vanes lead into the opening, with a rolled front edge.
+    patch(
       parent,
-      points.map(([x, py, z]) => [x, py + 0.005, z + 0.002]),
-      0.0012,
-      p.silver,
+      '',
+      (u, v) => surface.on([x0 + (x1 - x0) * u, y + 0.009 * Math.cos(Math.PI * v), 3], ahead, -0.016 - 0.029 * v),
+      32,
+      5,
+      finish,
     );
   }
 }
@@ -103,7 +108,7 @@ export function frontDetails(parent: THREE.Object3D, p: Palette, surface: ShellS
     roughness: 0.3,
   });
   for (const side of [-1, 1]) {
-    slats(parent, p, surface, frontIntakeOutline(side), [0.343, 0.303, 0.263]);
+    slats(parent, surface, frontIntakeOutline(side), [0.345, 0.305, 0.267], p.paint);
     const details = group(`lower-light-details-${side}`, parent);
     details.userData.carPart = true;
     // Standard halogen layout: a distinct fog reflector and an adjacent
@@ -113,8 +118,8 @@ export function frontDetails(parent: THREE.Object3D, p: Palette, surface: ShellS
       fog,
       `rectangular-fog-bowl-${side}`,
       (u, v) => {
-        const x = side * (0.545 + u * 0.19);
-        const y = 0.402 + v * 0.031;
+        const x = side * (0.529 + u * 0.174);
+        const y = 0.39 + 0.012 * u + v * (0.04 + 0.001 * u);
         const depth = -0.01 - 0.017 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
         return surface.on([x, y, 3], ahead, depth);
       },
@@ -123,45 +128,34 @@ export function frontDetails(parent: THREE.Object3D, p: Palette, surface: ShellS
       p.chrome,
     );
     for (let i = 1; i <= 4; i++) {
-      const x = side * (0.545 + i * 0.038);
+      const u = i / 5;
+      const x = side * (0.529 + u * 0.174);
       line3(
         fog,
-        [0.402, 0.433].map((y) => surface.on([x, y, 3], ahead, -0.008)),
+        [0.392 + 0.012 * u, 0.427 + 0.012 * u].map((y) => surface.on([x, y, 3], ahead, -0.008)),
         0.0012,
         p.silver,
       );
     }
     const position = group(`lower-led-position-${side}`, details);
     for (let i = 0; i < 4; i++) {
-      const x = side * (0.47 + i * 0.016);
+      const x = side * (0.452 + i * 0.017);
+      const y = 0.388 + i * 0.004;
       line3(
         position,
-        [0.405, 0.419].map((y) => surface.on([x, y, 3], ahead, -0.009)),
+        [y, y + 0.014].map((height) => surface.on([x, height, 3], ahead, -0.009)),
         0.003,
         led,
       );
     }
     line3(
       details,
-      [0.398, 0.439].map((y) => surface.on([side * 0.535, y, 3], ahead, -0.006)),
+      [0.39, 0.431].map((y) => surface.on([side * 0.526, y, 3], ahead, -0.006)),
       0.0018,
       p.chrome,
     );
   }
-  slats(parent, p, surface, centreIntakeOutline(), [0.27, 0.244]);
-  // Lip along the bottom of the bumper face, with its shadow line beneath.
-  const lip = [];
-  for (let i = 0; i <= 40; i++) {
-    const x = -0.7 + (1.4 * i) / 40;
-    lip.push(surface.on([x, 0.186 + 0.012 * (x / 0.7) ** 4, 3], ahead, 0.002));
-  }
-  line3(parent, lip, 0.006, p.paint);
-  line3(
-    parent,
-    lip.map(([x, y, z]) => [x, y - 0.008, z - 0.004]),
-    0.0022,
-    p.black,
-  );
+  slats(parent, surface, centreIntakeOutline(), [0.27, 0.244], p.black);
 }
 
 export function rearDetails(parent: THREE.Object3D, p: Palette, surface: ShellSurface) {

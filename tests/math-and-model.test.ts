@@ -200,7 +200,7 @@ test('the exported car retains its dimensions and the reference side-profile lan
   assert.ok(shoulder && shoulder.point.y > 0.86 && shoulder.point.y < 0.89, 'Door shoulder height');
   assert.ok(rocker && rocker.point.y > 0.205 && rocker.point.y < 0.255, 'Outer sill steps above the underfloor');
   const glass = new Box3().setFromObject(modelPart(scene, 'curved-windscreen')).getSize(new Vector3());
-  assert.ok(glass.z > 0.49 && glass.z < 0.52, `Windscreen fore/aft span: ${glass.z}`);
+  assert.ok(glass.z > 0.52 && glass.z < 0.56, `Windscreen fore/aft span: ${glass.z}`);
   const seat = new Box3().setFromObject(modelPart(scene, 'driver-seat'));
   const hoop = new Box3().setFromObject(modelPart(scene, 'roll-hoop-1'));
   const gap = seat.min.z - hoop.min.z;
@@ -359,6 +359,11 @@ test('the shipped car has smooth lid centrelines and proportioned mirrored lamps
   const right = new Box3().setFromObject(modelPart(scene, 'headlamp-cover--1'));
   assert.ok(Math.abs(left.min.x + right.max.x) < 1e-5 && Math.abs(left.max.x + right.min.x) < 1e-5);
   assert.ok(left.getSize(new Vector3()).distanceTo(right.getSize(new Vector3())) < 1e-5);
+  for (const side of [-1, 1]) {
+    const main = modelPart(scene, `projector-${side}`).getWorldPosition(new Vector3());
+    const secondary = modelPart(scene, `high-beam-reflector-${side}`).getWorldPosition(new Vector3());
+    assert.ok((main.x - secondary.x) * side > 0.08 && main.y - secondary.y > 0.05, 'Facelift optics sit diagonally');
+  }
   const windscreen = new Box3().setFromObject(modelPart(scene, 'curved-windscreen'));
   for (const side of [-1, 1]) {
     const seat = new Box3().setFromObject(modelPart(scene, side > 0 ? 'driver-seat' : 'passenger-seat'));

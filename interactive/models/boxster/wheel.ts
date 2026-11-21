@@ -1,7 +1,12 @@
 import * as THREE from 'three';
 
-// Axis X, outboard face +X. A reusable 18-inch-style split-spoke road wheel.
-export function roadWheel(parent: THREE.Object3D, name: string, position: readonly number[], alloy: THREE.Material) {
+// Axis X, outboard face +X. Five pairs of split spokes with a machined silver finish.
+export function roadWheel(
+  parent: THREE.Object3D,
+  name: string,
+  position: readonly number[],
+  alloy: THREE.MeshStandardMaterial,
+) {
   const root = new THREE.Group();
   root.name = name;
   root.position.fromArray(position);
@@ -16,6 +21,10 @@ export function roadWheel(parent: THREE.Object3D, name: string, position: readon
     color: '#07090a',
     roughness: 1,
   });
+  const face = alloy.clone();
+  face.color.lerp(new THREE.Color('#d7dcdf'), 0.7);
+  face.metalness = 0.5;
+  face.roughness = 0.28;
   const add = (
     geometry: THREE.BufferGeometry,
     material: THREE.Material,
@@ -81,16 +90,16 @@ export function roadWheel(parent: THREE.Object3D, name: string, position: readon
   });
   add(barrel, barrelMaterial, [0, 0, 0], [0, 0, Math.PI / 2]);
   for (const x of [-0.092, 0.095])
-    add(new THREE.TorusGeometry(0.224, 0.007, 8, 128), alloy, [x, 0, 0], [0, Math.PI / 2, 0]);
-  add(new THREE.CylinderGeometry(0.061, 0.069, 0.034, 48), alloy, [0.075, 0, 0], [0, 0, Math.PI / 2]);
+    add(new THREE.TorusGeometry(0.224, 0.007, 8, 128), face, [x, 0, 0], [0, Math.PI / 2, 0]);
+  add(new THREE.CylinderGeometry(0.061, 0.069, 0.034, 48), face, [0.075, 0, 0], [0, 0, Math.PI / 2]);
   // Five pairs taper into the rim, with the soft sweep visible in the references.
   for (let spoke = 0; spoke < 5; spoke++)
     for (const branch of [-1, 1]) {
       const shape = new THREE.Shape();
-      shape.moveTo(0.048, branch * 0.007 - 0.013);
-      shape.bezierCurveTo(0.105, branch * 0.017 - 0.014, 0.171, branch * 0.03 - 0.013, 0.221, branch * 0.022 - 0.012);
-      shape.lineTo(0.221, branch * 0.022 + 0.012);
-      shape.bezierCurveTo(0.163, branch * 0.03 + 0.014, 0.101, branch * 0.017 + 0.015, 0.048, branch * 0.007 + 0.013);
+      shape.moveTo(0.047, branch * 0.009 - 0.019);
+      shape.bezierCurveTo(0.087, branch * 0.018 - 0.015, 0.161, branch * 0.029 - 0.01, 0.221, branch * 0.037 - 0.009);
+      shape.lineTo(0.221, branch * 0.037 + 0.009);
+      shape.bezierCurveTo(0.161, branch * 0.029 + 0.01, 0.094, branch * 0.018 + 0.015, 0.047, branch * 0.009 + 0.019);
       shape.closePath();
       const geometry = new THREE.ExtrudeGeometry(shape, {
         depth: 0.015,
@@ -115,7 +124,7 @@ export function roadWheel(parent: THREE.Object3D, name: string, position: readon
         );
       }
       geometry.computeVertexNormals();
-      add(geometry, alloy);
+      add(geometry, face);
     }
   const cap = new THREE.MeshStandardMaterial({
     color: '#b3b7b8',

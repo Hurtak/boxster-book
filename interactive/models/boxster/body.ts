@@ -15,7 +15,7 @@ import { rearDeck } from './rear-deck.ts';
 import type { ShellSurface, SurfaceFrame } from './shell';
 import { buildShell, frame, sdf } from './shell.ts';
 import type { Palette } from './surfaces';
-import { ellipsoid, line3, rounded } from './surfaces.ts';
+import { ellipsoid, line3, patch, rounded, smooth2 } from './surfaces.ts';
 
 function arch(axle: number) {
   const r = archRadius(axle);
@@ -50,20 +50,38 @@ const sideFrame = (side: number) => frame([0, 0, 0], [side, 0, 0]);
 const planFrame = frame([0, 0, 0], [0, 1, 0], new THREE.Vector3(0, 0, -1));
 const leftDiffuser = sdf.roundedBox(-0.58, 0.245, 0.3, 0.052, 0.033);
 const rightDiffuser = sdf.roundedBox(0.58, 0.245, 0.3, 0.052, 0.033);
+// Side elevation [z, y]. The narrow tip curves down and forward beside the door.
+const sideInlet = [
+  [-0.733, 0.629],
+  [-0.711, 0.648],
+  [-0.636, 0.649],
+  [-0.566, 0.633],
+  [-0.542, 0.582],
+  [-0.507, 0.495],
+  [-0.467, 0.415],
+  [-0.482, 0.395],
+  [-0.528, 0.429],
+  [-0.61, 0.512],
+  [-0.69, 0.586],
+];
 
 function regions(p: Palette, surface: ShellSurface) {
   const list = [];
+  const lampBacking = p.silver.clone();
+  lampBacking.color.set('#bcc4cb');
+  lampBacking.roughness = 0.39;
+  lampBacking.metalness = 0.42;
   for (const side of [-1, 1]) {
     const lamp = headlampFrame(surface, side);
     list.push({
       name: `headlamp-cover-${side}`,
       frame: lamp,
       sdf: headlampOutline(side),
-      applies: (q: { z: number; x: number; y: number }) => q.z > 1.35 && q.x * side > 0.3 && q.y > 0.45,
+      applies: (q: { z: number; x: number; y: number }) => q.z > 1.2 && q.x * side > 0.3 && q.y > 0.45,
       // The lamp factory supplies the curved, closed cover in this opening.
       material: null,
-      // The road-facing reflector bowls need clearance below the sloping cover.
-      recess: { depth: 0.245, walls: p.black, floor: p.black },
+      // Leave clearance for the road-facing reflectors under the sloping lens.
+      recess: { depth: 0.207, walls: p.black, floor: lampBacking },
     });
     const tail = frame([side * 0.7, 0.74, -1.85], [side * 0.55, 0.3, -0.8]);
     const tailOutline = outline(tail, tailLampOutline(side));
@@ -109,16 +127,10 @@ function regions(p: Palette, surface: ShellSurface) {
     list.push({
       name: `side-intake-${side}`,
       frame: intake,
-      sdf: outline(intake, [
-        [side, 0.658, -0.72],
-        [side, 0.662, -0.6],
-        [side, 0.658, -0.535],
-        [side, 0.53, -0.49],
-        [side, 0.415, -0.452],
-        [side, 0.395, -0.49],
-        [side, 0.45, -0.58],
-        [side, 0.57, -0.67],
-      ]),
+      sdf: outline(
+        intake,
+        sideInlet.map(([z, y]) => [side, y, z]),
+      ),
       applies: (q: { x: number; y: number }) => q.x * side > 0.6 && q.y > 0.3 && q.y < 0.7,
       material: null,
       recess: { depth: 0.045, walls: p.black, floor: p.rubber },
@@ -152,6 +164,13 @@ function regions(p: Palette, surface: ShellSurface) {
       recess: { depth: 0.06, walls: p.black, floor: p.rubber },
     },
     {
+      name: 'front-lower-valance',
+      frame: frontFrame,
+      sdf: (x: number, y: number) => y - (0.179 + 0.022 * (x / 0.841) ** 4),
+      applies: (q: { z: number }) => q.z > 1.66,
+      material: p.black,
+    },
+    {
       name: 'cockpit',
       frame: planFrame,
       sdf: sdf.roundedBox(0, 0.03, 0.655, 0.69, 0.16),
@@ -162,10 +181,21 @@ function regions(p: Palette, surface: ShellSurface) {
     {
       name: 'rear-plate-recess',
       frame: rearFrame,
-      sdf: sdf.roundedBox(0, 0.475, 0.35, 0.108, 0.07),
+      sdf: sdf.polygon([
+        [-0.343, 0.552],
+        [-0.258, 0.569],
+        [0.258, 0.569],
+        [0.343, 0.552],
+        [0.342, 0.514],
+        [0.306, 0.411],
+        [0.235, 0.394],
+        [-0.235, 0.394],
+        [-0.306, 0.411],
+        [-0.342, 0.514],
+      ]),
       applies: (q: { z: number; y: number }) => q.z < -1.9 && q.y < 0.65,
       material: null,
-      recess: { depth: 0.035, walls: p.paint, floor: p.black },
+      recess: { depth: 0.035, walls: p.paint, floor: p.paint },
     },
     {
       name: 'exhaust-opening',
@@ -208,7 +238,7 @@ function seam(
 }
 
 function sideDetails(body: THREE.Object3D, p: Palette, surface: ShellSurface, side: number) {
-  const out = [side, 0, 0];
+  const inward = [-side, 0, 0];
   const onSide = (z: number, y: number) => [side * 1.2, y, z];
   seam(
     surface,
@@ -229,48 +259,67 @@ function sideDetails(body: THREE.Object3D, p: Palette, surface: ShellSurface, si
       [-0.56, 0.82],
       [-0.575, 0.867],
     ].map(([z, y]) => onSide(z, y)),
-    [-side, 0, 0],
+    inward,
     p.black,
   );
-  // A narrow painted rocker bead sits above the recessed dark undertray edge.
-  // Keep this below the door seam instead of filling the flank to floor height.
-  line3(
+  // The rocker has a shallow painted lower ledge that fades into the arches.
+  patch(
     body,
-    Array.from({ length: 49 }, (_, i) => surface.on(onSide(-0.8 + (i / 48) * 1.6, 0.265), [-side, 0, 0], 0.002)),
-    0.004,
+    '',
+    (u, v) => {
+      const z = -0.827 + 1.651 * u;
+      const bevel = Math.sin(Math.PI * u) ** 0.55;
+      const y = 0.255 + 0.047 * v;
+      return surface.on(onSide(z, y), inward, 0.009 * bevel * Math.sin(Math.PI * v) - 0.002);
+    },
+    64,
+    6,
     p.paint,
   );
-  rounded(body, [0.065, 0.065, 1.62], p.black, [side * 0.765, 0.1775, 0], 0.008);
   // Flush handle in a shallow dished recess.
-  const at = surface.requireHit(onSide(-0.42, 0.72), [-side, 0, 0]);
+  const at = surface.requireHit(onSide(-0.42, 0.72), inward);
   const handle = group(`door-handle-${side}`, body, at.point.toArray());
   handle.lookAt(at.point.clone().add(at.normal));
   ellipsoid(handle, [0.12, 0.028, 0.012], p.black, [0, 0, -0.004]);
   rounded(handle, [0.2, 0.026, 0.02], p.paint, [0, 0, 0.006], 0.012);
   ellipsoid(handle, [0.012, 0.012, 0.004], p.silver, [side * 0.085, 0, 0.016]);
   // Clear side indicator in the front bumper ahead of the wheel.
-  const repeater = surface.requireHit(onSide(1.635, 0.51), [-side, 0, 0]);
+  const repeater = surface.requireHit(onSide(1.635, 0.51), inward);
   const marker = group(`clear-side-repeater-${side}`, body, repeater.point.toArray());
   marker.lookAt(repeater.point.clone().add(repeater.normal));
   rounded(marker, [0.17, 0.026, 0.012], p.chrome, [0, 0, 0], 0.012);
   rounded(marker, [0.16, 0.02, 0.014], p.lens, [0, 0, 0.004], 0.009);
   const inlet = group(`side-inlet-details-${side}`, body);
   inlet.userData.carPart = true;
-  // Five slats across the side intake.
-  for (let i = 0; i < 5; i++) {
-    const y = 0.435 + i * 0.047;
-    const z0 = -0.47 - (y - 0.4) * 0.36 - 0.02,
-      z1 = -0.72 + (0.658 - y) * 0.62 + 0.01;
-    const a = surface.on(onSide(z0, y), [-side, 0, 0], -0.02),
-      b = surface.on(onSide(z1, y), [-side, 0, 0], -0.02);
-    line3(inlet, [a, b], 0.0065, p.silver);
+  const silver = p.silver.clone();
+  silver.color.set('#c5c9cc');
+  silver.metalness = 0.6;
+  line3(
+    inlet,
+    smooth2(sideInlet, 160).map(({ x: z, y }) => surface.on(onSide(z, y), inward, 0.002)),
+    0.006,
+    silver,
+    true,
+  );
+  for (const [y, rear, front] of [
+    [0.608, -0.701, -0.555],
+    [0.55, -0.647, -0.532],
+    [0.487, -0.587, -0.506],
+  ]) {
+    patch(
+      inlet,
+      '',
+      (u, v) => surface.on(onSide(rear + (front - rear) * u, y + 0.013 * v - 0.006 * u), inward, -0.01 - 0.025 * v),
+      18,
+      4,
+      silver,
+    );
   }
   // Mirror on the door top; stalk, painted shell and a dark glass face.
-  const mirror = group(`mirror-${side}`, body, [side * 0.84, 0.905, 0.44]);
-  rounded(mirror, [0.09, 0.03, 0.05], p.black, [-side * 0.04, -0.045, 0.02], 0.012, [0, 0, side * 0.35]);
-  ellipsoid(mirror, [0.085, 0.052, 0.1], p.paint, [side * 0.05, 0, 0], [0, -side * 0.12, 0]);
-  ellipsoid(mirror, [0.07, 0.042, 0.006], p.chrome, [side * 0.055, 0, -0.088], [0, -side * 0.1, 0]);
-  void out;
+  const mirror = group(`mirror-${side}`, body, [side * 0.84, 0.914, 0.38]);
+  ellipsoid(mirror, [0.081, 0.031, 0.054], p.black, [-side * 0.04, -0.044, 0.017], [0, 0, side * 0.31]);
+  ellipsoid(mirror, [0.103, 0.046, 0.091], p.paint, [side * 0.033, 0, 0], [0, -side * 0.2, 0]);
+  ellipsoid(mirror, [0.087, 0.036, 0.006], p.chrome, [side * 0.042, 0, -0.081], [0, -side * 0.14, 0]);
 }
 
 export function exterior(parent: THREE.Object3D, p: Palette) {

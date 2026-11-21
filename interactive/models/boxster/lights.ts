@@ -3,7 +3,7 @@ import { group, mesh } from '../geometry.ts';
 import type { ShellSurface, SurfaceFrame } from './shell';
 import { frame, sdf } from './shell.ts';
 import type { Palette } from './surfaces';
-import { ellipsoid, line3 } from './surfaces.ts';
+import { ellipsoid, line3, patch } from './surfaces.ts';
 
 // 987.2 headlamp: a rounded triangular cover following the sloping wing.
 export function headlampFrame(surface: ShellSurface, side: number) {
@@ -13,27 +13,25 @@ export function headlampFrame(surface: ShellSurface, side: number) {
 }
 
 function lampPoints(side: number) {
-  const tilt = 0.28;
-  const axis = [side * Math.sin(tilt), Math.cos(tilt)];
-  const across = [axis[1], -axis[0]];
-  // Rounded triangular 987.2 perimeter: a fuller leading end and a tapered
-  // outboard/rear end. Cover, seal and wing cutout share these photo-guided points.
+  // The upper end follows the outer wing. The lower end sweeps inboard beside
+  // the bonnet, giving the facelift lamp its diagonal, rounded wedge outline.
   return [
-    [0, 0.245],
-    [-0.057, 0.236],
-    [-0.103, 0.19],
-    [-0.127, 0.105],
-    [-0.133, 0],
-    [-0.12, -0.11],
-    [-0.081, -0.2],
-    [-0.015, -0.247],
-    [0.055, -0.242],
-    [0.116, -0.19],
-    [0.14, -0.09],
-    [0.135, 0.025],
-    [0.105, 0.14],
-    [0.06, 0.22],
-  ].map(([u, v]) => [axis[0] * v + across[0] * side * u, axis[1] * v + across[1] * side * u]);
+    [0.108, 0.238],
+    [0.036, 0.217],
+    [-0.036, 0.139],
+    [-0.094, 0.033],
+    [-0.153, -0.062],
+    [-0.173, -0.128],
+    [-0.159, -0.153],
+    [-0.119, -0.173],
+    [-0.059, -0.181],
+    [0.017, -0.161],
+    [0.082, -0.113],
+    [0.145, 0.012],
+    [0.187, 0.143],
+    [0.201, 0.213],
+    [0.162, 0.248],
+  ].map(([a, b]) => [side * a, b]);
 }
 export const headlampOutline = (side: number) => sdf.polygon(lampPoints(side), 128);
 
@@ -57,12 +55,12 @@ function headlampCover(parent: THREE.Object3D, p: Palette, f: SurfaceFrame, side
   const positions: number[] = [];
   const project = (a: number, b: number, lift: number) =>
     surface.requireHit(f.from(a, b, 0.3).toArray(), f.n.clone().negate().toArray()).point.addScaledVector(f.n, lift);
-  const centre = project(0, 0, 0.0135);
+  const centre = project(0, 0, 0.0075);
   positions.push(...centre.toArray());
   for (let r = 1; r <= rings; r++) {
     const radius = r / rings;
     for (const point of ring) {
-      const lift = 0.0015 + 0.012 * (1 - radius * radius) ** 2;
+      const lift = 0.0015 + 0.006 * (1 - radius * radius) ** 2;
       positions.push(...project(point.x * radius, point.y * radius, lift).toArray());
     }
   }
@@ -114,34 +112,44 @@ export function headlamp(parent: THREE.Object3D, p: Palette, f: SurfaceFrame, si
   root.userData.carPart = true;
   const n = f.n.clone();
   const at = (a: number, b: number, depth: number) => f.from(a, b, depth).toArray();
-  const ring = lampBoundary(side).map((point) => [point.x, point.y]);
+  const ring = lampBoundary(side);
   const inward = n.clone().negate().toArray();
   line3(
     root,
-    ring.map(([a, b]) => surface.on(at(a, b, 0.3), inward, 0.002)),
-    0.0045,
+    ring.map(({ x, y }) => surface.on(at(x, y, 0.3), inward, 0.001)),
+    0.003,
     p.black,
     true,
   );
-  line3(
+  const reflector = p.silver.clone();
+  reflector.color.set('#d3d8dd');
+  reflector.metalness = 0.55;
+  reflector.roughness = 0.24;
+  // A continuous bright inner surround follows the cover. Its shallow bevel
+  // exposes the reflector bowls from above instead of leaving a black well.
+  patch(
     root,
-    ring.map(([a, b]) => surface.on(at(a * 0.978, b * 0.978, 0.3), inward, 0.003)),
-    0.0015,
-    p.chrome,
-    true,
+    `headlamp-surround-${side}`,
+    (u, v) => {
+      const point = ring[Math.round(u * ring.length) % ring.length];
+      const radius = 0.983 - 0.115 * v;
+      const hit = surface.requireHit(at(point.x * radius, point.y * radius, 0.3), inward);
+      return hit.point.addScaledVector(n, -0.006 - 0.034 * v ** 2).toArray();
+    },
+    ring.length,
+    5,
+    reflector,
   );
-  const tilt = 0.28;
-  const axis = [side * Math.sin(tilt), Math.cos(tilt)];
-  const lamps: [number, number, boolean][] = [
-    [0.11, 0.074, true],
-    [-0.075, 0.052, false],
+  const lamps = [
+    [0.094, 0.147, 0.063, true],
+    [-0.053, -0.036, 0.048, false],
   ] as const;
-  for (const [offset, radius, main] of lamps) {
-    const hit = surface.requireHit(at(axis[0] * offset, axis[1] * offset, 0.3), inward);
+  for (const [a, b, radius, main] of lamps) {
+    const hit = surface.requireHit(at(side * a, b, 0.3), inward);
     const point = hit.point
       .clone()
-      .add(new THREE.Vector3(0, main ? -0.08 : -0.065, -0.035))
-      .addScaledVector(n, main ? -0.025 : 0)
+      .add(new THREE.Vector3(0, main ? -0.025 : -0.02, -0.012))
+      .addScaledVector(n, -0.045)
       .toArray();
     const unit = group(`${main ? 'projector' : 'high-beam-reflector'}-${side}`, root, point);
     // The optics aim along the road; only the outer cover follows the wing.
@@ -153,10 +161,10 @@ export function headlamp(parent: THREE.Object3D, p: Palette, f: SurfaceFrame, si
       [0.9, -0.02],
       [1.03, -0.043],
       [1.22, -0.032],
-      [1.34, -0.008],
-      [1.35, 0.007],
+      [1.27, -0.008],
+      [1.28, 0.007],
     ].map(([r, z]) => new THREE.Vector2(radius * r, z));
-    mesh(unit, new THREE.LatheGeometry(bowl, 64), p.silver, [0, 0, 0], [Math.PI / 2, 0, 0]).name =
+    mesh(unit, new THREE.LatheGeometry(bowl, 64), reflector, [0, -0.013, -0.022], [Math.PI / 2, 0, 0]).name =
       `headlamp-reflector-${main ? 'main' : 'high'}-${side}`;
     mesh(unit, new THREE.TorusGeometry(radius, 0.005, 8, 48), p.chrome, [0, 0, 0.012]);
     mesh(unit, new THREE.CircleGeometry(radius * 0.92, 48), p.black, [0, 0, 0.004]);
@@ -184,29 +192,20 @@ export function headlamp(parent: THREE.Object3D, p: Palette, f: SurfaceFrame, si
         );
       }
   }
-  const across = [axis[1], -axis[0]];
   const indicatorPoint = (u: number, v: number) =>
-    surface.on(
-      at(
-        axis[0] * (-0.185 + v) + across[0] * side * (0.04 + u),
-        axis[1] * (-0.185 + v) + across[1] * side * (0.04 + u),
-        0.3,
-      ),
-      inward,
-      -0.028,
-    );
-  const panel = new THREE.PlaneGeometry(0.1, 0.026, 12, 4);
+    surface.on(at(side * (0.004 + u), -0.116 + v + 0.21 * u, 0.3), inward, -0.024);
+  const panel = new THREE.PlaneGeometry(0.08, 0.022, 12, 4);
   const vertices = panel.getAttribute('position');
   for (let i = 0; i < vertices.count; i++)
     vertices.setXYZ(i, ...(indicatorPoint(vertices.getX(i), vertices.getY(i)) as [number, number, number]));
   panel.computeVertexNormals();
-  mesh(root, panel, p.silver).name = `headlamp-indicator-${side}`;
+  mesh(root, panel, reflector).name = `headlamp-indicator-${side}`;
   // Fine flutes in the rectangular lower indicator field, behind the cover.
   for (let i = 0; i <= 12; i++) {
-    const u = -0.048 + (i / 12) * 0.096;
+    const u = -0.038 + (i / 12) * 0.076;
     line3(
       root,
-      [-0.011, 0, 0.011].map((v) => indicatorPoint(u, v)),
+      [-0.009, 0, 0.009].map((v) => indicatorPoint(u, v)),
       0.00065,
       p.chrome,
     );

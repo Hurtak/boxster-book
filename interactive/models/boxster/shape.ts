@@ -79,6 +79,15 @@ const crestBase = table([
   [1.66, 0.726],
 ]);
 const crestY = (z: number) => crestBase(z) + upperLift(z);
+// The wings crest separately above each side of the shallow bonnet crown.
+const frontWingLift = table([
+  [0.72, 0],
+  [0.93, 0.012],
+  [1.2, 0.028],
+  [1.42, 0.03],
+  [1.56, 0.02],
+  [1.66, 0.006],
+]);
 const half = table([
   [-1.74, 0.857],
   [-1.5, 0.898],
@@ -89,8 +98,8 @@ const half = table([
   [0.3, 0.867],
   [0.8, 0.881],
   [1.2, 0.891],
-  [1.45, 0.881],
-  [1.66, 0.857],
+  [1.45, 0.873],
+  [1.66, 0.841],
 ]);
 const waistY = table([
   [-1.74, 0.56],
@@ -148,9 +157,11 @@ function hermite(a: number[], ta: number[], b: number[], tb: number[], t: number
 export function section(z: number) {
   // The outer rocker turns in above the lower floor. Extending the door flank
   // down to the floor gave the old model a deep rectangular side silhouette.
-  const rockerStep = 0.075 * smooth(-1, -0.8, z) * (1 - smooth(0.8, 1, z));
+  const rockerStep = 0.093 * smooth(-1, -0.8, z) * (1 - smooth(0.8, 1, z));
+  const wingLift = z < 0.72 ? 0 : frontWingLift(z);
+  const lidCrest = crestY(z);
   const p0 = [0, centre(z)],
-    p1 = [crestX(z), crestY(z)],
+    p1 = [crestX(z), lidCrest + wingLift],
     p2 = [half(z), waistY(z)],
     p3 = [sillX(z), bottom(z) + rockerStep],
     p4 = [0, bottom(z)];
@@ -167,9 +178,9 @@ export function section(z: number) {
     for (let i = 1; i <= counts[s]; i++) {
       const point = hermite(a, ta, b, tb, i / counts[s]);
       if (s === 0 && lid > 0) {
-        // One smooth crown runs from the bonnet centre to each wing crest.
+        // Keep the inner bonnet convex, then rise onto the headlamp-bearing wing.
         const u = i / counts[s];
-        const y = p0[1] + (p1[1] - p0[1]) * Math.sin((Math.PI * u) / 2) ** 2;
+        const y = p0[1] + (lidCrest - p0[1]) * Math.sin((Math.PI * u) / 2) ** 2 + wingLift * smooth(0.61, 1, u);
         point[0] = lerp(point[0], p1[0] * u, lid);
         point[1] = lerp(point[1], y, lid);
       }
@@ -304,7 +315,11 @@ export function endPoint(i: number, start: number[], theta: number, isNose: bool
     (w ** 3 - 2 * w * w + w) * tangent +
     (-2 * w ** 3 + 3 * w * w) * yEnd +
     (w ** 3 - w * w) * finish;
-  return [x, y, z0 + (zEnd - z0) * w];
+  // The painted lower lip sweeps round the corners of the facelift bumper.
+  const lip = isNose
+    ? 0.022 * smooth(0.16, 0.213, y) * (1 - smooth(0.228, 0.289, y))
+    : -0.018 * smooth(0.202, 0.258, y) * (1 - smooth(0.279, 0.338, y));
+  return [x, y, z0 + (zEnd - z0) * w + lip * Math.sin(Math.PI * w)];
 }
 
 export const stations = { tail: 48, middle: 156, nose: 48 };

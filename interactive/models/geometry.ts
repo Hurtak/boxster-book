@@ -49,7 +49,12 @@ export function tube(
   return mesh(parent, new THREE.TubeGeometry(curve, 40, radius, 6, false), surface);
 }
 
-export function wheel(parent: THREE.Object3D, name: string, position: readonly number[], surface: THREE.Material) {
+export function wheel(
+  parent: THREE.Object3D,
+  name: string,
+  position: readonly number[],
+  surface: THREE.MeshStandardMaterial,
+) {
   return roadWheel(parent, name, position, surface);
 }
 
