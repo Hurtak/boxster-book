@@ -47,6 +47,26 @@ const centreBase = table([
 // interpolated station tables. The original wing heights remain outside the lid.
 const rearLidHeight = (z: number) => 0.935 - 0.18 * (z + 1.05) ** 2;
 const centre = (z: number) => lerp(rearLidHeight(z), centreBase(z) + upperLift(z), smooth(-0.95, -0.7, z));
+
+// The centre brake light sits in the front wall of a painted pocket in the lid.
+// The wall follows the leading edge in plan, with a shallow ramp running aft.
+const stopLampPocketHalfWidth = 0.255;
+const stopLampPocketLength = 0.183;
+export const stopLampWallLength = 0.027;
+export const stopLampWallStart = (x: number) => -0.959 - 0.012 * (x / stopLampPocketHalfWidth) ** 2;
+const stopLampPocketRear = stopLampWallStart(stopLampPocketHalfWidth) - stopLampPocketLength;
+const stopLampPocketFront = stopLampWallStart(0) + 0.055;
+
+function stopLampLidRelief(x: number, z: number) {
+  const distance = stopLampWallStart(x) - z;
+  const width = stopLampPocketHalfWidth - 0.039 * smooth(stopLampWallLength, stopLampPocketLength, distance);
+  const across = 1 - smooth(width - 0.046, width, x);
+  const wall = smooth(0, stopLampWallLength, distance);
+  const lip = 0.006 * smooth(-0.055, 0, distance) * (1 - wall);
+  const pocket = 0.028 * wall * (1 - smooth(stopLampWallLength, stopLampPocketLength, distance));
+  return across * (lip - pocket);
+}
+
 const crestX = table([
   [-1.74, 0.64],
   [-1.5, 0.665],
@@ -191,6 +211,9 @@ export function section(z: number) {
       points.push(point);
     }
   });
+  if (z > stopLampPocketRear && z < stopLampPocketFront) {
+    for (let i = 0; i <= counts[0]; i++) points[i][1] += stopLampLidRelief(points[i][0], z);
+  }
   return points;
 }
 
@@ -337,9 +360,17 @@ export function grid() {
     const theta = endAngle(k / stations.tail);
     rows.push(tailStartSection.map((point, i) => endPoint(i, point, theta, false)));
   }
+  const spacing = (noseStart - tailStart) / stations.middle;
   for (let k = 0; k <= stations.middle; k++) {
     const z = lerp(tailStart, noseStart, k / stations.middle);
     rows.push(section(z).map(([x, y]) => [x, y, z]));
+    // Extra stations resolve the narrow lamp wall without densifying the rest of the car.
+    if (z + spacing > stopLampPocketRear && z < stopLampPocketFront) {
+      for (let i = 1; i < 4; i++) {
+        const sample = z + (spacing * i) / 4;
+        rows.push(section(sample).map(([x, y]) => [x, y, sample]));
+      }
+    }
   }
   for (let k = 1; k <= stations.nose; k++) {
     const theta = endAngle(k / stations.nose);

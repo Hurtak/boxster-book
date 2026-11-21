@@ -1,8 +1,32 @@
 import * as THREE from 'three';
 import { group } from '../geometry.ts';
-import type { ShellSurface } from './shell';
+import { stopLampWallLength, stopLampWallStart } from './shape.ts';
+import { sdf, type ShellRegion, type ShellSurface, type SurfaceFrame } from './shell.ts';
 import type { Palette } from './surfaces';
-import { line3, rounded } from './surfaces.ts';
+import { line3, patch } from './surfaces.ts';
+
+// PET 905-005 item 10. The strip follows the pocket wall, tapering at its ends.
+// Both materials claim faces of the shell so there is no raised lamp housing.
+export function stopLampRegions(p: Palette, frame: SurfaceFrame): ShellRegion[] {
+  const outline = (inset: number) => {
+    const strip = sdf.roundedBox(0, stopLampWallLength / 2, 0.223 - inset, 0.0105 - inset, 0.004);
+    return (x: number, rear: number) => {
+      const distance = stopLampWallStart(x) + rear;
+      const taper = 1 + 0.12 * THREE.MathUtils.smoothstep(distance, 0.004, 0.024);
+      return strip(x * taper, distance);
+    };
+  };
+  const lens = p.tailClear.clone();
+  lens.name = 'Clear high-mounted stop-lamp lens';
+  lens.color.set('#c6cfd3');
+  lens.metalness = 0.36;
+  lens.roughness = 0.17;
+  const applies = (point: THREE.Vector3) => point.y > 0.88 && point.z < -0.95 && point.z > -1.06;
+  return [
+    { name: 'stop-lamp-lens', frame, sdf: outline(0.0012), material: lens, applies },
+    { name: 'stop-lamp-seal', frame, sdf: outline(0), material: p.black, applies },
+  ];
+}
 
 // These photo-guided panel outlines sit on the actual curved shell. Rear-facing
 // control points let the luggage lid wrap down between the lamps rather than
@@ -56,13 +80,29 @@ export function rearDeck(parent: THREE.Object3D, p: Palette, surface: ShellSurfa
       top(side * 0.63, -0.98),
     ]);
 
-  // PET 905-005 item 10 and the rear photographs identify this as the additional
-  // brake light, not an engine-air grille. The unlit lens is clear in the photos.
-  const hit = surface.requireHit([0, 1.6, -1.045], [0, -1, 0]);
-  const lamp = group('high-mounted-stop-lamp', parent, hit.point.clone().addScaledVector(hit.normal, 0.008).toArray());
+  const lamp = group('high-mounted-stop-lamp', parent);
   lamp.userData.carPart = true;
-  lamp.lookAt(lamp.position.clone().add(new THREE.Vector3(0, 0.25, -0.97)));
-  rounded(lamp, [0.46, 0.052, 0.014], p.black, [0, 0, 0], 0.018);
-  rounded(lamp, [0.423, 0.025, 0.015], p.tailClear, [0, 0, 0.005], 0.009);
-  for (let i = 0; i < 18; i++) rounded(lamp, [0.012, 0.013, 0.002], p.silver, [-0.195 + i * 0.023, 0, 0.013], 0.002);
+  for (const name of ['stop-lamp-lens', 'stop-lamp-seal']) {
+    const part = parent.getObjectByName(name);
+    if (!part) throw new Error(`Rear lid is missing ${name}`);
+    lamp.add(part);
+  }
+  // Small optical facets follow the lens surface and read as one unlit strip.
+  const facets = p.tailClear.clone();
+  facets.color.set('#e1e6e8');
+  facets.roughness = 0.32;
+  for (let i = -12; i <= 12; i++) {
+    patch(
+      lamp,
+      '',
+      (u, v) => {
+        const x = i * 0.0152 + (u - 0.5) * 0.006;
+        const z = stopLampWallStart(x) - (0.008 + v * 0.0105);
+        return surface.on([x, 1.6, z], [0, -1, 0], 0.0004);
+      },
+      2,
+      6,
+      facets,
+    );
+  }
 }

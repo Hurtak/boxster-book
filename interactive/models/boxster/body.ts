@@ -11,7 +11,7 @@ import {
   tailLampOutline,
 } from './lights.ts';
 import { archRadius, axles } from './shape.ts';
-import { rearDeck } from './rear-deck.ts';
+import { rearDeck, stopLampRegions } from './rear-deck.ts';
 import type { ShellSurface, SurfaceFrame } from './shell';
 import { buildShell, frame, sdf } from './shell.ts';
 import type { Palette } from './surfaces';
@@ -66,11 +66,11 @@ const sideInlet = [
 ];
 
 function regions(p: Palette, surface: ShellSurface) {
-  const list = [];
+  const list = stopLampRegions(p, planFrame);
   const lampBacking = p.silver.clone();
-  lampBacking.color.set('#bcc4cb');
-  lampBacking.roughness = 0.39;
-  lampBacking.metalness = 0.42;
+  lampBacking.color.set('#5a6268');
+  lampBacking.roughness = 0.38;
+  lampBacking.metalness = 0.52;
   for (const side of [-1, 1]) {
     const lamp = headlampFrame(surface, side);
     list.push({

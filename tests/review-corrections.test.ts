@@ -51,14 +51,14 @@ test('the raised disc hat and hub have aligned open wheel-bolt apertures', () =>
     for (let i = 0; i < 5; i++) {
       const angle = (i * Math.PI * 2) / 5;
       const ray = new Raycaster(
-        new Vector3(1, Math.cos(angle) * 0.043, Math.sin(angle) * 0.043),
+        new Vector3(1, Math.cos(angle) * 0.065, Math.sin(angle) * 0.065),
         new Vector3(-1, 0, 0),
       );
       assert.equal(ray.intersectObject(hat).length, 0, `hat hole ${i}`);
       // The flange is pierced; the smaller hub barrel cannot fill its bolt circle.
       assert.equal(ray.intersectObject(hub, true).length, 0, `hub hole ${i}`);
     }
-    const solid = new Raycaster(new Vector3(1, 0.068, 0), new Vector3(-1, 0, 0));
+    const solid = new Raycaster(new Vector3(1, 0.053, 0), new Vector3(-1, 0, 0));
     assert.ok(solid.intersectObject(hat).length > 0, 'Material between bore and outer skirt');
   } finally {
     disposeObject(brake);

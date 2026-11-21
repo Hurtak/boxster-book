@@ -14,7 +14,7 @@ export function referenceCar() {
     reference: '2010 Boxster 2.9',
     paint: 'deep metallic green',
     interior: 'tan',
-    revision: 5,
+    revision: 8,
   };
   const p = palette();
   const body = exterior(car, p);
@@ -56,7 +56,7 @@ export function referenceCar() {
     ['wheel-rl', 0.76, -1.2075],
     ['wheel-rr', -0.76, -1.2075],
   ] as const) {
-    const result = wheel(car, name, [x, 0.329, z], p.silver);
+    const result = wheel(car, name, [x, 0.329, z], p.silver, z > 0 ? 'front' : 'rear');
     if (x < 0) result.rotation.y = Math.PI;
   }
   const engine = group('engine', car, [0, 0.52, -0.86]);

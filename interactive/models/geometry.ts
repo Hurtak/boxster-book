@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { roadWheel } from './boxster/wheel.ts';
+import { roadWheel, type RoadWheelAxle } from './boxster/wheel.ts';
 
 export const material = (color: THREE.ColorRepresentation, metalness = 0.15, roughness = 0.55) =>
   new THREE.MeshStandardMaterial({ color, metalness, roughness });
@@ -54,8 +54,9 @@ export function wheel(
   name: string,
   position: readonly number[],
   surface: THREE.MeshStandardMaterial,
+  axle?: RoadWheelAxle,
 ) {
-  return roadWheel(parent, name, position, surface);
+  return roadWheel(parent, name, position, surface, axle);
 }
 
 export function annulus(

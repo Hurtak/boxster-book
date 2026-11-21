@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { group, mesh } from '../geometry.ts';
 import type { Palette } from './surfaces';
 import { ellipsoid, line3, patch, profile, rounded } from './surfaces.ts';
@@ -143,15 +142,15 @@ export function seat(parent: THREE.Object3D, p: Palette, side: number, { belt = 
 export const hoopOutline = [
   [-0.192, 0.745],
   [-0.184, 0.9],
-  [-0.16, 1.05],
-  [-0.135, 1.15],
-  [-0.112, 1.183],
-  [-0.085, 1.194],
-  [0, 1.197],
-  [0.085, 1.194],
-  [0.112, 1.183],
-  [0.135, 1.15],
-  [0.16, 1.05],
+  [-0.161, 1.027],
+  [-0.132, 1.113],
+  [-0.103, 1.165],
+  [-0.068, 1.186],
+  [0, 1.192],
+  [0.068, 1.186],
+  [0.103, 1.165],
+  [0.132, 1.113],
+  [0.161, 1.027],
   [0.184, 0.9],
   [0.192, 0.745],
 ];
@@ -162,13 +161,12 @@ export function centreWindbreak(parent: THREE.Object3D, p: Palette) {
   const root = group('centre-windbreak', parent);
   root.userData.carPart = true;
   const outline = new THREE.Shape();
-  outline.moveTo(-0.225, 1.184);
-  outline.quadraticCurveTo(-0.21, 1.08, -0.19, 0.945);
-  outline.quadraticCurveTo(0, 0.93, 0.19, 0.945);
-  outline.quadraticCurveTo(0.21, 1.08, 0.225, 1.184);
-  outline.quadraticCurveTo(0.11, 1.193, 0.04, 1.177);
-  outline.lineTo(-0.04, 1.177);
-  outline.quadraticCurveTo(-0.11, 1.193, -0.225, 1.184);
+  outline.moveTo(-0.241, 1.181);
+  outline.quadraticCurveTo(-0.19, 1.08, -0.151, 0.945);
+  outline.quadraticCurveTo(0, 0.93, 0.151, 0.945);
+  outline.quadraticCurveTo(0.19, 1.08, 0.241, 1.181);
+  const mounts = outline.getPoints(24);
+  outline.quadraticCurveTo(0, 1.188, -0.241, 1.181);
   const geometry = new THREE.ShapeGeometry(outline, 32);
   const positions = geometry.attributes.position;
   for (let i = 0; i < positions.count; i++) positions.setZ(i, hoopDepth(positions.getY(i)) - 0.005);
@@ -179,47 +177,52 @@ export function centreWindbreak(parent: THREE.Object3D, p: Palette) {
   mesh(root, geometry, clear).name = 'centre-windbreak-pane';
   line3(
     root,
-    outline.getPoints(80).map((point) => [point.x, point.y, hoopDepth(point.y) - 0.005]),
-    0.003,
+    mounts.map((point) => [point.x, point.y, hoopDepth(point.y) - 0.005]),
+    0.004,
     p.black,
-    true,
   );
   return root;
 }
 
-// Flattened, slightly rearward leaning hoops closely follow the head restraints.
-// The reference rear photograph has a silver rear face and tan front trim.
+// The tan cover wraps the cabin side. It meets the satin silver rear shell at
+// the side returns, where the photos show the seam between the two covers.
 export function rollHoop(parent: THREE.Object3D, p: Palette, side: number) {
   const root = group(`roll-hoop-${side}`, parent, [side * 0.345, 0, 0]);
   root.userData.carPart = true;
-  const outline = hoopOutline;
-  const zAt = hoopDepth;
   const path = new THREE.CatmullRomCurve3(
-    outline.map(([x, y]) => new THREE.Vector3(x, y, zAt(y))),
+    hoopOutline.map(([x, y]) => new THREE.Vector3(x, y, hoopDepth(y))),
     false,
     'centripetal',
   );
-  // A flattened oval section gives a smooth crown without a faceted tube.
-  const band = new THREE.Shape();
-  band.absellipse(0, 0, 0.026, 0.018, 0, Math.PI * 2, false, 0);
-  const extruded = new THREE.ExtrudeGeometry(band, {
-    steps: 110,
-    extrudePath: path,
-    curveSegments: 12,
-    bevelEnabled: false,
-  });
-  extruded.deleteAttribute('normal');
-  extruded.deleteAttribute('uv');
-  const smoothBand = mergeVertices(extruded, 1e-6);
-  smoothBand.computeVertexNormals();
-  extruded.dispose();
+  const shell = group(`roll-hoop-shell-${side}`, root);
+  const halfWidth = 0.03;
+  const frontEdge = Math.PI / 2 + 0.16;
+  const cover = (name: string, from: number, to: number, material: THREE.Material) =>
+    patch(
+      shell,
+      `${name}-${side}`,
+      (u, v) => {
+        const tangent = path.getTangentAt(v);
+        const across = new THREE.Vector3(-tangent.y, tangent.x, 0).normalize();
+        const forward = tangent.cross(across).normalize();
+        const angle = THREE.MathUtils.lerp(from, to, u);
+        const depth = Math.cos(angle);
+        return path
+          .getPointAt(v)
+          .addScaledVector(across, halfWidth * Math.sin(angle))
+          .addScaledVector(forward, depth * (depth >= 0 ? 0.029 : 0.024))
+          .toArray();
+      },
+      28,
+      96,
+      material,
+    );
   const trim = p.silver.clone();
-  trim.name = 'Aluminium-look hoop trim';
-  trim.roughness = 0.4;
-  trim.metalness = 0.6;
-  mesh(root, smoothBand, trim).name = `roll-hoop-shell-${side}`;
-  const tanPath = path.getPoints(120).map((point) => [point.x, point.y, point.z + 0.016]);
-  line3(root, tanPath, 0.008, p.tan);
+  trim.name = 'Satin silver rear hoop trim';
+  trim.roughness = 0.36;
+  trim.metalness = 0.67;
+  cover('roll-hoop-leather', -frontEdge, frontEdge, p.tan);
+  cover('roll-hoop-metal', frontEdge, 2 * Math.PI - frontEdge, trim);
   const screen = new THREE.MeshStandardMaterial({
     color: '#13191a',
     transparent: true,
@@ -229,20 +232,31 @@ export function rollHoop(parent: THREE.Object3D, p: Palette, side: number) {
     depthWrite: false,
   });
   // Derive the opening from the same crown and sloping legs as the trim.
-  // A separate semicircular screen profile previously left the upper mesh low.
+  const screenInset = halfWidth + 0.0015;
   const inner = Array.from({ length: 161 }, (_, i) => {
     const t = i / 160,
       point = path.getPoint(t),
       tangent = path.getTangent(t);
     const length = Math.hypot(tangent.x, tangent.y);
-    return new THREE.Vector2(point.x + (0.029 * tangent.y) / length, point.y - (0.029 * tangent.x) / length);
+    return new THREE.Vector2(
+      point.x + (screenInset * tangent.y) / length,
+      point.y - (screenInset * tangent.x) / length,
+    );
   }).filter((point) => point.y >= 0.78);
+  const screenDepth = (y: number) => hoopDepth(y) - 0.007;
   const opening = new THREE.Shape(inner);
   const screenGeometry = new THREE.ShapeGeometry(opening, 32);
   const positions = screenGeometry.attributes.position;
-  for (let i = 0; i < positions.count; i++) positions.setZ(i, zAt(positions.getY(i)) - 0.008);
+  for (let i = 0; i < positions.count; i++) positions.setZ(i, screenDepth(positions.getY(i)));
   screenGeometry.computeVertexNormals();
   mesh(root, screenGeometry, screen).name = `roll-hoop-screen-${side}`;
+  line3(
+    root,
+    inner.map(({ x, y }) => [x, y, screenDepth(y)]),
+    0.0028,
+    p.black,
+    true,
+  );
   const span = (axis: 'x' | 'y', value: number) => {
     const other = axis === 'x' ? 'y' : 'x';
     const hits = inner.flatMap((a, i) => {
@@ -259,8 +273,8 @@ export function rollHoop(parent: THREE.Object3D, p: Palette, side: number) {
     line3(
       root,
       [
-        [x, bottom, zAt(bottom) - 0.009],
-        [x, top, zAt(top) - 0.009],
+        [x, bottom, screenDepth(bottom)],
+        [x, top, screenDepth(top)],
       ],
       0.00038,
       p.black,
@@ -273,8 +287,8 @@ export function rollHoop(parent: THREE.Object3D, p: Palette, side: number) {
     line3(
       root,
       [
-        [left, y, zAt(y) - 0.009],
-        [right, y, zAt(y) - 0.009],
+        [left, y, screenDepth(y)],
+        [right, y, screenDepth(y)],
       ],
       0.00038,
       p.black,

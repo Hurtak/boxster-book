@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { wheelBoltCircleRadius } from '../../../../interactive/models/boxster/wheel.ts';
 import { annulus, box, cylinder, group, material, mesh, tube, wheel } from '../../../../interactive/models/geometry.ts';
 
 // Nominal front friction-ring envelope is 318 × 28 mm. Other geometry is illustrative.
@@ -22,7 +23,7 @@ export function brakeAssembly() {
     box(rotor, [0.01, 0.076, 0.003], steel, [0, Math.cos(angle) * 0.119, Math.sin(angle) * 0.119], [angle, 0, 0]);
   }
   // Raised hat: skirt joins the friction ring to the outboard mounting face.
-  // Its depth/bolt circle are illustrative; only the friction envelope is nominal.
+  // Depth is illustrative. The openings line up with the wheel's bolt circle.
   annulus(rotor, 0.08, 0.073, 0.047, steel, [0.0235, 0, 0]).name = 'hat-skirt';
   const hat = new THREE.Shape();
   hat.absarc(0, 0, 0.08, 0, Math.PI * 2, false);
@@ -32,7 +33,14 @@ export function brakeAssembly() {
   for (let i = 0; i < 5; i++) {
     const angle = (i * Math.PI * 2) / 5;
     const hole = new THREE.Path();
-    hole.absarc(-Math.sin(angle) * 0.043, Math.cos(angle) * 0.043, 0.007, 0, Math.PI * 2, true);
+    hole.absarc(
+      -Math.sin(angle) * wheelBoltCircleRadius,
+      Math.cos(angle) * wheelBoltCircleRadius,
+      0.007,
+      0,
+      Math.PI * 2,
+      true,
+    );
     hat.holes.push(hole);
   }
   const hatGeometry = new THREE.ExtrudeGeometry(hat, { depth: 0.012, bevelEnabled: false, curveSegments: 32 });
@@ -41,13 +49,20 @@ export function brakeAssembly() {
   const hub = group('hub', root, [0.022, 0, 0]);
   cylinder(hub, 0.033, 0.066, steel);
   // This car uses removable wheel bolts, not studs protruding from the hub.
-  // The holes and flange proportions show the relationship, not a bolt-circle measurement.
+  // The flange is illustrative. Its bolt openings follow the wheel pattern.
   const flange = new THREE.Shape();
-  flange.absarc(0, 0, 0.065, 0, Math.PI * 2, false);
+  flange.absarc(0, 0, 0.08, 0, Math.PI * 2, false);
   for (let i = 0; i < 5; i++) {
     const angle = (i * Math.PI * 2) / 5;
     const hole = new THREE.Path();
-    hole.absarc(-Math.sin(angle) * 0.043, Math.cos(angle) * 0.043, 0.007, 0, Math.PI * 2, true);
+    hole.absarc(
+      -Math.sin(angle) * wheelBoltCircleRadius,
+      Math.cos(angle) * wheelBoltCircleRadius,
+      0.007,
+      0,
+      Math.PI * 2,
+      true,
+    );
     flange.holes.push(hole);
   }
   const flangeGeometry = new THREE.ExtrudeGeometry(flange, {

@@ -185,14 +185,50 @@ test('the exported car retains its dimensions and the reference side-profile lan
   const shell = modelPart(scene, 'body-shell');
   const body = new Box3().setFromObject(shell).getSize(new Vector3());
   const whole = new Box3().setFromObject(scene).getSize(new Vector3());
-  const front = modelPart(scene, 'wheel-fl').getWorldPosition(new Vector3());
-  const rear = modelPart(scene, 'wheel-rl').getWorldPosition(new Vector3());
+  const frontWheel = modelPart(scene, 'wheel-fl');
+  const rearWheel = modelPart(scene, 'wheel-rl');
+  const front = frontWheel.getWorldPosition(new Vector3());
+  const rear = rearWheel.getWorldPosition(new Vector3());
   // Porsche's January 2010 UK brochure, pp. 126–127. The open car's height
   // must not be stretched to the catalogue height of the raised fabric roof.
   assert.ok(Math.abs(front.z - rear.z - 2.415) < 1e-6, 'Retain the actual axle spacing');
   assert.ok(Math.abs(whole.z - 4.342) < 0.015, `Overall length: ${whole.z}`);
   assert.ok(Math.abs(whole.x - 1.952) < 0.006, `Width with mirrors: ${whole.x}`);
   assert.ok(Math.abs(body.x - 1.801) < 0.006, `Body width: ${body.x}`);
+  // Option 408 summer tyres have distinct 235/40 and 265/40 envelopes.
+  for (const [wheel, width, diameter] of [
+    [frontWheel, 0.235, 0.6452],
+    [rearWheel, 0.265, 0.6692],
+  ] as const) {
+    const size = new Box3().setFromObject(wheel).getSize(new Vector3());
+    assert.ok(Math.abs(size.x - width) < 0.002, `Tyre section: ${size.x}`);
+    assert.ok(Math.abs(size.y - diameter) < 0.004, `Tyre diameter: ${size.y}`);
+  }
+  const throughWheel = (angle: number, radius: number, lateral = 0) =>
+    new Raycaster(
+      front
+        .clone()
+        .add(
+          new Vector3(
+            0.5,
+            radius * Math.cos(angle) - lateral * Math.sin(angle),
+            radius * Math.sin(angle) + lateral * Math.cos(angle),
+          ),
+        ),
+      new Vector3(-1, 0, 0),
+    ).intersectObject(frontWheel, true);
+  // Openings in the shipped face expose the bolts and divide each spoke pair.
+  for (let i = 0; i < 5; i++) {
+    const boltAngle = (i * 2 * Math.PI) / 5;
+    const [bolt] = throughWheel(boltAngle, 0.065);
+    assert.ok(bolt && bolt.point.x - front.x < 0.08, `Recessed bolt ${i}`);
+    const forkAngle = boltAngle + Math.PI / 5;
+    assert.equal(throughWheel(forkAngle, 0.16).length, 0, `Open slot ${i}`);
+    assert.ok(
+      throughWheel(forkAngle, 0.16, -0.013).length && throughWheel(forkAngle, 0.16, 0.013).length,
+      `Paired spokes ${i}`,
+    );
+  }
   // These broad silhouette bands are photo-guided modelling guards, not
   // factory fitting dimensions. Ray-sample the shipped mesh, not metadata.
   const shoulder = new Raycaster(new Vector3(0.78, 2, 0), new Vector3(0, -1, 0)).intersectObject(shell)[0];
@@ -301,7 +337,36 @@ test('the rear boot seam wraps down the rear shoulder with a straight lower edge
         `Rear roll reverses at ${x}, ${z}`,
       );
 });
-test('rear roll hoops have flattened crowns and a visible screen above the head restraints', async () => {
+test('the centre brake lamp is set into the rear lid and faces approaching traffic', async () => {
+  const source = await readFile(new URL('../interactive/models/reference-car.glb', import.meta.url));
+  const { scene } = await new GLTFLoader().parseAsync(
+    source.buffer.slice(source.byteOffset, source.byteOffset + source.byteLength),
+    '',
+  );
+  scene.updateMatrixWorld(true);
+  const shell = modelPart(scene, 'body-shell');
+  const lens = modelPart(modelPart(scene, 'high-mounted-stop-lamp'), 'stop-lamp-lens');
+  const bounds = new Box3().setFromObject(lens);
+  const fromAbove = (x: number, z: number) =>
+    new Raycaster(new Vector3(x, 2, z), new Vector3(0, -1, 0)).intersectObjects([shell, lens])[0];
+  const lip = fromAbove(0, -0.958);
+  const pocket = fromAbove(0, -1.002);
+  const lid = fromAbove(0, -1.149);
+  assert.ok(lip && pocket && lid && [lip, pocket, lid].every((hit) => hit.object === shell));
+  assert.ok(bounds.max.y < lip.point.y, 'The whole lens sits below the painted lip');
+  assert.ok(lid.point.y - pocket.point.y > 0.018, 'The painted recess opens aft of the lens');
+  const width = bounds.getSize(new Vector3()).x;
+  assert.ok(width > 0.39 && width < 0.46, 'The lens spans the centre of the lid');
+  for (const x of [-0.16, 0, 0.16]) {
+    const face = fromAbove(x, -0.978);
+    assert.equal(face?.object, lens, `The deck exposes the lens at x=${x}`);
+    const rear = new Vector3(x, 1.25, -2.45);
+    const visible = new Raycaster(rear, face.point.clone().sub(rear).normalize()).intersectObjects([shell, lens])[0];
+    assert.equal(visible?.object, lens, `The recess leaves the lens visible from behind at x=${x}`);
+    assert.ok((visible.normal?.z ?? 0) < -0.6, 'The lens wall faces rearward');
+  }
+});
+test('roll hoops have rounded crowns, tan cabin faces and satin silver rear faces', async () => {
   const source = await readFile(new URL('../interactive/models/reference-car.glb', import.meta.url));
   const { scene } = await new GLTFLoader().parseAsync(
     source.buffer.slice(source.byteOffset, source.byteOffset + source.byteLength),
@@ -315,8 +380,9 @@ test('rear roll hoops have flattened crowns and a visible screen above the head 
     const clearance = envelope.max.y - seat.max.y;
     // Broad photo-guided bands, not Porsche fitting or safety dimensions.
     assert.ok(clearance > 0.075 && clearance < 0.13, `Hoop/headrest clearance: ${clearance}`);
+    const shell = modelPart(hoop, `roll-hoop-shell-${side}`);
     const crown = new Box3();
-    modelPart(hoop, `roll-hoop-shell-${side}`).traverse((object) => {
+    shell.traverse((object) => {
       if (!(object instanceof Mesh)) return;
       const position = object.geometry.attributes.position;
       for (let i = 0; i < position.count; i++) {
@@ -324,7 +390,29 @@ test('rear roll hoops have flattened crowns and a visible screen above the head 
         if (point.y > envelope.max.y - 0.012) crown.expandByPoint(point);
       }
     });
-    assert.ok(crown.getSize(new Vector3()).x > 0.18, 'A broad flat crown replaces the semicircular headrest loop');
+    const crownWidth = crown.getSize(new Vector3()).x;
+    assert.ok(crownWidth > 0.13 && crownWidth < 0.23, `Rounded crown width: ${crownWidth}`);
+    for (const [dx, y] of [
+      [-0.058, envelope.max.y - 0.017],
+      [0, envelope.max.y - 0.017],
+      [0.058, envelope.max.y - 0.017],
+      [-0.18, 1.03],
+      [-0.142, 1.03],
+      [0.142, 1.03],
+      [0.18, 1.03],
+    ]) {
+      for (const [z, material] of [
+        [0.4, 'Tan leather'],
+        [-1.4, 'Satin silver rear hoop trim'],
+      ] as const) {
+        const [hit] = new Raycaster(
+          new Vector3(side * 0.345 + dx, y, z),
+          new Vector3(0, 0, -Math.sign(z)),
+        ).intersectObject(shell, true);
+        assert.ok(hit?.object instanceof Mesh, `Missing hoop cover at ${dx}, ${y}`);
+        assert.equal(hit.object.material.name, material, `Cover finish at ${dx}, ${y} from z=${z}`);
+      }
+    }
     const screen = new Box3().setFromObject(modelPart(hoop, `roll-hoop-screen-${side}`));
     assert.ok(screen.max.y > seat.max.y + 0.03 && screen.max.y < envelope.max.y - 0.02);
   }

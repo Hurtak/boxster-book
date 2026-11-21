@@ -26,6 +26,25 @@ test('shipped headlamps have enclosing optical covers with retained refraction',
     cover.material.side = DoubleSide;
     const centre = new Box3().setFromObject(cover).getCenter(new Vector3());
     const outward = new Vector3(side * 0.12, 0.66, 0.74).normalize();
+    const across = new Vector3(0, 1, 0).cross(outward).normalize();
+    const up = outward.clone().cross(across);
+    const tilt = (54 * Math.PI) / 180;
+    const long = across
+      .clone()
+      .multiplyScalar(side * Math.cos(tilt))
+      .addScaledVector(up, Math.sin(tilt));
+    const short = across
+      .clone()
+      .multiplyScalar(-side * Math.sin(tilt))
+      .addScaledVector(up, Math.cos(tilt));
+    const outline = new Box3();
+    for (let i = 0; i < cover.geometry.attributes.position.count; i++) {
+      const point = vertex(cover, i);
+      outline.expandByPoint(new Vector3(point.dot(long), point.dot(short), 0));
+    }
+    const oval = outline.getSize(new Vector3());
+    assert.ok(oval.x > 0.36 && oval.x < 0.4, `Restored oval length: ${oval.x}`);
+    assert.ok(oval.y > 0.22 && oval.y < 0.26, `Restored oval width: ${oval.y}`);
     const hits = new Raycaster(centre.clone().addScaledVector(outward, 0.4), outward.clone().negate()).intersectObject(
       cover,
     );
