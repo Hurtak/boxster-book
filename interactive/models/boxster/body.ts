@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { group, mesh } from '../geometry.ts';
 import { centreIntakeOutline, frontDetails, frontIntakeOutline, frontLampOutline, rearDetails } from './bumpers.ts';
+import { satinSilverFinish } from './finishes.ts';
 import {
   headlamp,
   headlampFrame,
@@ -50,19 +51,22 @@ const sideFrame = (side: number) => frame([0, 0, 0], [side, 0, 0]);
 const planFrame = frame([0, 0, 0], [0, 1, 0], new THREE.Vector3(0, 0, -1));
 const leftDiffuser = sdf.roundedBox(-0.58, 0.245, 0.3, 0.052, 0.033);
 const rightDiffuser = sdf.roundedBox(0.58, 0.245, 0.3, 0.052, 0.033);
-// Side elevation [z, y]. The narrow tip curves down and forward beside the door.
+// Side elevation [z, y]. The swept scoop follows the door seam and rear arch.
 const sideInlet = [
-  [-0.733, 0.629],
-  [-0.711, 0.648],
-  [-0.636, 0.649],
-  [-0.566, 0.633],
-  [-0.542, 0.582],
-  [-0.507, 0.495],
-  [-0.467, 0.415],
-  [-0.482, 0.395],
-  [-0.528, 0.429],
-  [-0.61, 0.512],
-  [-0.69, 0.586],
+  [-0.758, 0.618],
+  [-0.742, 0.634],
+  [-0.65, 0.634],
+  [-0.556, 0.628],
+  [-0.532, 0.612],
+  [-0.498, 0.538],
+  [-0.456, 0.448],
+  [-0.408, 0.354],
+  [-0.422, 0.336],
+  [-0.478, 0.338],
+  [-0.532, 0.376],
+  [-0.606, 0.454],
+  [-0.682, 0.534],
+  [-0.738, 0.59],
 ];
 
 function regions(p: Palette, surface: ShellSurface) {
@@ -291,28 +295,36 @@ function sideDetails(body: THREE.Object3D, p: Palette, surface: ShellSurface, si
   rounded(marker, [0.16, 0.02, 0.014], p.lens, [0, 0, 0.004], 0.009);
   const inlet = group(`side-inlet-details-${side}`, body);
   inlet.userData.carPart = true;
-  const silver = p.silver.clone();
-  silver.color.set('#c5c9cc');
-  silver.metalness = 0.6;
+  const trim = p.silver.clone();
+  trim.setValues({ ...satinSilverFinish, name: 'Side intake satin silver' });
   line3(
     inlet,
-    smooth2(sideInlet, 160).map(({ x: z, y }) => surface.on(onSide(z, y), inward, 0.002)),
-    0.006,
-    silver,
+    smooth2(sideInlet, 160).map(({ x: z, y }) => surface.on(onSide(z, y), inward, 0.001)),
+    0.0035,
+    trim,
     true,
   );
+  // The inner cheek slopes in from the forward edge of the scoop.
+  patch(
+    inlet,
+    '',
+    (u, v) => surface.on(onSide(-0.532 + 0.116 * u - 0.015 * v, 0.61 - 0.26 * u), inward, -0.006 - 0.026 * v),
+    24,
+    5,
+    trim,
+  );
   for (const [y, rear, front] of [
-    [0.608, -0.701, -0.555],
-    [0.55, -0.647, -0.532],
-    [0.487, -0.587, -0.506],
+    [0.576, -0.728, -0.514],
+    [0.51, -0.664, -0.484],
+    [0.442, -0.598, -0.452],
   ]) {
     patch(
       inlet,
       '',
-      (u, v) => surface.on(onSide(rear + (front - rear) * u, y + 0.013 * v - 0.006 * u), inward, -0.01 - 0.025 * v),
-      18,
+      (u, v) => surface.on(onSide(rear + (front - rear) * u, y + 0.008 * v - 0.003 * u), inward, -0.01 - 0.026 * v),
+      20,
       4,
-      silver,
+      trim,
     );
   }
   // Mirror on the door top; stalk, painted shell and a dark glass face.

@@ -164,6 +164,25 @@ test('the photo-guided car keeps the complete book interface and valid detailed 
   assert.ok(source.length < 16 * 1024 * 1024, 'Keep the model practical for the web edition');
   assert.ok(paint && paint.color.g > paint.color.r * 1.5 && paint.color.g > paint.color.b);
   assert.ok(tan && tan.color.r > tan.color.g && tan.color.g > tan.color.b);
+  for (const [part, name] of [
+    ['wheel-fl', 'Boxster S II silver'],
+    ['wheel-fr', 'Boxster S II silver'],
+    ['wheel-rl', 'Boxster S II silver'],
+    ['wheel-rr', 'Boxster S II silver'],
+    ['side-inlet-details-1', 'Side intake satin silver'],
+    ['side-inlet-details--1', 'Side intake satin silver'],
+  ]) {
+    let found = false;
+    modelPart(scene, part).traverse((object) => {
+      if (!(object instanceof Mesh) || !(object.material instanceof MeshStandardMaterial)) return;
+      if (object.material.name !== name) return;
+      assert.equal(object.material.color.getHexString(), '8f969c', `${part} matches the darker silver finish`);
+      assert.equal(object.material.metalness, 0.58, part);
+      assert.equal(object.material.roughness, 0.36, part);
+      found = true;
+    });
+    assert.ok(found, `${part} retains the satin silver material`);
+  }
   const dimensions = new Box3().setFromObject(scene).getSize(new Vector3());
   assert.ok(
     dimensions.x > 1.8 &&

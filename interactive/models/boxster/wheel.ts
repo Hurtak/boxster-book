@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { satinSilverFinish } from './finishes.ts';
 
 // The optional Boxster S II (408) summer fitment. The origin is the rim
 // centre plane and +X points outboard, so ET places the mounting face at +X.
@@ -174,10 +175,7 @@ export function roadWheel(
   const rubber = new THREE.MeshStandardMaterial({ name: 'Tyre rubber', color: '#111315', roughness: 0.94 });
   const groove = new THREE.MeshStandardMaterial({ color: '#07090a', roughness: 1, side: THREE.DoubleSide });
   const face = alloy.clone();
-  face.name = 'Boxster S II silver';
-  face.color.set('#b7bec4');
-  face.metalness = 0.68;
-  face.roughness = 0.33;
+  face.setValues({ ...satinSilverFinish, name: 'Boxster S II silver' });
 
   const add = (
     geometry: THREE.BufferGeometry,
