@@ -47,6 +47,9 @@ const config = defineConfig({
     environment: 'node',
     reporters: ['verbose'],
     fileParallelism: false,
+    tags: ['diagram-layout', 'diagram-tours', ...[320, 390, 768, 1440].map((width) => `diagram-layout-${width}`)].map(
+      (name) => ({ name }),
+    ),
     testTimeout: 120_000,
     hookTimeout: 120_000,
   },

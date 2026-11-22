@@ -83,7 +83,7 @@ The browser tests generate tagged, bookmarked PDFs in `dist/previews/` and check
 
 ## GitHub Pages
 
-The [Pages workflow](.github/workflows/pages.yml) validates the book on pushes to `main`, pull requests and manual runs. It installs Node 24 and Chromium, then runs `npm run validate`: Vite+ formatting, lint and strict type checks, the single Pages build and the Vitest suite. After successful validation on `main`, GitHub Actions publishes `dist/site/` to <https://hurtak.github.io/boxster-book/>.
+The [Pages workflow](.github/workflows/pages.yml) validates the book on pushes to `main`, pull requests and manual runs. It uses Node 24 and Chromium to run the same checks as `npm run validate`. The Vitest jobs run in parallel, with separate jobs for the diagram tours and each viewport in the responsive diagram matrix. Each job builds the Pages edition for its browser tests. After all jobs pass on `main`, GitHub Actions publishes the book job’s `dist/site/` to <https://hurtak.github.io/boxster-book/>.
 
 Relative asset URLs work under the `/boxster-book/` project path. Browser tests serve the same build at the local preview and project-prefixed URLs to check navigation, code and 3D-model loading.
 

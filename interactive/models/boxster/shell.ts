@@ -125,6 +125,17 @@ export function buildShell(
   probe.computeVertexNormals();
   const probeMesh = new THREE.Mesh(probe, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }));
   const ray = new THREE.Raycaster();
+  // Trim and lamp projections cast thousands of rays against this same loft.
+  // Bound consecutive rows so each ray tests triangles only in strips it crosses.
+  const indicesPerRow = 6 * (2 * columns - 2);
+  const indicesPerStrip = 4 * indicesPerRow;
+  const strips: { start: number; count: number; bounds: THREE.Box3 }[] = [];
+  for (let start = 0; start < triangles.length; start += indicesPerStrip) {
+    const count = Math.min(indicesPerStrip, triangles.length - start);
+    const bounds = new THREE.Box3();
+    for (let i = start; i < start + count; i++) bounds.expandByPoint(vector(original, triangles[i]));
+    strips.push({ start, count, bounds });
+  }
   // Nearest shell hit along a direction, starting outside the car.
   const surface: ShellSurface = {
     requireHit(point, direction) {
@@ -136,7 +147,14 @@ export function buildShell(
       const d = new THREE.Vector3(...direction).normalize();
       ray.set(new THREE.Vector3(...point).addScaledVector(d, -1.5), d);
       ray.far = 3;
-      const result = ray.intersectObject(probeMesh)[0];
+      const hits: THREE.Intersection[] = [];
+      for (const { bounds, start, count } of strips) {
+        if (!ray.ray.intersectsBox(bounds)) continue;
+        probe.setDrawRange(start, count);
+        probeMesh.raycast(ray, hits);
+      }
+      let result: THREE.Intersection | undefined;
+      for (const hit of hits) if (!result || hit.distance < result.distance) result = hit;
       if (!result) return null;
       const n = (result.normal ?? result.face!.normal).clone().normalize();
       if (n.dot(d) > 0) n.negate();

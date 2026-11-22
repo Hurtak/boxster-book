@@ -12,8 +12,24 @@ concurrency:
 
 jobs:
   build:
-    name: Check, build and test
+    name: Check, build and test (${{ matrix.suite }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: Book
+            tags: '!diagram-layout && !diagram-tours'
+          - suite: Diagram tours
+            tags: diagram-tours
+          - suite: Diagrams at 320 px
+            tags: diagram-layout-320
+          - suite: Diagrams at 390 px
+            tags: diagram-layout-390
+          - suite: Diagrams at 768 px
+            tags: diagram-layout-768
+          - suite: Diagrams at 1440 px
+            tags: diagram-layout-1440
     permissions:
       contents: read
       pages: read
@@ -24,19 +40,27 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
+      - name: Check formatting, lint and types
+        if: matrix.suite == 'Book'
+        run: npm run check
+      - name: Build the Pages edition
+        run: npm run build
       - name: Install test browser
         run: |
           npx playwright-core install --with-deps chromium
           npm exec -- vpx ./scripts/setup-test-browser.ts
-      - name: Validate formatting, lint, types, Pages build and tests
-        run: npm run validate
+      - name: Run tests
+        env:
+          TEST_TAGS: ${{ matrix.tags }}
+        run: npm test -- --tagsFilter "$TEST_TAGS" --hideSkippedTests
       - name: Include project license
+        if: github.ref == 'refs/heads/main' && matrix.suite == 'Book'
         run: cp LICENSE dist/site/LICENSE
       - name: Configure Pages
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && matrix.suite == 'Book'
         uses: actions/configure-pages@v6
       - name: Upload book
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && matrix.suite == 'Book'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist/site

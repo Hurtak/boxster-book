@@ -122,22 +122,23 @@ test('visible frames, seats, controls, glass and road wheel match the shared car
 test('the brake wheel is the actual car wheel at the front-left axle, with no duplicate context brake', () => {
   const car = referenceCar(),
     brake = brakeAssembly();
-  brake.position.set(0.76, 0.329, 1.2075);
-  const cleanup = installAssembly(car, {
-    id: 'brake-explorer',
-    hideCarParts: ['wheel-fl', 'brake-fl'],
-  });
-  const expected = referenceCar();
   try {
-    sameSurface(modelPart(brake, 'wheel'), modelPart(expected, 'wheel-fl'), 'Brake wheel fits actual axle');
-    assert.equal(car.getObjectByName('wheel-fl'), undefined);
-    assert.equal(car.getObjectByName('brake-fl'), undefined);
-    assert.ok(modelPart(car, 'brake-fr'), 'Retain the other corner brakes');
+    brake.position.set(0.76, 0.329, 1.2075);
+    sameSurface(modelPart(brake, 'wheel'), modelPart(car, 'wheel-fl'), 'Brake wheel fits actual axle');
+    const cleanup = installAssembly(car, {
+      id: 'brake-explorer',
+      hideCarParts: ['wheel-fl', 'brake-fl'],
+    });
+    try {
+      assert.equal(car.getObjectByName('wheel-fl'), undefined);
+      assert.equal(car.getObjectByName('brake-fl'), undefined);
+      assert.ok(modelPart(car, 'brake-fr'), 'Retain the other corner brakes');
+    } finally {
+      cleanup();
+    }
   } finally {
-    cleanup();
     disposeObject(car);
     disposeObject(brake);
-    disposeObject(expected);
   }
 });
 test('the roof bows remain under the cloth and an invalid replacement cannot partly strip the car', () => {

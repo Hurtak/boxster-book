@@ -869,6 +869,7 @@ test('3D transitions retarget smoothly, yield to gestures, honour reduced motion
 });
 test.each([390, 1440].flatMap((width) => ['brake-explorer', 'roof-explorer'].map((id) => ({ width, id }))))(
   'guided assembly controls stay compact, synchronised and reusable ($id, $width px)',
+  { tags: ['diagram-tours'] },
   async ({ width, id }) => {
     const context = await browser.newContext({
       viewport: { width, height: 1000 },
@@ -964,111 +965,119 @@ test.each([
   { width: 390, id: 'roof-explorer' },
   { width: 1440, id: 'brake-explorer' },
   { width: 1440, id: 'roof-explorer' },
-])('stage and part buttons animate the real brake and component tours ($id, $width px)', async ({ width, id }) => {
-  const page = await browser.newPage({ viewport: { width, height: 1100 }, reducedMotion: 'no-preference' });
-  try {
-    const errors: string[] = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    await page.clock.install({ time: new Date('2030-01-01T00:00:00Z') });
-    await page.addInitScript((id) => {
-      // Observe the actual book renderer without exposing a production test API.
-      // A global rAF hook can capture a cleared back buffer after unrelated work.
-      const devtools = (window.__THREE_DEVTOOLS__ = new EventTarget());
-      devtools.addEventListener('observe', (event) => {
-        const renderer = (event as CustomEvent<WebGLRenderer & { isWebGLRenderer?: boolean }>).detail;
-        if (!renderer.isWebGLRenderer) return;
-        const render = renderer.render.bind(renderer);
-        renderer.render = (scene, camera) => {
-          render(scene, camera);
-          if (renderer.domElement.closest('[data-diagram]')?.getAttribute('data-diagram') !== id) return;
-          const rounded = (values: number[]) => values.map((value) => Number(value.toFixed(9)));
-          const objects: NonNullable<Window['__bookFrame']>['objects'] = [];
-          scene.traverse((object) => {
-            objects.push({ name: object.name, matrix: rounded(object.matrixWorld.elements), visible: object.visible });
-          });
-          window.__bookFrame = {
-            count: (window.__bookFrame?.count ?? 0) + 1,
-            image: renderer.domElement.toDataURL(),
-            camera: rounded([...camera.matrixWorld.elements, ...camera.projectionMatrix.elements]),
-            objects,
+])(
+  'stage and part buttons animate the real brake and component tours ($id, $width px)',
+  { tags: ['diagram-tours'] },
+  async ({ width, id }) => {
+    const page = await browser.newPage({ viewport: { width, height: 1100 }, reducedMotion: 'no-preference' });
+    try {
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.clock.install({ time: new Date('2030-01-01T00:00:00Z') });
+      await page.addInitScript((id) => {
+        // Observe the actual book renderer without exposing a production test API.
+        // A global rAF hook can capture a cleared back buffer after unrelated work.
+        const devtools = (window.__THREE_DEVTOOLS__ = new EventTarget());
+        devtools.addEventListener('observe', (event) => {
+          const renderer = (event as CustomEvent<WebGLRenderer & { isWebGLRenderer?: boolean }>).detail;
+          if (!renderer.isWebGLRenderer) return;
+          const render = renderer.render.bind(renderer);
+          renderer.render = (scene, camera) => {
+            render(scene, camera);
+            if (renderer.domElement.closest('[data-diagram]')?.getAttribute('data-diagram') !== id) return;
+            const rounded = (values: number[]) => values.map((value) => Number(value.toFixed(9)));
+            const objects: NonNullable<Window['__bookFrame']>['objects'] = [];
+            scene.traverse((object) => {
+              objects.push({
+                name: object.name,
+                matrix: rounded(object.matrixWorld.elements),
+                visible: object.visible,
+              });
+            });
+            window.__bookFrame = {
+              count: (window.__bookFrame?.count ?? 0) + 1,
+              image: renderer.domElement.toDataURL(),
+              camera: rounded([...camera.matrixWorld.elements, ...camera.projectionMatrix.elements]),
+              objects,
+            };
           };
-        };
-      });
-    }, id);
-    await page.goto(preview);
-    const figure = await ready(page, id);
-    await page.clock.pauseAt('2030-01-01T01:00:00Z');
-    const stage = figure.locator('.diagram-stage');
-    const frame = () => page.evaluate(() => window.__bookFrame!);
-    const imageHash = async () =>
-      createHash('sha256')
-        .update((await frame()).image)
-        .digest('hex');
-    const click = (name: string) =>
-      figure.getByRole('button', { name, exact: true }).evaluate((button) => (button as HTMLButtonElement).click());
-    const scrub = async (value: string) => {
-      const before = (await frame()).count;
-      await figure.getByRole('slider', { name: 'Explore the assembly' }).evaluate((input, value) => {
-        (input as HTMLInputElement).value = value;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-      }, value);
+        });
+      }, id);
+      await page.goto(preview);
+      const figure = await ready(page, id);
+      await page.clock.pauseAt('2030-01-01T01:00:00Z');
+      const stage = figure.locator('.diagram-stage');
+      const frame = () => page.evaluate(() => window.__bookFrame!);
+      const imageHash = async () =>
+        createHash('sha256')
+          .update((await frame()).image)
+          .digest('hex');
+      const click = (name: string) =>
+        figure.getByRole('button', { name, exact: true }).evaluate((button) => (button as HTMLButtonElement).click());
+      const scrub = async (value: string) => {
+        const before = (await frame()).count;
+        await figure.getByRole('slider', { name: 'Explore the assembly' }).evaluate((input, value) => {
+          (input as HTMLInputElement).value = value;
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+        }, value);
+        await page.clock.fastForward(20);
+        assert.ok((await frame()).count > before, 'The slider must produce a fresh rendered frame');
+      };
+      // Capture each image after a controlled draw, before the browser clears
+      // the non-preserved WebGL back buffer for compositing.
+      await scrub('0');
+      const original = await imageHash();
+      const originalFrame = await frame();
+      await page.evaluate(() => requestAnimationFrame(() => {}));
       await page.clock.fastForward(20);
-      assert.ok((await frame()).count > before, 'The slider must produce a fresh rendered frame');
-    };
-    // Capture each image after a controlled draw, before the browser clears
-    // the non-preserved WebGL back buffer for compositing.
-    await scrub('0');
-    const original = await imageHash();
-    const originalFrame = await frame();
-    await page.evaluate(() => requestAnimationFrame(() => {}));
-    await page.clock.fastForward(20);
-    assert.equal(await imageHash(), original, 'An unrelated callback must not overwrite the last rendered scene');
-    assert.equal((await frame()).count, originalFrame.count, 'An unrelated callback does not render the scene');
-    await click('Exploded');
-    assert.equal(await stage.getAttribute('data-transitioning'), 'true');
-    // Sample the required frames rather than PNG-encoding every intervening
-    // software-rendered frame on the Ubuntu runner.
-    await page.clock.fastForward(250);
-    const halfway = await imageHash();
-    assert.notEqual(halfway, original, `${id} at ${width}px must show an intermediate view`);
-    await page.clock.fastForward(450);
-    const exploded = await imageHash();
-    assert.notEqual(exploded, halfway, `${id} at ${width}px must continue to the final view`);
-    assert.equal(await stage.getAttribute('data-transitioning'), 'false');
-    const part =
-      id === 'brake-explorer'
-        ? figure.getByRole('button', { name: 'Caliper body', exact: true })
-        : figure.locator('button[data-part]').last();
-    await part.evaluate((button) => (button as HTMLButtonElement).click());
-    assert.equal(await stage.getAttribute('data-transitioning'), 'true');
-    await page.clock.fastForward(250);
-    const focusHalfway = await imageHash();
-    await page.clock.fastForward(450);
-    assert.notEqual(await imageHash(), focusHalfway, 'A component selection must animate its camera zoom');
-    assert.equal(await stage.getAttribute('data-transitioning'), 'false');
-    await click('Whole car');
-    await page.clock.fastForward(100);
-    await scrub('40');
-    assert.equal(await stage.getAttribute('data-transitioning'), 'false', 'Direct slider input is immediate');
-    const scrubbed = await imageHash();
-    await page.clock.fastForward(700);
-    assert.equal(await imageHash(), scrubbed, 'A cancelled transition must not override slider input');
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await click('Exploded');
-    await click('Start again ↺');
-    assert.equal(await stage.getAttribute('data-transitioning'), 'false');
-    assert.equal(await figure.getByRole('slider').inputValue(), '0');
-    await page.clock.fastForward(20);
-    const resetFrame = await frame();
-    assert.ok(resetFrame.count > originalFrame.count, 'Reset must have rendered a fresh frame');
-    assert.deepEqual(resetFrame.camera, originalFrame.camera, 'Reset restores the rendered camera pose');
-    assert.deepEqual(resetFrame.objects, originalFrame.objects, 'Reset restores component transforms and visibility');
-    assert.equal(await imageHash(), original, `${id} at ${width}px: reduced-motion reset restores the first frame`);
-    assert.deepEqual(errors, []);
-  } finally {
-    await page.close();
-  }
-});
+      assert.equal(await imageHash(), original, 'An unrelated callback must not overwrite the last rendered scene');
+      assert.equal((await frame()).count, originalFrame.count, 'An unrelated callback does not render the scene');
+      await click('Exploded');
+      assert.equal(await stage.getAttribute('data-transitioning'), 'true');
+      // Sample the required frames rather than PNG-encoding every intervening
+      // software-rendered frame on the Ubuntu runner.
+      await page.clock.fastForward(250);
+      const halfway = await imageHash();
+      assert.notEqual(halfway, original, `${id} at ${width}px must show an intermediate view`);
+      await page.clock.fastForward(450);
+      const exploded = await imageHash();
+      assert.notEqual(exploded, halfway, `${id} at ${width}px must continue to the final view`);
+      assert.equal(await stage.getAttribute('data-transitioning'), 'false');
+      const part =
+        id === 'brake-explorer'
+          ? figure.getByRole('button', { name: 'Caliper body', exact: true })
+          : figure.locator('button[data-part]').last();
+      await part.evaluate((button) => (button as HTMLButtonElement).click());
+      assert.equal(await stage.getAttribute('data-transitioning'), 'true');
+      await page.clock.fastForward(250);
+      const focusHalfway = await imageHash();
+      await page.clock.fastForward(450);
+      assert.notEqual(await imageHash(), focusHalfway, 'A component selection must animate its camera zoom');
+      assert.equal(await stage.getAttribute('data-transitioning'), 'false');
+      await click('Whole car');
+      await page.clock.fastForward(100);
+      await scrub('40');
+      assert.equal(await stage.getAttribute('data-transitioning'), 'false', 'Direct slider input is immediate');
+      const scrubbed = await imageHash();
+      await page.clock.fastForward(700);
+      assert.equal(await imageHash(), scrubbed, 'A cancelled transition must not override slider input');
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await click('Exploded');
+      await click('Start again ↺');
+      assert.equal(await stage.getAttribute('data-transitioning'), 'false');
+      assert.equal(await figure.getByRole('slider').inputValue(), '0');
+      await page.clock.fastForward(20);
+      const resetFrame = await frame();
+      assert.ok(resetFrame.count > originalFrame.count, 'Reset must have rendered a fresh frame');
+      assert.deepEqual(resetFrame.camera, originalFrame.camera, 'Reset restores the rendered camera pose');
+      assert.deepEqual(resetFrame.objects, originalFrame.objects, 'Reset restores component transforms and visibility');
+      assert.equal(await imageHash(), original, `${id} at ${width}px: reduced-motion reset restores the first frame`);
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  },
+);
 test('car tours can pan and stage navigation restores their original framing', async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, reducedMotion: 'reduce' });
   try {
@@ -1553,6 +1562,7 @@ test.each(
   ].flatMap((edition) => [1, 2].map((batch) => ({ ...edition, batch }))),
 )(
   'every diagram and model loads at local and project-prefixed URLs ($mount, batch $batch)',
+  { tags: ['diagram-tours'] },
   async ({ mount, width, batch }) => {
     const edition = mount === 'local' ? preview : site;
     const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' }),
@@ -2454,107 +2464,112 @@ test.each(['intake-resonance-states', 'oil-pump-delivery', 'speaker-package-loca
     }
   },
 );
-test.each([320, 390, 768, 1440].flatMap((width) => diagramNames.map((name) => ({ width, name }))))(
-  'each interactive illustration responds to native controls and fits its canvas ($name, $width px)',
-  async ({ width, name }) => {
-    // These snapshots inspect settled layouts; timed transitions are tested separately.
-    const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
-    const errors: string[] = [];
-    page.on('pageerror', (error) => errors.push(error.message));
-    try {
-      (await page.goto(preview))!;
-      const figure = await ready(page, name);
-      const checkLabels = async () => {
-        const clipped = await figure.evaluate(async (element) => {
-          const svg = element.querySelector<SVGSVGElement>('.diagram-stage svg')!;
-          if (!svg) return [];
-          // Controls can resize the stage; allow its ResizeObserver and redraw to finish.
-          await new Promise(requestAnimationFrame);
-          await new Promise(requestAnimationFrame);
-          const bounds = svg.getBoundingClientRect();
-          return [...svg.querySelectorAll<HTMLElement>('text')]
-            .filter((text) => {
-              const box = text.getBoundingClientRect();
-              return (
-                box.width &&
-                (box.left < bounds.left - 2 ||
-                  box.right > bounds.right + 2 ||
-                  box.top < bounds.top - 2 ||
-                  box.bottom > bounds.bottom + 2)
-              );
-            })
-            .map((text) => text.textContent);
-        });
-        assert.deepEqual(clipped, [], `${name} clips its live labels at ${width}px`);
-      };
-      assert.ok(await figure.locator('.diagram-explanation').innerText(), `${name} needs a textual explanation`);
-      await checkLabels();
-      for (const range of await figure.getByRole('slider').all()) {
-        await range.focus();
-        await range.press('End');
-        assert.equal(
-          await range.inputValue(),
-          (await range.getAttribute('max'))!,
-          `${name} must respond to the keyboard`,
-        );
-        await checkLabels();
-        await range.press('Home');
-        assert.equal(await range.inputValue(), (await range.getAttribute('min'))!);
-        await checkLabels();
-      }
-      for (const select of await figure.getByRole('combobox').all()) {
-        for (const option of await select.locator('option').all()) {
-          const value = (await option.getAttribute('value'))!;
-          await select.selectOption(value);
-          assert.equal(await select.inputValue(), value);
-          await checkLabels();
-        }
-      }
-      for (const checkbox of await figure.getByRole('checkbox').all()) {
-        await checkbox.check();
-        assert.ok(await checkbox.isChecked());
-        await checkLabels();
-        await checkbox.uncheck();
-        await checkLabels();
-      }
-      const buttons = figure.locator('.diagram-interactive').getByRole('button');
-      for (const button of await buttons.all()) {
-        if (await button.isDisabled()) continue;
-        await button.click();
-        await checkLabels();
-      }
-      const overwideTables = await figure
-        .locator('.diagram-interactive table')
-        .evaluateAll((tables) =>
-          tables
-            .filter((table: { scrollWidth: number; clientWidth: number }) => table.scrollWidth > table.clientWidth + 1)
-            .map((table) => table.textContent),
-        );
-      assert.deepEqual(overwideTables, [], `${name} needs a readable comparison without sideways table scrolling`);
-      assert.equal(
-        await figure.locator('.diagram-notice').count(),
-        0,
-        `${name} must not fall back after a runtime error`,
-      );
-      assert.ok(
-        await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-        `${name} overflows the ${width}px viewport`,
-      );
-      await figure.screenshot({
-        path: resolve(
-          previews,
-          `all-${name}-${width === 320 ? 'small-phone' : width === 390 ? 'phone' : width === 768 ? 'tablet' : 'desktop'}.png`,
-        ),
-        style: '.viewer-bar, .skip-link { visibility: hidden !important; }',
+for (const width of [320, 390, 768, 1440]) {
+  test.each(diagramNames.map((name) => ({ width, name })))(
+    'each interactive illustration responds to native controls and fits its canvas ($name, $width px)',
+    { tags: ['diagram-layout', `diagram-layout-${width}`] },
+    checkInteractiveIllustration,
+  );
+}
+async function checkInteractiveIllustration({ width, name }: { width: number; name: string }) {
+  // These snapshots inspect settled layouts; timed transitions are tested separately.
+  const page = await browser.newPage({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    (await page.goto(preview))!;
+    const figure = await ready(page, name);
+    const checkLabels = async () => {
+      const clipped = await figure.evaluate(async (element) => {
+        const svg = element.querySelector<SVGSVGElement>('.diagram-stage svg')!;
+        if (!svg) return [];
+        // Controls can resize the stage; allow its ResizeObserver and redraw to finish.
+        await new Promise(requestAnimationFrame);
+        await new Promise(requestAnimationFrame);
+        const bounds = svg.getBoundingClientRect();
+        return [...svg.querySelectorAll<HTMLElement>('text')]
+          .filter((text) => {
+            const box = text.getBoundingClientRect();
+            return (
+              box.width &&
+              (box.left < bounds.left - 2 ||
+                box.right > bounds.right + 2 ||
+                box.top < bounds.top - 2 ||
+                box.bottom > bounds.bottom + 2)
+            );
+          })
+          .map((text) => text.textContent);
       });
-      assert.deepEqual(errors, []);
-    } finally {
-      await page.close();
+      assert.deepEqual(clipped, [], `${name} clips its live labels at ${width}px`);
+    };
+    assert.ok(await figure.locator('.diagram-explanation').innerText(), `${name} needs a textual explanation`);
+    await checkLabels();
+    for (const range of await figure.getByRole('slider').all()) {
+      await range.focus();
+      await range.press('End');
+      assert.equal(
+        await range.inputValue(),
+        (await range.getAttribute('max'))!,
+        `${name} must respond to the keyboard`,
+      );
+      await checkLabels();
+      await range.press('Home');
+      assert.equal(await range.inputValue(), (await range.getAttribute('min'))!);
+      await checkLabels();
     }
-  },
-);
+    for (const select of await figure.getByRole('combobox').all()) {
+      for (const option of await select.locator('option').all()) {
+        const value = (await option.getAttribute('value'))!;
+        await select.selectOption(value);
+        assert.equal(await select.inputValue(), value);
+        await checkLabels();
+      }
+    }
+    for (const checkbox of await figure.getByRole('checkbox').all()) {
+      await checkbox.check();
+      assert.ok(await checkbox.isChecked());
+      await checkLabels();
+      await checkbox.uncheck();
+      await checkLabels();
+    }
+    const buttons = figure.locator('.diagram-interactive').getByRole('button');
+    for (const button of await buttons.all()) {
+      if (await button.isDisabled()) continue;
+      await button.click();
+      await checkLabels();
+    }
+    const overwideTables = await figure
+      .locator('.diagram-interactive table')
+      .evaluateAll((tables) =>
+        tables
+          .filter((table: { scrollWidth: number; clientWidth: number }) => table.scrollWidth > table.clientWidth + 1)
+          .map((table) => table.textContent),
+      );
+    assert.deepEqual(overwideTables, [], `${name} needs a readable comparison without sideways table scrolling`);
+    assert.equal(
+      await figure.locator('.diagram-notice').count(),
+      0,
+      `${name} must not fall back after a runtime error`,
+    );
+    assert.ok(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      `${name} overflows the ${width}px viewport`,
+    );
+    await figure.screenshot({
+      path: resolve(
+        previews,
+        `all-${name}-${width === 320 ? 'small-phone' : width === 390 ? 'phone' : width === 768 ? 'tablet' : 'desktop'}.png`,
+      ),
+      style: '.viewer-bar, .skip-link { visibility: hidden !important; }',
+    });
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
 test.each([390, 1440].flatMap((width) => [1, 2].map((batch) => ({ width, batch }))))(
   'component tours locate, connect, separate and focus their parts while retaining state across chapters ($width px, batch $batch)',
+  { tags: ['diagram-tours'] },
   async ({ width, batch }) => {
     const names = [
       'body',
