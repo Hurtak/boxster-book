@@ -117,7 +117,7 @@
         }
       ],
       "diagrams": ["family-variant-selector"],
-      "textHash": "198ee9e5e75af849176c940c33191dc8915102bbc1294dcda16ecedb666354e9"
+      "textHash": "a11ea6abaf0abdfa359c0c1581c79bbc93135b25027ed120ee6c1eb501356211"
     },
     {
       "id": "timeline",
@@ -294,7 +294,7 @@
         }
       ],
       "diagrams": ["timeline-evidence"],
-      "textHash": "e4cff065874247edaa9dab937e6916c5e171c99ec9482d556f2a7791c5e4d222"
+      "textHash": "7a5cd7ad08b7a89134e2f3f3fb3d365158092b80a56c12acc7010cf61262fb2a"
     },
     {
       "id": "specifications",
@@ -330,7 +330,7 @@
         }
       ],
       "tables": [
-        "d4ae0e5ce10e00675438a3985f19269debaea86ca00cbad6edb6e5886bf59303",
+        "9e5b95bc2dd4606daa88c7f66b4cd4c5f9daf51af721237cc7333e5d2407810c",
         "4b1b4b1df23d7f0d5de119ed325cbae3aa1812e88c232939f8a6121875fbb6f9",
         "ed842db6ec277af631664f52a31ef6b9da0fa4cb71a6414e216553dde5c54f23",
         "71a5dedd1b6c838748137a01ad7c734a11dca45db376179d5b7492f7a2d4b66d"
@@ -482,7 +482,7 @@
         }
       ],
       "diagrams": ["specification-option-links"],
-      "textHash": "d59e07ea20a74e07af3f31dd8db59cac1ae8133ed7317b49564d2927a70aad62"
+      "textHash": "570f0d6d91c0b2309184e2fcafd2f5f4b9928643f587ea65b3aece9c81f4e68b"
     },
     {
       "id": "body",
@@ -660,7 +660,7 @@
         }
       ],
       "diagrams": ["body-explorer", "body-packaging-layers"],
-      "textHash": "20e4b31e434a1f2d365433007dae0a4b27024dca44fe8f0e6cc692a452e1c310"
+      "textHash": "6fdb331a5e0e82b3ad1e60ed72cedf2626bc6a91edc6757abdc2b4019c206f27"
     },
     {
       "id": "engine",
@@ -932,7 +932,7 @@
         }
       ],
       "diagrams": ["engine-explorer", "engine-four-stroke", "engine-timing-lift"],
-      "textHash": "8b12572e0837bbca0e4d1847c53451228699f882ed93e0702fdb5219437e6bba"
+      "textHash": "9ab9f86549e3531027eaa92c1e7f2545254ad85eb9dd438dad852a9f6cbec4ac"
     },
     {
       "id": "engine-control",
@@ -1258,7 +1258,7 @@
         }
       ],
       "diagrams": ["intake-explorer", "intake-resonance-states", "engine-mixture-feedback"],
-      "textHash": "7bcaf15992f709118fa8c117267aa9ac799f9bdce6530760cd267ae46d5f8d10"
+      "textHash": "6d79971473ba91ce17c8aede50633247f138e1e56afa89457289be11899d1ce7"
     },
     {
       "id": "fluids-and-exhaust",
@@ -1478,7 +1478,7 @@
         }
       ],
       "diagrams": ["fluids-explorer", "oil-pump-delivery", "fluid-cooling-path"],
-      "textHash": "9f76e3032add8aac0b45eb8d57668e101d4b181291164dde3e86cdcc801fbfca"
+      "textHash": "3289c683e1451e9173da51dcaed4b79d2504074ad4626e650bbc4e9d483f65a0"
     },
     {
       "id": "manual-transmission",
@@ -1539,7 +1539,7 @@
           "alt": "The flywheel face with broad friction annulus, smaller mounting centre, inner openings and starter ring gear.",
           "width": "400",
           "style": null,
-          "captionHash": "acf6e7650b36279acfd005adf862b2e62de6f14fd10ad2b8aab7d312783648a4"
+          "captionHash": "1dfa58b2d973dcd1b26be4db1c8f7876e89d49374a97d62bdf82547c47340cc2"
         },
         {
           "alt": "Two clutch sections compare the pedal-up state, with the friction plate clamped, against the pedal-down state, with pressure relieved. A separate path shows pedal force reaching the release mechanism through the master cylinder, fluid and slave cylinder.",
@@ -1675,7 +1675,7 @@
         }
       ],
       "diagrams": ["manual-explorer", "manual-ratio-explorer"],
-      "textHash": "698ed0e061e3c4152f392c8d19515f9d0ef81633763ed293d3cf5b8497152741"
+      "textHash": "0bd082ddb2e17068c46bf821611f0360f9dc55381d24769c262ecdc043851229"
     },
     {
       "id": "pdk",
@@ -1887,7 +1887,7 @@
         }
       ],
       "diagrams": ["pdk-explorer", "pdk-power-path"],
-      "textHash": "0edccf774c6a8cf79a8922e0a020b70938b1229e0501aba63cd64e97169f959a"
+      "textHash": "2689a4b6071f7e8843cd3596660ccc8cfeefec6227fb8bb44d34a083479842b2"
     },
     {
       "id": "drivetrain",
@@ -2061,7 +2061,7 @@
         }
       ],
       "diagrams": ["drivetrain-explorer", "drivetrain-open-differential"],
-      "textHash": "ee5982be9b9c9cbf1e283116a549c75a95789e11527ae51e5108175b8052d11d"
+      "textHash": "c39fcef00427d68f18db1b4768a5a0079d9165b26465d19fcde43786d4187a7e"
     },
     {
       "id": "suspension",
@@ -2178,7 +2178,7 @@
           "alt": "Slender passive twin-tube strut with a spring seat, rod seal, working piston, outer reservoir and bottom valve; an enlarged piston shows rebound oil flowing through preset valve passages and deflecting valve discs.",
           "width": "420",
           "style": null,
-          "captionHash": "bd75a3832191af337f7fcd462fc59b319cebfef997cfafee2c540074d4deaf09"
+          "captionHash": "73f09fed42e3e767e1ff43e7de38ee3f46f62a20deb770cd9f746160e03dc88e"
         },
         {
           "alt": "A white 987 Boxster Spyder cornering in Porsche's period catalogue photograph, showing its 19-inch wheels and distinctive rear bodywork.",
@@ -2270,7 +2270,7 @@
         }
       ],
       "diagrams": ["suspension-explorer", "suspension-spring-damper", "suspension-anti-roll"],
-      "textHash": "b34cbaacaeb37e8ca17486cd5609ce3f1485af17adc5d424586b780bc55d618b"
+      "textHash": "3e27a5c3050c941546cc89c5b24a992f81ea8a98ad60fb0df6b0653df4466223"
     },
     {
       "id": "steering-and-tyres",
@@ -2510,7 +2510,7 @@
         }
       ],
       "diagrams": ["steering-explorer", "tyre-grip-budget", "tyres-rolling-size"],
-      "textHash": "7c0a01db720e9319d6b534f477550ac8050d95c63114f8bff1574126f3eecce4"
+      "textHash": "c730ec76a5fa47ed3503e549be6b1ab1dfa02d8cba51680398161a609edd1e69"
     },
     {
       "id": "brakes",
@@ -2806,7 +2806,7 @@
         }
       ],
       "diagrams": ["brake-explorer", "caliper-pressure", "braking-energy"],
-      "textHash": "670dc150da551505c8481e81e671e4239a6d8ed139486335ae9f584225694dfe"
+      "textHash": "ecd356aaa486a5ca337e0de042ef2ecefe7c347811e30ba3ebf63d22f4f9575f"
     },
     {
       "id": "roof",
@@ -2869,7 +2869,7 @@
           "title": "Identification and ageing"
         }
       ],
-      "tables": ["b8cd11c1b31ec8667fdcfe7d8635ddd0b3e312ac3dc659bf7761675202d6ca30"],
+      "tables": ["30d237ecbb9c8576ce52521c5ad0059235105bce1673329cd64ae158b097054a"],
       "figures": [
         {
           "alt": "The ordinary roof sits above the cabin, with its motor, paired side gearboxes and stowage well behind the seats. A separated cutaway identifies the fixed header, manual front latch and centring journals, supporting frame, fabric and tension wires, rigid heated rear pane, drive paths, compartment cover, separate roof seals and side drainage areas with filters.",
@@ -3077,7 +3077,7 @@
         }
       ],
       "diagrams": ["roof-explorer", "roof-opening", "roof-drainage"],
-      "textHash": "bf7c29e4ef4309df08e1a672ec3783575d6a708d321046b68b747ce68709e8d7"
+      "textHash": "74e59155bee3826ea9b5f18e1554d7cb0661558b3586b8583bb3b3ff1b17b93b"
     },
     {
       "id": "cabin",
@@ -3331,7 +3331,7 @@
         }
       ],
       "diagrams": ["cabin-explorer", "cabin-air-route"],
-      "textHash": "60e815d7ff8d927208d2837d64cfd445c23bc1711f74ea35584072130fc86865"
+      "textHash": "ab50974814d457ce45331352287421c3e53bbc8950f7902b7ce72f0479dc5f15"
     },
     {
       "id": "electrics",
@@ -3599,7 +3599,7 @@
         }
       ],
       "diagrams": ["electrical-explorer", "electrical-current-path"],
-      "textHash": "7ed41b25d436cded78b3ce85d7c40891c451e5de3ebc11aac39d0b775dca39a3"
+      "textHash": "d2cc4a2aac2534dbb8238b2794f073f30567060d12d528e9f4c174917058d1f0"
     },
     {
       "id": "audio",
@@ -3802,7 +3802,7 @@
         }
       ],
       "diagrams": ["audio-explorer", "speaker-package-locator", "audio-source-path"],
-      "textHash": "653eaa199a8224b7f28736215eac16375184d8e182111aa1cf1c3a872af7d85f"
+      "textHash": "d4fbfd9dc265e47a91ead93318ef4bf326e38087e319012819a1125501d4bdac"
     },
     {
       "id": "occupant-protection",
@@ -3982,7 +3982,7 @@
         }
       ],
       "diagrams": ["protection-explorer", "protection-system-scenarios"],
-      "textHash": "de4991b3ae3aa0af4a35ae55b4bdd4a2835692e3130c0f90de3c8de8e6b61575"
+      "textHash": "f5d4b786724c86472951587391cb4f9dbf3732c6ff96da31eaeb64bb8cdbe4df"
     },
     {
       "id": "reference",
@@ -4389,7 +4389,7 @@
         }
       ],
       "diagrams": [],
-      "textHash": "a643368ed373082ca8ea3a4d008f42e9f0a85c4ce3e023d14210c2a06b962ef9"
+      "textHash": "338a9755115a8c25dc49e298bea8e5160f90f9d4864a91355cffda35d9d03339"
     }
   ]
 }

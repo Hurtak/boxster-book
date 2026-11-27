@@ -10,19 +10,19 @@ import halogenLampParts from "./images/pet-halogen-headlamp.png";
 
 # Lighting, electrical systems and security
 
-The Boxster's electrical system does two jobs. It delivers energy to motors, lamps and heaters, and it carries information between switches, sensors and control units. A headlamp needs both: power, and an instruction to light. The starter needs a great deal of power, but starting the engine also needs authorisation.
+The Boxster's electrical system does two distinct jobs: it delivers power to motors, lamps and heaters, and it carries information between switches, sensors and control units. A headlamp requires both electricity and an instruction to light; cranking the engine demands heavy current at the starter, yet nothing happens without security authorisation.
 
-The 2010 2.9 has a conventional 12-volt system with a battery, a separate starter and an engine-driven alternator. Halogen headlamps are standard; bi-xenon lighting is an option.[^supply][^lamps]
+The 2010 2.9 uses a conventional 12-volt system with a front-mounted battery, a separate starter and an engine-driven alternator. Halogen headlamps are standard; bi-xenon lighting is optional.[^supply][^lamps]
 
 <Diagram id="electrical-explorer" poster={illustration0} alt={"The front battery connects through a long positive feed to the rear starter and alternator; a protected branch supplies a front halogen lamp, while body and engine earth connections complete the circuit. Ignition and lighting controls have a separate request role."} />
 
 ## Battery, starter and alternator
 
-The battery stores energy chemically; the voltage between its terminals drives current through any complete circuit. It sits under a cover in the front luggage compartment, far from the engine and starter behind the cabin. The positive supply runs through a power distributor with fuse elements, separate from the footwell fuse panel, then along a long cable to a covered connection point at the engine and a starter/alternator wire set. Body and engine earth connections complete the return.[^battery]
+The battery stores energy chemically, and the voltage across its terminals drives current through any complete circuit. It sits under a cover in the front luggage compartment, well away from the engine and starter behind the cabin. Its positive feed runs through a power distributor with fuse elements, separate from the footwell fuse panel, then via a full-length cable to a covered connection point at the engine and a starter-and-alternator wire set. Body and engine earth connections complete the return path.[^battery]
 
-The starter motor engages the flywheel drive and turns the engine until it runs on its own combustion. The key only requests a start through a control circuit; a separate high-current path feeds the motor.[^starter]
+The starter motor engages the flywheel drive and cranks the engine until combustion takes over. Turning the key only sends a start request through a control circuit, while a separate high-current path feeds the motor itself.[^starter]
 
-Once the engine runs, the accessory belt drives the alternator with the other engine accessories. Internal rectification turns its output into direct current, and a regulator controls the voltage. In normal running, the alternator supplies the switched-on loads and replaces the energy taken from the battery.[^supply]
+Once the engine is running, the accessory belt drives the alternator alongside the other engine accessories. Internal rectification converts its output into direct current, and a regulator keeps voltage controlled. In normal driving, the alternator powers active electrical loads and replenishes the charge taken from the battery.[^supply]
 
 <Figure src={illustration2} alt={"Starting uses stored battery energy to turn the starter and engine. Running reverses the energy relationship: the engine drives the alternator, which supplies electrical loads and can recharge the battery."}>
 
@@ -30,35 +30,35 @@ Energy flows one way when starting and the other way when running. The battery t
 
 </Figure>
 
-The battery still works after starting, covering any demand the alternator cannot meet. Short trips, cold starts and electrical use while parked can leave the battery with less charge than a longer journey would restore. Porsche's manual singles out operating the roof and the audio system with the engine stopped.[^battery]
+The battery still works after starting, covering any demand the alternator cannot meet. Repeated short trips, cold starts and electrical use while parked can drain more charge than brief journeys replace; Porsche's manual specifically singles out operating the roof and audio system with the engine stopped.[^battery]
 
-A battery's **capacity**, in ampere-hours, is the charge it stores under specified conditions, which is not the same as its present state of charge. Starting also depends on temperature, the battery's internal condition and the resistance of the whole high-current path. A battery that lights a cabin lamp may still fail to turn the engine, because the starter draws far more current.
+A battery's **capacity**, in ampere-hours, is the charge it stores under specified conditions, not its current state of charge. Starting ability also depends on temperature, internal battery condition and the resistance of the whole high-current path. Because the starter draws far more current than interior lighting, a tired battery can still light a cabin lamp yet fail to turn the engine.
 
 ## Circuits, earths and fuses
 
-Current must flow round a loop. A load takes power through protected wiring and a switch, and the current returns to battery negative through wiring and earth connections, with the body and engine forming part of that path. An earth is a connection, not a place where current disappears.
+Electrical current only flows round a complete loop. Power reaches a load through protected wiring and a switch, then returns to the battery's negative terminal via wiring and earth connections, with the body shell and engine forming part of that return path. An earth is a working connection, not a place where current disappears.
 
-Voltage is measured in **volts (V)**, current in **amperes (A)** and power in **watts (W)**. For steady direct current, **power = voltage × current**. At an ideal 12 V, a 24 W lamp draws 2 A. A second identical lamp in parallel doubles the supply current to 4 A, while each lamp still receives 12 V. These are teaching values, not the Boxster's lamp ratings.
+Voltage is measured in **volts (V)**, current in **amperes (A)** and power in **watts (W)**. For steady direct current, **power = voltage × current**. At an ideal 12 V, a 24 W lamp draws 2 A; adding a second identical lamp in parallel (connected across the same 12 V supply) doubles supply current to 4 A while each lamp still receives 12 V. These are teaching values, not the Boxster's lamp ratings.
 
 <Diagram id="electrical-current-path" poster={illustration1} alt={"An ideal 12-volt battery powers one 24-watt lamp through an intact fuse and a closed switch. The return path completes the circuit, giving 2 amperes. A second parallel lamp increases total current; an open fuse or return connection stops both lamps."} />
 
-In the interactive circuit, a broken earth stops the lamps as surely as a broken feed. A real corroded joint often adds resistance without breaking the circuit. Some voltage is then lost across the joint, leaving less for the load, so a poor connection can cope with a small load and fail under a large one.[^earth]
+In the interactive circuit above, a broken earth stops the lamps just as surely as a broken feed. On a real car, a corroded joint more often adds resistance without breaking the circuit outright: some supply voltage is lost across the bad joint, leaving less for the load, so a poor connection can pass enough current for a small load yet fail under a large one.[^earth]
 
-A fuse opens the circuit when a fault or overload pushes the current beyond its rating. It does not repair a damaged wire or identify the fault. The owner's manual places the fuse panel in the driver's footwell, with the assignments on its cover; each rating is matched to its circuit.[^fuses]
+A fuse protects the wiring by opening the circuit whenever a fault or overload pushes current past its rating; replacing it neither repairs a damaged wire nor finds the cause. The owner's manual locates the fuse panel in the driver's footwell, with circuit assignments on its cover, and every rating is matched to its circuit.[^fuses]
 
 ## Control units and the data network
 
-Many functions pass through an electronic control unit. A switch reports a request; the control unit checks the conditions and operates an output. A door contact reports a latch's state, while a lock actuator turns electrical energy into movement. A timed interior lamp combines input, decision and power output.
+Rather than wiring every switch straight to its load, the car routes many functions through electronic control units. A switch registers a request, and the control unit checks conditions before energising an output: a door contact reports latch state, a lock actuator turns electrical power into movement, and a timed interior lamp combines input, decision and power output.
 
-Control units also share information. Porsche's engine-management diagram shows a **CAN interface** linking functions including transmission control, the immobiliser, instruments and climate control. A message can carry an engine-speed value or a request, but not the energy to run a motor; the receiving module still needs power and an earth.[^network]
+Control units also share information. Porsche's engine-management schematic shows a **CAN (Controller Area Network) interface** linking functions including transmission control, the immobiliser, instruments and climate control. A data message can carry an engine-speed value or a request, but not the energy to run a motor; the receiving module still needs its own power supply and earth.[^network]
 
-One supply or communication fault can therefore raise warnings in several systems, while a single dead lamp may have a purely local cause. Counting warnings does not count failed parts. Entertainment connections are covered in [Audio, navigation and communication](../17-audio-navigation-and-communication/index.mdx).
+Because subsystems share supply rails and data, a single power or communication fault can raise warnings across several systems at once, whereas one dead lamp may have a purely local cause. Counting warnings does not count failed parts. Entertainment connections are covered in [Audio, navigation and communication](../17-audio-navigation-and-communication/index.mdx).
 
 ## Halogen and bi-xenon headlamps
 
-Dipped beam gives a controlled pattern for ordinary night driving; main beam reaches further when conditions allow. A halogen lamp makes light by heating a filament. A xenon lamp is a gas-discharge lamp: it uses an electrical arc and needs its own control equipment. **Bi-xenon** means xenon provides both dipped and main beam.[^xenon]
+Dipped beam casts a controlled pattern for ordinary night driving; main beam reaches further when conditions allow. A halogen bulb makes light by heating a filament, whereas a xenon unit is a gas-discharge lamp that strikes an electrical arc and requires its own control electronics. **Bi-xenon** means xenon handles both dipped and main beam.[^xenon]
 
-The standard car has halogen headlamps, with separate front modules above the outer air intakes. Each headlamp holds separate H7 and H9 bulbs for the road beams and an indicator bulb, on a carrier with a secured connector. The lower modules combine rectangular fog lamps with LED **position lights**, which show the car's presence and width rather than lighting the road.[^lamps][^lamp-wording]
+The standard 2.9 has halogen headlamps paired with separate lower front modules above the outer air intakes. Each main headlamp sits on a carrier with a secured connector and holds separate H7 and H9 bulbs for the road beams alongside an indicator bulb. Below it, the lower module combines a rectangular fog lamp with LED **position lights** that mark the car's presence and width rather than lighting the road.[^lamps][^lamp-wording]
 
 <Figure src={halogenLampParts} alt="Halogen headlamp assembly with H7 and H9 bulbs, indicator bulb, covers and carrier separated; the lower front light and side repeater appear below." width="540px">
 
@@ -66,9 +66,9 @@ Inside the standard halogen headlamp: main assembly (1), H7 and H9 bulbs (2, 3),
 
 </Figure>
 
-The optional **P75** package adds bi-xenon headlamps with automatic beam-height adjustment, dynamic cornering lights, headlamp cleaning and dedicated LED daytime running lights. Its hardware includes gas-discharge bulbs, lamp control units, range-control servomotors and a cornering controller. The cleaning system has its own pump and two nozzle assemblies, fed from the washer reservoir. The lower modules then carry position lights and LED daytime running lights instead of fog lamps.[^xenon]
+The optional **P75** package adds bi-xenon headlamps with automatic beam-height levelling, dynamic cornering lights, headlamp cleaning and dedicated LED daytime running lights. Its hardware includes gas-discharge bulbs, lamp control units, range-control servomotors and a cornering controller, backed by a dedicated washer pump and twin nozzles fed from the washer reservoir. On P75 cars, the lower modules carry position lights and LED daytime running lights in place of fog lamps.[^xenon]
 
-Dynamic cornering swivels the beam into a bend, using steering angle and vehicle movement; Porsche quotes up to **15°**. Automatic levelling corrects the beam height as load and body pitch change.[^xenon]
+Dynamic cornering uses steering angle and vehicle movement to swivel the beam by up to **15°** into a bend, while automatic levelling adjusts beam height as load and body pitch change.[^xenon]
 
 <Figure src={illustration3} alt={"The standard front arrangement uses halogen headlamps and a separate fog-lamp and LED-position-light module. The optional arrangement adds bi-xenon road lighting, beam levelling and dynamic cornering, with dedicated LED daytime running lights below."}>
 
@@ -76,7 +76,7 @@ Standard halogen lighting with fog lamps in the lower modules, and the P75 alter
 
 </Figure>
 
-Daytime running lights help other people see the car by day. They do not replace dipped beam after dark, and they do not mean the rear lights are on. Porsche's manual describes different switches for halogen and bi-xenon cars and notes that daytime-light operation varies by country.[^daylight]
+Daytime running lights help other road users spot the car by day; they neither replace dipped beam after dark nor guarantee that the rear lights are lit. Porsche's manual describes different light switches for halogen and bi-xenon cars and notes that daytime-light operation varies by country.[^daylight]
 
 <ImageComparison title="The lower lamp tells part of the story" alt="Two front-view photographs compare standard halogen headlamps and lower fog lamps with optional P75 bi-xenon headlamps and lower LED daytime-running lamps." stackOnPhone>
 
@@ -87,11 +87,11 @@ The standard lower module has a rectangular fog-lamp reflector; P75 substitutes 
 
 </ImageComparison>
 
-Identify the lower module as well as the main lamp; projector shape alone is not proof.
+Check the lower module as well as the main headlamp: projector-style optics alone do not prove bi-xenon.
 
 ## Rear and convenience lighting
 
-LED rear lights are a characteristic 987.2 change. LEDs produce light electronically rather than from a hot filament; they respond quickly, which suits a brake light, and many small sources can form the light signature. Not every lamp in the cluster is an LED, though: the parts catalogue lists conventional bulbs for reversing and the indicators.[^rear]
+LED rear lights are a hallmark 987.2 change. Because light-emitting diodes produce light electronically rather than from a hot filament, they respond quickly, which suits brake lights, and allow many small sources to form the rear light signature. Not every function in the cluster uses an LED, however: reversing lights and direction indicators retain conventional bulbs.[^rear]
 
 <Figure src={illustration5} alt={"The rear of a red Boxster S shows illuminated rear light signatures, one on each side of the luggage lid."}>
 
@@ -99,29 +99,29 @@ Boxster S rear lights; the 2.9 shares the LED rear-light concept. Photo: Porsche
 
 </Figure>
 
-Welcome Home lighting is a timed mode, not a separate lamp: it gives a temporary pool of light as you get in or out. The brochure says the delay can be adjusted through PCM with Sport Chrono Package Plus, so a lamp that stays on briefly after locking may simply be following it.[^convenience]
+**Welcome Home** lighting is a timed mode rather than a separate lamp, leaving exterior lights on briefly to light your way when entering or leaving the car. On cars with PCM and Sport Chrono Package Plus, the brochure notes that the delay can be adjusted through PCM, so lights staying on briefly after locking may simply be working as set.[^convenience]
 
 ## Keys, locks, immobiliser and alarm
 
-The key combines a mechanical blade, a radio remote and an immobiliser transponder. The blade fits the lock, the remote requests locking or luggage-compartment release, and the transponder supplies the authorised code for starting. The exterior lock cylinder is in the driver's door handle, so it changes sides between left- and right-hand-drive cars. The immobiliser stops an unauthorised start request from becoming permission to run the engine.[^security]
+Each key combines a mechanical blade, a radio remote and an immobiliser transponder. The blade turns the exterior lock cylinder in the driver's door handle (changing sides between left- and right-hand-drive cars), while the remote requests locking or luggage-compartment release. During starting, the ignition system checks the transponder's authorised code; without it, the immobiliser prevents a start request from becoming permission to run the engine.[^security]
 
-Central locking operates all the locks together; an alarm adds surveillance and a warning. Contacts monitor the protected openings, and optional radar-based interior surveillance watches the cabin with the hood closed. With the hood open, the manual says, interior monitoring is switched off, so a locked car is not necessarily fully monitored.[^security]
+Central locking operates the locks together; an alarm adds perimeter surveillance and a warning. Switches monitor protected openings, and optional radar-based interior surveillance watches the cabin with the hood closed. Because the manual notes that interior monitoring switches off with the hood open, a locked car is not necessarily fully monitored.[^security]
 
-For the ordinary 2.9, the January 2010 catalogue lists the alarm with interior surveillance as option **534**. On the S the exterior alarm is standard and interior surveillance optional. Tracking-system preparation, **674**, is a separate option specified with the alarm; the brochure describes wiring, a higher-capacity battery and a tilt sensor for a tracker to be fitted later.[^security-options]
+On the ordinary 2010 UK 2.9, the alarm with interior surveillance is option **534**; on the Boxster S, the exterior alarm is standard and interior surveillance is optional. Tracking-system preparation (**674**), ordered with the alarm, installs the wiring, a higher-capacity battery and a tilt sensor ready for a tracking system to be fitted later.[^security-options]
 
 ## ParkAssist and distance sensing
 
-Optional **ParkAssist**, **635**, uses four ultrasonic sensors in the rear bumper, connected through the rear wiring set to a separate control unit. Selecting reverse switches it on. The sensors send out sound pulses and time the echoes; because each pulse travels out and back, the distance is half the round trip. The warning tones speed up as an obstacle gets closer, but the driver still steers and brakes.[^parkassist]
+Optional rear **ParkAssist** (**635**) mounts four ultrasonic sensors in the rear bumper, linked through a rear wiring set to a separate control unit, and switches on automatically when reverse is selected. The sensors emit sound pulses and time the returning echoes; because each pulse travels out and back, distance is half the round trip. Warning tones quicken as an obstacle nears, though steering and braking stay entirely with the driver.[^parkassist]
 
-Small, angled or sound-absorbing objects may return a weak echo, and the sensing field has blind spots. Keep the sensor faces clean and the warning audible, and remember that silence does not prove the way behind is clear.[^parkassist]
+Small, angled or sound-absorbing objects can return weak echoes, and the sensing field has blind spots. Keep the sensor faces clean and the tone audible; silence never proves the way behind is clear.[^parkassist]
 
 ## Wipers and mirrors
 
-The standard wipers have continuous speeds and adjustable intermittent operation. One motor drives a crank linkage that swings both arms, and the rubber blade edges clear the water. The washer pump feeds fluid from the reservoir through hoses and a T-piece to two heated, filtered nozzles. Motor, linkage and arms differ between left- and right-hand-drive cars.[^wipers]
+Standard wipers offer continuous speeds and adjustable intermittent wiping. One motor drives a crank linkage that swings both arms across the glass, while the washer pump sends fluid from the reservoir through hoses and a T-piece to two heated, filtered nozzles. Motor, linkage and arms differ between left- and right-hand-drive cars.[^wipers]
 
-Option **P12** combines automatically dimming interior and exterior mirrors with a rain sensor, which lets the wiping frequency follow how wet the screen is instead of a fixed interval. An optical rain sensor shines light into the glass; water on the screen changes how much comes back.[^rain]
+Option **P12** combines automatically dimming interior and exterior mirrors with an optical rain sensor, letting wipe frequency follow screen wetness instead of a fixed interval. The sensor shines light into the glass and measures how much reflects back, which changes when water settles on the outer surface.[^rain]
 
-The dimming mirrors respond to light measured at the interior mirror, darkening against glare and clearing as conditions change. Mirror heating, which clears moisture, is separate. The standard interior mirror is dipped by hand with a lever.[^mirrors]
+The dimming mirrors respond to light measured at the interior mirror, darkening against glare and clearing as conditions change; the standard interior mirror is dipped manually with a lever. Mirror heating, which clears moisture, is a separate function.[^mirrors]
 
 ## Options on the 2010 2.9
 
@@ -138,23 +138,23 @@ The January 2010 catalogue lists these electrical options:[^option-table]
 
 ## Changes in other 2.9 model years
 
-The new front modules, optional dynamic cornering and LED rear-light concept arrived with the 2009 introduction.[^lamps][^rear] The [annual matrix](../19-reference-atlas-and-index/index.mdx#annual-equipment-matrix) separates this documented arrangement from later UK equipment or programming changes that remain unresolved.
+The revised front modules, optional dynamic cornering lights and LED rear-light concept arrived with the 2009 facelift.[^lamps][^rear] The [annual matrix](../19-reference-atlas-and-index/index.mdx#annual-equipment-matrix) separates this documented arrangement from later UK equipment or programming changes that remain unverified.
 
 ## The S, Spyder and Black Edition
 
-The S has the same standard halogen lamps and optional P75 bi-xenon package, with the exterior alarm as standard.[^lamps][^security-options]
+The ordinary **Boxster S** shares the standard halogen lamps and optional **P75** bi-xenon package, while making the exterior alarm standard.[^lamps][^security-options]
 
-The January 2010 Spyder brochure describes minimal LED position lights in the front intakes and lists bi-xenon with dynamic cornering as option **P74**. It also lists a lightweight lithium-ion battery, **191**, and the P12 dimming mirrors and rain sensor.[^spyder]
+In the January 2010 UK brochure, the **Spyder** fits minimal LED position lights in its front intakes and lists bi-xenon headlamps with dynamic cornering as option **P74**, alongside a lightweight lithium-ion battery (**191**) and the **P12** dimming mirrors and rain sensor.[^spyder]
 
-The March 2011 UK price list for the **Boxster S Black Edition** makes bi-xenon with dynamic cornering, LED position lights and daytime running lights, automatically dimming mirrors with rain sensor, and an alarm standard.[^black]
+The March 2011 UK price list for the **Boxster S Black Edition** makes bi-xenon with dynamic cornering, LED position and daytime running lights, automatically dimming mirrors with rain sensor, and an alarm standard.[^black]
 
 ## Identification and ageing
 
-Identify the lamp units and their controls. A P75 car has levelling, cornering movement and headlamp cleaning; an LED replacement bulb does not reproduce that system. UK headlamps must also suit left-hand traffic. The parts catalogue treats the headlamps' traffic side, the steering side of cables and controls, and the rear-fog-lamp side as separate choices.
+Inspect both the lamp units and their cabin controls. A factory **P75** car includes automatic levelling, cornering movement and headlamp cleaning; fitting an LED replacement bulb does not reproduce that system. UK headlamps must also suit left-hand traffic; Porsche's parts catalogue treats headlamp traffic side, steering-side cables and controls, and rear-fog-lamp side as separate specifications.
 
-With age, battery condition, cable connections, earths, water entry and old accessory wiring can affect several systems at once. [Roof, glass, seals and drainage](../14-roof-glass-seals-and-drainage/index.mdx) explains how water is meant to leave the car. A dry-looking cabin says nothing about hidden connections.
+With age, declining battery health, corroded cable joints, poor earths, water entry and old accessory wiring can disrupt several systems at once. [Roof, glass, seals and drainage](../14-roof-glass-seals-and-drainage/index.mdx) explains how water is meant to leave the car; a dry-looking cabin says nothing about hidden connections.
 
-Porsche documents a timed shutdown of loads, and a change to the remote control's standby behaviour after long parking. A parked car is not electrically inert, but these timings are not a universal specification for testing parasitic current. Record the supply state and fault information alongside them.[^standby]
+Porsche documents a timed shutdown of electrical loads, plus a change to the remote control's standby behaviour after prolonged parking. A parked car is not electrically inert, though these timings are operating behaviours rather than a universal parasitic-current test limit; record the supply state and fault information alongside them.[^standby]
 
 [^supply]: Porsche, *The Boxster*, January 2010 UK edition, printed p. 39, [brochure](https://mrsportscars.com/wp-content/uploads/2019/11/Porsche-Boxster-987-Gen-2-Sales-Brochure-UK-US-2010-2011.pdf#page=17). General alternator mechanism: DENSO, [“Alternator troubleshooting”, 31 March 2022](https://www.denso-am.eu/news/alternator-troubleshooting), “Alternator overview”. Rectification: DENSO, [*Starters & Alternators Technical Manual*](https://assets.denso-am.eu/production/attachments/Starter-Alternator-Manual-English.pdf), “Rectification”. The 12 V system is confirmed by Porsche's manual, printed p. 255 (PDF p. 257). DENSO explains general mechanisms, not the Boxster's alternator rating or control calibration.
 

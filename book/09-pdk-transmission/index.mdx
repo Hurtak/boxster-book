@@ -12,7 +12,7 @@ import pdkHydraulicParts from "./images/pet-pdk-hydraulic-unit.png";
 
 Instead of the standard six-speed manual, the 2010 Boxster 2.9 could be ordered with the optional **Porsche Doppelkupplung**, or **PDK**, which swaps the clutch pedal and manual selection for electronically controlled hydraulics. Inside are seven forward ratios, two wet clutch packs and two routes by which the engine can drive the final drive. The driver can let it choose gears or request changes at the lever or steering wheel.[^catalogue]
 
-PDK's trick is preparation. While one gear drives the car, the next can already be engaged on the other input shaft, and a shift hands the drive from one shaft to the other. **Selecting a gear** and **closing a clutch** are separate steps; that distinction explains far more than the number of gears.
+PDK's trick is preparation. While one gear drives the car, the next can already be engaged on the other input shaft, and a shift hands the drive from one shaft to the other. **Selecting a gear** and **closing a clutch** are separate steps; that distinction explains far more about PDK than its number of gears.
 
 <Diagram id="pdk-explorer" poster={illustration0} alt={"Optional PDK behind the engine connects its flywheel, nested K1 and K2 packs, concentric shafts and sample gearing to the rear final drive. The cutaway housing, bolted sump, support brackets, separate controller, heat exchanger and selector cable locate its connections to the car."} />
 
@@ -24,11 +24,11 @@ Factory PDK cutaway with editorial location markers. Within the nested pack, out
 
 ## Two clutches and two input shafts
 
-The [manual-transmission chapter](../08-manual-transmission-and-clutch/index.mdx) explains how a clutch passes torque through friction, and how the dual-mass flywheel works. PDK also takes its drive through a dual-mass flywheel, but splits the clutch into two independently controlled packs. Each holds several discs, giving plenty of friction surface in a small space. Hydraulic pressure sets each pack's clamping force, and oil carries away the heat of slip.[^clutches]
+Like the manual car, PDK takes its drive through a dual-mass flywheel, and its clutches pass torque through friction in the same way; the [manual-transmission chapter](../08-manual-transmission-and-clutch/index.mdx) explains both. The difference is that PDK splits the clutch into two independently controlled wet packs. Each holds several discs running in oil, giving plenty of friction surface in a small space. Hydraulic pressure sets each pack's clamping force, and the oil carries away the heat of slip.[^clutches]
 
 The two input shafts share a centreline: shaft 1 runs inside hollow shaft 2, like a rod through a tube, and each can turn at its own speed. Clutch **K1** drives shaft 1, which carries the odd gears, **1, 3, 5 and 7**, and reverse. Clutch **K2** drives shaft 2, which carries the even gears, **2, 4 and 6**. Both sets of gears drive the same final drive.[^paths]
 
-The clutch packs are nested too, and this is easy to get wrong: the **outer clutch pack, K1, drives the inner input shaft**, while the inner pack, K2, drives the hollow outer shaft. "Inner" on its own is therefore ambiguous, so this chapter always says whether it means a pack or a shaft.
+The clutch packs are nested too, and this is easy to get wrong: the **outer clutch pack, K1, drives the inner input shaft**, while the inner pack, K2, drives the hollow outer shaft. "Inner" and "outer" therefore always need a noun, pack or shaft, to make sense.
 
 <Figure src={illustration3} alt={"End view of concentric input shafts: inner shaft 1 serves odd gears and reverse; hollow shaft 2 serves even gears. Outer clutch K1 connects to inner shaft 1, while inner clutch K2 connects to hollow shaft 2."}>
 
@@ -36,15 +36,15 @@ The input shafts end-on: inner shaft 1 carries the odd gears and reverse, hollow
 
 </Figure>
 
-Hydraulic actuators select the gears through synchronisers and sliding sleeves, using the same [speed-matching principle as the manual gearbox](../08-manual-transmission-and-clutch/index.mdx#constant-mesh-and-synchronisers). PDK automates the selection and controls the clutches separately.[^selection]
+Hydraulic actuators select the gears through synchronisers and sliding sleeves, using the same [speed-matching principle as the manual gearbox](../08-manual-transmission-and-clutch/index.mdx#constant-mesh-and-synchronisers). PDK automates that selection and controls it separately from the clutches.[^selection]
 
 ## What happens during a shift
 
-When moving off, the controller progressively closes the first-gear clutch. Slip allows the idling engine and initially stationary gearbox input to run at different speeds; controlled engagement can also produce low-speed creep. Continued slip generates heat, linking these low-speed functions to the oil circuit described below. The [brake-operated hill hold](../13-brakes-and-stability-systems/index.mdx#preparing-for-an-urgent-stop) is a separate function.[^clutches][^operation]
+When moving off, the controller progressively closes K1, the clutch serving first gear. While it slips, the idling engine and the initially stationary gearbox input can turn at different speeds; the same controlled engagement can also let the car creep at low speed. Continued slip generates heat, so these low-speed functions also load the oil cooling described below. The [brake-operated hill hold](../13-brakes-and-stability-systems/index.mdx#preparing-for-an-urgent-stop) is a separate function.[^clutches][^operation]
 
 When the car accelerates in first, K1 is closed and first is driving. Second can already be engaged on the even shaft with K2 open: its gear train turns with the moving gearbox, but the open clutch leaves it free to run at a different speed from the engine. "Ready" means a fully engaged gear behind a disconnected clutch.
 
-When the controller calls for second, it reduces K1's grip while increasing K2's. Controlled slip during this handover lets the engine speed settle towards what second needs. Once K2 carries the drive, K1 opens, and the unloaded odd shaft can release first and prepare third. A downshift reverses the direction of the ratio change, with engine-speed coordination helping the incoming gear take over smoothly.[^overlap]
+When the controller calls for second, it reduces K1's grip while increasing K2's. Controlled slip during this handover lets the engine speed settle towards what second needs. Once K2 carries the drive, K1 opens, and the unloaded odd shaft can release first and prepare third. A downshift runs the same handover towards a lower gear, with the engine speed coordinated so that the incoming gear takes over smoothly.[^overlap]
 
 At a given road speed, two gears would need two different engine speeds, so the gearbox cannot lock both clutches solid while both gears are engaged. Preselection works because the waiting gear sits behind an open clutch; the overlap works because a friction clutch can be engaged gradually.
 
@@ -52,11 +52,11 @@ At a given road speed, two gears would need two different engine speeds, so the 
 
 *Step through an upshift or downshift and watch the two clutches. The last stage readies a plausible next gear; it does not reproduce the gearbox's prediction software.*
 
-Preselection is a prediction. If demand changes suddenly, a different gear may be needed and the selectors must move again, so a change to the waiting gear and an unexpected jump of several gears need not feel the same. Nor does unbroken power flow mean constant wheel torque: changing ratio changes the torque multiplication while engine and clutches are coordinated. The [differential chapter](../10-differential-driveshafts-and-mounts/index.mdx) follows the drive on to the wheels.
+Preselection is a prediction. If demand changes suddenly, a different gear may be needed and the selectors must move again, so a change into the waiting gear can feel different from an unexpected jump of several gears. Nor does unbroken power flow mean constant wheel torque: the new ratio multiplies torque by a different amount, even while engine and clutches are coordinated. The [differential chapter](../10-differential-driveshafts-and-mounts/index.mdx) follows the drive on to the wheels.
 
 ## The selector and steering-wheel controls
 
-The centre lever offers the familiar automatic positions. Forward-gear requests are electronic and hydraulic, but a mechanical cable also runs from the selector to the gearbox: in P, the selector mechanism engages a catch with the parking-lock gear on the pinion shaft, independently of the clutches.[^operation]
+The centre lever offers the familiar automatic positions. Forward-gear requests travel electronically and are carried out hydraulically, but a mechanical cable also runs from the selector to the gearbox: in P, the selector mechanism engages a catch with the parking-lock gear on the pinion shaft, independently of the clutches.[^operation]
 
 | Position | Function |
 | --- | --- |
@@ -80,7 +80,7 @@ The optional three-spoke paddle wheel and the PDK selector. Photo: Porsche AG, *
 
 </Figure>
 
-A steering-wheel request can temporarily override D. In M, the controller still checks that the requested gear suits road and engine speed and refuses changes outside the permitted range; it also changes down by itself to stop the engine speed falling too low, and kickdown still works: pressing through the accelerator’s resistance point requests strong acceleration and a suitable lower ratio. In manual mode the driver chooses the gear, but the clutches always operate automatically.[^operation]
+A steering-wheel request can temporarily override D. In M, the controller still checks that the requested gear suits road and engine speed, and refuses changes outside the permitted range. It also changes down by itself to stop the engine speed falling too low. Kickdown still works: pressing the accelerator through its resistance point requests strong acceleration and a suitable lower ratio. In manual mode the driver chooses the gear, but the clutches always operate automatically.[^operation]
 
 ## Hydraulics, feedback and heat
 
@@ -94,7 +94,7 @@ In the optional PDK, the hydraulic unit (11) sits above the removable oil sump (
 
 </Figure>
 
-Sensors close the loop. Input-speed sensors show how each clutch path is turning, selector-position sensors show where the selection mechanism has moved, and pressure and temperature readings help operate and protect the clutches. The electronic PDK controller is a separate unit in the rear-right luggage-compartment area, linked to other controllers over CAN. It receives driver demand and vehicle information, including accelerator and brake signals. "Mechatronic" describes the parts working together; the electronics need not sit inside the hydraulic block.[^control]
+Sensors close the loop. Input-speed sensors show how each clutch path is turning, selector-position sensors show where the selection mechanism has moved, and pressure and temperature readings help operate and protect the clutches. The electronic PDK controller is a separate unit in the rear-right luggage-compartment area, linked to other controllers over the CAN [data network](../16-lighting-electrical-systems-and-security/index.mdx#control-units-and-the-data-network). It receives driver demand and vehicle information, including accelerator and brake signals. "Mechatronic" describes the parts working together; here the electronics do not sit inside the hydraulic block.[^control]
 
 <Figure src={illustration5} alt={"PDK control and oil functions: an electronic controller commands hydraulic clutch and selector operation; clutch heat reaches an oil-to-coolant exchanger, while separate gear oil lubricates the gears and final drive and loses heat through the housing."}>
 
@@ -108,15 +108,15 @@ As with the [manual clutch](../08-manual-transmission-and-clutch/index.mdx#the-f
 
 ## Why seventh is a cruising gear
 
-Porsche calls first to sixth the performance gears and says top speed comes in **sixth**. Seventh is taller, lowering engine speed at a given road speed but also multiplying torque less, leaving less to overcome resistance. The highest gear need not be the fastest.[^catalogue]
+Porsche calls first to sixth the performance gears and says top speed comes in **sixth**. Seventh is a taller, numerically lower ratio. It lowers engine speed at a given road speed, but it also multiplies torque less, leaving less thrust to overcome road resistance. The highest gear need not be the fastest.[^catalogue]
 
 Using Porsche's rounded ratios of **0.88:1 for sixth and 0.62:1 for seventh**, seventh needs about **70% of sixth's engine speed** at the same road speed, with the clutches fully engaged. The [manual ratio explorer](../08-manual-transmission-and-clutch/index.mdx#ratios-exchange-speed-for-torque) explains the calculation.[^ratios]
 
 ## Options on the 2010 2.9
 
-PDK is option **250**. **Sport Chrono 639**, or **Sport Chrono Plus 640 with PCM**, adds control choices, not engine power. Sport changes the accelerator response and changes how PDK shifts. With PDK, Sport Plus adds a more performance-focused shift strategy and Launch Control; the period handbook says that seventh is not used in Sport Plus.[^chrono]
+PDK is option **250**. **Sport Chrono 639**, or **Sport Chrono Plus 640 with PCM**, adds control choices, not engine power. Sport changes both the accelerator response and the way PDK shifts. With PDK, Sport Plus adds a more performance-focused shift strategy and Launch Control; the period handbook says that seventh is not used in Sport Plus.[^chrono]
 
-Launch Control coordinates the engine, clutch take-up and permitted wheel slip for a standing start. It heavily loads the engaged components and is neither an extra gear nor a power upgrade; Porsche's handbook restricts it to controlled conditions and warns of reduced component life. The catalogue's acceleration figures show why the equipment matters: for the 2.9, Porsche quotes **5.8 seconds to 100 km/h with PDK**, or **5.6 seconds using Sport Plus from the optional Chrono package**. The full manual and PDK comparison is in [the specification tables](../03-the-2010-boxster-2-9-specification-and-options/index.mdx#the-reference-specification).[^performance]
+Launch Control coordinates the engine, clutch take-up and permitted wheel slip for a standing start. It is neither an extra gear nor a power upgrade, and it loads the engaged components heavily; Porsche's handbook restricts it to controlled conditions and warns of reduced component life. The catalogue's acceleration figures show why the equipment matters: for the 2.9, Porsche quotes **5.8 seconds to 100 km/h with PDK**, or **5.6 seconds using Sport Plus from the optional Chrono package**. The full manual and PDK comparison is in [the specification tables](../03-the-2010-boxster-2-9-specification-and-options/index.mdx#the-reference-specification).[^performance]
 
 The optional paddle wheel is **840**. PASM and the mechanical differential are separate options, covered under [suspension](../11-suspension-and-wheel-geometry/index.mdx) and [drivetrain](../10-differential-driveshafts-and-mounts/index.mdx).
 
@@ -126,7 +126,7 @@ PDK replaced the Tiptronic S automatic at the 2009 facelift. The January 2010 UK
 
 ## The S, Spyder and Black Edition
 
-The ordinary S also offers the seven-speed PDK. Porsche's introduction lists the same forward ratios for both cars, though that does not make every assembly or fitting detail interchangeable. The S's extra torque changes what goes into the gearbox, not the odd-and-even principle.[^ratios]
+The ordinary S also offers the seven-speed PDK. Porsche's technical introduction lists the same forward ratios for both cars, though that does not make every assembly or fitting detail interchangeable. The S's extra torque changes what goes into the gearbox, not the odd-and-even principle.[^ratios]
 
 The Spyder also offers a manual or optional PDK. Its January 2010 UK brochure quotes **5.0 seconds to 100 km/h with PDK**, or **4.8 seconds with Sport Plus and the optional Sport Chrono**. Those figures belong to the lighter, more powerful 3.4-litre Spyder.[^spyder]
 
@@ -134,11 +134,11 @@ The March 2011 UK price list makes the SportDesign steering wheel standard on th
 
 ## Identification and ageing
 
-Porsche's catalogue identifies the 2.9's PDK as **CG200**; the S and Spyder use **CG220**. That distinction still matters even where a drawing or a later replacement part is shared.
+Porsche's parts catalogue identifies the 2.9's PDK as **CG200**; the S and Spyder use **CG220**. That distinction still matters even where a drawing or a later replacement part is shared.
 
-Service records should say which of the [two separate oils](#hydraulics-feedback-and-heat) was changed; "gearbox oil changed" alone leaves the question open, so match the work to the gearbox fitted.
+Service records should say which of the [two separate oils](#hydraulics-feedback-and-heat) was changed. "Gearbox oil changed" alone leaves the question open, so match the work to the gearbox fitted.
 
-Clutch surfaces, seals, bearings, hydraulic valves, sensors, wiring and the dual-mass flywheel all affect behaviour. For a harsh change, delayed engagement, leak or warning, note the temperature and operating conditions. Porsche documents several warning and reduced-operation states; the applicable owner's manual gives their exact responses.[^temperature]
+As the gearbox ages, clutch surfaces, seals, bearings, hydraulic valves, sensors, wiring and the dual-mass flywheel can all affect how it behaves. If a harsh change, delayed engagement, leak or warning appears, note the temperature and operating conditions at the time. Porsche documents several warning and reduced-operation states; the applicable owner's manual gives their exact responses.[^temperature]
 
 [^catalogue]: Porsche AG, *The Boxster*, UK edition 01/10, printed pp. 42–45, [original brochure](https://mrsportscars.com/wp-content/uploads/2019/11/Porsche-Boxster-987-Gen-2-Sales-Brochure-UK-US-2010-2011.pdf#page=19). Six-speed standard/manual and optional seven-speed PDK also appear on printed p. 126.
 

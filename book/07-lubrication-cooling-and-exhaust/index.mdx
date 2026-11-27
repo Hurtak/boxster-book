@@ -15,17 +15,17 @@ import oilPanCutaway from "./part-reference/oil-pump-refinement/porsche-oil-pan-
 
 # Lubrication, cooling and exhaust
 
-The 2010 Boxster 2.9 gets rid of its heat in three connected ways. Oil keeps the moving surfaces apart and carries heat away from them. Coolant collects heat from the engine and sheds it through radiators at the front. Exhaust gas carries a large share of the combustion heat out through the catalysts and silencers to the central tailpipe. [Engine construction and valve gear](../05-engine-construction-and-valve-gear/index.mdx) describes the machinery that makes the heat; this chapter follows what leaves it.
+Oil keeps the moving surfaces of the 2010 Boxster 2.9 apart and carries heat away from them. Coolant takes heat from the engine to radiators at the front. Hot exhaust gas takes a large share of the combustion heat out through the catalysts, silencers and central tailpipe. These paths support the moving parts described in [engine construction and valve gear](../05-engine-construction-and-valve-gear/index.mdx).
 
 <Diagram id="fluids-explorer" poster={illustration0} alt={"The rear engine, integrated oil reservoir and oil-to-coolant exchanger connect to a belt-driven coolant pump, front radiator pair through long pipes, and a rear expansion-tank branch. Separate exhaust assemblies and silencers lead to the 2.9's single central outlet."} />
 
 ## Oil collection and pressure supply
 
-Porsche calls the 2.9's system **integrated dry-sump lubrication**. The oil reservoir is inside the engine, below the moving parts, and oil is pumped out of the cylinder heads rather than left to drain back by gravity alone. The January 2010 brochure counts four of these return pumps and a fifth that feeds the lubrication points.[^fluid-integrated]
+Porsche calls this **integrated dry-sump lubrication**. Four pumps actively return oil from the cylinder heads to a reservoir built into the engine, below the moving parts. A fifth pump feeds the places that need lubrication.[^fluid-integrated]
 
-**Scavenge pumps** pull used oil back to the reservoir; the **pressure pump** draws from that supply and pushes it round the lubrication circuit. Each needs the other: a full reservoir is no use if the pressure pump cannot pick up oil under braking or cornering, and pressure at the pump cannot make up indefinitely for oil held up elsewhere in the engine.
+The four **scavenge pumps** keep oil from collecting in the heads. The **pressure pump** draws from the reservoir and circulates that oil through the engine. The feed depends on the scavenge pumps returning oil and on the pickup staying supplied under braking and cornering.
 
-Each head has two extraction points, with a scavenge pump for each. All five pumps sit on one shaft in the oil-pan area, driven from the crankshaft by their own chain, separate from the two camshaft chains. This reaches both of the flat engine's widely separated heads while keeping the reservoir inside it. Porsche also added a sheet-metal panel separating the crankcase from the oil pan.[^fluid-pumps]
+Each head has two oil pickups, with a scavenge pump for each. All five pumps share a shaft in the oil-pan area. The crankshaft drives it through a chain of its own, separate from the two camshaft chains. This arrangement collects oil from the widely separated heads while keeping the reservoir inside the engine. A sheet-metal panel separates the crankcase from the oil pan.[^fluid-pumps]
 
 <Figure src={illustration2} alt={"Four pumps return oil from the two heads; the fifth supplies the pressure circuit. The drawing groups functions and does not specify the order of every filter, cooler and gallery passage."}>
 
@@ -33,9 +33,9 @@ Four scavenge pumps return oil from the two heads; the fifth feeds the pressure 
 
 </Figure>
 
-The pressurised oil reaches the bearings and the oil-fed mechanisms described in [engine construction and valve gear](../05-engine-construction-and-valve-gear/index.mdx). In a plain bearing, the turning shaft drags oil into the narrowing gap and builds a load-carrying film, which a steady supply renews while taking heat away. Pressure, flow, temperature and bearing condition all matter, and the oil-level reading measures none of them.
+Pressurised oil reaches the bearings and the oil-fed mechanisms described in [engine construction and valve gear](../05-engine-construction-and-valve-gear/index.mdx). In a plain bearing, the turning shaft draws oil into the narrowing gap between itself and the bearing surface. This film supports the load, while a steady supply replaces the oil and carries heat away. A level reading describes the supply in the reservoir. Lubrication at the bearing also depends on pressure, flow, temperature and bearing condition.
 
-The pressure pump varies its delivery to suit demand. The engine management sets a control valve from engine speed, load, oil temperature and the expected change in engine speed. Oil pressure from that valve slides one pump gear along its axis, changing its overlap with the fixed gear; less overlap cuts both delivery and the effort needed to turn the pump.[^fluid-demand] The control is electronic, but the crankshaft still drives the pump and the four scavenge sections keep working regardless. That is how the same system can be described both as five pumps and as a demand-controlled oil pump.
+Only the pressure section varies its delivery. The engine controller uses speed, load, oil temperature and the expected change in engine speed to set a control valve. Hydraulic pressure slides one gear along its shaft. With less of its tooth width engaged with the other gear, the pump moves less oil per turn and takes less effort to drive.[^fluid-demand] The crankshaft continues to drive all five sections.
 
 The [crankcase-ventilation separator](../06-air-fuel-ignition-and-engine-control/index.mdx#crankcase-ventilation-and-oil-separation) handles a different flow, recovering oil mist from blow-by gases before they return to the intake.
 
@@ -51,11 +51,11 @@ Pump photograph: [Wolf Auto Parts, PS85365](https://wolfautoparts.com/parts/engi
 
 ## Checking the oil level
 
-The level is read through the on-board computer. Porsche specifies a stationary car on level ground, the engine idling and the oil at operating temperature, at least **60 °C**. Select the oil menu and wait for the measurement to finish. A slope or a different engine state moves the oil and spoils the comparison.[^fluid-level]
+Read the oil level through the on-board computer with the car stationary on level ground, the engine idling and the oil at operating temperature, at least **60 °C**. Select the oil menu and wait for the measurement to finish. A slope or a change in engine state can move oil away from the measuring point.[^fluid-level]
 
-The segmented display shows the permitted band, not the total oil in the engine, and its top mark is a limit, not a target. A good level also proves nothing about the pressure circuit, which has its own warning.
+The segments show where the level sits in the permitted band. The top mark is the upper limit. Oil pressure has a separate warning, so check which message the car is showing.
 
-A later Porsche bulletin covering model years 2009–2012 explains that an oil-level warning can stay on after topping up until the prescribed confirmation measurement is done. Porsche issued it because level sensors that worked were being replaced unnecessarily. Complete the measurement before blaming the sensor.[^fluid-confirm]
+A later Porsche bulletin for model years 2009–2012 explains that the oil-level warning can stay on after a top-up until the confirmation measurement is complete. Porsche issued the bulletin because working sensors were being replaced. Complete the measurement before judging the sensor.[^fluid-confirm]
 
 <Figure src={visualoilleveldisplaysvg} alt="A vertical oil-level example shows MIN by the lowest segment, MAX at the top line, and a reading below MAX.">
 
@@ -65,7 +65,7 @@ The filled segments rise from MIN towards MAX. The example stops below the maxim
 
 ## Carrying heat to the front
 
-Long coolant pipes and flexible connections link the engine to radiators at the front, where they meet fresh air. The two main radiator modules sit behind the left and right front openings, each with its own core, rear fan and shroud, front air guides, and supply and return connections in Porsche's parts drawings. Separate distributor tubes feed the two radiators side by side, not one after the other. The centre radiator has its own parts plate and configuration qualifiers.[^fluid-pet-cooling] Ahead of each main radiator, an A/C condenser shares the incoming airflow but carries refrigerant, not engine coolant; [the cabin chapter](../15-cabin-seating-and-climate/index.mdx#two-heat-circuits-one-stream-of-cabin-air) explains that separate circuit.
+Long pipes and flexible connections carry coolant from the engine to the left and right radiators behind the front openings. Distributor tubes split the flow so each radiator has its own supply and return. Air guides in front and a fan and shroud behind each core direct air through it. Porsche lists the centre radiator separately, with fitment depending on configuration.[^fluid-pet-cooling] Ahead of each main radiator is an A/C condenser, which shares the airflow and carries refrigerant for the [cabin air conditioning](../15-cabin-seating-and-climate/index.mdx#two-heat-circuits-one-stream-of-cabin-air).
 
 <Figure src={illustration3} alt={"Porsche's period cutaway places the radiator installation at the front and the engine, rear silencers and coolant expansion tank towards the rear. This is the brochure's Boxster S illustration, used to show the shared mid-engine packaging rather than to identify the reference car's options. © Porsche AG."}>
 
@@ -73,25 +73,27 @@ Boxster S cutaway, showing the layout the 2.9 shares: radiators at the front; en
 
 </Figure>
 
-The pump circulates coolant through the engine's internal jackets, where it picks up heat, then through the radiators' tubes and fins, where air carries the heat away. Both flows are needed: a clear coolant circuit cannot make up for blocked airflow.
+The pump circulates coolant through jackets, or passages cast around hot parts of the engine. At the radiators, coolant flows through tubes and passes heat to the fins. Air moving over the fins carries the heat away. Blocked airflow limits cooling even when coolant circulates freely.
 
 Inside the engine, cross-flow cooling spreads coolant across the cylinder heads. The new generation gained revised passages, including extra cooling around the exhaust-valve seats, where gas leaving the combustion chamber concentrates the heat. The pump is a separate belt-driven module on the outside of the crankcase, on the bank 1–3 side.[^fluid-engine-cooling]
 
-The **thermostat** controls how much coolant reaches the radiators. From cold it restricts the long radiator circuit, so coolant takes a shorter path that brings the engine up to working temperature. As it warms, the thermostat opens the radiator path progressively, through intermediate positions, not just the shut and open states of teaching diagrams. The general principle is a temperature-sensitive element that expands and pushes a valve open against a spring.[^fluid-thermostat]
+From cold, the **thermostat** restricts the long route to the radiators. Coolant keeps moving along a shorter return path, helping the engine warm up. As the coolant heats, a temperature-sensitive element expands and pushes the valve open against a spring. The radiator route opens gradually through intermediate positions.[^fluid-thermostat]
 
 <Diagram id="fluid-cooling-path" poster={illustration1} alt={"During warm-up, coolant keeps circulating through the engine's short return path while the thermostat restricts the front radiator route. Once warm, the radiator circuit opens; electric fans can assist airflow when required."} />
 
-Its opening temperature does not fix the temperature of every part of the engine; heat output, radiator capacity, air temperature and airflow still set the balance.
+Actual engine temperatures also depend on how much heat the engine makes, how much the radiators can shed, and the temperature and flow of the air passing through them.
 
 The electric radiator fans draw air through the front modules, which matters most at low road speed. The engine-compartment blower is a different fan that ventilates the enclosed engine space; Porsche's handbook notes that it may keep running, or start again, after switch-off while the compartment temperature is monitored.[^fluid-fans]
 
-The **expansion tank** gives the coolant room to expand as it warms, and the cap holds the system under pressure. Retained pressure raises the coolant’s boiling temperature, helping it remain liquid at working temperature; the specified coolant mixture also supplies freezing and corrosion protection. The filler sits under the service flap in the rear luggage compartment, in a service cup that carries separate oil and coolant caps; the parts drawing lists the moulded tank, bleed valve, level switch and vent lines separately from the cup and its hose. Check the marked level with the engine cold and the car level. The cap is easy to reach, but opened hot it can release pressurised coolant.[^fluid-tank]
+The **expansion tank** gives the coolant room to expand as it warms. The cap holds pressure in the system, raising the coolant's boiling temperature. The specified coolant mixture also protects against freezing and corrosion.
 
-After work on so long a circuit, trapped air can displace coolant and block heat transfer. Correct filling and bleeding are part of the repair, not something to judge from one glance at the temperature gauge.
+The rear boot's service flap opens onto a cup with separate oil and coolant caps. The parts drawing shows the tank, bleed valve, level switch and vent lines separately from the cup and its hose. Check the marked level with the engine cold and the car level. Opening the cap while hot can release pressurised coolant.[^fluid-tank]
+
+After work on the circuit, trapped air can displace coolant and interrupt heat transfer. Correct filling and bleeding remove that air. A quick glance at the gauge cannot confirm that the circuit is full.
 
 ## Where oil and coolant exchange heat
 
-The engine's oil-to-coolant heat exchanger runs the two liquids through separate passages divided by metal walls: heat crosses, while the liquids stay separate. Porsche's engine-lubrication catalogue places the exchanger on the oil-conducting housing. A removable cup beneath the neighbouring part of that housing holds the replaceable filter insert, and a separate oil-pressure sender mounts there too. The oil-level sender belongs to the sump. Filtering the oil, measuring its pressure and measuring its level are three separate jobs.[^fluid-exchanger]
+Oil and coolant flow through separate passages in the heat exchanger. Heat crosses the metal walls between them. The exchanger sits on the housing that carries the oil passages. A removable cup below holds the replaceable filter, and an oil-pressure sender measures pressure at the housing. The sender for oil level sits in the sump.[^fluid-exchanger]
 
 <Figure src={illustration4} alt={"The exchanger transfers heat across a metal wall while keeping oil and coolant separate. The arrows depict hotter oil losing heat to cooler coolant; the direction reverses if their relative temperatures reverse."}>
 
@@ -99,7 +101,7 @@ Heat crosses the wall from the hotter fluid to the cooler one, while oil and coo
 
 </Figure>
 
-"Oil cooler" describes an important part of its job, but heat always flows from hotter to cooler. When the coolant is warmer, it helps warm the oil; when the oil is warmer, its heat passes to the coolant and on to the radiators. The two never have to reach the same temperature. Oil and coolant heat different masses, follow different paths and pick up heat in different places, so a steady coolant gauge does not mean all the oil is equally warm.
+Warmer coolant can help bring cold oil up to temperature. Once the oil is hotter, it gives up heat to the coolant, which carries it to the radiators. The two liquids follow different paths and pick up heat in different places. The coolant gauge can steady while the oil is still warming.
 
 <Figure src={oilHousingParts} alt="Exploded oil-conducting housing with the filter insert and cup below, heat exchanger above, and separate oil separator." width="520px">
 
@@ -109,9 +111,9 @@ The oil-conducting housing (1) carries the filter cup (9) and insert (11), the h
 
 ## The exhaust: cleaning and silencing
 
-Each cylinder bank pushes its exhaust pulses into its own manifold. The system must let the gas out freely, convert pollutants, contain noise and fit hot parts around the rear power unit. Porsche's technical introduction describes two treatment paths, one per bank, joined by connecting pipes at the silencers before the gas leaves through the centre.[^fluid-exhaust-route]
+Each cylinder bank sends its exhaust pulses into its own manifold. The two paths treat the gases separately, then pipes link them at the silencers before the gas leaves through the centre. This arrangement fits the hot hardware around the rear power unit while leaving a path for the gases to escape.[^fluid-exhaust-route]
 
-Each bank has one main catalytic converter built into its manifold, containing **two ceramic monoliths**, or bricks. The gas passes an upstream oxygen sensor, the first brick, a downstream oxygen sensor and the second brick before reaching the main silencer. That makes four oxygen sensors and four bricks, but only two converters.[^fluid-exhaust-route]
+Each bank has a catalytic converter built into its manifold. It contains **two ceramic monoliths**, or bricks. Gas passes an oxygen sensor before the first brick and another between the bricks, then flows to the silencer. Across both banks, that's two converters, four bricks and four sensors.[^fluid-exhaust-route]
 
 <Figure src={illustration5} alt={"Each bank has two catalyst bricks within one manifold/converter assembly, with an oxygen sensor before the first brick and another between the bricks. The schematic shows gas-treatment sequence and connected silencers."}>
 
@@ -121,7 +123,7 @@ Each bank's manifold and converter assembly holds two catalyst bricks, with one 
 
 Those sensors feed the [mixture-feedback system](../06-air-fuel-ignition-and-engine-control/index.mdx#mixture-feedback-checking-the-result) explained in the previous chapter.
 
-The catalyst provides active surfaces on which reactions convert pollutants, and must be hot enough to work. The silencer handles pressure waves and sound: its chambers and passages change how the pulses travel and interact as the gas flows on. The connecting pipes link the banks acoustically as well as combining their flow. Flanged joints connect each manifold and converter to its silencer, heat shields protect nearby parts, and a rear retainer and straps carry the silencers; the catalogue lists manual and PDK versions of the retainer. Little of this can be judged from the tailpipe.
+The catalyst's surfaces promote chemical reactions that convert pollutants once the converter is hot enough. The silencer's chambers and passages change how pressure pulses travel and combine, reducing noise. The connecting pipes carry both gas and sound between the two sides. Flanged joints connect each manifold and converter to its silencer. Heat shields protect nearby parts, and a rear retainer and straps support the silencers. The catalogue lists separate retainers for the manual and PDK.
 
 <Figure src={illustration6} alt={"The standard Boxster S exhaust pictured by Porsche shows two manifold/catalyst assemblies, two rear silencers, connecting pipes and twin central outlets. Porsche describes the 2.9 system as matching the S apart from its tailpipe. © Porsche AG."}>
 
@@ -129,15 +131,15 @@ Boxster S exhaust, with twin outlets; the standard 2.9 has a single shaped outle
 
 </Figure>
 
-The standard 2.9 ends in a single shaped stainless-steel tailpipe where the S has two. Porsche's technical account says the 2.9's exhaust otherwise matches the S system. The 2.9 also has the [secondary-air warm-up system](../06-air-fuel-ignition-and-engine-control/index.mdx#cold-running-and-emissions) described under engine control.[^fluid-base-exhaust]
+The standard 2.9 has a single stainless-steel outlet with a rounded trapezoidal shape. Porsche's technical account describes the same exhaust system on the S apart from its twin outlets. The 2.9 also has a [secondary-air system](../06-air-fuel-ignition-and-engine-control/index.mdx#cold-running-and-emissions) to help warm the catalysts.[^fluid-base-exhaust]
 
 ## Options on the 2010 2.9
 
-The UK catalogue offers a **sports exhaust system** for a more pronounced sound. The handbook shows its button, which lights up when the system is selected. Porsche's later parts catalogue gives sports tailpipes and the sports exhaust separate codes, **XLS** and **XLF**: the look and the switchable silencing are separate equipment.[^fluid-exhaust-option]
+The UK catalogue offers a **sports exhaust system** for a more pronounced sound. Its button lights up when selected. Porsche's later parts catalogue distinguishes the sports tailpipe trim (**XLS**) from the switchable sports exhaust (**XLF**).[^fluid-exhaust-option]
 
-The factory sports system uses flaps associated with the silencers. Porsche's parts documentation lists a change-over valve, vacuum lines and a vacuum unit. An electrical command switches the vacuum path; the pressure difference moves the actuator, and its linkage positions the flap, giving the gas a different acoustic route. The button therefore depends on electrics, small-bore hoses and moving parts.[^fluid-valves]
+The factory sports exhaust changes the path through the silencers. An electrical command switches a valve that controls the supply of vacuum. The resulting pressure difference moves an actuator, and its linkage sets the silencer flap. That change in route alters how the exhaust sounds.[^fluid-valves]
 
-Optional PDK adds a second oil-to-coolant exchanger, for the gearbox's clutch and hydraulic oil, separate from the engine's. The gearbox's heat adds to the cooling load; [PDK](../09-pdk-transmission/index.mdx) explains its oil circuits. Check centre-radiator fitment on the car itself, not from the model badge.[^fluid-pdk]
+Optional PDK adds a separate oil-to-coolant exchanger for the gearbox's clutch and hydraulic oil, adding to the cooling load. See [PDK](../09-pdk-transmission/index.mdx) for the gearbox's oil circuits. Inspect the car itself to confirm centre-radiator fitment.[^fluid-pdk]
 
 ## Changes in other 2.9 model years
 
@@ -145,9 +147,9 @@ The five-pump lubrication, demand control and revised cooling arrived with the 2
 
 ## The S, Spyder and Black Edition
 
-The S shares the five-pump lubrication, the cooling principles and the basic exhaust layout. Its standard exhaust differs at the tail, with twin outlets instead of the 2.9's single one.[^fluid-pumps][^fluid-base-exhaust]
+The S shares the five-pump lubrication, cooling principles and the exhaust layout up to the twin-outlet tailpipe.[^fluid-pumps][^fluid-base-exhaust]
 
-The Spyder and Black Edition both list the sports exhaust as an option. Their higher rated output comes from a different engine specification; the sources show no different pump count, reservoir or thermostat calibration for either.[^fluid-special]
+The Spyder and Black Edition both list the sports exhaust as an option. Their higher rated output comes from a different engine specification. The sources leave any differences in pump count, reservoir or thermostat calibration unverified.[^fluid-special]
 
 ## Identification and ageing
 

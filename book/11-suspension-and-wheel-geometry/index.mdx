@@ -16,7 +16,7 @@ import frontStrutParts from "./images/pet-front-strut.png";
 
 # Suspension and wheel geometry
 
-The standard **2010 Boxster 2.9** has independent suspension with coil-over McPherson struts at both ends. Coil springs carry the body, hydraulic dampers control its movement, aluminium arms and links guide the wheels, and an anti-roll bar links left and right at each axle. Electronically adjustable damping was an option, not part of the standard car.[^suspension-layout]
+The standard **2010 Boxster 2.9** has independent suspension with coil-over McPherson struts at both ends, each combining spring and damper in a unit that also helps locate the wheel. Coil springs carry the body, hydraulic dampers control its movement, aluminium arms and links guide the wheels, and an anti-roll bar links left and right at each axle. Electronically adjustable damping, PASM, was an option, not part of the standard car.[^suspension-layout]
 
 The job is harder than making a car feel firm. Each wheel must be free to follow a bump, yet keep pointing the right way and at the right angle while its tyre brakes, drives or corners. Meanwhile the occupants should feel much less movement than the wheel does. Geometry, springs, dampers and carefully chosen flexibility share that work.
 
@@ -32,11 +32,11 @@ Boxster 2.9, left, and S on the road. Photo: Porsche AG, *The Boxster* (UK, 01/1
 
 ### At the front
 
-The front wheel carrier holds the hub and its bearing. The strut rises from it to a mounting in the body. Below, a lateral lower control arm runs to the front crossmember through its inboard bush, and a separate guide runs forward from the arm to a body mounting. The steering tie rod adds one more constraint: moving it turns the carrier about its steering axis. Ball joints let these parts swivel while still transmitting force.
+The front wheel carrier holds the hub and its bearing. The strut rises from it to a mounting in the body. Below, a lower control arm runs sideways to the front crossmember through its inboard bush, and a separate guide runs forward from the arm to a body mounting. The steering tie rod adds one more constraint: moving it turns the carrier about its steering axis. Ball joints let these parts swivel while still transmitting force.
 
 Porsche calls this a **strut suspension with a trailing link and wishbone**. The wishbone is the lower arm; the strut guides the wheel where a double-wishbone layout would use an upper arm.[^suspension-front]
 
-The spring surrounds the damper, but they do different jobs, and the whole strut also carries structural loads between the carrier and its upper mounting. A thrust bearing under the front top mount lets the strut turn as the wheel steers, separately from the hub bearing on which the wheel spins. A worn mounting or bearing can affect noise isolation or steering feel.
+Spring and damper share the strut but do different jobs, explained below; the whole strut also carries structural loads between the carrier and its upper mounting. A thrust bearing under the front top mount lets the strut turn as the wheel steers, separately from the hub bearing on which the wheel spins. A worn mounting or bearing can affect noise isolation or steering feel.
 
 No driveshaft reaches the front hub, which has a central retaining bolt and nut. A wheel-speed sensor on the carrier feeds the [braking and stability systems](../13-brakes-and-stability-systems/index.mdx).
 
@@ -52,9 +52,7 @@ The rear also uses McPherson-type struts, lower arms and fore-and-aft guides, wi
 
 Porsche's technical introduction calls this a McPherson rear axle, and its parts catalogue lists the rear wishbone, guide and track rod separately. The guide joins the lower arm; the toe-control rod joins the carrier at a separate point. They are three locating parts, not three names for the whole suspension. Equally, *toe-angle control* on a specification sheet does not mean powered rear-wheel steering.[^suspension-rear]
 
-The rear suspension mounts on side pieces, a crossmember and bracing. Eccentric bolts at the lower-arm and toe-link mountings offset the pivots so that the geometry can be set; no actuator steers the rear wheels.
-
-The [hub bearing](../10-differential-driveshafts-and-mounts/index.mdx#driveshaft-joints-plunge-and-the-hub) lets the wheel spin; the ball joints let the guiding links change angle.
+The rear suspension mounts on side pieces, a crossmember and bracing. Eccentric bolts at the lower-arm and toe-link mountings offset the pivots so that the geometry can be set. As at the front, the [hub bearing](../10-differential-driveshafts-and-mounts/index.mdx#driveshaft-joints-plunge-and-the-hub) lets the wheel spin, while ball joints let the guiding links change angle.
 
 <AnnotatedFigure src={rearAxlePhoto} alt="Factory rear axle with numbered strut, lower arm, guide link, toe link and drive shaft." title="Rear axle · support, toe control and drive" annotations={[{"id": "1", "label": "Spring strut", "x": 26, "y": 36}, {"id": "2", "label": "Lower arm", "x": 23, "y": 77, "target": [29, 79]}, {"id": "3", "label": "Guide / locating link", "x": 40, "y": 95, "target": [34.5, 88]}, {"id": "4", "label": "Toe-control link", "x": 38, "y": 57, "target": [33.5, 67]}, {"id": "5", "label": "Drive shaft to hub", "x": 68, "y": 55, "target": [70, 66]}]}>
 
@@ -72,13 +70,13 @@ How loads travel through one corner: orange arrows trace upward support from the
 
 On the standard 2.9, each coil spring is compressed even at rest. Acting through the suspension geometry, it is the main support for the body at that corner, and luggage or a passenger changes that balance. Over a bump the wheel rises relative to the body, compressing the spring further and storing energy, which the spring returns as it extends.
 
-**Spring rate** is the extra force needed for each extra amount of compression. It is not the spring's free length, and neither figure alone sets the ride height: installed geometry, spring seats, load and the rest of the spring specification all matter. The rate felt at the tyre also depends on how far the spring moves for a given wheel movement.
+**Spring rate** is the extra force needed for each additional millimetre of compression. It is not the spring's free length, and neither figure alone sets the ride height: installed geometry, spring seats, load and the rest of the spring specification all matter. The rate felt at the tyre also depends on how far the spring moves for a given wheel movement.
 
 Without enough damping, the spring's stored energy would keep passing between body and wheel, and the car would go on bouncing. The hydraulic damper resists movement by forcing oil through controlled passages and valves, turning that energy into heat. **Compression**, or bump, shortens the damper and **rebound** extends it. The resistance can differ in each direction.[^suspension-damping]
 
 Damper force depends on movement, particularly piston velocity: how fast the damper changes length, not how fast the car is going. Crawling over a sharp edge can move the damper quickly, while a fast car on a gentle undulation may move it slowly. That is why “high-speed damping” refers to fast damper movement, not to fast driving.
 
-Porsche describes the standard struts as coil springs with double-tube gas-filled dampers. The gas charge helps the damper work consistently; the metal coil spring still carries the car. The parts drawings show the spring seats and isolators separately from the bellows, which protects the damper rod, and the compressible auxiliary stop, which helps manage the load near the end of compression travel.[^suspension-struts]
+Porsche describes the standard struts as coil springs with double-tube gas-filled dampers, in which an inner working cylinder sits inside an outer tube that holds the reserve oil. The gas charge helps the damper work consistently; the metal coil spring still carries the car. The parts drawings show the spring seats and isolators separately from the bellows, which protects the damper rod, and the compressible auxiliary stop, which helps manage the load near the end of compression travel.[^suspension-struts]
 
 <Figure src={frontStrutParts} alt="Front strut separated into damper, coil spring, protective bellows, auxiliary stop, bearing and upper mount, with optional PASM electronics beside it." width="520px">
 
@@ -96,7 +94,7 @@ Each anti-roll bar is a torsion spring linking the left and right suspension. Dr
 
 When one wheel rises relative to the other, the bar's arms move differently and its centre section twists, resisting the difference. In a bend, with the outside suspension compressing and the inside extending, that adds roll stiffness. Over a one-wheel bump it also passes some of the disturbance to the other side.
 
-Adding roll stiffness is therefore a compromise, not free grip. Its split between front and rear affects how cornering load transfer is shared between the axles, and the tyres, springs, geometry and road surface all play a part. A body that corners flatter does not by itself prove more grip.
+Adding roll stiffness is therefore a compromise, not free grip. Its split between front and rear affects how cornering load transfer, the shift of load towards the outside tyres, is shared between the axles, and the tyres, springs, geometry and road surface all play a part. A body that corners flatter does not by itself prove more grip.
 
 <Diagram id="suspension-anti-roll" poster={illustration2} alt={"Equal 25 mm upward travel at both wheels gives no differential input to an ideal anti-roll bar. Raising only one wheel by 25 mm creates differential movement and twists the bar."} />
 
@@ -108,19 +106,19 @@ Rubber bushes give selected joints a controlled flexibility and reduce the vibra
 
 Under braking or cornering, those small elastic movements can shift the wheel's position and toe. This is **compliance**, distinct from the geometry change of ordinary suspension travel. A split, separated or overly mobile bush can let the tyre steer the wheel more than intended, and the car may feel unsettled even when a stationary alignment reading looks plausible.
 
-The body, passengers and powertrain are mainly **sprung mass**. Wheels, tyres, hubs, brakes and wheel carriers contribute to **unsprung mass**, which follows the road more directly, and so do parts of the arms and driveshafts; the boundary is not simply everything below the spring. Less mass following a sharp bump can make the wheel easier to control, though the outcome still depends on the tyres and damping.
+Mass carried by the springs, mainly the body, passengers and powertrain, is **sprung mass**. Wheels, tyres, hubs, brakes and wheel carriers contribute to **unsprung mass**, which follows the road more directly. Parts of the arms and driveshafts count too, so the boundary is not simply everything below the spring. Less mass following a sharp bump can make the wheel easier to control, though the outcome still depends on the tyres and damping.
 
-Porsche uses aluminium extensively in the moving suspension parts to help keep their mass down without making the wheel-guiding structure unduly flexible. A larger wheel is not automatically lighter. Judge any claimed saving on the complete fitted wheel and tyre, not on appearance.[^suspension-layout]
+Porsche uses aluminium extensively in the moving suspension parts to help keep their mass down without making the wheel-guiding structure unduly flexible. A wheel that is larger, or looks lighter, does not automatically reduce unsprung mass; judge any claimed saving on the complete fitted wheel and tyre, not on appearance.[^suspension-layout]
 
 ## Camber, caster and toe
 
-The 2.9's geometry is easiest to grasp by viewing the wheel from three directions. These terms describe what is measured; this chapter does not prescribe a road or track alignment.[^suspension-geometry]
+The 2.9's geometry is easiest to grasp by viewing the wheel from three directions. These terms describe what is measured, not a recommended road or track alignment.[^suspension-geometry]
 
 **Camber** is the wheel's lean from vertical, seen from the front or rear. Negative camber tips the top inwards, towards the centre of the car. Camber affects how the tread meets the road as the body rolls and the suspension moves. Too much or too little for the conditions can compromise the working contact patch, and the static figure does not describe the wheel throughout a bend.
 
 **Caster** is the fore-and-aft tilt of the front steering axis, seen from the side. With positive caster, the top of the axis sits behind the bottom. Caster helps the steering self-centre and changes camber as the wheel steers. It is an axis angle, not a lean of the wheel visible from the front.
 
-**Toe** is where the wheels point, seen from above. Toe-in brings their leading edges closer together; toe-out spreads them apart. Toe affects straight-line behaviour, steering response and tyre scrub. Rear toe matters particularly because it affects the direction in which the rear axle guides the car, and even a small unintended change can be felt as a change in the car's attitude.
+**Toe** is where the wheels point, seen from above. Toe-in brings their leading edges closer together; toe-out spreads them apart. Toe affects straight-line behaviour, steering response and tyre scrub. Rear toe matters particularly because it affects the direction in which the rear axle guides the car, and even a small unintended change can be felt as a change in the car's attitude, its angle to the direction of travel.
 
 <Figure src={illustration7} alt={"Camber is shown from the front, caster from the side and toe from above. Negative camber leans the tops inward; positive caster places the steering-axis top rearward; toe-in brings the wheel fronts closer together."}>
 
@@ -128,7 +126,7 @@ Camber from the front, caster from the side and toe from above. Negative camber 
 
 </Figure>
 
-Suspension travel changes the geometry and tyre forces flex the bushes, so an alignment measures one specified condition rather than fixing the wheel at those angles. Ride height, load, tyre condition and the correct model specification all matter when reading a printout, and different springs or adjustable aftermarket arms change that context.
+Suspension travel changes the geometry, and tyre forces flex the bushes, so an alignment measures one specified condition rather than fixing the wheel at those angles. Ride height, load, tyre condition and the correct model specification all matter when reading a printout, and different springs or adjustable aftermarket arms change that context.
 
 Uneven tread wear is a clue, not a diagnosis: camber, toe, pressure, road use and worn parts can all contribute. Correcting a number on an alignment screen cannot remove play from a joint or repair a damaged arm.
 
@@ -158,7 +156,7 @@ Original photographs: Bilstein, [passive 22-147578](https://cart.bilsteinus.com/
   <li><span className="image-key-number">7</span>PASM internal bypass control valve</li>
 </ul>
 
-Both dampers turn motion into heat in the oil. Blue arrows illustrate **rebound**, with the rod extending and oil crossing from above to below the piston. The enlargement separates the flow routes for clarity. Porsche's [period PASM cutaway, pp. 54–55](https://mrsportscars.com/wp-content/uploads/2019/11/Porsche-Boxster-987-Gen-2-Sales-Brochure-UK-US-2010-2011.pdf#page=25) and [training explanation, p. 4.21](https://souzaweb.com/caymanregister/downloads/54580-General_Porsche_Repair_%28P001_-_Book_5-07%29.pdf#page=227) place the adjustable bypass inside the damper. The profiles follow the part photographs; the port sizes, valve-disc shapes and internal spacing are explanatory, not measured factory sections. The PASM button changes neither the metal spring's rate nor the car's static ride height.
+Both dampers turn motion into heat in the oil. Blue arrows illustrate **rebound**, with the rod extending and oil crossing from above to below the piston. The enlargement separates the flow routes for clarity. Porsche's [period PASM cutaway, pp. 54–55](https://mrsportscars.com/wp-content/uploads/2019/11/Porsche-Boxster-987-Gen-2-Sales-Brochure-UK-US-2010-2011.pdf#page=25) and [training explanation, p. 4.21](https://souzaweb.com/caymanregister/downloads/54580-General_Porsche_Repair_%28P001_-_Book_5-07%29.pdf#page=227) place the adjustable bypass inside the damper. The profiles follow the part photographs; the port sizes, valve-disc shapes and internal spacing are explanatory, not measured factory sections.
 
 </ImageComparison>
 
@@ -186,7 +184,7 @@ The S, Spyder and Black Edition
 
 The S shares the 2.9's basic layout and was also offered PASM in the 2010 UK catalogue. Spring, damper and anti-roll-bar specifications depend on the model, transmission and equipment.
 
-The **Boxster Spyder** has fixed sports suspension, 20 mm lower than the standard S, with its own springs, anti-roll bars and damper tuning. It is separate from optional PASM.[^suspension-spyder]
+The **Boxster Spyder** has fixed sports suspension, 20 mm lower than the standard S, with its own springs, anti-roll bars and damper tuning. It is a fixed set-up, not a version of optional PASM.[^suspension-spyder]
 
 <Figure src={illustration8} alt={"A white 987 Boxster Spyder cornering in Porsche's period catalogue photograph, showing its 19-inch wheels and distinctive rear bodywork."}>
 
@@ -194,7 +192,7 @@ Boxster Spyder cornering on its fixed sports suspension. Photo: Porsche AG, *The
 
 </Figure>
 
-The Spyder's lower weight and standard lightweight 19-inch wheels belong to the same package. The Spyder's fixed chassis sits 20 mm lower than the standard S, permanently changing the clearance and the suspension's working position. PASM's adaptive damping varies the resistance during movement; its own 10 mm reduction is a fixed part of the PASM car's suspension, not something the button changes.
+The Spyder's lower weight and standard lightweight 19-inch wheels belong to the same package. Its 20 mm reduction permanently changes the clearance and the suspension's working position. PASM's 10 mm reduction is also fixed; what PASM varies is the damping resistance during movement.
 
 The **Boxster S Black Edition** combines Spyder-design wheels with the ordinary chassis. Its March 2011 UK price list keeps PASM as an extra-cost option, with a 10 mm reduction and Normal and Sport modes.[^suspension-black]
 
