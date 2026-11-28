@@ -90,15 +90,15 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       };
       const wide = w >= 620;
       const panelW = wide ? (w - 48) / 2 : w - 24;
-      const panTop = 219,
+      const panTop = 236,
         panY = panTop + 22,
         panScale = Math.min(panelW / 430, 0.82),
         panWidth = 430 * panScale,
         panX = 12 + (panelW - panWidth) / 2,
         pipeLabelY = Math.max(panY + 249 * panScale, panY + 170 * panScale + 65),
-        sectionTop = wide ? panTop : Math.max(432, pipeLabelY + 40);
+        sectionTop = wide ? panTop : Math.max(450, pipeLabelY + 40);
       const sectionX = wide ? w / 2 + 12 : 12;
-      stage.style.height = wide ? '535px' : `${sectionTop + 270}px`;
+      stage.style.height = wide ? '560px' : `${sectionTop + 286}px`;
 
       text(12, 24, 'Behind the seats', { size: 18, weight: 600 });
       text(w - 12, 24, state.blocked ? 'Blocked outlet' : 'Clear outlet', {
@@ -125,15 +125,19 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
     `);
       text(cx + carWidth * 0.47, 55, 'Roof fabric', { anchor: 'middle', size: 15 });
       path(`M${cx + carWidth * 0.47},60 V${carY + 40 * carScale}`, soft, 1);
-      text(cx + carWidth * 0.07, 75, 'Cover', { size: 15 });
-      path(`M${cx + carWidth * 0.1},80 L${cx + 54.5 * carScale},${carY + 103.25 * carScale}`, soft, 1);
-      text(cx + carWidth * 0.15, 174, 'Seal at joint', { size: 15 });
-      path(`M${cx + carWidth * 0.23},158 L${cx + 94 * carScale},${carY + 104 * carScale}`, '#a67f4e', 1.5);
-      text(cx + carWidth * 0.54, 174, 'Side pan below', { size: 15 });
-      path(`M${cx + carWidth * 0.58},158 L${cx + 136 * carScale},${carY + 122 * carScale}`, '#9f743d', 1.5);
-      text(12, 190, 'Upper-body crop', { size: 14 });
-      text(w - 12, 190, 'Front →', { anchor: 'end', size: 14, weight: 600 });
-      path(`M12,198 H${w - 12}`, '#c6d1c6', 1);
+      text(cx + carWidth * 0.04, 75, 'Cover', { size: 15 });
+      path(`M${cx + carWidth * 0.08},80 L${cx + 54.5 * carScale},${carY + 103.25 * carScale}`, soft, 1);
+      text(12, 174, 'Seal at joint', { size: 15 });
+      path(
+        `M${Math.min(96, cx + carWidth * 0.25)},158 L${cx + 94 * carScale},${carY + 104 * carScale}`,
+        '#a67f4e',
+        1.5,
+      );
+      text(w - 12, 174, 'Side pan below', { anchor: 'end', size: 15 });
+      path(`M${w - 72},158 L${cx + 136 * carScale},${carY + 122 * carScale}`, '#9f743d', 1.5);
+      text(12, 200, 'Upper-body crop', { size: 14 });
+      text(w - 12, 200, 'Front →', { anchor: 'end', size: 14, weight: 600 });
+      path(`M12,211 H${w - 12}`, '#c6d1c6', 1);
 
       text(12, panTop, 'The formed collection part', { weight: 600, size: 18 });
       // PET 812-000 item 12 and a direct photograph of 987 561 805 01:
@@ -187,18 +191,24 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         outlet = sx + sw * 0.4;
       text(sx, sy + 5, 'Wet side', { colour: blue, size: 15 });
       text(sx + sw, sy + 5, 'Interior', { anchor: 'end', colour: rust, size: 15 });
-      path(`M${lip + 12},${sy + 31} V${sy + 176}`, '#c9c4b4', 1.5).attr('stroke-dasharray', '3 5');
-      const floor = `M${sx + 8},${sy + 62} Q${sx + 20},${sy + 116} ${sx + 48},${sy + 122} H${outlet - 9} M${outlet + 9},${sy + 122} L${lip - 31},${sy + 116} Q${lip - 10},${sy + 108} ${lip},${sy + 64}`;
+      // Subtle sketch of the intact upper roof/cover joint seal above the wet side.
+      path(`M${sx + 8},${sy + 26} H${sx + 38}`, '#71837b', 4);
+      path(`M${sx + 68},${sy + 23} Q${sx + 92},${sy + 23} ${sx + 106},${sy + 30}`, '#3e4641', 4);
+      path(`M${sx + 36},${sy + 28} Q${sx + 53},${sy + 21} ${sx + 70},${sy + 26}`, '#b28049', 5);
+      text(sx + 114, sy + 30, 'Intact upper seal', { colour: '#8b6539', size: 13 });
+      // Stop the wet/interior divider above the callout labels so it never cuts across text.
+      path(`M${lip + 12},${sy + 34} V${sy + 130}`, '#c9c4b4', 1.5).attr('stroke-dasharray', '3 5');
+      const floor = `M${sx + 8},${sy + 68} Q${sx + 20},${sy + 122} ${sx + 48},${sy + 128} H${outlet - 9} M${outlet + 9},${sy + 128} L${lip - 31},${sy + 122} Q${lip - 10},${sy + 114} ${lip},${sy + 70}`;
       // Clear drainage leaves a shallow transient film; a blockage retains
       // substantially more water. Both are qualitative snapshots, not flow rates.
       const depth = state.blocked ? Math.min(state.rain / 65, 1) * 58 : 2 + waterAmount * 18;
-      const waterY = sy + 122 - depth;
+      const waterY = sy + 128 - depth;
       const clip = svg.append('defs').append('clipPath').attr('id', `pan-water-${w}`);
       clip
         .append('path')
         .attr(
           'd',
-          `M${sx + 8},${sy + 60} Q${sx + 20},${sy + 116} ${sx + 48},${sy + 122} H${outlet - 9} V${sy + 134} H${outlet + 9} V${sy + 122} L${lip - 31},${sy + 116} Q${lip - 10},${sy + 108} ${lip},${sy + 60} Z`,
+          `M${sx + 8},${sy + 66} Q${sx + 20},${sy + 122} ${sx + 48},${sy + 128} H${outlet - 9} V${sy + 140} H${outlet + 9} V${sy + 128} L${lip - 31},${sy + 122} Q${lip - 10},${sy + 114} ${lip},${sy + 66} Z`,
         );
       if (state.rain)
         svg
@@ -206,58 +216,89 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           .attr('x', sx)
           .attr('y', waterY)
           .attr('width', sw)
-          .attr('height', sy + 136 - waterY)
+          .attr('height', sy + 142 - waterY)
           .attr('fill', '#78b6d1')
           .attr('opacity', 0.65)
           .attr('clip-path', `url(#pan-water-${w})`);
       path(floor, '#41584a', 5);
       path(
-        `M${outlet - 9},${sy + 122} V${sy + 146} Q${outlet - 9},${sy + 154} ${outlet - 14},${sy + 164} M${outlet + 9},${sy + 122} V${sy + 146} Q${outlet + 9},${sy + 154} ${outlet + 4},${sy + 164}`,
+        `M${outlet - 9},${sy + 128} V${sy + 152} Q${outlet - 9},${sy + 160} ${outlet - 14},${sy + 170} M${outlet + 9},${sy + 128} V${sy + 152} Q${outlet + 9},${sy + 160} ${outlet + 4},${sy + 170}`,
         '#41584a',
         3,
       );
-      path(`M${outlet - 23},${sy + 110} Q${outlet},${sy + 101} ${outlet + 23},${sy + 110}`, '#58764c', 5);
-      for (let i = -2; i <= 2; i++) path(`M${outlet + i * 8},${sy + 105} v8`, '#274734', 1.5);
-      if (state.rain) arrow(`M${sx + 46},${sy + 29} V${waterY - 6}`, sx + 46, waterY - 6, blue, [0, 1], flowStroke);
+      path(`M${outlet - 23},${sy + 116} Q${outlet},${sy + 107} ${outlet + 23},${sy + 116}`, '#58764c', 5);
+      for (let i = -2; i <= 2; i++) path(`M${outlet + i * 8},${sy + 111} v8`, '#274734', 1.5);
+      if (state.rain) arrow(`M${sx + 46},${sy + 38} V${waterY - 6}`, sx + 46, waterY - 6, blue, [0, 1], flowStroke);
       if (state.blocked) {
-        path(`M${outlet - 8},${sy + 118} l16,12 m-16,0 l16,-12`, rust, 3.5);
+        // Leaf and organic debris matting over the filter dome and choking the throat.
+        svg
+          .append('path')
+          .attr(
+            'd',
+            `M${outlet - 22},${sy + 112} Q${outlet - 12},${sy + 101} ${outlet - 2},${sy + 109} Q${outlet + 10},${sy + 99} ${outlet + 22},${sy + 112} Q${outlet + 12},${sy + 119} ${outlet},${sy + 116} Q${outlet - 12},${sy + 119} ${outlet - 22},${sy + 112} Z`,
+          )
+          .attr('fill', '#9a6b39')
+          .attr('stroke', '#6f4b24')
+          .attr('stroke-width', 1.2);
         svg
           .append('ellipse')
-          .attr('cx', outlet - 5)
-          .attr('cy', sy + 118)
-          .attr('rx', 6)
-          .attr('ry', 3)
-          .attr('fill', '#af814d');
+          .attr('cx', outlet - 7)
+          .attr('cy', sy + 109)
+          .attr('rx', 8)
+          .attr('ry', 3.5)
+          .attr('transform', `rotate(-18 ${outlet - 7} ${sy + 109})`)
+          .attr('fill', '#b8874e')
+          .attr('stroke', '#6f4b24')
+          .attr('stroke-width', 1);
+        svg
+          .append('ellipse')
+          .attr('cx', outlet + 8)
+          .attr('cy', sy + 110)
+          .attr('rx', 8)
+          .attr('ry', 3.5)
+          .attr('transform', `rotate(16 ${outlet + 8} ${sy + 110})`)
+          .attr('fill', '#8a5d2e')
+          .attr('stroke', '#5e3d1c')
+          .attr('stroke-width', 1);
+        svg
+          .append('path')
+          .attr(
+            'd',
+            `M${outlet - 8},${sy + 125} Q${outlet},${sy + 120} ${outlet + 8},${sy + 125} L${outlet + 6},${sy + 135} Q${outlet},${sy + 138} ${outlet - 6},${sy + 135} Z`,
+          )
+          .attr('fill', '#7d4f28')
+          .attr('stroke', rust)
+          .attr('stroke-width', 1.5);
       } else if (state.rain)
         arrow(
-          `M${outlet},${sy + 112} V${sy + 146} Q${outlet},${sy + 162} ${outlet - 5},${sy + 178}`,
+          `M${outlet},${sy + 118} V${sy + 152} Q${outlet},${sy + 168} ${outlet - 5},${sy + 184}`,
           outlet - 5,
-          sy + 178,
+          sy + 184,
           blue,
           [-5, 16],
           flowStroke,
         );
       if (overflow)
         arrow(
-          `M${lip - 13},${sy + 64} H${lip + 18} Q${lip + 32},${sy + 64} ${lip + 32},${sy + 83} V${sy + 127}`,
+          `M${lip - 13},${sy + 70} H${lip + 18} Q${lip + 32},${sy + 70} ${lip + 32},${sy + 89} V${sy + 131}`,
           lip + 32,
-          sy + 127,
+          sy + 131,
           rust,
           [0, 1],
           flowStroke,
         );
-      text(sx + sw, sy + 153, state.blocked ? ['Debris blocks', 'the opening'] : ['Through filter', 'and opening'], {
+      text(sx + sw, sy + 162, state.blocked ? ['Debris blocks', 'the opening'] : ['Through filter', 'and opening'], {
         anchor: 'end',
         size: 15,
       });
       path(
-        `M${sx + sw * 0.65},${sy + 147} L${outlet + (state.blocked ? 0 : 16)},${sy + (state.blocked ? 124 : 108)}`,
+        `M${sx + sw - 108},${sy + 156} L${outlet + (state.blocked ? 10 : 18)},${sy + (state.blocked ? 127 : 114)}`,
         soft,
-        1,
+        1.2,
       );
       text(
         sx + 3,
-        sy + 202,
+        sy + 214,
         outcome === 'dry'
           ? 'No water added'
           : outcome === 'drained'
@@ -267,7 +308,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
               : 'Water retained',
         { colour: outcome === 'overflow' ? rust : blue, weight: 600 },
       );
-      text(sx, sy + 225, 'Levels and section depth illustrative', { size: 14 });
+      text(sx, sy + 238, 'Levels and section depth illustrative', { size: 14 });
       explanation.textContent = messages[outcome];
       host.dataset.drainState = state.blocked ? 'blocked' : 'clear';
       host.dataset.waterOutcome = outcome;

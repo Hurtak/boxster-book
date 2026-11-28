@@ -1,59 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 800" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="800" viewBox="0 0 520 800" role="img" aria-labelledby="title desc" font-family="sans-serif">
 <title id="title">Rim width and positive wheel offset</title>
-<desc id="desc">Two aligned, schematic wheel sections compare ET55 and ET45 at the same rim width. In both, positive offset is measured outwards from the rim centre plane to the same fixed hub mounting face. Nominal rim width is measured between the inner faces of the rim flanges, excluding their thickness. Reducing offset from positive 55 to positive 45 millimetres shifts the rim centre and both edges outwards by 10 millimetres; the mounting face stays fixed. The rim profiles are illustrative, not measured Porsche geometry or a fitment approval.</desc>
-<rect width="480" height="800" fill="#f5f5ee"/>
+<desc id="desc">Two aligned, schematic drop-centre wheel sections compare ET55 and ET45 at the same rim width against a hatched brake hub flange flush to the fixed hub mounting face. Positive offset is measured outwards from the rim centre plane to that fixed hub face. Nominal rim width is measured between the inner faces of the rim flanges, excluding their thickness. Reducing offset from +55 to +45 millimetres shifts the rim centre and outer edge outwards by 10 millimetres while the hub mounting face stays fixed. Illustrative rim profile only, not a fitment approval.</desc>
+<rect width="520" height="800" fill="#f5f5ee"/>
 <defs>
+  <!-- Marker tips terminate at exact dimension endpoints (orient="auto-start-reverse", refX=10, refY=5). -->
   <marker id="offset-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#17654c"/></marker>
-  <path id="rim-section" d="M45 166H63V180H347V166H365V197H45ZM45 280H63V266H347V280H365V249H45Z"/>
+  <marker id="shift-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#277c84"/></marker>
+  <pattern id="hub-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="8" height="8" fill="#d9dfd6"/>
+    <path d="M0 0V8" stroke="#6c7d72" stroke-width="2"/>
+  </pattern>
+  <!-- Rim barrel with subtle drop-centre well contour; inner flange faces stay at x=63 and x=347. -->
+  <path id="rim-section" d="M45 166H63V180H146L172 192H248L274 180H347V166H365V196H278L250 208H170L142 196H45ZM45 280H63V266H146L172 254H248L274 266H347V280H365V250H278L250 238H170L142 250H45Z"/>
 </defs>
 <g fill="#233c31">
-  <text x="24" y="35" font-size="26" font-weight="bold">Positive wheel offset (ET)</text>
-  <g font-size="22"><text x="24" y="76">← Inboard</text><text x="315" y="76">Outboard →</text></g>
+  <text x="24" y="34" font-size="26" font-weight="bold">Positive wheel offset (ET)</text>
+  <g font-size="21"><text x="24" y="68">← Inboard</text><text x="496" y="68" text-anchor="end">Outboard →</text></g>
 </g>
-<!-- Both sections share the fixed mounting plane. Positive x is outboard. -->
-<path d="M315 143V600" stroke="#17654c" stroke-width="3" stroke-dasharray="8 6"/>
+<!-- Shared fixed hub mounting plane at x=315 (positive x is outboard). -->
+<path d="M315 104V606" stroke="#17654c" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="326" y="114" font-size="20" font-weight="bold" fill="#17654c">Fixed hub face</text>
+
 <!-- ET55: inner flange faces x=63 and 347; centre x=205; hub face x=315. -->
 <g fill="none" stroke-linejoin="round">
-  <use href="#rim-section" fill="#e6e8df" stroke="#233c31" stroke-width="4"/>
-  <path d="M315 208Q335 208 347 197H360Q340 210 327 220V226Q340 238 360 249H347Q335 238 315 238Z" fill="#d3e2d6" stroke="#233c31" stroke-width="3"/>
+  <!-- Hatched brake hub / rotor flange flush against the left of x=315 -->
+  <rect x="291" y="200" width="24" height="46" fill="url(#hub-hatch)" stroke="#4c5f53" stroke-width="2"/>
+  <use href="#rim-section" fill="#e6e8df" stroke="#233c31" stroke-width="3.5"/>
+  <path d="M315 208Q335 208 347 196H360Q340 210 327 220V226Q340 238 360 250H347Q335 238 315 238Z" fill="#d3e2d6" stroke="#233c31" stroke-width="3"/>
   <path d="M205 145V293" stroke="#77887b" stroke-width="2" stroke-dasharray="6 5"/>
-  <path d="M315 208V238" stroke="#17654c" stroke-width="6"/>
+  <path d="M315 200V246" stroke="#17654c" stroke-width="6"/>
+  <!-- Dimension 1 of 4: ET55 offset -->
   <path d="M205 137H315" stroke="#17654c" stroke-width="2" marker-start="url(#offset-arrow)" marker-end="url(#offset-arrow)"/>
-  <path d="M63 285V315M347 285V315M63 307H347" stroke="#17654c" stroke-width="2"/>
+  <path d="M63 285V315M347 285V315" stroke="#17654c" stroke-width="2"/>
+  <!-- Dimension 2 of 4: ET55 rim width -->
   <path d="M63 307H347" stroke="#17654c" stroke-width="2" marker-start="url(#offset-arrow)" marker-end="url(#offset-arrow)"/>
-  <path d="M164 233H205M368 231H315" stroke="#67796b" stroke-width="2"/>
+  <path d="M154 224H205" stroke="#67796b" stroke-width="2"/>
 </g>
-<g fill="#233c31" font-size="22">
+<g fill="#233c31" font-size="21">
   <text x="24" y="118" font-size="24" font-weight="bold">ET55</text>
-  <text x="260" y="118" text-anchor="middle">+55 mm</text>
-  <text x="24" y="239">Centre plane</text>
-  <text x="378" y="219">Fixed</text><text x="378" y="245">hub face</text>
+  <text x="260" y="126" text-anchor="middle">+55 mm</text>
+  <text x="24" y="230">Centre plane</text>
+  <text x="284" y="229" text-anchor="end" font-size="17" fill="#4c5f53">Hub</text>
   <text x="205" y="338" text-anchor="middle">Rim width</text>
-  <text x="205" y="366" text-anchor="middle">between flange faces</text>
+  <text x="205" y="364" text-anchor="middle" font-size="19" fill="#53685a">between inner flange faces</text>
 </g>
-<path d="M24 391H456" stroke="#c7d1c6" stroke-width="2"/>
-<!-- ET45: the same rim translated 20 units outwards; the hub face remains x=315. -->
+
+<!-- Dotted reference line from ET55 outer flange (x=365) down to ET45 to show 10 mm outboard shift -->
+<path d="M365 284V462" fill="none" stroke="#8ea39b" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M24 388H496" stroke="#c7d1c6" stroke-width="2"/>
+
+<!-- ET45: the same rim translated 20 units outwards (x_outer 365 -> 385); hub face stays x=315. -->
 <g fill="none" stroke-linejoin="round">
-  <use href="#rim-section" transform="translate(20 310)" fill="#e0ecea" stroke="#277c84" stroke-width="4"/>
-  <path d="M315 518Q345 518 367 507H380Q350 520 327 530V536Q350 548 380 559H367Q345 548 315 548Z" fill="#e0ecea" stroke="#277c84" stroke-width="3"/>
+  <rect x="291" y="510" width="24" height="46" fill="url(#hub-hatch)" stroke="#4c5f53" stroke-width="2"/>
+  <use href="#rim-section" transform="translate(20 310)" fill="#e0ecea" stroke="#277c84" stroke-width="3.5"/>
+  <path d="M315 518Q345 518 367 506H380Q350 520 327 530V536Q350 548 380 560H367Q345 548 315 548Z" fill="#e0ecea" stroke="#277c84" stroke-width="3"/>
   <path d="M225 455V603" stroke="#277c84" stroke-width="2" stroke-dasharray="6 5"/>
-  <path d="M315 518V548" stroke="#17654c" stroke-width="6"/>
+  <path d="M315 510V556" stroke="#17654c" stroke-width="6"/>
+  <!-- Dimension 3 of 4: ET45 offset -->
   <path d="M225 447H315" stroke="#17654c" stroke-width="2" marker-start="url(#offset-arrow)" marker-end="url(#offset-arrow)"/>
-  <path d="M83 595V625M367 595V625M83 617H367" stroke="#17654c" stroke-width="2"/>
+  <path d="M83 595V625M367 595V625" stroke="#17654c" stroke-width="2"/>
+  <!-- Dimension 4 of 4: ET45 rim width -->
   <path d="M83 617H367" stroke="#17654c" stroke-width="2" marker-start="url(#offset-arrow)" marker-end="url(#offset-arrow)"/>
-  <path d="M164 543H225M368 541H315" stroke="#67796b" stroke-width="2"/>
+  <path d="M154 534H225" stroke="#67796b" stroke-width="2"/>
+  <!-- Single-ended 10 mm outboard-shift comparison arrow (uses marker-end only) -->
+  <path d="M365 447H385" stroke="#277c84" stroke-width="2.5" marker-end="url(#shift-arrow)"/>
+  <path d="M385 438V472" stroke="#277c84" stroke-width="1.8" stroke-dasharray="3 3"/>
 </g>
-<g fill="#233c31" font-size="22">
+<g fill="#233c31" font-size="21">
   <text x="24" y="428" font-size="24" font-weight="bold" fill="#277c84">ET45</text>
-  <text x="270" y="428" text-anchor="middle">+45 mm</text>
-  <text x="24" y="549">Centre plane</text>
-  <text x="378" y="529">Fixed</text><text x="378" y="555">hub face</text>
+  <text x="270" y="434" text-anchor="middle">+45 mm</text>
+  <text x="394" y="454" font-size="19" font-weight="bold" fill="#277c84">10 mm →</text>
+  <text x="24" y="540">Centre plane</text>
+  <text x="284" y="539" text-anchor="end" font-size="17" fill="#4c5f53">Hub</text>
   <text x="225" y="648" text-anchor="middle">Same rim width</text>
   <text x="24" y="692" font-weight="bold">55 − 45 = 10 mm</text>
-  <text x="24" y="722" fill="#277c84">Rim moves outwards →</text>
+  <text x="24" y="722" fill="#277c84">Rim and outer edge move outwards →</text>
 </g>
-<g fill="#53685a" font-size="18">
-  <text x="24" y="758">Schematic rim profile. Illustrative change;</text>
-  <text x="24" y="782">no fitment approval is implied.</text>
+<g fill="#53685a" font-size="17">
+  <text x="24" y="758">Schematic drop-centre profile; illustrative</text>
+  <text x="24" y="782">change only — no fitment approval implied.</text>
 </g>
 </svg>

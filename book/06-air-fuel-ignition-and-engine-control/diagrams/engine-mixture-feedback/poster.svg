@@ -1,56 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1045" role="img" aria-labelledby="feedback-title feedback-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1070" viewBox="0 0 600 1070" role="img" aria-labelledby="feedback-title feedback-desc">
 <title id="feedback-title">Mixture feedback adds fuel but leaves the air leak</title>
-<desc id="feedback-desc">A functional closed loop: the upstream wideband oxygen sensor informs the DME, the DME commands port injectors, and combustion produces exhaust for the sensor to observe. In the initial illustrative state, air is 110 percent of metered air and fuel is 100 percent of the base quantity required at stoichiometry. Lambda is therefore 1.100, a lean mixture. Added fuel approaches lambda one without closing the intake leak. Steps have no time scale and do not represent Porsche calibration.</desc>
-<rect width="600" height="1045" fill="#f4f5ef"/>
+<desc id="feedback-desc">A functional closed loop: the upstream wideband oxygen sensor sends a lambda signal to the DME, the DME sends a dashed command to the port injectors, fuel and intake air enter combustion, and exhaust flows to the wideband sensor. In the initial illustrative state, air is 110 percent of metered air and fuel is 100 percent of base quantity, giving lambda 1.100 (lean). By step 8, +10 percent fuel trim brings lambda near 1.000 while the 10 percent intake air leak remains. Steps have no time scale and do not represent Porsche calibration.</desc>
+<rect width="600" height="1070" fill="#f4f5ef"/>
 <g font-family="'Source Sans 3',sans-serif" fill="#203b2d">
-<text x="20" y="39" font-size="30" font-weight="600">A control loop, not a leak repair</text>
+<text x="18" y="38" font-size="28" font-weight="600">A control loop, not a leak repair</text>
 <g fill="#fff" stroke="#9aaba0" stroke-width="2">
-<rect x="20" y="66" width="250" height="119" rx="3"/>
-<rect x="330" y="66" width="250" height="119" rx="3"/>
-<rect x="20" y="288" width="250" height="119" rx="3"/>
-<rect x="330" y="288" width="250" height="119" rx="3"/>
+  <rect x="18" y="66" width="230" height="116" rx="4"/>
+  <rect x="352" y="66" width="230" height="116" rx="4"/>
+  <rect x="18" y="286" width="230" height="116" rx="4"/>
+  <rect x="352" y="286" width="230" height="116" rx="4"/>
 </g>
-<g text-anchor="middle" font-size="28">
-<text x="145" y="99" font-weight="600">DME</text>
-<text x="145" y="132">MAF-based fuel</text>
-<text x="145" y="165">+ feedback trim</text>
-<text x="455" y="99" font-weight="600">Port injectors</text>
-<text x="455" y="132">Meter commanded</text>
-<text x="455" y="165">fuel into ports</text>
-<text x="145" y="321" font-weight="600">Wideband sensor</text>
-<text x="145" y="354">Reads exhaust λ</text>
-<text x="145" y="387">Before catalyst</text>
-<text x="455" y="321" font-weight="600">Combustion</text>
-<text x="455" y="354">Air + fuel burn</text>
-<text x="455" y="387">Exhaust leaves</text>
+<g text-anchor="middle">
+  <text x="133" y="99" font-size="24" font-weight="600">DME</text>
+  <text x="133" y="131" font-size="22">MAF-based fuel</text>
+  <text x="133" y="161" font-size="22">+ feedback trim</text>
+
+  <text x="467" y="99" font-size="24" font-weight="600">Port injectors</text>
+  <text x="467" y="131" font-size="22">Meter commanded</text>
+  <text x="467" y="161" font-size="22">fuel into ports</text>
+
+  <text x="133" y="319" font-size="24" font-weight="600">Wideband sensor</text>
+  <text x="133" y="351" font-size="22">Reads exhaust λ</text>
+  <text x="133" y="381" font-size="22">Before catalyst</text>
+
+  <text x="467" y="319" font-size="24" font-weight="600">Combustion</text>
+  <text x="467" y="351" font-size="22">Air + fuel burn</text>
+  <text x="467" y="381" font-size="22">Exhaust leaves</text>
 </g>
-<g fill="none" stroke-width="3.5" stroke-linejoin="round">
-<g stroke="#276950"><path d="M271 125H327.25M145 287V187.75" stroke-dasharray="7 6"/><path d="m315.25 118 12 7-12 7M138 199.75l7-12 7 12"/></g>
-<g stroke="#ad622d"><path d="M455 186V285.25M329 347H272.75M455 444V409.75"/><path d="m448 273.25 7 12 7-12M284.75 340l-12 7 12 7M448 421.75l7-12 7 12"/></g>
+
+<g fill="none" stroke-width="3.2" stroke-linejoin="round">
+  <g stroke="#276950">
+    <path d="M249 124H349" stroke-dasharray="7 5"/>
+    <path d="m338 117 11 7-11 7"/>
+    <path d="M133 285V185" stroke-dasharray="7 5"/>
+    <path d="M126 196l7-11 7 11"/>
+  </g>
+  <g stroke="#ad622d">
+    <path d="M467 183V283"/>
+    <path d="m460 272 7 11 7-11"/>
+    <path d="M351 344H251"/>
+    <path d="M262 337l-11 7 11 7"/>
+    <path d="M467 440V405"/>
+    <path d="M460 416l7-11 7 11"/>
+  </g>
 </g>
-<rect x="80" y="216" width="130" height="39" fill="#f4f5ef"/><rect x="417" y="216" width="76" height="39" fill="#f4f5ef"/>
-<g text-anchor="middle" font-size="28">
-<text x="145" y="245" fill="#276950">λ signal</text><text x="455" y="245" fill="#ad622d">Fuel</text>
-<text x="145" y="456" fill="#276950">Dashed = signal</text><text x="145" y="492" fill="#ad622d">Solid = flow</text>
-<text x="455" y="476">Intake air</text><text x="455" y="512" fill="#ad622d">100% + 10% leak</text>
+<rect x="82" y="216" width="102" height="34" fill="#f4f5ef"/>
+<rect x="433" y="216" width="68" height="34" fill="#f4f5ef"/>
+<g text-anchor="middle">
+  <text x="300" y="111" font-size="19" fill="#276950">Command</text>
+  <text x="300" y="331" font-size="19" fill="#ad622d">Exhaust</text>
+  <text x="133" y="240" font-size="22" fill="#276950">λ signal</text>
+  <text x="467" y="240" font-size="22" fill="#ad622d">Fuel</text>
+  <text x="133" y="454" font-size="22" fill="#276950">Dashed = signal</text>
+  <text x="133" y="486" font-size="22" fill="#ad622d">Solid = flow</text>
+  <text x="467" y="468" font-size="23">Intake air</text>
+  <text x="467" y="499" font-size="22" fill="#ad622d">100% + 10% leak</text>
 </g>
-<path d="M20 538H580" stroke="#b6c1ba" stroke-width="2"/>
-<text x="20" y="578" font-size="28">Air: 110% of metered air</text>
-<text x="20" y="615" font-size="28">Fuel: 100% of base fuel</text>
-<text x="20" y="660" font-size="36" font-weight="600">λ = 1.100</text>
-<text x="580" y="658" font-size="28" text-anchor="end">Lean</text>
-<text x="86" y="699" font-size="28">Lambda λ</text>
-<path d="M86 718V853H575" stroke="#203b2d" stroke-width="2" fill="none"/>
-<path d="M86 847H575" stroke="#73847a" stroke-dasharray="6 6" stroke-width="2"/>
-<path d="M86 785L147 824L208 838L269 844L331 846L392 847L453 847L514 847L575 847" stroke="#9aaba0" stroke-width="4" fill="none"/>
-<circle cx="86" cy="785" r="8" fill="#ad622d"/>
-<g font-size="28">
-<text x="68" y="733" text-anchor="end">1.2</text><text x="68" y="795" text-anchor="end">1.1</text><text x="68" y="857" text-anchor="end">1.0</text>
-<text x="86" y="884" text-anchor="middle">0</text><text x="208" y="884" text-anchor="middle">2</text><text x="331" y="884" text-anchor="middle">4</text><text x="453" y="884" text-anchor="middle">6</text><text x="575" y="884" text-anchor="middle">8</text>
-<text x="575" y="831" text-anchor="end">Target 1</text>
-<text x="330" y="925" text-anchor="middle">Correction step (not time)</text>
+
+<path d="M18 526H582" stroke="#b6c1ba" stroke-width="2"/>
+<text x="18" y="564" font-size="24">Air: 110% of metered air</text>
+<text x="18" y="596" font-size="24">Fuel: 100% of base fuel</text>
+<text x="18" y="641" font-size="33" font-weight="600">λ = 1.100</text>
+<text x="582" y="639" font-size="24" text-anchor="end" fill="#ad622d">Lean (step 0)</text>
+
+<text x="86" y="694" font-size="22" font-weight="600">Lambda λ</text>
+<!-- Plot axes: y domain [0.96, 1.22] -> [876, 716]; x domain [0, 8] -> [86, 575] -->
+<path d="M86 716V876H575" stroke="#203b2d" stroke-width="2" fill="none"/>
+<path d="M78 728H86 M78 790H86 M78 851H86" stroke="#203b2d" stroke-width="2"/>
+<path d="M86 876V884 M208 876V884 M331 876V884 M453 876V884 M575 876V884" stroke="#203b2d" stroke-width="2"/>
+<path d="M86 851H575" stroke="#73847a" stroke-dasharray="6 6" stroke-width="2"/>
+<path d="M86 790L147 828L208 842L269 848L331 850L392 851L453 851L514 851L575 851" stroke="#276950" stroke-width="3.8" fill="none"/>
+<g fill="#7b9384">
+  <circle cx="147" cy="828" r="4"/>
+  <circle cx="208" cy="842" r="4"/>
+  <circle cx="269" cy="848" r="4"/>
+  <circle cx="331" cy="850" r="4"/>
+  <circle cx="392" cy="851" r="4"/>
+  <circle cx="453" cy="851" r="4"/>
+  <circle cx="514" cy="851" r="4"/>
 </g>
-<text x="20" y="979" font-size="26" fill="#526159">Illustrative warm, steady feedback.</text>
-<text x="20" y="1017" font-size="26" fill="#526159">No time scale or Porsche calibration.</text>
+<circle cx="86" cy="790" r="7" fill="#ad622d"/>
+<circle cx="575" cy="851" r="6" fill="#276950"/>
+
+<!-- Step 8 converged callout -->
+<rect x="218" y="726" width="356" height="62" rx="4" fill="#e9f2ec" stroke="#276950" stroke-width="1.5"/>
+<text x="396" y="752" text-anchor="middle" font-size="18" font-weight="600" fill="#276950">Step 8: +10% fuel trim → λ ≈ 1.000</text>
+<text x="396" y="776" text-anchor="middle" font-size="18" fill="#203b2d">10% air leak remains</text>
+<path d="M555 788L572 842" stroke="#276950" stroke-width="1.8" fill="none"/>
+
+<g font-size="22">
+  <text x="70" y="736" text-anchor="end">1.2</text>
+  <text x="70" y="798" text-anchor="end">1.1</text>
+  <text x="70" y="859" text-anchor="end">1.0</text>
+  <text x="86" y="908" text-anchor="middle">0</text>
+  <text x="208" y="908" text-anchor="middle">2</text>
+  <text x="331" y="908" text-anchor="middle">4</text>
+  <text x="453" y="908" text-anchor="middle">6</text>
+  <text x="575" y="908" text-anchor="middle">8</text>
+  <text x="545" y="838" text-anchor="end" font-size="19" fill="#526159">Target 1</text>
+  <text x="330" y="948" text-anchor="middle">Correction step (not time)</text>
+</g>
+<text x="18" y="1006" font-size="22" fill="#526159">Illustrative warm, steady feedback.</text>
+<text x="18" y="1040" font-size="22" fill="#526159">No time scale or Porsche calibration.</text>
 </g>
 </svg>

@@ -64,7 +64,7 @@ function pathFor(state: {
   const speakers = {
     standard: ['4 speakers', '2 dashboard tweeters', '+ 2 door woofers'],
     plus: ['7 speakers', '2 dash tweeters + centre', '2 door midrange + 2 woofers'],
-    bose: ['11 speakers', 'Includes centre + active subwoofer'],
+    bose: ['11 speakers', '3 dashboard + 4 in doors', '+ 4 in rear BOSE enclosure'],
   }[state.sound];
   return { pcm, missing, blockedAt, source, input, signal, amplifier, speakers };
 }
@@ -104,6 +104,10 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       const active = !route.missing;
       const sourceActive = route.blockedAt !== 'source';
       const centre = width / 2;
+      const cardWidth = Math.min(width - 24, 420);
+      const cardX = Math.round((width - cardWidth) / 2);
+      const spineX = cardX + 20;
+      const returnX = cardX + cardWidth - 20;
       const ink = '#203e33',
         green = '#176b53',
         rust = '#a4412b',
@@ -125,7 +129,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         size = 19,
         colour: string = ink,
         anchor = 'middle',
-        available = anchor === 'middle' ? width - 24 : width - x - 12,
+        available = anchor === 'middle' ? cardWidth : anchor === 'end' ? x - cardX : cardX + cardWidth - x,
       ) => {
         const labelText = svg
           .append('text')
@@ -142,9 +146,9 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         const group = svg.append('g').attr('opacity', enabled ? 1 : 0.52);
         group
           .append('rect')
-          .attr('x', 12)
+          .attr('x', cardX)
           .attr('y', y)
-          .attr('width', width - 24)
+          .attr('width', cardWidth)
           .attr('height', h)
           .attr('rx', 5)
           .attr('fill', fill)
@@ -161,7 +165,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
             .attr('font-weight', i ? 400 : 600)
             .text(line)
             .each(function () {
-              fitText(this, i ? 17 : 21, width - 48);
+              fitText(this, i ? 17 : 21, cardWidth - 24);
             }),
         );
         return group;
@@ -174,10 +178,9 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         colour: string = green,
         thick = false,
       ) => {
-        const x = 31;
         svg
           .append('path')
-          .attr('d', enabled ? `M${x},${top}V${bottom}m-5,-6l5,6l5,-6` : `M${x},${top}V${bottom}`)
+          .attr('d', enabled ? `M${spineX},${top}V${bottom}m-5,-6l5,6l5,-6` : `M${spineX},${top}V${bottom}`)
           .attr('stroke', enabled ? colour : rust)
           .attr('stroke-width', thick ? 4 : 2)
           .attr('stroke-dasharray', enabled ? null : '4 4')
@@ -185,20 +188,25 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         if (!enabled)
           svg
             .append('path')
-            .attr('d', `M${x - 6},${(top + bottom) / 2 - 6}l12,12m0,-12l-12,12`)
+            .attr('d', `M${spineX - 6},${(top + bottom) / 2 - 6}l12,12m0,-12l-12,12`)
             .attr('stroke', rust)
             .attr('stroke-width', 3);
-        labels.forEach((label: string, i: number) =>
-          text(
-            49,
-            (top + bottom) / 2 + (labels.length > 1 ? -6 : 6) + i * 23,
-            label,
-            17,
-            enabled ? colour : rust,
-            'start',
-            width - 49 - (state.source === 'usb' && sourceActive ? 42 : 12),
-          ),
-        );
+        const usbReturn = state.source === 'usb' && sourceActive && labels.length > 1;
+        labels.forEach((label: string, i: number) => {
+          if (usbReturn && i === 1) {
+            text(returnX - 16, (top + bottom) / 2 + 17, label, 16, colour, 'end', cardWidth - 52);
+          } else {
+            text(
+              spineX + 16,
+              (top + bottom) / 2 + (labels.length > 1 ? -6 : 6) + i * 23,
+              label,
+              usbReturn ? 16 : 17,
+              enabled ? colour : rust,
+              'start',
+              cardWidth - (usbReturn ? 52 : 36),
+            );
+          }
+        });
       };
       text(centre, 22, active ? 'PROGRAMME PATH AVAILABLE' : 'SELECTED ROUTE UNAVAILABLE', 16, active ? green : rust);
       card(38, 76, route.source);
@@ -216,7 +224,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         // A functional return-command path, without assigning an unverified device transport.
         svg
           .append('path')
-          .attr('d', `M${width - 27},174V114m-5,6l5,-6l5,6`)
+          .attr('d', `M${returnX},174V114m-5,6l5,-6l5,6`)
           .attr('stroke', green)
           .attr('stroke-width', 2)
           .attr('fill', 'none');
@@ -233,24 +241,57 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       down(250, 312, route.blockedAt === 'amplifier' ? ['Needs BOSE for discrete 5.1'] : [route.signal], active);
       const amp = card(312, 119, route.amplifier, active, '#faf7ef');
       // Supply energy and programme information are different inputs to amplification.
-      amp.append('text').attr('x', 29).attr('y', 405).attr('font-size', 17).attr('fill', power).text('Vehicle power');
-      const gainX = Math.max(205, width - 78);
+      const rowY = 403;
+      amp
+        .append('rect')
+        .attr('x', centre - 134)
+        .attr('y', rowY - 14)
+        .attr('width', 120)
+        .attr('height', 28)
+        .attr('rx', 4)
+        .attr('fill', '#f3ead8')
+        .attr('stroke', power)
+        .attr('stroke-width', 1.25);
+      amp
+        .append('text')
+        .attr('x', centre - 74)
+        .attr('y', rowY + 5)
+        .attr('text-anchor', 'middle')
+        .attr('font-size', 15)
+        .attr('font-weight', 600)
+        .attr('fill', power)
+        .text('Vehicle power');
       amp
         .append('path')
-        .attr('d', `M155,399H${gainX}m-6,-4l6,4l-6,4M${gainX},384l27,15l-27,15Z`)
+        .attr('d', `M${centre - 14},${rowY}H${centre + 32}m-6,-4l6,4l-6,4`)
         .attr('fill', 'none')
         .attr('stroke', power)
+        .attr('stroke-width', 2.2);
+      amp
+        .append('path')
+        .attr('d', `M${centre + 36},${rowY - 16}l34,16l-34,16Z`)
+        .attr('fill', '#f3ead8')
+        .attr('stroke', power)
         .attr('stroke-width', 2);
+      amp
+        .append('text')
+        .attr('x', centre + 78)
+        .attr('y', rowY + 5)
+        .attr('text-anchor', 'start')
+        .attr('font-size', 16)
+        .attr('font-weight', 600)
+        .attr('fill', power)
+        .text('Amp');
       down(431, 490, ['Speaker-driving current'], active, power, true);
       card(490, route.speakers.length > 2 ? 98 : 84, route.speakers, active);
       // Generic loudspeaker symbol and outgoing pressure waves; no mounting geometry.
-      const speakerY = 615;
+      const speakerY = 618;
       const sound = svg.append('g');
       sound
         .append('path')
         .attr(
           'd',
-          `M${centre - 58},${speakerY - 7}h10l15,-10v34l-15,-10h-10Z M${centre - 21},${speakerY - 12}q12,12 0,24 M${centre - 13},${speakerY - 20}q20,20 0,40`,
+          `M${centre - 62},${speakerY - 7}h10l15,-10v34l-15,-10h-10Z M${centre - 25},${speakerY - 12}q12,12 0,24 M${centre - 17},${speakerY - 20}q20,20 0,40`,
         )
         .attr('stroke', active ? green : '#72887b')
         .attr('stroke-width', 2)
@@ -259,9 +300,9 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       ['Cone motion', '→ sound waves'].forEach((label, i) =>
         sound
           .append('text')
-          .attr('x', centre + 59)
-          .attr('y', speakerY - 2 + i * 23)
-          .attr('text-anchor', 'middle')
+          .attr('x', centre + 12)
+          .attr('y', speakerY - 2 + i * 22)
+          .attr('text-anchor', 'start')
           .attr('font-size', 18)
           .attr('fill', active ? ink : '#72887b')
           .text(label),

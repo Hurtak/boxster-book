@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="790" viewBox="0 0 800 790" role="img" aria-labelledby="title desc">
 <title id="title">Photo-guided 2.9 intake assembly — Above 5,500 rpm</title>
-<desc id="desc">A broad ribbed centre distributor joins two three-runner bank modules through oval sleeve and clamp joints. Two vacuum actuators sit on the centre assembly. The separate enlarged half-oval flap sections show distribution open and tuning open. Internal routes and dimensions are illustrative.</desc>
+<desc id="desc">A broad ribbed centre distributor joins two three-runner bank modules through oval sleeve and clamp joints. Two vacuum actuators sit on the centre assembly. The separate enlarged longitudinal flap sections across the transverse bank-to-bank connecting passages show distribution open and tuning open. Internal routes and dimensions are illustrative.</desc>
 <defs><marker id="air-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2c7895"/></marker></defs>
 <rect width="800" height="790" fill="#fff"/>
 <g font-family="Arial,sans-serif" fill="#243e34"><text x="30" y="42" font-size="31" font-weight="600">Above 5,500 rpm</text><text x="30" y="75" font-size="22" fill="#526b5d">Assembly proportions guided by the reference photographs</text></g>
@@ -69,14 +69,30 @@
 <path d="M401 132L401 265" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="401" cy="265" r="4" fill="#176b53" stroke="none"/><circle cx="401" cy="115" r="18" fill="#fff" stroke="#176b53"/><text x="401" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">1</text>
 <path d="M87 174L201 208" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="201" cy="208" r="4" fill="#176b53" stroke="none"/><circle cx="87" cy="157" r="18" fill="#fff" stroke="#176b53"/><text x="87" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">2</text>
 <path d="M241 136L248 233" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="248" cy="233" r="4" fill="#176b53" stroke="none"/><circle cx="241" cy="119" r="18" fill="#fff" stroke="#176b53"/><text x="241" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">3</text>
-<path d="M576 160L466 164" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="466" cy="164" r="4" fill="#176b53" stroke="none"/><circle cx="576" cy="143" r="18" fill="#fff" stroke="#176b53"/><text x="576" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">4</text>
-</g><g font-family="Arial,sans-serif" fill="#243e34"><text x="449" y="486" font-size="25">From throttle</text><text x="30" y="536" font-size="25" font-weight="600">Flap sections · enlarged, separate views</text></g>
-<g data-flap="distribution" data-open="true"><text x="206" y="574" text-anchor="middle" font-size="28" font-family="Arial,sans-serif" fill="#243e34" font-weight="600">Distribution flap</text>
-<ellipse cx="206" cy="633" rx="74" ry="43" fill="#e7eeea" stroke="#718e7b" stroke-width="3"/><path d="M206 590V676" stroke="#577660" stroke-width="4"/>
-<path d="M211 633H271" stroke="#176b53" stroke-width="6" stroke-linecap="round"/><path d="M246 688V649 M246 616V583" stroke="#2c7895" stroke-width="3" fill="none" marker-end="url(#air-arrow)"/>
-<text x="206" y="724" text-anchor="middle" font-size="29" font-family="Arial,sans-serif" fill="#176b53" font-weight="600">OPEN</text><text x="206" y="760" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" fill="#526b5d">Actuator vented</text></g>
-<g data-flap="tuning" data-open="true"><text x="594" y="574" text-anchor="middle" font-size="28" font-family="Arial,sans-serif" fill="#243e34" font-weight="600">Tuning flap</text>
-<ellipse cx="594" cy="633" rx="74" ry="43" fill="#e7eeea" stroke="#718e7b" stroke-width="3"/><path d="M594 590V676" stroke="#577660" stroke-width="4"/>
-<path d="M599 633H659" stroke="#176b53" stroke-width="6" stroke-linecap="round"/><path d="M634 688V649 M634 616V583" stroke="#2c7895" stroke-width="3" fill="none" marker-end="url(#air-arrow)"/>
-<text x="594" y="724" text-anchor="middle" font-size="29" font-family="Arial,sans-serif" fill="#176b53" font-weight="600">OPEN</text><text x="594" y="760" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" fill="#526b5d">Actuator vented</text></g>
+<path d="M559 132L466 164" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="466" cy="164" r="4" fill="#176b53" stroke="none"/><circle cx="576" cy="126" r="18" fill="#fff" stroke="#176b53"/><text x="576" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">4</text>
+</g><g font-family="Arial,sans-serif" fill="#243e34"><text x="449" y="486" font-size="25">From throttle</text><text x="30" y="532" font-size="24" font-weight="600">Flap sections · enlarged longitudinal cutaways (bank ↔ bank)</text></g>
+<g data-flap="distribution" data-open="true"><text x="206" y="576" text-anchor="middle" font-size="26" font-family="Arial,sans-serif" fill="#243e34" font-weight="600">Distribution flap</text>
+<rect x="110" y="610" width="192" height="48" fill="#e7eeea" stroke="none"/>
+<rect x="110" y="598" width="192" height="12" rx="2" fill="#b4c8b9" stroke="#2c4337" stroke-width="2.2"/>
+<rect x="110" y="658" width="192" height="12" rx="2" fill="#b4c8b9" stroke="#2c4337" stroke-width="2.2"/>
+<path d="M110 610V658 M302 610V658" stroke="#8aa394" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<path d="M126 620H286" stroke="#2c7895" stroke-width="3.2" fill="none" marker-end="url(#air-arrow)"/>
+<path d="M286 648H126" stroke="#2c7895" stroke-width="3.2" fill="none" marker-end="url(#air-arrow)"/>
+<rect x="180" y="631" width="52" height="6" rx="3" fill="#176b53"/>
+<circle cx="206" cy="634" r="5" fill="#fff" stroke="#176b53" stroke-width="2.5"/>
+<text x="98" y="639" text-anchor="end" font-size="15" font-family="Arial,sans-serif" fill="#526b5d">Bank 1–3</text>
+<text x="314" y="639" text-anchor="start" font-size="15" font-family="Arial,sans-serif" fill="#526b5d">Bank 4–6</text>
+<text x="206" y="718" text-anchor="middle" font-size="28" font-family="Arial,sans-serif" fill="#176b53" font-weight="600">OPEN</text><text x="206" y="754" text-anchor="middle" font-size="23" font-family="Arial,sans-serif" fill="#526b5d">Actuator vented</text></g>
+<g data-flap="tuning" data-open="true"><text x="594" y="576" text-anchor="middle" font-size="26" font-family="Arial,sans-serif" fill="#243e34" font-weight="600">Tuning flap</text>
+<rect x="498" y="610" width="192" height="48" fill="#e7eeea" stroke="none"/>
+<rect x="498" y="598" width="192" height="12" rx="2" fill="#b4c8b9" stroke="#2c4337" stroke-width="2.2"/>
+<rect x="498" y="658" width="192" height="12" rx="2" fill="#b4c8b9" stroke="#2c4337" stroke-width="2.2"/>
+<path d="M498 610V658 M690 610V658" stroke="#8aa394" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+<path d="M514 620H674" stroke="#2c7895" stroke-width="3.2" fill="none" marker-end="url(#air-arrow)"/>
+<path d="M674 648H514" stroke="#2c7895" stroke-width="3.2" fill="none" marker-end="url(#air-arrow)"/>
+<rect x="568" y="631" width="52" height="6" rx="3" fill="#176b53"/>
+<circle cx="594" cy="634" r="5" fill="#fff" stroke="#176b53" stroke-width="2.5"/>
+<text x="486" y="639" text-anchor="end" font-size="15" font-family="Arial,sans-serif" fill="#526b5d">Bank 1–3</text>
+<text x="702" y="639" text-anchor="start" font-size="15" font-family="Arial,sans-serif" fill="#526b5d">Bank 4–6</text>
+<text x="594" y="718" text-anchor="middle" font-size="28" font-family="Arial,sans-serif" fill="#176b53" font-weight="600">OPEN</text><text x="594" y="754" text-anchor="middle" font-size="23" font-family="Arial,sans-serif" fill="#526b5d">Actuator vented</text></g>
 </svg>

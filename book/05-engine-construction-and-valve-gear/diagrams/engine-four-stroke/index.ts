@@ -60,7 +60,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       const pinY = crankY - r * Math.cos(theta);
       // Fixed rod length, rather than a sinusoidal approximation of piston travel.
       const pistonY = pinY - Math.sqrt(rod ** 2 - (pinX - cx) ** 2);
-      const crownY = pistonY - 14;
+      const crownY = pistonY - 17;
       const ink = '#263d34';
       const label = (x: number, y: number, value: string | number, size = 13, anchor = 'middle', fill = ink) =>
         svg
@@ -152,22 +152,25 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         .attr('fill', 'none')
         .attr('stroke', '#86613b')
         .attr('stroke-width', 7);
-      for (const [dx, dy] of [
-        [-66, 125],
-        [-61, 128],
-        [-57, 131],
-      ] as const)
-        svg
-          .append('circle')
-          .attr('cx', cx + dx)
-          .attr('cy', dy)
-          .attr('r', 1.8)
-          .attr('fill', '#86613b');
-      label(cx - 72, 165, 'Port', 12, 'end');
-      label(cx - 72, 180, 'injector', 12, 'end');
+      if (inletOpen && !atDeadCentre) {
+        for (const [dx, dy] of [
+          [-66, 125],
+          [-61, 128],
+          [-57, 131],
+        ] as const)
+          svg
+            .append('circle')
+            .attr('cx', cx + dx)
+            .attr('cy', dy)
+            .attr('r', 1.8)
+            .attr('fill', '#86613b');
+      }
+      const injFont = width < 320 ? 11 : 12;
+      label(cx - 86, 89, 'Port', injFont, 'end');
+      label(cx - 86, 102, 'injector', injFont, 'end');
       svg
         .append('path')
-        .attr('d', `M${cx - 75},153 V117`)
+        .attr('d', `M${cx - 83},100 L${cx - 77},109`)
         .attr('fill', 'none')
         .attr('stroke', '#718b81')
         .attr('stroke-width', 1);
@@ -209,11 +212,11 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       if (angle === 360) {
         svg
           .append('path')
-          .attr('d', `M${cx},149 l-5,8 6,-2 -4,10 10,-12 -6,2 4,-6`)
+          .attr('d', `M${cx},149 l-4,6 5,-1.5 -3,7.5 8,-9 -5,1.5 3,-4.5`)
           .attr('fill', '#d39720')
           .attr('stroke', '#a66813')
           .attr('stroke-width', 1);
-        label(cx, 175, 'Spark', 12, 'middle', '#8d4f13');
+        label(cx + 12, 161, 'Spark', 12, 'start', '#8d4f13');
       } else if (stroke === 2 && cycleAngle < 400) {
         svg
           .append('path')
@@ -231,12 +234,12 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         .attr('x', cx - 51)
         .attr('y', crownY)
         .attr('width', 102)
-        .attr('height', 27)
+        .attr('height', 30)
         .attr('rx', 3)
         .attr('fill', '#a5b6ad')
         .attr('stroke', ink)
         .attr('stroke-width', 2);
-      line(cx - 50, crownY + 6, cx + 50, crownY + 6, ink, 2);
+      for (const dy of [4, 7.5, 11]) line(cx - 50, crownY + dy, cx + 50, crownY + dy, ink, 1.3);
       svg
         .append('circle')
         .attr('cx', cx)
@@ -252,11 +255,11 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         [pinX, pinY],
         [cx, pistonY],
       ])
-        svg.append('circle').attr('cx', x).attr('cy', y).attr('r', 5).attr('fill', ink);
+        svg.append('circle').attr('cx', x).attr('cy', y).attr('r', 4.5).attr('fill', ink);
       label(cx - 69, 219, 'Cylinder', 12, 'end');
       line(cx - 65, 215, cx - 57, 215, '#718b81', 1);
-      label(cx + 68, pistonY + 4, 'Piston', 12, 'start');
-      line(cx + 52, pistonY, cx + 64, pistonY, '#718b81', 1);
+      label(cx + 60, pistonY + 4, 'Piston', width < 320 ? 11 : 12, 'start');
+      line(cx + 52, pistonY, cx + 57, pistonY, '#718b81', 1);
       label(cx - 45, 303, 'Rod', 12, 'end');
       line(cx - 41, 299, (cx + pinX) / 2, (pistonY + pinY) / 2, '#718b81', 1);
       label(cx + 59, 354, 'Crank', 12, 'start');
@@ -265,10 +268,11 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         const movingDown = stroke === 0 || stroke === 2;
         const fromY = pistonY + (movingDown ? -24 : 25);
         const toY = pistonY + (movingDown ? 25 : -24);
+        const motionX = Math.min(width - 12, cx + 116);
         arrow(
           [
-            [cx + 112, fromY],
-            [cx + 112, toY],
+            [motionX, fromY],
+            [motionX, toY],
           ],
           '#566e60',
         );

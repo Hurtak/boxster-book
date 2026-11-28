@@ -14,6 +14,24 @@ The original **59 logical diagrams** received individual reviews. A further **14
 - Added component connections, motion/force/flow directions and readable labels: roof frame/glass/cover, rotary drive shafts, water collection/drainage, steering assistance, suspension location, electrical loops and audio paths.
 - Clarified equipment dependencies and the boundaries of the examples. Corrected the unsupported inference that a digital BOSE amplifier establishes the CDR-30 feed type.
 
+## Follow-up corrections (27 November 2026)
+
+A review of the book-wide clarity pass found twelve problems, all corrected:
+
+- **Mechanisms:** PDK clutch packs now show plates touching when closed or slipping and running clearance when open. Differential pinions share their 45° faces with the side gears through interleaved teeth. The 3D caliper's centre bridge overlaps both cheeks, and `tests/review-corrections.test.ts` checks every bridge across its width.
+- **Wrong targets:** The rear-axle photo (chapter 11) now marks only parts identifiable at its 385 px source size: lower arm, anti-roll bar, drop link, strut and drive shaft. The caption explains that the guide and toe link are not separable there and points to PET 501-000. The parking-brake drum marker now has a leader to the drum track.
+- **Routing and occlusion:** Bank 4–6 oil pickups use separate routes, and the housing title sits on a label. The PDK command arrow is drawn above the oil-volume panel and reaches the hydraulic block clear of the panel title. Spyder and Black Edition occupy separate timeline lanes in the live figure and poster.
+- **Posters and legibility:** `scripts/poster-badge-layout.ts` reserves every leader endpoint and keeps badges and leaders apart; leaders are drawn before badges. `tests/diagram-markers.test.ts` checks all 14 generated posters. The intake state figure gains generated phone frames and a narrow poster (`intake-resonance-states/generate.ts`), raising its smallest label at 320 px from 5.5 to about 11 CSS px. The braking-energy 100 km/h ring uses the selected curve's blue. The inactive ABS return label uses `#526b5d`, which meets the 4.5:1 contrast threshold.
+
+## Label overlaps (28 November 2026)
+
+Four static SVGs had text colliding with other text or with lines:
+
+- **Fuel supply and vapour (06):** the zone captions are centred between the liquid and vapour columns, clear of the feed arrows, and "Fresh air in" sits on one line above an L-shaped inlet instead of against the canister edge.
+- **Oil circuit (07):** "Pressure supply" sits above the return corner rather than on the riser. The shared-shaft note wraps onto two lines between the scavenge return and the intake riser, and the lower half moves down 16 px to make room.
+- **Steering hydraulic (12):** the supply line runs straight from the pump without the jog beside "Supply", and supply and return are centred under their boxes.
+- **Dating labels (02):** announcement and market arrival are labelled above the track and the catalogue date below it, so the two closely spaced labels no longer share a row. The dashed year boundary breaks at each caption that spans both columns.
+
 ## Validation
 
 - `npm test`: **31 tests passed**, including portable, web and GitHub Pages builds.

@@ -1,46 +1,110 @@
-<svg xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" role="img" viewBox="0 0 440 700" aria-labelledby="title desc">
-  <title id="title">PDK 1 to 2: Ready</title>
-  <desc id="desc">First gear carries engine drive through closed K1; second is selected behind open K2. Its shaft can be turned by the common output. The input shafts are unfolded here but are physically concentric. Green arrows show engine drive; grey arrows show the open path turned from the output. Clutch symbols are functional, not actual disc geometry. Both gear paths connect to the final drive, differential and rear wheels; only K1 carries engine drive in this state.</desc>
-  <rect width="440" height="700" fill="#fff"/>
-  <rect x="152" y="12" width="136" height="42" rx="5" fill="#edf3ee" stroke="#526c5d" stroke-width="2"/>
-  <text x="220" y="40" text-anchor="middle" font-size="23" fill="#243c32">Engine</text>
-  <line x1="220" y1="54" x2="220" y2="78" stroke="#243c32" stroke-width="4"/>
-  <line x1="110" y1="78" x2="330" y2="78" stroke="#243c32" stroke-width="4"/>
-  <line x1="110" y1="78" x2="110" y2="150" stroke="#243c32" stroke-width="4"/>
-  <text x="110" y="114" text-anchor="middle" font-size="21" fill="#243c32" stroke="#fff" stroke-width="7" paint-order="stroke">Clutch K1</text>
-  <line x1="80" y1="150" x2="140" y2="150" stroke="#243c32" stroke-width="6"/>
-  <line x1="80" y1="156" x2="140" y2="156" stroke="#176b53" stroke-width="6"/>
-  <line x1="110" y1="156" x2="110" y2="314" stroke="#176b53" stroke-width="6"/>
-  <text x="110" y="212" text-anchor="middle" font-size="20" fill="#176b53" stroke="#fff" stroke-width="7" paint-order="stroke">closed</text>
-  <text x="110" y="255" text-anchor="middle" font-size="21" fill="#243c32" stroke="#fff" stroke-width="7" paint-order="stroke">Shaft 1</text>
-  <text x="110" y="282" text-anchor="middle" font-size="18" fill="#243c32" stroke="#fff" stroke-width="7" paint-order="stroke">inner · odd + R</text>
-  <rect x="32" y="314" width="156" height="70" rx="5" fill="#fff" stroke="#176b53" stroke-width="2"/>
-  <text x="110" y="342" text-anchor="middle" font-size="23" fill="#243c32">Gear 1</text>
-  <text x="110" y="369" text-anchor="middle" font-size="18" fill="#176b53">engine drive</text>
-  <line x1="110" y1="384" x2="110" y2="432" stroke="#176b53" stroke-width="6"/>
-  <path d="M103,410 L110,419 L117,410" fill="none" stroke="#176b53" stroke-width="3"/>
-  <line x1="330" y1="78" x2="330" y2="150" stroke="#243c32" stroke-width="4"/>
-  <text x="330" y="114" text-anchor="middle" font-size="21" fill="#243c32" stroke="#fff" stroke-width="7" paint-order="stroke">Clutch K2</text>
-  <line x1="300" y1="150" x2="360" y2="150" stroke="#243c32" stroke-width="6"/>
-  <line x1="300" y1="178" x2="360" y2="178" stroke="#697c71" stroke-width="6"/>
-  <line x1="330" y1="178" x2="330" y2="314" stroke="#697c71" stroke-width="3"/>
-  <text x="330" y="212" text-anchor="middle" font-size="20" fill="#697c71" stroke="#fff" stroke-width="7" paint-order="stroke">open</text>
-  <text x="330" y="255" text-anchor="middle" font-size="21" fill="#243c32" stroke="#fff" stroke-width="7" paint-order="stroke">Shaft 2</text>
-  <text x="330" y="282" text-anchor="middle" font-size="18" fill="#243c32" stroke="#fff" stroke-width="7" paint-order="stroke">hollow · even</text>
-  <rect x="252" y="314" width="156" height="70" rx="5" fill="#fff" stroke="#697c71" stroke-width="2"/>
-  <text x="330" y="342" text-anchor="middle" font-size="23" fill="#243c32">Gear 2</text>
-  <text x="330" y="369" text-anchor="middle" font-size="18" fill="#697c71">output-driven</text>
-  <line x1="330" y1="384" x2="330" y2="432" stroke="#697c71" stroke-width="3"/>
-  <path d="M323,407 L330,398 L337,407" fill="none" stroke="#697c71" stroke-width="3"/>
-  <line x1="110" y1="432" x2="330" y2="432" stroke="#243c32" stroke-width="5"/>
-  <line x1="220" y1="432" x2="220" y2="487" stroke="#243c32" stroke-width="5"/>
-  <text x="220" y="465" text-anchor="middle" font-size="21" fill="#243c32" stroke="#fff" stroke-width="7" paint-order="stroke">Common output</text>
-  <rect x="114" y="487" width="212" height="68" rx="5" fill="#edf3ee" stroke="#526c5d" stroke-width="2"/>
-  <text x="220" y="513" text-anchor="middle" font-size="22" fill="#243c32">Final drive</text>
-  <text x="220" y="544" text-anchor="middle" font-size="20" fill="#243c32">then differential</text>
-  <line x1="220" y1="555" x2="220" y2="571" stroke="#243c32" stroke-width="4"/>
-  <path d="M213,562 L220,571 L227,562" fill="none" stroke="#243c32" stroke-width="3"/>
-  <text x="220" y="604" text-anchor="middle" font-size="21" fill="#243c32">Rear wheels</text>
-  <text x="220" y="650" text-anchor="middle" font-size="19" fill="#526159">Grey arrow: output turns shaft 2.</text>
-  <text x="220" y="678" text-anchor="middle" font-size="19" fill="#526159">Paths unfolded; shafts are concentric.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="760" viewBox="0 0 440 760" font-family="sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">PDK 1 to 2: Ready and overlap handover summary</title>
+  <desc id="desc">First gear carries engine drive through closed wet multi-disc clutch K1; second is preselected behind open clutch K2 whose shaft can be turned from the common output. Both unfolded paths connect to the final drive, differential and rear wheels; the physical input shafts are concentric. A three-step strip at the bottom summarises the torque handover: Ready (K1 drives first, second preselected), Overlap transfer (K1 releasing while K2 applies with controlled slip), and New gear (K2 drives second while K1 opens).</desc>
+  <rect width="440" height="760" fill="#fff"/>
+  <!-- Engine header -->
+  <rect x="154" y="10" width="132" height="40" rx="6" fill="#edf3ee" stroke="#526c5d" stroke-width="2"/>
+  <text x="220" y="37" text-anchor="middle" font-size="22" font-weight="700" fill="#243c32">Engine</text>
+  <line x1="220" y1="50" x2="220" y2="70" stroke="#243c32" stroke-width="4"/>
+  <line x1="110" y1="70" x2="330" y2="70" stroke="#243c32" stroke-width="4"/>
+
+  <!-- Left branch: K1 closed, Shaft 1, Gear 1 -->
+  <line x1="110" y1="70" x2="110" y2="132" stroke="#243c32" stroke-width="4"/>
+  <rect x="53" y="88" width="114" height="28" rx="14" fill="#f8faf8" stroke="#b8c7be" stroke-width="1.5"/>
+  <text x="110" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#243c32">Clutch K1</text>
+  <!-- Wet multi-disc pack K1 (clamped: outer plates and friction discs touch) -->
+  <rect x="79" y="132" width="62" height="44" rx="6" fill="#e3f1ea" stroke="#243c32" stroke-width="2"/>
+  <g stroke="#243c32" stroke-width="3">
+    <line x1="79" y1="160.4" x2="103" y2="160.4"/><line x1="117" y1="160.4" x2="141" y2="160.4"/><line x1="79" y1="154.0" x2="103" y2="154.0"/><line x1="117" y1="154.0" x2="141" y2="154.0"/><line x1="79" y1="147.6" x2="103" y2="147.6"/><line x1="117" y1="147.6" x2="141" y2="147.6"/>
+  </g>
+  <g stroke="#176b53" stroke-width="3.5">
+    <line x1="83" y1="157.2" x2="137" y2="157.2"/><line x1="83" y1="150.8" x2="137" y2="150.8"/>
+  </g>
+  <line x1="110" y1="150.8" x2="110" y2="314" stroke="#176b53" stroke-width="6"/>
+  <rect x="54" y="194" width="112" height="28" rx="14" fill="#e5f2ec" stroke="#176b53" stroke-width="1.5"/>
+  <text x="110" y="214" text-anchor="middle" font-size="17" font-weight="700" fill="#176b53">closed</text>
+  <rect x="36" y="241" width="148" height="50" rx="10" fill="#fff" stroke="#c5d1ca" stroke-width="1.5"/>
+  <text x="110" y="261" text-anchor="middle" font-size="19" font-weight="700" fill="#243c32">Shaft 1</text>
+  <text x="110" y="282" text-anchor="middle" font-size="15.5" fill="#465a50">inner · odd + R</text>
+  <rect x="32" y="314" width="156" height="68" rx="6" fill="#fff" stroke="#176b53" stroke-width="2"/>
+  <text x="110" y="342" text-anchor="middle" font-size="22" font-weight="700" fill="#243c32">Gear 1</text>
+  <text x="110" y="368" text-anchor="middle" font-size="17" font-weight="600" fill="#176b53">engine drive</text>
+  <line x1="110" y1="382" x2="110" y2="428" stroke="#176b53" stroke-width="6"/>
+  <path d="M103,407 L110,416 L117,407" fill="none" stroke="#176b53" stroke-width="3"/>
+
+  <!-- Right branch: K2 open, Shaft 2, Gear 2 preselected -->
+  <line x1="330" y1="70" x2="330" y2="132" stroke="#243c32" stroke-width="4"/>
+  <rect x="273" y="88" width="114" height="28" rx="14" fill="#f8faf8" stroke="#b8c7be" stroke-width="1.5"/>
+  <text x="330" y="108" text-anchor="middle" font-size="18" font-weight="700" fill="#243c32">Clutch K2</text>
+  <!-- Wet multi-disc pack K2 (open: running clearance between every plate) -->
+  <rect x="299" y="132" width="62" height="44" rx="6" fill="#f4f6f4" stroke="#243c32" stroke-width="2"/>
+  <g stroke="#243c32" stroke-width="3">
+    <line x1="299" y1="167.0" x2="323" y2="167.0"/><line x1="337" y1="167.0" x2="361" y2="167.0"/><line x1="299" y1="154.0" x2="323" y2="154.0"/><line x1="337" y1="154.0" x2="361" y2="154.0"/><line x1="299" y1="141.0" x2="323" y2="141.0"/><line x1="337" y1="141.0" x2="361" y2="141.0"/>
+  </g>
+  <g stroke="#697c71" stroke-width="3.5">
+    <line x1="303" y1="160.5" x2="357" y2="160.5"/><line x1="303" y1="147.5" x2="357" y2="147.5"/>
+  </g>
+  <line x1="330" y1="147.5" x2="330" y2="314" stroke="#697c71" stroke-width="3"/>
+  <rect x="274" y="194" width="112" height="28" rx="14" fill="#f4f6f4" stroke="#697c71" stroke-width="1.5"/>
+  <text x="330" y="214" text-anchor="middle" font-size="17" font-weight="700" fill="#697c71">open</text>
+  <rect x="256" y="241" width="148" height="50" rx="10" fill="#fff" stroke="#c5d1ca" stroke-width="1.5"/>
+  <text x="330" y="261" text-anchor="middle" font-size="19" font-weight="700" fill="#243c32">Shaft 2</text>
+  <text x="330" y="282" text-anchor="middle" font-size="15.5" fill="#465a50">hollow · even</text>
+  <rect x="252" y="314" width="156" height="68" rx="6" fill="#fff" stroke="#697c71" stroke-width="2"/>
+  <text x="330" y="342" text-anchor="middle" font-size="22" font-weight="700" fill="#243c32">Gear 2</text>
+  <text x="330" y="368" text-anchor="middle" font-size="17" font-weight="600" fill="#697c71">output-driven</text>
+  <line x1="330" y1="382" x2="330" y2="428" stroke="#697c71" stroke-width="3"/>
+  <path d="M323,404 L330,395 L337,404" fill="none" stroke="#697c71" stroke-width="3"/>
+
+  <!-- Common output & rear wheels -->
+  <line x1="110" y1="428" x2="330" y2="428" stroke="#243c32" stroke-width="5"/>
+  <line x1="220" y1="428" x2="220" y2="486" stroke="#243c32" stroke-width="5"/>
+  <rect x="136" y="443" width="168" height="28" rx="14" fill="#f8faf8" stroke="#b8c7be" stroke-width="1.5"/>
+  <text x="220" y="463" text-anchor="middle" font-size="18" font-weight="700" fill="#243c32">Common output</text>
+  <rect x="118" y="486" width="204" height="62" rx="6" fill="#edf3ee" stroke="#526c5d" stroke-width="2"/>
+  <text x="220" y="511" text-anchor="middle" font-size="20" font-weight="700" fill="#243c32">Final drive</text>
+  <text x="220" y="536" text-anchor="middle" font-size="18" fill="#465a50">then differential</text>
+  <line x1="220" y1="548" x2="220" y2="570" stroke="#243c32" stroke-width="4"/>
+  <path d="M213,561 L220,570 L227,561" fill="none" stroke="#243c32" stroke-width="3"/>
+  <text x="220" y="596" text-anchor="middle" font-size="19" font-weight="700" fill="#243c32">Rear wheels</text>
+
+  <!-- Compact 3-step visual summary strip of the torque handover -->
+  <line x1="16" y1="612" x2="424" y2="612" stroke="#d1dbd4" stroke-width="1.5"/>
+  <text x="220" y="632" text-anchor="middle" font-size="14" font-weight="700" fill="#465a50">Shift sequence (1 → 2)</text>
+
+  <!-- Step 1: Ready -->
+  <rect x="14" y="642" width="124" height="84" rx="6" fill="#f4f8f5" stroke="#176b53" stroke-width="1.5"/>
+  <text x="76" y="660" text-anchor="middle" font-size="13.5" font-weight="700" fill="#243c32">1 · Ready</text>
+  <rect x="26" y="668" width="44" height="18" rx="4" fill="#176b53"/>
+  <text x="48" y="681" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">K1 ●</text>
+  <rect x="82" y="668" width="44" height="18" rx="4" fill="#fff" stroke="#697c71" stroke-width="1.5"/>
+  <text x="104" y="681" text-anchor="middle" font-size="11.5" fill="#697c71">K2 ○</text>
+  <text x="76" y="704" text-anchor="middle" font-size="12" fill="#243c32">G1 drives</text>
+  <text x="76" y="719" text-anchor="middle" font-size="11.5" fill="#526159">G2 preselected</text>
+
+  <text x="148" y="688" text-anchor="middle" font-size="16" font-weight="700" fill="#526c5d">→</text>
+
+  <!-- Step 2: Overlap transfer -->
+  <rect x="158" y="642" width="124" height="84" rx="6" fill="#fdf6eb" stroke="#a56418" stroke-width="1.5"/>
+  <text x="220" y="660" text-anchor="middle" font-size="13.5" font-weight="700" fill="#8c500d">2 · Overlap</text>
+  <rect x="170" y="668" width="44" height="18" rx="4" fill="#f8e3c4" stroke="#a56418" stroke-width="1.2"/>
+  <text x="192" y="681" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8c500d">K1 ↑</text>
+  <rect x="226" y="668" width="44" height="18" rx="4" fill="#f8e3c4" stroke="#a56418" stroke-width="1.2"/>
+  <text x="248" y="681" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8c500d">K2 ↓</text>
+  <text x="220" y="704" text-anchor="middle" font-size="12" fill="#8c500d">Slip transfer</text>
+  <text x="220" y="719" text-anchor="middle" font-size="11.5" fill="#704a1e">G1 + G2 in mesh</text>
+
+  <text x="292" y="688" text-anchor="middle" font-size="16" font-weight="700" fill="#526c5d">→</text>
+
+  <!-- Step 3: New gear -->
+  <rect x="302" y="642" width="124" height="84" rx="6" fill="#f4f8f5" stroke="#176b53" stroke-width="1.5"/>
+  <text x="364" y="660" text-anchor="middle" font-size="13.5" font-weight="700" fill="#243c32">3 · New gear</text>
+  <rect x="314" y="668" width="44" height="18" rx="4" fill="#fff" stroke="#697c71" stroke-width="1.5"/>
+  <text x="336" y="681" text-anchor="middle" font-size="11.5" fill="#697c71">K1 ○</text>
+  <rect x="370" y="668" width="44" height="18" rx="4" fill="#176b53"/>
+  <text x="392" y="681" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">K2 ●</text>
+  <text x="364" y="704" text-anchor="middle" font-size="12" fill="#243c32">G2 drives</text>
+  <text x="364" y="719" text-anchor="middle" font-size="11.5" fill="#526159">K1 frees for G3</text>
+
+  <text x="220" y="747" text-anchor="middle" font-size="14" fill="#526159">Paths unfolded · input shafts are physically concentric</text>
 </svg>

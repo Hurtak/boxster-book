@@ -1,36 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 820" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="860" viewBox="0 0 600 860" role="img" aria-labelledby="title desc" font-family="sans-serif">
   <title id="title">PDK input shafts: two inputs share one centreline</title>
-  <desc id="desc">An end view and a schematic longitudinal section show inner input shaft 1 passing through hollow outer input shaft 2. They can rotate at different speeds. Outer clutch pack K1 connects to inner shaft 1 for gears 1, 3, 5, 7 and reverse; inner clutch pack K2 connects to hollow shaft 2 for gears 2, 4 and 6. The packs are labelled, not drawn. Shaft lengths, diameters, clearances and bearings are not represented to scale.</desc>
-  <rect width="600" height="820" fill="#fff"/>
-  <text x="300" y="40" text-anchor="middle" font-size="29" fill="#243c32">Two inputs, one centreline</text>
+  <desc id="desc">An end view and a schematic longitudinal section show inner input shaft 1 passing through hollow outer input shaft 2. Distinct-length curved arrows on the end view show they can turn at different speeds (ω₁ and ω₂). The longitudinal section shows the engine-side clutch crossover: outer clutch pack K1 bridges in front of inner clutch pack K2 to drive inner shaft 1 (odd gears 1, 3, 5, 7 and reverse), while inner clutch pack K2 drives hollow outer shaft 2 (even gears 2, 4 and 6). Brackets mark the even and odd gear zones. Bearings, input housing and scale dimensions are omitted.</desc>
+  <defs>
+    <marker id="pdk-w1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 9 5 0 9Z" fill="#176b53"/></marker>
+    <marker id="pdk-w2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 1 9 5 0 9Z" fill="#37748b"/></marker>
+  </defs>
+  <rect width="600" height="860" fill="#fff"/>
+  <text x="300" y="38" text-anchor="middle" font-size="28" font-weight="700" fill="#243c32">Two inputs, one centreline</text>
 
-  <!-- End view: the blue annulus is the wall of hollow input shaft 2. -->
-  <circle cx="140" cy="188" r="104" fill="#dae8ed" stroke="#37748b" stroke-width="3"/>
-  <circle cx="140" cy="188" r="68" fill="#fff" stroke="#37748b" stroke-width="3"/>
-  <circle cx="140" cy="188" r="40" fill="#dcebe1" stroke="#176b53" stroke-width="4"/>
-  <path d="M211 112H266" fill="none" stroke="#37748b" stroke-width="3"/>
-  <path d="M173 211L236 250H266" fill="none" stroke="#176b53" stroke-width="3"/>
-  <g font-size="28">
-    <g fill="#37748b"><text x="282" y="113">Hollow shaft 2</text><text x="282" y="151">2 · 4 · 6</text></g>
-    <g fill="#176b53"><text x="282" y="248">Inner shaft 1</text><text x="282" y="286">1 · 3 · 5 · 7 · R</text></g>
-  </g>
-  <text x="300" y="335" text-anchor="middle" font-size="27" fill="#243c32">End view: shaft 1 is inside shaft 2</text>
+  <!-- End view: blue annulus is hollow shaft 2; green core is inner shaft 1. -->
+  <circle cx="146" cy="184" r="98" fill="#dae8ed" stroke="#37748b" stroke-width="3"/>
+  <circle cx="146" cy="184" r="64" fill="#fff" stroke="#37748b" stroke-width="3"/>
+  <circle cx="146" cy="184" r="38" fill="#dcebe1" stroke="#176b53" stroke-width="4"/>
 
-  <path d="M30 361H570" stroke="#d5dfd9" stroke-width="2"/>
-  <text x="300" y="402" text-anchor="middle" font-size="28" fill="#243c32">Longitudinal section</text>
-  <!-- A section through both walls of the tube and the inner shaft. -->
-  <g fill="#dae8ed" stroke="#37748b" stroke-width="3">
-    <rect x="90" y="434" width="370" height="38"/>
-    <rect x="90" y="524" width="370" height="38"/>
-  </g>
-  <rect x="50" y="479" width="500" height="38" fill="#dcebe1" stroke="#176b53" stroke-width="3"/>
-  <path d="M18 498H47M553 498H582" stroke="#84938b" stroke-width="2" stroke-dasharray="9 5"/>
-  <g text-anchor="middle" font-size="27"><text x="275" y="462" fill="#37748b">Shaft 2</text><text x="300" y="508" fill="#176b53">Shaft 1</text></g>
-  <g text-anchor="middle" fill="#243c32" font-size="27"><text x="300" y="609">The shafts can turn</text><text x="300" y="644">at different speeds.</text></g>
-  <text x="300" y="680" text-anchor="middle" font-size="22" fill="#526159">Schematic section; bearings and dimensions omitted.</text>
+  <!-- Distinct-length curved speed arrows (ω₁ longer arc, ω₂ shorter arc) showing independent shaft speeds. -->
+  <path d="M122 180A25 25 0 0 1 171 180" fill="none" stroke="#176b53" stroke-width="3" marker-end="url(#pdk-w1)"/>
+  <text x="146" y="205" text-anchor="middle" font-size="18" font-weight="700" fill="#176b53">ω₁</text>
+  <path d="M70 156A81 81 0 0 1 118 108" fill="none" stroke="#37748b" stroke-width="3.5" marker-end="url(#pdk-w2)"/>
+  <text x="58" y="108" text-anchor="middle" font-size="19" font-weight="700" fill="#37748b">ω₂</text>
 
-  <g text-anchor="middle" font-size="28">
-    <text x="300" y="739" fill="#176b53">Outer clutch K1 → inner shaft 1</text>
-    <text x="300" y="786" fill="#37748b">Inner clutch K2 → hollow shaft 2</text>
+  <!-- Leaders with endpoint dots. -->
+  <path d="M214 118H272" fill="none" stroke="#37748b" stroke-width="3"/>
+  <circle cx="214" cy="118" r="4.5" fill="#37748b"/>
+  <path d="M174 206L238 242H272" fill="none" stroke="#176b53" stroke-width="3"/>
+  <circle cx="174" cy="206" r="4.5" fill="#176b53"/>
+  <g font-size="25">
+    <g fill="#37748b"><text x="284" y="122" font-weight="700">Hollow shaft 2</text><text x="284" y="156">2 · 4 · 6</text></g>
+    <g fill="#176b53"><text x="284" y="244" font-weight="700">Inner shaft 1</text><text x="284" y="278">1 · 3 · 5 · 7 · R</text></g>
   </g>
+  <text x="300" y="324" text-anchor="middle" font-size="23" fill="#243c32">End view: shaft 1 turns inside shaft 2 (ω₁ ≠ ω₂)</text>
+
+  <path d="M28 348H572" stroke="#d5dfd9" stroke-width="2"/>
+  <text x="300" y="384" text-anchor="middle" font-size="24" font-weight="700" fill="#243c32">Longitudinal section: clutch crossover</text>
+  <text x="28" y="410" font-size="16" fill="#526159">← Engine / flywheel</text>
+  <text x="572" y="410" text-anchor="end" font-size="16" fill="#526159">Gear train →</text>
+
+  <!-- Longitudinal crossover around centerline y = 550. -->
+  <!-- Outer clutch pack K1 bridges IN FRONT OF K2 (engine side, x = 64..82) to drive Inner shaft 1. -->
+  <g fill="#dcebe1" stroke="#176b53" stroke-width="3" stroke-linejoin="round">
+    <path d="M64 452H164V482H82V532H556V568H82V618H164V648H64V568H54V532H64Z"/>
+  </g>
+  <!-- Compact multi-disc friction plate cues inside outer pack K1. -->
+  <g stroke="#176b53" stroke-width="2">
+    <line x1="98" y1="458" x2="98" y2="476"/><line x1="112" y1="458" x2="112" y2="476"/>
+    <line x1="126" y1="458" x2="126" y2="476"/><line x1="140" y1="458" x2="140" y2="476"/>
+    <line x1="154" y1="458" x2="154" y2="476"/>
+    <line x1="98" y1="624" x2="98" y2="642"/><line x1="112" y1="624" x2="112" y2="642"/>
+    <line x1="126" y1="624" x2="126" y2="642"/><line x1="140" y1="624" x2="140" y2="642"/>
+    <line x1="154" y1="624" x2="154" y2="642"/>
+  </g>
+
+  <!-- Inner clutch pack K2 sits radially inside K1 and connects at its rear directly to Hollow outer shaft 2. -->
+  <g fill="#dae8ed" stroke="#37748b" stroke-width="3" stroke-linejoin="round">
+    <!-- Upper K2 pack + hollow shaft 2 upper wall -->
+    <path d="M100 492H164V500H410V524H164V516H100Z"/>
+    <!-- Lower K2 pack + hollow shaft 2 lower wall -->
+    <path d="M100 584H164V576H410V600H164V608H100Z"/>
+  </g>
+  <!-- Compact multi-disc friction plate cues inside inner pack K2. -->
+  <g stroke="#37748b" stroke-width="2">
+    <line x1="112" y1="496" x2="112" y2="512"/><line x1="126" y1="496" x2="126" y2="512"/>
+    <line x1="140" y1="496" x2="140" y2="512"/><line x1="154" y1="496" x2="154" y2="512"/>
+    <line x1="112" y1="588" x2="112" y2="604"/><line x1="126" y1="588" x2="126" y2="604"/>
+    <line x1="140" y1="588" x2="140" y2="604"/><line x1="154" y1="588" x2="154" y2="604"/>
+  </g>
+
+  <!-- Dashed centreline axis. -->
+  <path d="M18 550H50M560 550H586" stroke="#84938b" stroke-width="2" stroke-dasharray="8 5"/>
+
+  <!-- Clutch pack callouts with endpoint dots (zero crossings). -->
+  <text x="128" y="438" text-anchor="middle" font-size="18" font-weight="700" fill="#176b53">Outer K1</text>
+  <path d="M128 443V456" fill="none" stroke="#176b53" stroke-width="2"/>
+  <circle cx="128" cy="456" r="3.5" fill="#176b53"/>
+
+  <text x="236" y="666" font-size="18" font-weight="700" fill="#37748b">Inner K2</text>
+  <path d="M230 660L174 604" fill="none" stroke="#37748b" stroke-width="2"/>
+  <circle cx="174" cy="604" r="3.5" fill="#37748b"/>
+
+  <!-- Shaft labels inside longitudinal section. -->
+  <text x="296" y="518" text-anchor="middle" font-size="18" font-weight="700" fill="#37748b">Shaft 2</text>
+  <text x="296" y="556" text-anchor="middle" font-size="18" font-weight="700" fill="#176b53">Shaft 1</text>
+
+  <!-- Compact gear-assignment zone brackets on the right. -->
+  <path d="M214 488V478H406V488" fill="none" stroke="#37748b" stroke-width="2"/>
+  <text x="310" y="468" text-anchor="middle" font-size="17" font-weight="700" fill="#37748b">Even (2 · 4 · 6)</text>
+
+  <path d="M420 518V508H556V518" fill="none" stroke="#176b53" stroke-width="2"/>
+  <text x="488" y="476" text-anchor="middle" font-size="17" font-weight="700" fill="#176b53">Odd + R</text>
+  <text x="488" y="498" text-anchor="middle" font-size="16" fill="#176b53">(1 · 3 · 5 · 7 · R)</text>
+
+  <!-- Explanatory summary lines. -->
+  <text x="300" y="720" text-anchor="middle" font-size="21" fill="#243c32">Both shafts share one axis and turn at different speeds.</text>
+  <text x="300" y="750" text-anchor="middle" font-size="18" fill="#526159">Schematic crossover; bearings, input drum and scale omitted.</text>
+  <text x="300" y="796" text-anchor="middle" font-size="21" font-weight="700" fill="#176b53">Outer clutch K1 → bridges ahead of K2 → inner shaft 1</text>
+  <text x="300" y="830" text-anchor="middle" font-size="21" font-weight="700" fill="#37748b">Inner clutch K2 → connects directly → hollow shaft 2</text>
 </svg>

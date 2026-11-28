@@ -36,20 +36,20 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
   });
   // A taller local stage keeps the same legible cutaway at phone and desktop widths.
   stage.style.height = 'auto';
-  stage.style.aspectRatio = '720 / 760';
-  stage.style.maxHeight = '760px';
+  stage.style.aspectRatio = '720 / 796';
+  stage.style.maxHeight = '796px';
   let row: HTMLDivElement;
   const redraw = svgDiagram(
     stage,
     'Rear-body cutaway: separate roof cover, boot lid and internal engine cover',
     (svg) => {
       svg.selectAll('*').remove();
-      svg.attr('viewBox', '0 0 720 760');
+      svg.attr('viewBox', '0 0 720 796');
       svg.append('title').text('Three spaces behind the seats, with different access covers');
       svg
         .append('desc')
         .text(
-          'Photo-guided rear-half centre cutaway, front to the left, with a rear wheel shown beyond the section. The reclining seat and rollover bar locate the roof bay above the engine. The engine is ahead of the rear axle; the separate 130-litre rear boot is farther back. A shallow roof-compartment cover and a different rear boot lid follow the curved rear deck. The carpet, ribbed top engine cover and perimeter seal are together in the car and separated only in the detail below. A second detail shows the oil and coolant filler cup behind its small flap inside the boot. Shapes and section positions are approximate, not measured CAD or removal instructions.',
+          'Photo-guided rear-half centre cutaway, front to the left, with a rear wheel shown beyond the section. The reclining seat and rollover bar locate the roof bay above the engine. The engine is ahead of the rear axle; the separate 130-litre rear boot is farther back. A shallow roof-compartment cover and a different rear boot lid follow the curved rear deck. A separate orange rear-wall cover sits on the cabin rear wall. The carpet, ribbed top engine cover and perimeter seal are together in the car and separated only in the detail below. A second detail shows the oil and coolant filler cup behind its small flap inside the boot. Shapes and section positions are approximate, not measured CAD or removal instructions.',
         );
       const chosen = layers.find((layer) => layer.id === state.layer) ?? layers[0];
       const selected = (id: string) => state.layer === 'all' || state.layer === id;
@@ -138,7 +138,9 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       path('M222 341L231 345L232 398L225 403', tone(activeAccess, service), activeAccess ? 4 : 2);
       circle(227, 352, 2.5, tone(activeAccess, service));
       circle(229, 392, 2.5, tone(activeAccess, service));
-      text(88, 478, 'Seat', muted, 24);
+      text(82, 464, 'Seat', muted, 24);
+      path('M226 404L178 498', tone(activeAccess, service), 1.6);
+      text(110, 521, 'Rear-wall cover', activeAccess ? service : muted, 22);
 
       // Two shallow exterior closures meet at a real boundary in the curved rear deck.
       path(
@@ -161,20 +163,20 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
 
       // Fabric and bow stack stays in a low well, above the closely fitted access layers.
       path(
-        'M248 258Q324 247 429 257L424 310Q351 321 249 314L239 285Z',
+        'M248 255Q324 245 429 255L424 310Q351 321 249 314L239 285Z',
         tone(activeRoof, roof),
         2,
         activeRoof ? '#e5e2c8' : '#e1e5dc',
       );
       path(
-        'M254 294Q281 283 302 293L326 301Q346 304 363 292L407 284L417 294Q388 311 357 309L309 308Q280 301 254 306Z',
+        'M254 298Q281 289 302 297L326 304Q346 306 363 297L407 290L417 298Q388 313 357 311L309 310Q280 304 254 308Z',
         tone(activeRoof, roof),
         2,
         activeRoof ? '#b7af7d' : '#c8cec0',
       );
-      path('M260 293L295 300L339 300L396 289M264 307L300 312L356 312L405 299', tone(activeRoof, '#6e653d'), 2);
-      path('M319 296L335 291L383 282L394 286L344 300Z', tone(activeRoof, '#838d80'), 1, '#c5d2ca');
-      text(330, 280, 'Roof bay', activeRoof ? ink : muted, 25);
+      path('M260 298L295 304L339 304L396 294M264 308L300 313L356 313L405 302', tone(activeRoof, '#6e653d'), 2);
+      path('M319 299L335 295L383 289L394 293L344 303Z', tone(activeRoof, '#838d80'), 1, '#c5d2ca');
+      text(330, 274, 'Roof bay', activeRoof ? ink : muted, 23);
 
       // PET 807-005: carpet (1), formed top cover (5), perimeter seal (7). No exploded gap here.
       path('M244 319Q325 322 421 316', tone(activeAccess, '#697a64'), 5);
@@ -186,6 +188,10 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       );
       path('M245 334Q326 338 419 331', tone(activeAccess, '#665f50'), 2.5);
       for (const x of [254, 294, 335, 376, 411]) circle(x, 326, 2, tone(activeAccess, service));
+      // Subtle bracket + dashed link connects the top-cover stack to Internal access detail.
+      path('M242 318H237V334H242', tone(activeAccess, service), 1.6);
+      path('M237 334V552', tone(activeAccess, service), 1.5, 'none', '4 5');
+      path('M232 546L237 553L242 546', tone(activeAccess, service), 1.5);
 
       // Longitudinal flat-six: intake above the crankcase/head; transaxle continues aft to the axle.
       path(
@@ -218,9 +224,9 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       path('M415 386L438 390L453 399H504L534 413L555 417L551 436H451L438 429H411Z', '#9daa9c', 2, '#d3dcd1');
       path('M438 397V426M451 403V430M466 406V432M480 408V433M496 410V433M510 413V434', '#afbcad', 2);
       path('M516 403V483', '#8e9e91', 1.5, 'none', '4 5');
-      text(326, 461, 'Engine', activeAccess ? engine : muted, 26);
-      text(326, 489, 'ahead of rear axle', muted, 23);
-      text(516, 510, 'Rear axle', muted, 24);
+      text(332, 461, 'Engine', activeAccess ? engine : muted, 25);
+      text(332, 487, 'ahead of rear axle', muted, 21);
+      text(516, 514, 'Rear axle', muted, 23);
 
       // The rear boot has a carpeted, shaped floor; it is a distinct volume aft of the roof well.
       path(
@@ -235,96 +241,100 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         1.5,
       );
       path('M491 346L622 342M493 350L625 346', tone(activeBoot, '#80a1aa'), 1.5);
-      text(556, 308, 'Rear boot', activeBoot ? ink : muted, 25);
-      text(556, 338, '130 L', activeBoot ? boot : muted, 25);
+      text(558, 308, 'Rear boot', activeBoot ? ink : muted, 25);
+      text(558, 338, '130 L', activeBoot ? boot : muted, 25);
       // Right-front filler hatch is projected into this centre cut; the inset gives its face view.
       path('M457 269L488 272L490 294L462 294Z', tone(activeAccess, service), 2, activeAccess ? '#d5b99d' : '#d3d8cb');
       path('M469 285L480 286', tone(activeAccess, '#785e42'), 2);
-      path('M488.909 282H688V596.5H655.25', tone(activeAccess, service), 1.5, 'none', '4 5');
+      // Route the boot-flap leader cleanly down the inter-compartment corridor, clear of boot text, walls, tail light and divider.
+      circle(464, 286, 2.5, tone(activeAccess, service));
+      path('M462 288L426 320V638H447', tone(activeAccess, service), 1.5, 'none', '4 5');
 
-      path('M22 535H698', '#d1d8cc', 1.5);
-      text(22, 569, 'Internal access · detail', activeAccess ? service : muted, 26, 'start');
-      text(445, 569, 'Boot service flap', activeAccess ? service : muted, 26, 'start');
+      path('M22 542H226M248 542H414M438 542H698', '#d1d8cc', 1.5);
+      text(22, 576, 'Internal access · detail', activeAccess ? service : muted, 25, 'start');
+      text(445, 576, 'Boot service flap', activeAccess ? service : muted, 25, 'start');
 
       // Detail only: the engine cover is a rounded, formed panel, not a flat rectangular shelf.
       const cover =
-        'M33 605Q36 592 52 590L122 582Q138 580 154 586L211 610Q222 615 218 628L199 640Q188 643 172 637L47 618Q32 616 33 605Z';
+        'M33 611Q36 598 52 596L122 588Q138 586 154 592L211 616Q222 621 218 634L199 646Q188 649 172 643L47 624Q32 622 33 611Z';
       path(cover, tone(activeAccess, '#6f7d69'), 2, activeAccess ? '#c4cbb8' : '#d7ddce');
       path(
-        'M53 600L177 620M65 591L193 631M90 588L207 620M53 611L152 591M84 623L178 602',
+        'M53 606L177 626M65 597L193 637M90 594L207 626M53 617L152 597M84 629L178 608',
         tone(activeAccess, '#8d9982'),
         1,
       );
       for (const [x, y] of [
-        [48, 604],
-        [127, 590],
-        [205, 619],
-        [183, 635],
+        [48, 610],
+        [127, 596],
+        [205, 625],
+        [183, 641],
       ])
         circle(x, y, 3, '#f7f6f0', tone(activeAccess, '#6f7d69'), 1.5);
       path(
-        'M33 649Q36 636 52 634L122 626Q138 624 154 630L211 654Q222 659 218 672L199 684Q188 687 172 681L47 662Q32 660 33 649Z',
+        'M33 655Q36 642 52 640L122 632Q138 630 154 636L211 660Q222 665 218 678L199 690Q188 693 172 687L47 668Q32 666 33 655Z',
         tone(activeAccess, service),
         2,
         activeAccess ? '#dfcab1' : '#dadccc',
       );
       path(
-        'M49 647L126 638L203 663L186 674L57 654ZM69 644L179 670M100 640L151 665M68 656L139 641M119 664L176 654',
+        'M49 653L126 644L203 669L186 680L57 660ZM69 650L179 676M100 646L151 671M68 662L139 647M119 670L176 660',
         tone(activeAccess, '#b38c62'),
         1.5,
       );
       for (const [x, y] of [
-        [47, 647],
-        [128, 634],
-        [207, 664],
-        [184, 678],
+        [47, 653],
+        [128, 640],
+        [207, 670],
+        [184, 684],
       ])
         circle(x, y, 3, '#f7f6f0', tone(activeAccess, service), 1.5);
       path(
-        'M35 695Q38 682 55 681L124 674Q138 673 153 678L212 701Q222 706 217 716L198 727Q188 731 173 726L49 706Q34 704 35 695Z',
+        'M35 701Q38 688 55 687L124 680Q138 679 153 684L212 707Q222 712 217 722L198 733Q188 737 173 732L49 712Q34 710 35 701Z',
         tone(activeAccess, '#665f50'),
         4,
       );
-      text(247, 615, 'Carpet', activeAccess ? ink : muted, 25, 'start');
-      text(247, 660, 'Top cover', activeAccess ? service : muted, 25, 'start');
-      text(247, 705, 'Seal', activeAccess ? ink : muted, 25, 'start');
-      path('M201.5 606H236M203.875 651H236M199.174 696H236', tone(activeAccess, service), 1.5);
+      text(247, 621, 'Carpet', activeAccess ? ink : muted, 25, 'start');
+      text(247, 666, 'Top cover', activeAccess ? service : muted, 25, 'start');
+      text(247, 711, 'Seal', activeAccess ? ink : muted, 25, 'start');
+      path('M201.5 612H236M203.875 657H236M199.174 702H236', tone(activeAccess, service), 1.5);
 
       // PET 807-001 and the handbook show a recessed filler cup and a bottom-hinged flap.
       path(
-        'M453 600Q454 590 466 589L645 593Q658 593 660 607L664 683L447 683Z',
+        'M453 604Q454 594 466 593L645 597Q658 597 660 611L664 704L447 704Z',
         tone(activeAccess, '#6b786c'),
         3,
         activeAccess ? '#d3ddd0' : '#dce2d6',
       );
       path(
-        'M466 610Q468 603 478 604L633 606Q643 607 644 617L646 667H462Z',
+        'M466 614Q468 607 478 608L633 610Q643 611 644 621L646 689H462Z',
         tone(activeAccess, '#6b786c'),
         2,
         activeAccess ? '#a9b9aa' : '#c8d2c3',
       );
-      circle(505, 638, 23, activeAccess ? '#475c50' : '#8b9c8c', tone(activeAccess, '#304a3b'), 2);
+      circle(505, 639, 21, activeAccess ? '#475c50' : '#8b9c8c', tone(activeAccess, '#304a3b'), 2);
       path(
-        'M588 616L608 616L620 628L621 647L608 659L590 659L577 647L577 628Z',
+        'M589 619L608 619L619 630L620 648L608 659L591 659L579 648L579 630Z',
         tone(activeAccess, boot),
         2,
         activeAccess ? '#69a0b7' : '#a9bfc0',
       );
-      path('M591 622L606 622L614 631V644L605 652H592L584 643V631Z', tone(activeAccess, '#a7c8ce'), 1.5);
+      path('M592 625L606 625L613 633V645L605 653H593L586 644V633Z', tone(activeAccess, '#a7c8ce'), 1.5);
       path(
-        'M484 627L490 621M480 641L485 648M500 660H508M523 644L528 637M520 621L514 617',
+        'M486 629L491 623M482 642L487 648M501 659H508M522 645L526 638M519 623L513 619',
         tone(activeAccess, '#304a3b'),
         3,
       );
       path(
-        'M494 635H510L514 640H504L501 647H496L493 640H489M498 630V635M589 638Q594 632 599 638T609 638M589 645Q594 639 599 645T609 645',
+        'M495 636H510L513 641H504L501 647H497L494 641H490M498 631V636M590 639Q595 633 599 639T608 639M590 645Q595 639 599 645T608 645',
         '#edf2e6',
         2,
       );
-      path('M447 683L664 683L645 707L462 705Z', tone(activeAccess, '#6b786c'), 2, activeAccess ? '#c4cdbd' : '#d7dece');
-      path('M469 680V689M640 680V689M533 696H572', tone(activeAccess, '#5c6d5b'), 3);
-      text(555.5, 739, 'Oil + coolant fillers', activeAccess ? service : muted, 24);
-      text(22, 750, 'Layers separated only in detail', muted, 21, 'start');
+      text(505, 681, 'Oil', activeAccess ? ink : muted, 19);
+      text(599, 681, 'Coolant', activeAccess ? ink : muted, 19);
+      path('M447 704L664 704L645 728L462 726Z', tone(activeAccess, '#6b786c'), 2, activeAccess ? '#c4cdbd' : '#d7dece');
+      path('M469 701V710M640 701V710M533 717H572', tone(activeAccess, '#5c6d5b'), 3);
+      text(555.5, 758, 'Oil + coolant fillers', activeAccess ? service : muted, 23);
+      text(22, 783, 'Layers separated only in detail', muted, 22, 'start');
       explanation.textContent = chosen.text;
       row
         ?.querySelectorAll('button')

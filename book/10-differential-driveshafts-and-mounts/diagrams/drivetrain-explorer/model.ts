@@ -31,7 +31,7 @@ export const config: ExplorerConfig = {
     {
       from: 'engine',
       to: 'transaxle',
-      label: 'Drive passes through the clutch and selected gearbox ratio',
+      label: 'Bolted housings form one power unit; drive passes through the clutch and selected gearbox ratio',
       kind: 'mechanical',
     },
     {
@@ -68,12 +68,6 @@ export const config: ExplorerConfig = {
       from: 'engine',
       to: 'front-mount',
       label: 'Compliant support carries weight and housing reaction',
-      kind: 'structure',
-    },
-    {
-      from: 'engine',
-      to: 'transaxle',
-      label: 'Bolted housings form one supported power unit',
       kind: 'structure',
     },
   ],
@@ -197,16 +191,20 @@ export function createAssembly() {
   );
   box(engine, [0.48, 0.23, 0.49], m.metal);
   for (const side of [-1, 1]) {
-    box(engine, [0.13, 0.22, 0.52], m.dark, [side * 0.34, 0, 0]);
-    for (const z of [-0.16, 0, 0.16]) cylinder(engine, 0.07, 0.15, m.metal, [side * 0.245, 0, z]);
-    for (let i = 0; i < 7; i++) box(engine, [0.15, 0.014, 0.52], m.metal, [side * 0.34, -0.085 + i * 0.028, 0]);
+    box(engine, [0.12, 0.22, 0.52], m.metal, [side * 0.33, 0, 0]);
+    box(engine, [0.045, 0.19, 0.49], m.dark, [side * 0.4, 0, 0]);
+    for (const z of [-0.16, 0, 0.16]) {
+      cylinder(engine, 0.07, 0.15, m.metal, [side * 0.245, 0, z]);
+      box(engine, [0.022, 0.044, 0.052], m.black, [side * 0.425, 0, z]);
+      cylinder(engine, 0.024, 0.045, m.dark, [side * 0.31, 0.125, z], [0, 0, 0]);
+    }
   }
   const mount = part(
     root,
     'front-mount',
     'Front engine mount',
     [0, 0.48, -0.46],
-    [0, 0.1, 0.5],
+    [0, 0.25, 1.15],
     'A bracket and mounting console connect the forward engine region to the body. Two stops flank the central support, with a separate vibration damper beside it. This assembly carries weight and housing reaction; its shape and compliance are illustrative.',
   );
   annulus(mount, 0.082, 0.063, 0.15, m.metal);
@@ -239,8 +237,30 @@ export function createAssembly() {
   }
   mesh(transaxle, new THREE.TorusGeometry(0.2, 0.025, 10, 40, Math.PI * 1.5), m.metal, [0, 0.015, 0.35]);
   cylinder(transaxle, 0.13, 0.04, m.metal, [0, 0, -0.35], [Math.PI / 2, 0, 0]);
-  cylinder(transaxle, 0.023, 0.56, m.dark, [0.045, -0.015, -0.03], [Math.PI / 2, 0, 0]);
-  for (const z of [-0.24, -0.12]) gear(transaxle, 0.074, 0.035, m.warm, [0.045, -0.015, z], 14);
+  cylinder(transaxle, 0.023, 0.38, m.dark, [-0.055, -0.035, -0.14], [Math.PI / 2, 0, 0]);
+  for (const z of [-0.24, -0.12]) gear(transaxle, 0.066, 0.035, m.warm, [-0.055, -0.035, z], 14);
+  // Schematic bevel pinion at the front end of the gearbox shaft engaging the ring gear.
+  mesh(
+    transaxle,
+    new THREE.CylinderGeometry(0.026, 0.052, 0.048, 24),
+    m.warm,
+    [-0.055, -0.035, 0.074],
+    [Math.PI / 2, 0, 0],
+  );
+  for (let i = 0; i < 12; i++) {
+    const angle = (i * Math.PI * 2) / 12;
+    box(
+      transaxle,
+      [0.011, 0.011, 0.044],
+      m.warm,
+      [-0.055 + Math.cos(angle) * 0.038, -0.035 + Math.sin(angle) * 0.038, 0.074],
+      [0, 0, angle],
+    );
+  }
+  // Cutaway left-side partial flange and seal boss seating left-output-seal cleanly.
+  box(transaxle, [0.024, 0.075, 0.16], m.metal, [0.161, -0.085, 0.2225]);
+  annulus(transaxle, 0.082, 0.047, 0.018, m.metal, [0.161, -0.041, 0.2225]);
+  annulus(transaxle, 0.082, 0.068, 0.014, m.dark, [0.171, -0.041, 0.2225]);
   for (const side of [-1, 1]) {
     beam(transaxle, [side * 0.14, -0.015, -0.15], [side * 0.34, 0.035, -0.15], 0.028, m.metal);
     cylinder(transaxle, 0.065, 0.045, m.black, [side * 0.34, 0.055, -0.15], [0, 0, 0]);
@@ -279,7 +299,7 @@ export function createAssembly() {
       [side * 0.058, 0, 0],
       [0, 0, (side * Math.PI) / 2],
     );
-    for (const z of [-0.08, 0.08]) beam(differential, [-0.1, 0.04, z], [0.1, 0.04, z], 0.012, m.metal);
+    for (const z of [-0.08, 0.08]) beam(differential, [-0.1, side * 0.04, z], [0.1, side * 0.04, z], 0.012, m.metal);
   }
   cylinder(differential, 0.012, 0.17, m.dark, [0, 0, 0], [0, 0, 0]);
   for (const side of [-1, 1])

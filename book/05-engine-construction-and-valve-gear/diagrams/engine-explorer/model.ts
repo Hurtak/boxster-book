@@ -121,7 +121,7 @@ export function createAssembly() {
     'crankshaft',
     'Crankshaft',
     origin,
-    [0, 0.08, -0.42],
+    [0, -0.02, 0.42],
     'One longitudinal crankshaft receives the force from six rods. Each rod has its own offset crankpin; opposed rods do not share a pin. This display does not specify firing order or crank-setting angles.',
   );
   const pistons = part(
@@ -163,8 +163,9 @@ export function createAssembly() {
     'exhaust',
     'Manifolds and catalysts',
     origin,
-    [0, -0.35, -0.08],
+    [0, -0.58, -0.12],
     'Three exhaust ports feed one manifold assembly per bank, with its catalytic converter immediately after the branches merge. The downstream silencers continue beyond this cutaway; their flow and emissions functions are explained in the fluids and exhaust chapter.',
+    [0.34, -0.22, -0.38],
   );
 
   // Sectioned crankcase rails expose the crank and horizontal bores.
@@ -194,6 +195,11 @@ export function createAssembly() {
   }
   cylinder(crank, 0.018, 0.65, p.dark, [0, 0, 0], [Math.PI / 2, 0, 0]);
   for (let i = 0; i < 8; i++) cylinder(crank, 0.027, 0.017, p.metal, [0, 0, -0.28 + i * 0.08], [Math.PI / 2, 0, 0]);
+  // Front (+Z) crank pulley/damper cue and rear (-Z) flywheel flange cue.
+  cylinder(crank, 0.056, 0.024, p.black, [0, 0, 0.345], [Math.PI / 2, 0, 0]).name = 'crank-pulley';
+  cylinder(crank, 0.028, 0.03, p.metal, [0, 0, 0.347], [Math.PI / 2, 0, 0]);
+  cylinder(crank, 0.052, 0.018, p.metal, [0, 0, -0.335], [Math.PI / 2, 0, 0]).name = 'flywheel-flange';
+  annulus(crank, 0.042, 0.02, 0.006, p.dark, [0, 0, -0.345]).rotation.set(0, 0, 0);
 
   for (const [j, side] of [-1, 1].entries()) {
     const head = heads[j];
@@ -262,17 +268,47 @@ export function createAssembly() {
     cylinder(exhaust, 0.035, 0.08, p.warm, [side * 0.32, -0.24, -0.34], [Math.PI / 2, 0, 0]);
     cylinder(exhaust, 0.06, 0.14, p.warm, [side * 0.32, -0.24, -0.43], [Math.PI / 2, 0, 0]).name = 'manifold-catalyst';
   }
+  // Twin-passage central distributor with reinforcement ribs and rear (-Z) throttle snout.
   tube(
     intake,
     [
-      [-0.22, 0.29, 0.11],
-      [0, 0.32, 0.11],
-      [0.22, 0.29, 0.11],
+      [-0.22, 0.29, 0.08],
+      [0, 0.315, 0.08],
+      [0.22, 0.29, 0.08],
+    ],
+    0.04,
+    p.black,
+  );
+  tube(
+    intake,
+    [
+      [-0.22, 0.29, -0.08],
+      [0, 0.315, -0.08],
+      [0.22, 0.29, -0.08],
+    ],
+    0.044,
+    p.black,
+  );
+  box(intake, [0.32, 0.05, 0.19], p.black, [0, 0.3, 0]);
+  for (const rx of [-0.12, -0.04, 0.04, 0.12]) box(intake, [0.012, 0.095, 0.22], p.dark, [rx, 0.305, 0]);
+  for (const side of [-1, 1]) {
+    const sleeve = cylinder(intake, 0.056, 0.048, p.dark, [side * 0.185, 0.298, 0]);
+    sleeve.scale.set(1, 1, 2.05);
+    const clamp = cylinder(intake, 0.059, 0.01, p.metal, [side * 0.185, 0.298, 0]);
+    clamp.scale.set(1, 1, 2.08);
+  }
+  tube(
+    intake,
+    [
+      [0, 0.31, -0.1],
+      [0.025, 0.295, -0.2],
+      [0.075, 0.245, -0.27],
     ],
     0.042,
     p.black,
   );
-  cylinder(intake, 0.048, 0.11, p.metal, [0, 0.32, 0.19], [Math.PI / 2, 0, 0]);
+  cylinder(intake, 0.047, 0.085, p.metal, [0.095, 0.225, -0.305], [Math.PI / 2, 0, -0.35]).name = 'throttle-body';
+  box(intake, [0.042, 0.048, 0.048], p.dark, [0.145, 0.245, -0.295]);
   intake.scale.y = 0.82;
   return root;
 }

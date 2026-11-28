@@ -111,30 +111,56 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       text(width / 2, 350, '0° is arbitrary; not a TDC reference.', 'middle', 15);
 
       text(0, 388, 'Functional view · selected settings', 'start');
-      const phaseX = width / 6,
+      const narrow = width < 360;
+      const padX = narrow ? 48 : Math.max(58, width * 0.16);
+      const phaseX = padX,
         profileX = width / 2,
-        valveX = (width * 5) / 6,
+        valveX = width - padX,
         cy = 438;
-      // Outer ring represents the chain-driven adjuster housing; inner vanes
-      // represent the inlet cam's relative phase, not its running rotation.
+      const ringR = narrow ? 24 : 27;
+      const vaneR = ringR - 5;
+      const labelSize = narrow ? 13 : 15;
+      const subSize = narrow ? 12 : 14;
+      // Outer ring represents the chain-driven adjuster housing with four stator stops;
+      // inner vanes represent the inlet cam's relative phase, not its running rotation.
       svg
         .append('circle')
         .attr('cx', phaseX)
         .attr('cy', cy)
-        .attr('r', 27)
+        .attr('r', ringR)
         .attr('fill', '#e4e9e2')
         .attr('stroke', muted)
         .attr('stroke-width', 3);
-      segment(phaseX, cy - 25, phaseX, cy - 37, muted, '3 3');
+      for (const deg of [45, 135, 225, 315]) {
+        const rad = (deg * Math.PI) / 180;
+        svg
+          .append('line')
+          .attr('x1', phaseX + Math.cos(rad) * (ringR - 1))
+          .attr('y1', cy + Math.sin(rad) * (ringR - 1))
+          .attr('x2', phaseX + Math.cos(rad) * (ringR - 8))
+          .attr('y2', cy + Math.sin(rad) * (ringR - 8))
+          .attr('stroke', '#9aa99e')
+          .attr('stroke-width', 4.5)
+          .attr('stroke-linecap', 'butt');
+      }
+      // Crisp solid 0° index notch on the outer ring rim.
+      svg
+        .append('path')
+        .attr('d', `M${phaseX - 4},${cy - ringR - 4}L${phaseX + 4},${cy - ringR - 4}L${phaseX},${cy - ringR + 2}Z`)
+        .attr('fill', ink);
       const rotor = svg.append('g').attr('transform', `translate(${phaseX},${cy}) rotate(${-state.advance / 2})`);
-      rotor.append('path').attr('d', 'M0,-22V22M-22,0H22').attr('stroke', green).attr('stroke-width', 7);
-      rotor.append('circle').attr('r', 7).attr('fill', green);
-      arrow(phaseX + 34, cy, profileX - 39, cy);
+      rotor
+        .append('path')
+        .attr('d', `M0,${-vaneR}V${vaneR}M${-vaneR},0H${vaneR}`)
+        .attr('stroke', green)
+        .attr('stroke-width', 6.5);
+      rotor.append('circle').attr('r', 6.5).attr('fill', green);
+      arrow(phaseX + ringR + 6, cy, profileX - (narrow ? 34 : 39), cy);
       // Symbolic low/high lobes on the inlet cam. The selected motion is
       // transmitted to the valve; no tappet locking layout is implied.
       for (const [high, offset] of [
-        [false, -17],
-        [true, 17],
+        [false, narrow ? -14 : -17],
+        [true, narrow ? 14 : 17],
       ] as const) {
         svg
           .append('path')
@@ -142,22 +168,22 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
             'd',
             high ? 'M0,15C-22,15 -20,-9 0,-30C20,-9 22,15 0,15Z' : 'M0,15C-20,15 -16,-7 0,-18C16,-7 20,15 0,15Z',
           )
-          .attr('transform', `translate(${profileX + offset},${cy + 5})`)
+          .attr('transform', `translate(${profileX + offset},${cy + 5}) scale(${narrow ? 0.88 : 1})`)
           .attr('fill', high === state.highLift ? selected : '#e4e9e2')
           .attr('stroke', high === state.highLift ? selected : muted)
           .attr('stroke-width', 2);
       }
-      arrow(profileX + 39, cy, valveX - 20, cy);
+      arrow(profileX + (narrow ? 34 : 39), cy, valveX - 24, cy);
       const valveHead = cy + 2 + lift * 1.6;
-      segment(valveX - 17, cy + 1, valveX + 17, cy + 1, muted, '4 3');
+      segment(valveX - 16, cy + 1, valveX + 16, cy + 1, muted, '4 3');
       segment(valveX, valveHead - 44, valveX, valveHead, selected);
-      segment(valveX - 16, valveHead, valveX + 16, valveHead, selected);
-      text(phaseX, 489, 'Vane adjuster');
-      text(phaseX, 512, `${state.advance / 2}° cam phase`, 'middle', 15);
-      text(profileX, 489, 'Cam profiles');
-      text(profileX, 512, state.highLift ? 'High selected' : 'Low selected', 'middle', 15, selected);
-      text(valveX, 489, 'Inlet valve');
-      text(valveX, 512, `${lift.toFixed(1)} mm peak`, 'middle', 15, selected);
+      segment(valveX - 15, valveHead, valveX + 15, valveHead, selected);
+      text(phaseX, 489, 'Vane adjuster', 'middle', labelSize);
+      text(phaseX, 512, `${state.advance / 2}° cam phase`, 'middle', subSize);
+      text(profileX, 489, 'Cam profiles', 'middle', labelSize);
+      text(profileX, 512, state.highLift ? 'High selected' : 'Low selected', 'middle', subSize, selected);
+      text(valveX, 489, 'Inlet valve', 'middle', labelSize);
+      text(valveX, 512, `${lift.toFixed(1)} mm peak`, 'middle', subSize, selected);
 
       explanation.textContent = `Peak inlet lift: ${lift.toFixed(1)} mm. Advanced ${state.advance}° crank (${state.advance / 2}° at the half-speed cam) from the illustrative reference. Oil-controlled vanes change inlet cam phase relative to its chain drive; opening and closing move earlier together. Lift selection changes the cam profile. Dashed: the same lift at zero advance${state.advance === 0 ? ', so the curves coincide' : ''}. These controls separate the adjustments; the engine controller chooses their combination.`;
       host.dataset.engineAdvance = String(state.advance);

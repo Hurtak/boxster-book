@@ -153,16 +153,16 @@ export function carPlan(kind: SpeakerPackage) {
 }
 
 export function dashboardDetail(kind: SpeakerPackage) {
-  const radius = 10;
+  const radius = 9;
   return svg(
     260,
     155,
     `speaker-dash-${kind}`,
     'Outer dashboard tweeters and optional centre driver, enlarged',
     `
-    <path d="M13 77Q130 30 247 77L241 120Q130 91 19 120Z" fill="#dce5dd" stroke="#839b94" stroke-width="2"/>
-    ${[46, 214].map((x) => `<path d="M${x - radius - 8} 80h-6v12h6M${x + radius + 8} 80h6v12h-6" ${outline}/>${driver(x, 86, radius, 'tweeter', true)}`).join('')}
-    ${kind !== 'standard' ? driver(130, 80, 28, 'centre') : ''}
+    <path d="M13 62Q130 16 247 62L241 134Q130 106 19 134Z" fill="#dce5dd" stroke="#839b94" stroke-width="2"/>
+    ${[46, 214].map((x) => `<path d="M${x - radius - 7} 83h-6v12h6M${x + radius + 7} 83h6v12h-6" ${outline}/>${driver(x, 89, radius, 'tweeter', true)}`).join('')}
+    ${kind !== 'standard' ? driver(130, 80, 25, 'centre') : ''}
   `,
   );
 }
@@ -170,26 +170,26 @@ export function dashboardDetail(kind: SpeakerPackage) {
 export function doorDetail(kind: SpeakerPackage) {
   const more = kind !== 'standard';
   // BOSE nominal driver-size ratio: 80 mm / 200 mm = 0.4, from UK01/10 p89.
-  const midRadius = kind === 'bose' ? 19.2 : 24;
+  const midRadius = kind === 'bose' ? 16 : 18;
   return svg(
     300,
     220,
     `speaker-door-${kind}`,
     'One door with trim cut away to reveal its speaker housings',
     `
-    <path d="M22 29Q110 17 161 37L277 58L279 178Q170 214 27 192Z" fill="#e0e7df" stroke="#839b94" stroke-width="2"/>
-    <path d="M29 73L256 92M144 86L208 93L214 122L148 114Z M155 147L262 157L261 181L156 186Z" fill="#c3d0c8" stroke="#839b94" stroke-width="2"/>
-    <path d="M68 84L116 89L141 141L128 193L74 204L28 173L26 125Z" fill="#9fb2a7" stroke="${ink}" stroke-width="2"/>
-    ${driver(84, 148, 48, 'bass')}
+    <path d="M20 26Q110 14 166 34L280 56L280 180Q170 214 24 196Z" fill="#e0e7df" stroke="#839b94" stroke-width="2"/>
+    <path d="M26 81L262 96M158 92L218 98L223 125L162 118Z M162 150L264 159L263 181L162 186Z" fill="#c3d0c8" stroke="#839b94" stroke-width="2"/>
+    <path d="M64 90L124 86L150 138L145 178L86 196L56 194L38 164L38 110Z" fill="#9fb2a7" stroke="${ink}" stroke-width="2"/>
+    ${driver(94, 142, 40, 'bass')}
     ${[
-      [35, 123],
-      [113, 94],
-      [130, 178],
-      [56, 197],
+      [47, 114],
+      [121, 94],
+      [140, 172],
+      [66, 189],
     ]
-      .map(([x, y]) => circle(x, y, 4, '#f5f6ef', `stroke="${ink}" stroke-width="1.5"`))
+      .map(([x, y]) => circle(x, y, 3.8, '#f5f6ef', `stroke="${ink}" stroke-width="1.5"`))
       .join('')}
-    ${more ? driver(104, 58, midRadius, 'midrange') : '<path d="M75 48H132M75 58H132" stroke="#a6b6ac" stroke-width="2"/>'}
+    ${more ? driver(110, 56, midRadius, 'midrange') : '<path d="M84 50H136M84 60H136" stroke="#a6b6ac" stroke-width="2"/>'}
   `,
   );
 }
@@ -213,7 +213,7 @@ export function rearDetail() {
 
 export function staticFrame(index: number) {
   const p = packages[index];
-  const height = p.key === 'bose' ? 1110 : 890;
+  const height = p.key === 'bose' ? 1130 : 910;
   const details = [
     {
       title: `1 · Dashboard · ${p.counts[0]} speakers`,
@@ -221,7 +221,9 @@ export function staticFrame(index: number) {
       lines:
         p.key === 'standard'
           ? ['Two outer tweeters', 'Clip-in housings']
-          : ['Two tweeters + centre', 'Separate mounting positions'],
+          : p.key === 'bose'
+            ? ['Two 25 mm tweeters', '+ one 70 mm centre']
+            : ['Two tweeters + centre', 'Separate mounting positions'],
     },
     {
       title: `2 · Each door · ${p.counts[1] / 2} speaker${p.counts[1] === 2 ? '' : 's'}`,
@@ -229,7 +231,9 @@ export function staticFrame(index: number) {
       lines:
         p.key === 'standard'
           ? ['One bass driver', 'Four-bolt housing']
-          : ['Midrange above bass', 'Two speakers per door'],
+          : p.key === 'bose'
+            ? ['One 80 mm midrange', '+ one 200 mm bass']
+            : ['Midrange above bass', 'Two speakers per door'],
     },
     ...(p.key === 'bose'
       ? [
@@ -257,7 +261,7 @@ export function staticFrame(index: number) {
     ${label(24, 43, p.title, 28)}${label(24, 80, `${p.counts[0]} dashboard + ${p.counts[1]} doors + ${p.counts[2]} rear`, 24)}
     <g transform="translate(0 90) scale(.75)">${carPlan(p.key)}</g>
     ${rows}
-    ${label(24, height - 55, p.output, 22)}${label(24, height - 22, 'Locations and housings illustrated; details enlarged.', 21)}
+    ${label(24, height - 55, p.output, 22)}${label(24, height - 22, 'Locations and housings illustrated; details enlarged.', 19)}
   `,
   );
 }

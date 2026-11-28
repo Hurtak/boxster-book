@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1190" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1190" viewBox="0 0 600 1190" role="img" aria-labelledby="title desc" font-family="sans-serif">
   <title id="title">Permanent rollover structure around the Boxster's two seats</title>
-  <desc id="desc">The 2010 European and UK Boxster 987.2 2.9 has a reinforced windscreen frame in front of its seats and a fixed, joined steel rollover frame behind them. In the side cutaway, the front of the car is to the left. Blue glazing is separate from the green reinforced frame; the full reclining seat back includes its head restraint. The across-car view looks rearwards: two low, rounded hoops follow the seat-back profiles, meet through a shaped central connection and extend into splayed outer mounting webs and feet. The seat backs are in front of this structure, concealing parts of it. Orange upper belt guides are separate fittings attached to the outer sides of the rear frame. Grey body supports, simplified openings and mounting positions give context, not repair dimensions. Trim, hood and wind deflector are omitted. The bars do not pop up. The source-guided profiles are approximate and predict neither rollover clearance nor a crash outcome.</desc>
+  <desc id="desc">The 2010 European and UK Boxster 987.2 2.9 has a reinforced windscreen frame in front of its seats and a fixed, joined steel rollover frame behind them. In the side cutaway, the front of the car is to the left. Blue laminated glazing sits on the front outer face of the green reinforced frame; the full reclining seat back includes its integral head restraint, and the rear bar carries its orange upper belt guide and extends smoothly into its lower splayed mounting web and foot. The across-car view looks rearwards: two low, rounded hoops follow the seat-back profiles, meet through a shaped central connection and extend into splayed outer mounting webs and feet. The seat backs are in front of this structure, concealing parts of it. Orange upper belt guides are separate fittings attached to the outer sides of the rear frame. Grey body supports, simplified openings and mounting positions give context, not repair dimensions. Trim, hood and wind deflector are omitted. The bars do not pop up. The source-guided profiles are approximate and predict neither rollover clearance nor a crash outcome.</desc>
   <defs>
     <marker id="front-arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
       <path d="M0 0L7 3.5L0 7Z" fill="#536f61"/>
@@ -37,15 +37,19 @@
     <path d="M84 443H530M435 350V439" fill="none" stroke="#9bae9d" stroke-width="8"/>
     <path d="M172 355Q204 347 239 361L232 378H182Z" fill="#dce4db" stroke="#a9b9ad" stroke-width="2"/>
 
-    <!-- The glass adjoins the raked metal frame; it is not structural steel. -->
-    <path d="M176 349L249 248L241 245L166 349Z" fill="#bed8e2" stroke="#79a8bc" stroke-width="2"/>
+    <!-- Laminated glazing sits on the front/outer face of the raked green A-pillar/header flange. -->
+    <path d="M157 354L232 238L225 234L150 350Z" fill="#bed8e2" stroke="#79a8bc" stroke-width="2"/>
     <path d="M157 439L164 361L238 246Q246 233 259 235L269 238" fill="none" stroke="#1d6550" stroke-width="13" stroke-linejoin="round"/>
     <path d="M166 357L240 246" fill="none" stroke="#5b947b" stroke-width="3"/>
 
-    <!-- Side projection of the fixed rear assembly and its splayed lower support. -->
-    <path d="M443 437L424 355L418 271Q417 251 426 250Q435 251 435 270L441 350" fill="none" stroke="#1d6550" stroke-width="14" stroke-linejoin="round"/>
-    <path d="M425 353L419 426H441Z" fill="#77a18a" stroke="#1d6550" stroke-width="2.5"/>
-    <path d="M420 435H452" stroke="#1d6550" stroke-width="7"/>
+    <!-- Side projection of the fixed rear assembly: both legs extend smoothly into the lower splayed web and foot. -->
+    <path d="M424 352L441 350L450 434H421Z" fill="#77a18a" stroke="#1d6550" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M421 434L424 354L418 271Q417 251 426 250Q435 251 435 270L441 350L450 434" fill="none" stroke="#1d6550" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M412 435H460" stroke="#1d6550" stroke-width="7"/>
+
+    <!-- Matching orange upper belt-guide fitting attached to the side of the rear bar. -->
+    <rect x="411" y="285" width="16" height="22" rx="4" fill="#f2dfb9" stroke="#a66c32" stroke-width="2.5"/>
+    <path d="M416 291V301" fill="none" stroke="#a66c32" stroke-width="2.5" stroke-linecap="round"/>
 
     <!-- Ordinary seat: a full back, integral head restraint, cushion and runners. -->
     <path d="M329 415Q344 378 355 343L373 275Q376 257 387 260Q398 261 398 275L391 317Q381 360 365 410L357 427Z" fill="#cbd2ca" stroke="#809184" stroke-width="2.5"/>
@@ -54,11 +58,18 @@
     <path d="M280 436H352" stroke="#819487" stroke-width="5"/>
     <path d="M280 440V445M349 440V445" stroke="#819487" stroke-width="4"/>
 
-    <text x="278" y="317" font-size="25" fill="#306b95">Glass</text>
-    <path d="M272 303L232 270" fill="none" stroke="#899e92" stroke-width="2.5"/>
-    <text x="300" y="484" text-anchor="middle" font-size="24" fill="#173f32">Full seat back with integral head restraint</text>
-    <path d="M371 459L365 399" fill="none" stroke="#899e92" stroke-width="2.5"/>
-    <text x="300" y="518" text-anchor="middle" font-size="23" fill="#536f61">Frame and rear assembly attach to the body</text>
+    <text x="136" y="294" text-anchor="end" font-size="25" fill="#306b95">Glass</text>
+    <path d="M142 287L186 293" fill="none" stroke="#899e92" stroke-width="2.5"/>
+
+    <!-- Seat-back callout sits in the open cabin space with a direct leader to the upper backrest/head restraint. -->
+    <g font-size="19" fill="#173f32" text-anchor="middle">
+      <text x="290" y="298">Full seat back</text>
+      <text x="290" y="320">with integral</text>
+      <text x="282" y="342">head restraint</text>
+    </g>
+    <path d="M348 290L374 275" fill="none" stroke="#899e92" stroke-width="2.5"/>
+
+    <text x="300" y="498" text-anchor="middle" font-size="23" fill="#536f61">Frame and rear assembly attach to the body</text>
   </g>
 
   <g id="rearward-view">
@@ -101,7 +112,8 @@
         <text x="68" y="861">2</text>
       </g>
     </g>
-    <path d="M94 755L102 761M82 856L99 861" fill="none" stroke="#899e92" stroke-width="2"/>
+    <!-- Forked leader from badge 2 indicates both the gusset web and the bolted outer foot. -->
+    <path d="M94 755L102 761M83 855L103 861M62 868L56 904L62 930" fill="none" stroke="#899e92" stroke-width="2" stroke-linejoin="round"/>
     <text x="300" y="997" text-anchor="middle" font-size="23" fill="#536f61">Seats sit in front of the rear steel assembly</text>
   </g>
 

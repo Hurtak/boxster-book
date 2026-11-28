@@ -1,11 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 670" role="img" aria-labelledby="title desc" font-family="sans-serif">
-<title id="title">Slip angle is the angle between pointing and travel</title><desc id="desc">Top view of one conceptual tyre: its wheel plane points slightly left of its upward travel direction. The small angle between those directions is slip angle. A separate lateral force arrow acts left. Tread deformation permits cornering force before the complete patch slides; this does not prescribe a real Boxster tyre angle, force or operating limit.</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="670" viewBox="0 0 600 670" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<title id="title">Slip angle is the angle between pointing and travel</title>
+<desc id="desc">Top view of one conceptual tyre with subtle tread grooves: its wheel plane points 15 degrees left of its upward travel direction. A shaded brown sector and leader identify the slip angle between those two directions. Inside the contact patch, a dashed deformed tread centreline trails off the wheel plane along the travel direction before recovering at the rear, illustrating tread shear that generates the leftward lateral cornering force. Illustrative only, not a real Boxster tyre angle or limit.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 0L10 5L0 10z" fill="context-stroke"/>
+  </marker>
+</defs>
 <rect width="600" height="670" fill="#f1f4f2"/>
-<text x="300" y="44" text-anchor="middle" font-size="27" font-weight="bold" fill="#243a32">Pointing direction and travel differ</text><path d="M300 480V133" fill="none" stroke="#28647d" stroke-width="5" marker-end="url(#arrow)"/><g transform="rotate(-15 300 400)"><rect x="245" y="280" width="110" height="245" rx="20" fill="#243a32"/><path d="M300 550V130" fill="none" stroke="#17654c" stroke-width="5" marker-end="url(#arrow)"/></g><path d="M300 231A169 169 0 0 0 256 237" fill="none" stroke="#885c2c" stroke-width="5"/><text x="407" y="160" text-anchor="middle" font-size="26" font-weight="normal" fill="#28647d">Actual</text>
-<text x="407" y="193" text-anchor="middle" font-size="26" font-weight="normal" fill="#28647d">travel</text><text x="145" y="134" text-anchor="middle" font-size="26" font-weight="normal" fill="#17654c">Wheel</text>
-<text x="145" y="167" text-anchor="middle" font-size="26" font-weight="normal" fill="#17654c">points</text><text x="435" y="248" text-anchor="middle" font-size="24" font-weight="normal" fill="#885c2c">Slip</text>
-<text x="435" y="279" text-anchor="middle" font-size="24" font-weight="normal" fill="#885c2c">angle</text><path d="M237 408H80" fill="none" stroke="#17654c" stroke-width="4" marker-end="url(#arrow)"/><text x="145" y="457" text-anchor="middle" font-size="24" font-weight="normal" fill="#17654c">Lateral</text>
-<text x="145" y="488" text-anchor="middle" font-size="24" font-weight="normal" fill="#17654c">force</text><text x="300" y="595" text-anchor="middle" font-size="24" font-weight="normal" fill="#243a32">Top view · angle exaggerated</text>
-<text x="300" y="626" text-anchor="middle" font-size="24" font-weight="normal" fill="#243a32">Tyre deformation supplies the force</text>
+<text x="300" y="44" text-anchor="middle" font-size="27" font-weight="bold" fill="#243a32">Pointing direction and travel differ</text>
+
+<!-- Lightly shaded slip-angle sector between actual travel (0 deg) and wheel plane (-15 deg) -->
+<path d="M300 400V231A169 169 0 0 0 256.3 236.8Z" fill="#885c2c" fill-opacity=".16"/>
+
+<!-- Actual travel direction (straight up) -->
+<path d="M300 500V133" fill="none" stroke="#28647d" stroke-width="5" marker-end="url(#arrow)"/>
+
+<!-- Rotated tyre with subtle tread grooves and wheel-plane arrow -->
+<g transform="rotate(-15 300 400)">
+  <rect x="245" y="280" width="110" height="245" rx="20" fill="#243a32"/>
+  <!-- Circumferential tread grooves and subtle shoulder sipes -->
+  <g fill="none" stroke="#3c554a" stroke-width="3" stroke-linecap="round">
+    <path d="M273 288V517M300 284V521M327 288V517"/>
+    <path d="M249 306L267 314M249 332L267 340M249 358L267 366M249 384L267 392M249 410L267 418M249 436L267 444M249 462L267 470M249 488L267 496"/>
+    <path d="M351 306L333 314M351 332L333 340M351 358L333 366M351 384L333 392M351 410L333 418M351 436L333 444M351 462L333 470M351 488L333 496"/>
+  </g>
+  <path d="M300 545V130" fill="none" stroke="#17654c" stroke-width="5" marker-end="url(#arrow)"/>
+</g>
+
+<!-- Illustrative dashed deformed contact-patch centreline: enters on wheel plane at leading edge (282, 333),
+     shears leftward along the vertical travel path as rubber grips the road, then snaps back at rear (317, 464). -->
+<path d="M282 333C282 374 282 414 286 436C291 454 304 461 317 464" fill="none" stroke="#f0be86" stroke-width="4" stroke-dasharray="8 5" stroke-linecap="round"/>
+
+<!-- Slip angle brown arc + crisp leader directly to the arc -->
+<path d="M300 231A169 169 0 0 0 256.3 236.8" fill="none" stroke="#885c2c" stroke-width="5"/>
+<path d="M388 250L281 232" fill="none" stroke="#f1f4f2" stroke-width="6" stroke-linecap="round"/>
+<path d="M388 250L281 232" fill="none" stroke="#885c2c" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="281" cy="232" r="4" fill="#885c2c"/>
+
+<text x="410" y="156" text-anchor="middle" font-size="25" fill="#28647d">Actual</text>
+<text x="410" y="188" text-anchor="middle" font-size="25" fill="#28647d">travel</text>
+<text x="142" y="134" text-anchor="middle" font-size="25" fill="#17654c">Wheel</text>
+<text x="142" y="166" text-anchor="middle" font-size="25" fill="#17654c">points</text>
+<text x="444" y="254" text-anchor="middle" font-size="24" font-weight="bold" fill="#885c2c">Slip</text>
+<text x="444" y="284" text-anchor="middle" font-size="24" font-weight="bold" fill="#885c2c">angle</text>
+
+<!-- Deformed contact-patch centreline label with crisp leader -->
+<path d="M402 442L294 446" fill="none" stroke="#f1f4f2" stroke-width="5" stroke-linecap="round"/>
+<path d="M402 442L294 446" fill="none" stroke="#885c2c" stroke-width="2" stroke-linecap="round"/>
+<circle cx="294" cy="446" r="3.5" fill="#f0be86" stroke="#885c2c" stroke-width="1.5"/>
+<text x="412" y="438" text-anchor="start" font-size="20" fill="#885c2c">Deformed</text>
+<text x="412" y="463" text-anchor="start" font-size="20" fill="#885c2c">tread centreline</text>
+
+<path d="M234 408H80" fill="none" stroke="#17654c" stroke-width="4.5" marker-end="url(#arrow)"/>
+<text x="145" y="457" text-anchor="middle" font-size="24" fill="#17654c">Lateral</text>
+<text x="145" y="488" text-anchor="middle" font-size="24" fill="#17654c">force</text>
+<text x="300" y="595" text-anchor="middle" font-size="24" fill="#243a32">Top view · angle exaggerated</text>
+<text x="300" y="628" text-anchor="middle" font-size="22" fill="#4c5c54">Tread shear supplies the cornering force</text>
 </svg>

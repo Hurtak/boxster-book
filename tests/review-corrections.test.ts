@@ -41,6 +41,44 @@ test('front calipers trail their axle while the rear proxies remain on the leadi
   }
 });
 
+test('every monobloc caliper bridge joins both cheeks across its full width', () => {
+  const brake = brakeAssembly();
+  try {
+    brake.updateMatrixWorld(true);
+    const caliper = modelPart(brake, 'caliper');
+    const named = (name: string) => {
+      const found = caliper.getObjectByName(name);
+      assert.ok(found instanceof Mesh, `${name} exists`);
+      return found;
+    };
+    const cheeks = ['inboard', 'outboard'].map((side) => new Box3().setFromObject(named(`caliper-cheek-${side}`)));
+    for (const name of ['caliper-bridge-centre', 'caliper-bridge-lower', 'caliper-bridge-upper']) {
+      const bridge = named(name);
+      const box = new Box3().setFromObject(bridge);
+      const position = bridge.geometry.getAttribute('position');
+      const point = new Vector3();
+      for (const cheek of cheeks) {
+        // Check the bridge's ends as well as its curved middle: an end clearance
+        // would read as a separate, floating piece.
+        const quarter = (box.max.y - box.min.y) / 4;
+        let reach = -Infinity;
+        for (let i = 0; i < position.count; i++) {
+          point.fromBufferAttribute(position, i).applyMatrix4(bridge.matrixWorld);
+          if (point.x < cheek.min.x || point.x > cheek.max.x) continue;
+          if (point.y > box.min.y + quarter && point.y < box.max.y - quarter) continue;
+          reach = Math.max(reach, point.z);
+        }
+        assert.ok(
+          reach >= cheek.min.z + 0.0005,
+          `${name} overlaps the cheek face (${(reach - cheek.min.z) * 1000} mm)`,
+        );
+      }
+    }
+  } finally {
+    disposeObject(brake);
+  }
+});
+
 test('the raised disc hat and hub have aligned open wheel-bolt apertures', () => {
   const brake = brakeAssembly();
   try {
@@ -140,8 +178,11 @@ test('narrow oil-pump SVGs track per-state piston/spring anchors and drop clippe
     ),
   ]);
   for (const svg of [more, less]) {
-    assert.doesNotMatch(svg, /M91 302L|M681 258L|M363 161V183|M37 169H100L134 218/);
+    assert.doesNotMatch(
+      svg,
+      /M91 302L|M681 258L|M363 161V183|M37 169H100L134 218|M91 296L|M558 226L|M563 429L|M28 169H118L134 218/,
+    );
   }
-  assert.match(more, /M35 200L106\.6 174\.8M295 122L279\.3 186\.4/);
-  assert.match(less, /M35 200L144\.0 174\.8M295 122L298\.0 186\.4/);
+  assert.match(more, /M76 98L88\.0 167\.9M278 276L180\.7 206\.9M284 112L213\.7 160\.5/);
+  assert.match(less, /M76 98L121\.5 167\.9M278 276L214\.3 206\.9M284 112L247\.2 160\.5/);
 });

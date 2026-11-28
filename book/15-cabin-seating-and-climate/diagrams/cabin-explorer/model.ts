@@ -115,6 +115,7 @@ export function createAssembly() {
     [0, 0.265, 0.08],
     [0, -0.18, 0],
     'The floor supports the seat runners; the front cabin structure supports the dashboard and air unit. Their structural connection is not an air or coolant route.',
+    [0.4, 0.02, 0.2],
   );
   for (const side of [-1, 1]) {
     box(supports, [0.48, 0.022, 1.3], m.green, [side * 0.36, 0, 0]);
@@ -134,6 +135,7 @@ export function createAssembly() {
     [0.345, 0.285, -0.115],
     [0.44, 0, -0.12],
     'Two runners lock the seat to its chosen fore/aft position. Pivoting height links carry the spring-supported base frame; the height lever is manual. A separate motor drives backrest recline. The backrest frame and spring grille support its padding and integrated head restraint. Link geometry is illustrative.',
+    [0.145, 0.02, 0.15],
   );
   for (const x of [-0.145, 0.145]) {
     box(frame, [0.035, 0.035, 0.5], m.metal, [x, 0, 0.01]);
@@ -233,7 +235,7 @@ export function createAssembly() {
     'evaporator',
     'Evaporator and valve',
     [0, 0.57, 0.65],
-    [0.42, 0.15, 0.18],
+    [0.44, 0.24, 0.28],
     'Refrigerant evaporates inside this exchanger, absorbing heat from the air. Condensation can remove moisture. The expansion valve meters refrigerant; condensed water has a separate drain.',
   );
   exchanger(evap, 0.32, 0.25, m.metal);
@@ -268,7 +270,7 @@ export function createAssembly() {
     'heater-bypass',
     'Heater and bypass',
     [0, 0.57, 0.46],
-    [-0.28, 0.2, -0.12],
+    [-0.18, 0.06, -0.18],
     'Engine coolant supplies heat inside the heater core. A parallel bypass lets air avoid that core; a temperature-flap motor changes the heating contribution. Coolant remains separate from cabin air and refrigerant.',
   );
   const core = new THREE.Group();
@@ -297,8 +299,9 @@ export function createAssembly() {
     'outlet-ducts',
     'Outlet ducts',
     [0, 0, 0],
-    [0, 0.44, 0.2],
+    [0, 0.56, 0.25],
     'Distribution flaps apportion air among the face vents, footwells and windscreen; combined delivery is possible. These destinations share the same air unit; the tube shapes are functional connections, not factory duct routing.',
+    [-0.45, 0.76, 0.35],
   );
   box(ducts, [0.34, 0.1, 0.12], m.dark, [0, 0.65, 0.405]);
   for (const side of [-1, 1]) {

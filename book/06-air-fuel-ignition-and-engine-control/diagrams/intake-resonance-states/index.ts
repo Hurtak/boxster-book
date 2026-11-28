@@ -1,3 +1,6 @@
+import narrow0 from '../../images/intake-state-narrow-0.svg?raw';
+import narrow1 from '../../images/intake-state-narrow-1.svg?raw';
+import narrow2 from '../../images/intake-state-narrow-2.svg?raw';
 import state0 from '../../images/intake-state-0.svg?raw';
 import state1 from '../../images/intake-state-1.svg?raw';
 import state2 from '../../images/intake-state-2.svg?raw';
@@ -10,6 +13,7 @@ export const mount = (host: HTMLElement, context: DiagramContext) =>
       'Both flaps are closed by vacuum at idle. The distribution flap opens above 3,800 rpm; the tuning flap opens above 5,500 rpm.',
     note: 'Key: 1 centre distributor; 2 three-runner bank modules; 3 oval sleeves and clamps; 4 vacuum units. Visible proportions follow the part photographs. The enlarged flap sections explain the switching states; their internal dimensions and installed axes are illustrative.',
     frames: [state0, state1, state2],
+    narrowFrames: [narrow0, narrow1, narrow2],
     labels: ['Low range', 'Above 3,800', 'Above 5,500'],
     explanations: [
       'At idle both actuators hold their flaps closed by vacuum. The divided inlet still supplies both banks: these are tuning connections, not the main throttle.',

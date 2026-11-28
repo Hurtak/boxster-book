@@ -1,1 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="545" viewBox="0 0 800 545" role="img" aria-labelledby="title desc"><title id="title">One engine, three acceleration entries</title><desc id="desc">Original explanatory section; profiles and spacing are schematic.</desc><defs><marker id="arrow-2c7895" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2c7895"/></marker><marker id="back-2c7895" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2c7895"/></marker><marker id="arrow-176b53" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#176b53"/></marker><marker id="back-176b53" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#176b53"/></marker><marker id="arrow-ad622d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ad622d"/></marker><marker id="back-ad622d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ad622d"/></marker><marker id="arrow-243e34" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#243e34"/></marker><marker id="back-243e34" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#243e34"/></marker></defs><rect width="800" height="545" fill="#f5f6ef"/><g font-family="'Source Sans 3', Arial, sans-serif" fill="#243e34"><text x="28" y="43" font-size="29" fill="#243e34" text-anchor="start" font-weight="600">One engine, three acceleration entries</text><text x="28" y="91" font-size="23" fill="#243e34" text-anchor="start">Quoted 0–100 km/h · shorter is quicker</text><text x="28" y="153" font-size="24" fill="#243e34" text-anchor="start">Manual</text><text x="745" y="153" font-size="25" fill="#243e34" text-anchor="end">5.9 s</text><rect x="28" y="169" width="666.7" height="20" rx="3" fill="#176b53" stroke="#176b53" stroke-width="2"/><text x="28" y="250" font-size="24" fill="#243e34" text-anchor="start">PDK</text><text x="745" y="250" font-size="25" fill="#243e34" text-anchor="end">5.8 s</text><rect x="28" y="266" width="655.4" height="20" rx="3" fill="#176b53" stroke="#176b53" stroke-width="2"/><text x="28" y="347" font-size="24" fill="#243e34" text-anchor="start">PDK + Sport Plus</text><text x="745" y="347" font-size="25" fill="#243e34" text-anchor="end">5.6 s</text><rect x="28" y="363" width="632.8" height="20" rx="3" fill="#176b53" stroke="#176b53" stroke-width="2"/><path d="M28 438H706" stroke="#83998b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><path d="M28 438v8" stroke="#83998b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="28" y="474" font-size="22" fill="#243e34" text-anchor="middle">0</text><path d="M141 438v8" stroke="#83998b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="141" y="474" font-size="22" fill="#243e34" text-anchor="middle">1</text><path d="M254 438v8" stroke="#83998b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="254" y="474" font-size="22" fill="#243e34" text-anchor="middle">2</text><path d="M367 438v8" stroke="#83998b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="367" y="474" font-size="22" fill="#243e34" text-anchor="middle">3</text><path d="M480 438v8" stroke="#83998b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="480" y="474" font-size="22" fill="#243e34" text-anchor="middle">4</text><path d="M593 438v8" stroke="#83998b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="593" y="474" font-size="22" fill="#243e34" text-anchor="middle">5</text><path d="M706 438v8" stroke="#83998b" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="706" y="474" font-size="22" fill="#243e34" text-anchor="middle">6</text><text x="28" y="518" font-size="22" fill="#243e34" text-anchor="start">Seconds · zero-based scale · all retain 188 kW / 255 PS</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">One engine, three acceleration entries</title>
+  <desc id="desc">Zero-based horizontal bar chart comparing published 0–100 km/h acceleration times for the 2010 Boxster 2.9, all from the same 188 kW / 255 PS engine: six-speed manual 5.9 s baseline, seven-speed PDK 5.8 s (0.1 s quicker), and PDK with Sport Plus from Sport Chrono or Sport Chrono Plus 5.6 s (0.3 s quicker).</desc>
+  <rect width="640" height="480" fill="#f5f6ef"/>
+  <g font-family="'Source Sans 3', Arial, sans-serif" fill="#243e34">
+    <text x="28" y="40" font-size="27" font-weight="700">One engine, three acceleration entries</text>
+    <text x="28" y="70" font-size="22" fill="#4f6559">Quoted 0–100 km/h · shorter is quicker</text>
+
+    <!-- Row 1: Manual baseline (5.9 s) -->
+    <text x="28" y="118" font-size="24" font-weight="600">Manual</text>
+    <text x="612" y="118" font-size="22" fill="#546b5f" text-anchor="end">baseline</text>
+    <rect x="28" y="128" width="480" height="30" rx="4" fill="#e8ece3"/>
+    <path d="M108 128v30M188 128v30M268 128v30M348 128v30M428 128v30M508 128v30" stroke="#cfd8d1" stroke-width="1.5" fill="none"/>
+    <rect x="28" y="128" width="472" height="30" rx="4" fill="#6b8477"/>
+    <text x="612" y="151" font-size="25" font-weight="700" text-anchor="end">5.9 s</text>
+
+    <!-- Row 2: PDK (5.8 s, -0.1 s) -->
+    <text x="28" y="198" font-size="24" font-weight="600">PDK</text>
+    <rect x="530" y="176" width="82" height="29" rx="14.5" fill="#dcebe3"/>
+    <text x="571" y="198" font-size="22" font-weight="600" fill="#176b53" text-anchor="middle">−0.1 s</text>
+    <rect x="28" y="208" width="480" height="30" rx="4" fill="#e8ece3"/>
+    <path d="M108 208v30M188 208v30M268 208v30M348 208v30M428 208v30M508 208v30" stroke="#cfd8d1" stroke-width="1.5" fill="none"/>
+    <rect x="492" y="208" width="8" height="30" fill="#1c7a5f" fill-opacity="0.18"/>
+    <rect x="28" y="208" width="464" height="30" rx="4" fill="#1c7a5f"/>
+    <text x="612" y="231" font-size="25" font-weight="700" text-anchor="end">5.8 s</text>
+
+    <!-- Row 3: PDK + Sport Plus (5.6 s, -0.3 s) -->
+    <text x="28" y="278" font-size="24" font-weight="600">PDK + Sport Plus</text>
+    <text x="28" y="307" font-size="22" fill="#4f6559">(Sport Chrono / Plus)</text>
+    <rect x="530" y="285" width="82" height="29" rx="14.5" fill="#d0e5da"/>
+    <text x="571" y="307" font-size="22" font-weight="600" fill="#0f4d3b" text-anchor="middle">−0.3 s</text>
+    <rect x="28" y="318" width="480" height="30" rx="4" fill="#e8ece3"/>
+    <path d="M108 318v62M188 318v62M268 318v62M348 318v62M428 318v62M508 318v62" stroke="#cfd8d1" stroke-width="1.5" fill="none"/>
+    <rect x="476" y="318" width="24" height="30" fill="#0f4d3b" fill-opacity="0.16"/>
+    <rect x="28" y="318" width="448" height="30" rx="4" fill="#0f4d3b"/>
+    <text x="612" y="341" font-size="25" font-weight="700" text-anchor="end">5.6 s</text>
+
+    <!-- Dashed vertical reference line dropping from Manual 5.9 s end -->
+    <path d="M500 128V380" stroke="#4f675b" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
+
+    <!-- Zero-based horizontal axis (0–6 s, 80 px/s) -->
+    <path d="M28 380H508" stroke="#7d9486" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M28 380v9M108 380v9M188 380v9M268 380v9M348 380v9M428 380v9M508 380v9" stroke="#7d9486" stroke-width="2" fill="none"/>
+    <g text-anchor="middle">
+      <text x="28" y="414" font-size="22">0</text>
+      <text x="108" y="414" font-size="22">1</text>
+      <text x="188" y="414" font-size="22">2</text>
+      <text x="268" y="414" font-size="22">3</text>
+      <text x="348" y="414" font-size="22">4</text>
+      <text x="428" y="414" font-size="22">5</text>
+      <text x="508" y="414" font-size="22">6</text>
+    </g>
+
+    <text x="28" y="456" font-size="22" fill="#4f6559">Seconds · zero-based · all retain 188 kW / 255 PS</text>
+  </g>
+</svg>

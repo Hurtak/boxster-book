@@ -26,6 +26,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       display: 'grid',
       gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,190px),1fr))',
       gap: '16px',
+      marginBottom: '14px',
     });
     const regions = [
       {

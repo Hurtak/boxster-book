@@ -37,7 +37,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
     (svg, { width }) => {
       const narrow = width < 470;
       const w = narrow ? 360 : 640;
-      const h = narrow ? 860 : 826;
+      const h = narrow ? 872 : 826;
       const displayHeight = narrow ? (width * h) / w : h;
       stage.style.height = `${displayHeight}px`;
       svg.attr('viewBox', `0 0 ${w} ${h}`).attr('width', width).attr('height', displayHeight);
@@ -51,6 +51,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         );
       const ink = '#263e34',
         cool = '#2875a4',
+        amber = '#b87a24',
         warm = '#b64e2b',
         pale = '#edf2ef',
         muted = '#7d8b83';
@@ -59,12 +60,12 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         right = w - left;
       const branchWidth = narrow ? 156 : 244;
       const bodyWidth = narrow ? 300 : 360;
-      const text = (x: number, y: number, value: string | number, size = 20, colour: string = ink) =>
+      const text = (x: number, y: number, value: string | number, size = 20, colour: string = ink, anchor = 'middle') =>
         svg
           .append('text')
           .attr('x', x)
           .attr('y', y)
-          .attr('text-anchor', 'middle')
+          .attr('text-anchor', anchor)
           .attr('font-size', size)
           .attr('fill', colour)
           .text(value);
@@ -76,6 +77,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         lines: (string | number)[],
         colour: string = ink,
         active = true,
+        titleSize = 21,
       ) => {
         svg
           .append('rect')
@@ -91,23 +93,23 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         const spacing = lines.length === 3 ? 28 : 30;
         const first = y + (bh - spacing * (lines.length - 1)) / 2 + 7;
         lines.forEach((line: string | number, i: number) =>
-          text(x + bw / 2, first + i * spacing, line, i === 0 ? 21 : 18, active ? colour : muted),
+          text(x + bw / 2, first + i * spacing, line, i === 0 ? titleSize : 18, active ? colour : muted),
         );
       };
-      const arrow = (points: readonly (readonly number[])[], colour: string = ink, active = true) => {
+      const arrow = (points: readonly (readonly number[])[], colour: string = ink, active = true, strokeWidth = 4) => {
         const last = points.length - 1;
         svg
           .append('path')
           .attr('d', points.map(([x, y], i) => `${i ? 'L' : 'M'}${x},${y}`).join(''))
           .attr('stroke', active ? colour : muted)
-          .attr('stroke-width', active ? 4 : 2)
+          .attr('stroke-width', active ? strokeWidth : 2)
           .attr('stroke-dasharray', active ? null : '5 5')
           .attr('fill', 'none');
         if (!active) return;
         const [x1, y1] = points[last - 1],
           [x2, y2] = points[last];
         const a = Math.atan2(y2 - y1, x2 - x1),
-          s = 9;
+          s = strokeWidth <= 2.5 ? 7.5 : 9;
         svg
           .append('path')
           .attr(
@@ -116,20 +118,23 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           )
           .attr('fill', 'none')
           .attr('stroke', colour)
-          .attr('stroke-width', 3);
+          .attr('stroke-width', Math.min(strokeWidth, 3.2));
       };
       const sourceY = 30,
         inletY = narrow ? 150 : 128;
       const blowerY = narrow ? 226 : 202,
         evaporatorY = narrow ? 318 : 292;
-      const splitY = narrow ? 450 : 412,
-        branchY = narrow ? 474 : 438;
-      const mixY = narrow ? 584 : 548,
-        outletY = narrow ? 668 : 630;
-      const deliveryY = narrow ? 758 : 720;
+      const splitY = narrow ? 462 : 412,
+        branchY = narrow ? 486 : 438;
+      const mixY = narrow ? 596 : 548,
+        outletY = narrow ? 680 : 630;
+      const deliveryY = narrow ? 770 : 720;
       const fresh = state.source === 'fresh';
       const conditioned = state.ac ? cool : ink;
-      const blended = state.heat ? warm : conditioned;
+      const blended = state.heat === 2 ? warm : state.heat === 1 ? amber : conditioned;
+      const bypassWidth = state.heat === 0 ? 5 : state.heat === 1 ? 3.5 : 2.2;
+      const heaterWidth = state.heat === 2 ? 5.5 : state.heat === 1 ? 3.5 : 2;
+      const heaterColour = state.heat === 2 ? warm : amber;
       text(c, 17, 'Solid = selected air path', 17);
       box(
         left - branchWidth / 2,
@@ -185,6 +190,46 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         ['Evaporator', m.evaporator, state.ac ? 'Drying needs condensation' : 'Air still passes through'],
         conditioned,
       );
+      // Subtle condensate drain side cue on the evaporator.
+      const drainColour = state.ac ? cool : muted;
+      if (narrow) {
+        svg
+          .append('path')
+          .attr('d', `M312,${evaporatorY + 104} V${evaporatorY + 130}`)
+          .attr('stroke', drainColour)
+          .attr('stroke-width', 2)
+          .attr('stroke-dasharray', state.ac ? null : '4 4')
+          .attr('fill', 'none');
+        if (state.ac)
+          svg
+            .append('path')
+            .attr('d', `M307,${evaporatorY + 123} L312,${evaporatorY + 130} L317,${evaporatorY + 123}`)
+            .attr('stroke', drainColour)
+            .attr('stroke-width', 2)
+            .attr('fill', 'none');
+        text(302, evaporatorY + 125, 'Condensate drain', 14, drainColour, 'end');
+      } else {
+        const drainX = c + bodyWidth / 2;
+        svg
+          .append('path')
+          .attr('d', `M${drainX},${evaporatorY + 72} H${drainX + 18} V${evaporatorY + 98}`)
+          .attr('stroke', drainColour)
+          .attr('stroke-width', 2)
+          .attr('stroke-dasharray', state.ac ? null : '4 4')
+          .attr('fill', 'none');
+        if (state.ac)
+          svg
+            .append('path')
+            .attr(
+              'd',
+              `M${drainX + 13},${evaporatorY + 91} L${drainX + 18},${evaporatorY + 98} L${drainX + 23},${evaporatorY + 91}`,
+            )
+            .attr('stroke', drainColour)
+            .attr('stroke-width', 2)
+            .attr('fill', 'none');
+        text(drainX + 28, evaporatorY + 78, 'Condensate', 14, drainColour, 'start');
+        text(drainX + 28, evaporatorY + 96, 'drain', 14, drainColour, 'start');
+      }
       arrow(
         [
           [c, evaporatorY + 104],
@@ -199,6 +244,8 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           [left, branchY],
         ],
         conditioned,
+        true,
+        bypassWidth,
       );
       arrow(
         [
@@ -206,15 +253,16 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           [right, splitY],
           [right, branchY],
         ],
-        warm,
+        heaterColour,
         state.heat > 0,
+        heaterWidth,
       );
       box(
         left - branchWidth / 2,
         branchY,
         branchWidth,
         84,
-        ['Bypass', 'Skips heater', state.heat === 2 ? 'Less air' : 'Selected'],
+        ['Bypass', 'Skips heater', state.heat === 0 ? 'All air' : state.heat === 1 ? 'Some air' : 'Less air'],
         conditioned,
       );
       box(
@@ -222,8 +270,12 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         branchY,
         branchWidth,
         84,
-        ['Heater core', state.heat ? 'Warm coolant*' : 'Route closed', state.heat ? 'adds heat' : 'No air here'],
-        warm,
+        [
+          'Heater core',
+          state.heat ? 'Warm coolant*' : 'Route closed',
+          state.heat === 0 ? 'No air here' : state.heat === 1 ? 'adds some heat' : 'adds more heat',
+        ],
+        heaterColour,
         state.heat > 0,
       );
       arrow(
@@ -240,6 +292,8 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
               [c - 85, mixY + 29],
             ],
         conditioned,
+        true,
+        bypassWidth,
       );
       arrow(
         narrow
@@ -254,8 +308,9 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
               [right, mixY + 29],
               [c + 85, mixY + 29],
             ],
-        warm,
+        heaterColour,
         state.heat > 0,
+        heaterWidth,
       );
       box(c - 85, mixY, 170, 58, ['Mixing / blend', state.heat ? m.heater : 'Bypass air only'], blended);
       arrow(
@@ -268,6 +323,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       box(c - 100, outletY, 200, 48, ['Outlet flaps'], blended);
       const destinations = narrow ? [60, 180, 300] : [110, 320, 530];
       const deliveryWidth = narrow ? 108 : 170;
+      const outletTitleSize = narrow ? 18 : 21;
       Object.entries(outletLabels)
         .map(([key, label], i) => ({ key, label, i }))
         .sort((a, b) => Number(a.key === state.outlet) - Number(b.key === state.outlet))
@@ -283,9 +339,18 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
             blended,
             selected,
           );
-          box(destinations[i] - deliveryWidth / 2, deliveryY, deliveryWidth, 56, [label], blended, selected);
+          box(
+            destinations[i] - deliveryWidth / 2,
+            deliveryY,
+            deliveryWidth,
+            56,
+            [label],
+            blended,
+            selected,
+            outletTitleSize,
+          );
         });
-      text(c, narrow ? 840 : 806, 'One outlet group highlighted', 17);
+      text(c, narrow ? 852 : 806, 'One outlet group highlighted', 17);
       host.dataset.airSource = state.source;
       host.dataset.airOutlet = state.outlet;
       host.dataset.airHeat = String(state.heat);

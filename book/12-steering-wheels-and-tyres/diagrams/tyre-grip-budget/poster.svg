@@ -1,18 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="720" viewBox="0 0 600 720" role="img" aria-labelledby="title desc" font-family="sans-serif">
 <title id="title">A shared tyre-force budget</title>
-<desc id="desc">A constant circular envelope has a capacity of 100 illustrative force units. The initial requested combination is 60 longitudinal and 60 cornering units: its resultant is 84.9, within the circle. At 60 longitudinal units, at most 80 cornering units remain. Raising cornering demand to 90 would put the resultant outside the envelope. Forces are teaching quantities, not driver-control percentages or a Porsche tyre model.</desc>
-<rect width="600" height="700" fill="#f1f4f2"/>
-<g fill="#243a32" text-anchor="middle" font-size="26">
-<text x="300" y="46" font-weight="bold">One tyre, a shared grip budget</text>
-<text x="300" y="90">↑ Longitudinal demand: 60</text>
+<desc id="desc">A constant circular envelope has a capacity of 100 illustrative force units, marked with 50 and 100 concentric reference rings. The initial requested combination is 60 longitudinal (braking or drive) and 60 cornering units: its resultant arrow is 84.9, within the circle. A dashed horizontal line to the circle boundary shows at most 80 cornering units remain (max lateral). A faint amber marker at (60, 90) sits outside the limit. Forces are teaching quantities, not driver-control percentages or a Porsche tyre model.</desc>
+<rect width="600" height="720" fill="#f1f4f2"/>
+<g fill="#243a32" text-anchor="middle">
+<text x="300" y="42" font-size="27" font-weight="bold">One tyre, a shared grip budget</text>
+<text x="300" y="84" font-size="22">↑ Longitudinal (braking / drive): 60</text>
 </g>
-<circle cx="300" cy="330" r="180" fill="#e0ebe4" stroke="#17654c" stroke-width="4"/>
-<path d="M90 330H510M300 540V120" fill="none" stroke="#64766d" stroke-width="2"/>
-<path d="M300 222H408V330" fill="none" stroke="#17654c" stroke-width="3" stroke-dasharray="7 5"/>
-<path d="M300 330L408 222" stroke="#17654c" stroke-width="6"/>
-<circle cx="408" cy="222" r="8" fill="#17654c"/>
-<g fill="#243a32" text-anchor="middle" font-size="26">
-<text x="300" y="578">Cornering demand → 60</text>
-<text x="300" y="620">84.9 requested · 100 available</text>
-<text x="300" y="662">At 60 longitudinal, up to 80 lateral</text>
-</g></svg>
+<!-- Scale: 1.75 px per unit; centre (300, 340); 100 units = r 175; 50 units = r 87.5 -->
+<circle cx="300" cy="340" r="175" fill="#e0ebe4" stroke="#17654c" stroke-width="4"/>
+<circle cx="300" cy="340" r="87.5" fill="none" stroke="#8da096" stroke-width="1.6" stroke-dasharray="5 5"/>
+<path d="M84 340H516M300 554V124" fill="none" stroke="#64766d" stroke-width="2"/>
+<!-- Reference ticks & labels (50, 100) -->
+<path d="M212.5 334V346M125 334V346M294 427.5H306M294 515H306" stroke="#64766d" stroke-width="2"/>
+<g fill="#5c6e65" font-size="18">
+<text x="212.5" y="368" text-anchor="middle">50</text>
+<text x="125" y="368" text-anchor="middle">100</text>
+<text x="284" y="434" text-anchor="end">50</text>
+<text x="284" y="521" text-anchor="end">100</text>
+</g>
+<text x="530" y="370" text-anchor="end" font-size="21" fill="#243a32">Cornering →</text>
+
+<!-- Faint (60, 90) "Outside limit" cue: x = 300 + 90*1.75 = 457.5, y = 340 - 60*1.75 = 235 -->
+<path d="M300 340L457.5 235" fill="none" stroke="#9a5c28" stroke-width="2.5" stroke-dasharray="6 5" opacity=".75"/>
+<circle cx="457.5" cy="235" r="7" fill="#f1f4f2" stroke="#9a5c28" stroke-width="3"/>
+<text x="466" y="216" font-size="18" fill="#885c2c">Outside limit</text>
+<text x="466" y="236" font-size="16" fill="#885c2c">(60, 90)</text>
+
+<!-- Dashed projections for (60, 60) -> (405, 235) and remaining lateral to circle boundary (440, 235) -->
+<path d="M300 235H405V340" fill="none" stroke="#17654c" stroke-width="2.8" stroke-dasharray="7 5"/>
+<path d="M405 235H440" fill="none" stroke="#17654c" stroke-width="2.8" stroke-dasharray="4 3"/>
+<circle cx="440" cy="235" r="6" fill="#fff" stroke="#17654c" stroke-width="2.5"/>
+<text x="444" y="182" text-anchor="middle" font-size="18" font-weight="bold" fill="#17654c">max lateral (80)</text>
+<path d="M440 190V227" stroke="#17654c" stroke-width="1.8"/>
+
+<!-- Resultant vector (60, 60) with arrowhead -->
+<path d="M300 340L396 244" stroke="#17654c" stroke-width="6" stroke-linecap="round"/>
+<polygon points="405,235 387,241 399,253" fill="#17654c"/>
+<circle cx="405" cy="235" r="7" fill="#17654c"/>
+
+<g fill="#243a32" text-anchor="middle" font-size="24">
+<text x="300" y="600">Cornering demand: 60 units</text>
+<text x="300" y="638" fill="#17654c" font-weight="bold">84.9 requested · 100 available</text>
+<text x="300" y="676" font-size="21" fill="#4c5c54">At 60 longitudinal, up to 80 lateral remains</text>
+</g>
+</svg>

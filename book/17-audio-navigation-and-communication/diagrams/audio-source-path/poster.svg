@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 727" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="727" viewBox="0 0 360 727" role="img" aria-labelledby="title desc" font-family="sans-serif">
   <title id="title">The standard CDR-30 radio programme and power path</title>
   <desc id="desc">Aerial radio information reaches the CDR-30 tuner, which selects the programme and volume. Its internal output stages use vehicle electrical power to supply speaker-driving current to two dashboard tweeters and two door woofers. Cone movement produces pressure waves. This is a functional schematic, not cable routing. Optional interface 870 adds AUX to CDR-30; PCM with its interface also supports compatible USB and period iPod devices. Sound packages change amplification separately.</desc>
   <defs>
@@ -31,15 +31,18 @@
       <text x="180" y="605">+ 2 door woofers</text>
     </g>
   </g>
-  <g fill="none" stroke="#176b53" stroke-width="2" marker-end="url(#audio-source-arr)"><path d="M31 151V211"/><path d="M31 287V349"/></g>
-  <g font-size="18" fill="#176b53"><text x="50" y="185">Radio signal to tuner</text><text x="50" y="321">Internal audio signal</text></g>
-  <text x="29" y="442" font-size="18" fill="#966827">Vehicle power</text>
-  <g fill="none" stroke="#966827" stroke-width="2"><path d="M163 436H282m-6-4 6 4-6 4M282 421l27 15-27 15Z"/></g>
-  <path d="M31 468V527" fill="none" stroke="#966827" stroke-width="4" marker-end="url(#audio-source-power)"/>
-  <text x="50" y="503" font-size="18" fill="#966827">Speaker-driving current</text>
-  <g transform="translate(-32 0)">
-    <path d="M122 645h10l15-10v34l-15-10h-10ZM159 640q12 12 0 24M167 632q20 20 0 40" fill="none" stroke="#176b53" stroke-width="2"/>
-    <g fill="#203e33" font-size="18" text-anchor="middle"><text x="239" y="650">Cone motion</text><text x="239" y="673">→ sound waves</text></g>
+  <g fill="none" stroke="#176b53" stroke-width="2" marker-end="url(#audio-source-arr)"><path d="M32 151V211"/><path d="M32 287V349"/></g>
+  <g font-size="18" fill="#176b53"><text x="48" y="185">Radio signal to tuner</text><text x="48" y="321">Internal audio signal</text></g>
+  <rect x="46" y="426" width="120" height="28" rx="4" fill="#f3ead8" stroke="#966827" stroke-width="1.25"/>
+  <text x="106" y="445" text-anchor="middle" font-size="15" font-weight="bold" fill="#966827">Vehicle power</text>
+  <path d="M166 440H212m-6-4 6 4-6 4" fill="none" stroke="#966827" stroke-width="2.2"/>
+  <path d="M216 424l34 16-34 16Z" fill="#f3ead8" stroke="#966827" stroke-width="2"/>
+  <text x="258" y="445" font-size="16" font-weight="bold" fill="#966827">Amp</text>
+  <path d="M32 468V527" fill="none" stroke="#966827" stroke-width="4" marker-end="url(#audio-source-power)"/>
+  <text x="48" y="503" font-size="18" fill="#966827">Speaker-driving current</text>
+  <g transform="translate(8 0)">
+    <path d="M74 648h10l15-10v34l-15-10h-10ZM111 643q12 12 0 24M119 635q20 20 0 40" fill="none" stroke="#176b53" stroke-width="2"/>
+    <g fill="#203e33" font-size="18" text-anchor="start"><text x="150" y="653">Cone motion</text><text x="150" y="675">→ sound waves</text></g>
   </g>
-  <text x="180" y="709" font-size="16" text-anchor="middle" fill="#53675d">Functional paths · MY2010 UK Boxster 2.9</text>
+  <text x="180" y="710" font-size="16" text-anchor="middle" fill="#53675d">Functional paths · MY2010 UK Boxster 2.9</text>
 </svg>

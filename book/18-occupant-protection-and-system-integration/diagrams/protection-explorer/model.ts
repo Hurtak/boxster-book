@@ -159,21 +159,25 @@ export function createAssembly() {
     [0, -0.26, 0],
     'Floor, side and transverse structures carry the seats, restraint anchorages and cabin hardware. This open support view omits most sheet metal and trim; it is not a factory joint or repair map.',
   );
-  box(cell, [1.3, 0.028, 1.45], p.metal);
+  // Main cabin floor/sills stop behind the front wheel wells; front footwell tapers inside |x| < 0.48.
+  box(cell, [1.3, 0.028, 1.15], p.metal, [0, 0, -0.055]);
+  box(cell, [0.92, 0.028, 0.24], p.metal, [0, 0, 0.6]);
   for (const side of [-1, 1]) {
-    box(cell, [0.1, 0.14, 1.45], p.green, [side * 0.69, 0.04, 0]);
-    beam(cell, [side * 0.7, 0.06, -0.5], [side * 0.7, 0.23, 0.65], 0.023, p.green);
+    box(cell, [0.1, 0.14, 1.15], p.green, [side * 0.69, 0.04, -0.055]);
+    beam(cell, [side * 0.69, 0.04, 0.5], [side * 0.45, 0.06, 0.7], 0.036, p.green);
+    beam(cell, [side * 0.7, 0.06, -0.5], [side * 0.68, 0.23, 0.52], 0.023, p.green);
     box(cell, [0.07, 0.05, 0.08], p.metal, [side * 0.65, 0.075, -0.54]);
   }
-  for (const z of [-0.63, -0.2, 0.24, 0.7]) box(cell, [1.4, 0.055, 0.075], p.green, [0, 0.04, z]);
-  box(cell, [1.3, 0.06, 0.12], p.dark, [0, 0.42, 0.63]);
+  for (const z of [-0.63, -0.2, 0.24]) box(cell, [1.4, 0.055, 0.075], p.green, [0, 0.04, z]);
+  box(cell, [0.92, 0.055, 0.075], p.green, [0, 0.05, 0.68]);
+  box(cell, [1.22, 0.06, 0.11], p.dark, [0, 0.42, 0.55]);
 
   const frame = part(
     root,
     'windscreen-frame',
     'Reinforced windscreen frame',
     [0, 0, 0],
-    [0, 0.25, 0.42],
+    [0, 0.55, 0.32],
     'A steel reinforcement is integrated into the windscreen frame. The shared outer envelope locates this fixed support. Its internal reinforcement and trim layers are not separately sectioned; the glass stays with the fading car context.',
   );
   windscreenFrame(frame, palette());
@@ -187,6 +191,29 @@ export function createAssembly() {
     'The two high-strength steel hoops and their cross-member form one fixed roll-bar assembly, bolted to the body behind the seats. Upper belt guides and retractor supports attach to its outer sides. It is separate from decorative covers and has no sensor-triggered extension.',
   );
   beam(bars, [-0.56, 0.65, hoopDepth(0.745) + 0.002], [0.56, 0.65, hoopDepth(0.745) + 0.002], 0.026, p.green);
+  // Shaped dipped centre join connecting the two inner hoop legs (PET 812-000 item 1).
+  tube(
+    bars,
+    [
+      [-0.172, 0.91, hoopDepth(0.91)],
+      [-0.145, 0.855, hoopDepth(0.855)],
+      [0, 0.828, hoopDepth(0.828)],
+      [0.145, 0.855, hoopDepth(0.855)],
+      [0.172, 0.91, hoopDepth(0.91)],
+    ],
+    0.018,
+    p.green,
+  );
+  tube(
+    bars,
+    [
+      [-0.155, 0.785, hoopDepth(0.785)],
+      [0, 0.752, hoopDepth(0.752)],
+      [0.155, 0.785, hoopDepth(0.785)],
+    ],
+    0.014,
+    p.green,
+  );
   for (const side of [-1, 1]) {
     const x = side * 0.345;
     tube(
@@ -209,7 +236,7 @@ export function createAssembly() {
     'seats',
     'Seats and runners',
     [0, 0, 0],
-    [0, 0.04, 0.36],
+    [0, 0.04, 0.14],
     'Seat frames and runners support and position both occupants. Their backrests carry the thorax airbag modules; cushion, backrest and floor relationships determine where the belts lie relative to the body.',
   );
   for (const side of [-1, 1]) {
@@ -222,8 +249,9 @@ export function createAssembly() {
     'belt-system',
     'Three-point belts',
     [0, 0, 0],
-    [0, 0.23, 0.08],
+    [0, 0.28, 0.26],
     'Each belt runs from its retractor through the rear-bar upper guide, diagonally to a seat-mounted inner buckle and across the pelvis to the lower outer body anchorage. The separate latch stalk follows the seat. Pretensioning and force limiting are functions of the restraint system; their hidden internals are not modelled.',
+    [0.42, 0.9, -0.27], // Foreground (+X) diagonal shoulder-belt ribbon surface.
   );
   for (const side of [-1, 1]) {
     const upper = [side * 0.537, 1.005, hoopDepth(1.005)];
@@ -254,7 +282,7 @@ export function createAssembly() {
     'front-modules',
     'Two front modules',
     [0, 0, 0],
-    [0, 0.2, 0.66],
+    [0, 0.14, 0.72],
     'The steering-wheel centre carries one front airbag, with the steering contact unit behind it. A bracket on the dashboard support carries the passenger module. This left-hand-drive schematic reverses the two positions relative to a UK right-hand-drive car. Both packs stay folded; separation is not deployment.',
   );
   steeringWheel(fronts, palette());
@@ -286,9 +314,10 @@ export function createAssembly() {
     root,
     'door-modules',
     'Two door head modules',
-    [0, 0.65, 0.1],
-    [0, 0.28, 0],
+    [0, 0.745, 0.06],
+    [0, 0.24, 0],
     'A separate head airbag is carried in each door. Together with the two seat-thorax bags, these four modules are the airbag part of POSIP; the doors also have side-impact protection elements. This view cuts away the door trim; it does not substitute roof curtains or predict which side deploys.',
+    [0.71, 0.04, 0.08], // Foreground (+X) door head module surface.
   );
   for (const side of [-1, 1]) {
     box(heads, [0.028, 0.22, 0.54], p.green, [side * 0.735, -0.055, 0]);

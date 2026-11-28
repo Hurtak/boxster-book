@@ -156,41 +156,34 @@ export function createAssembly() {
     'flywheel',
     'Dual-mass flywheel',
     [0, 0.48, -1.075],
-    [0, 0.08, 0.3],
+    [0.04, 0.18, 0.4],
     'The flywheel receives engine rotation and feeds the common driving side of the two clutch packs. Its two masses reduce torsional fluctuations; the display does not simulate that movement.',
   );
   ring(flywheel, 0.038, 0.165, 0.023, [0, 0, 0.015], m.dark);
   ring(flywheel, 0.05, 0.146, 0.023, [0, 0, -0.015], m.metal);
   cylinder(flywheel, 0.035, 0.06, m.metal, [0, 0, 0], [Math.PI / 2, 0, 0]);
-  for (let i = 0; i < 10; i++) {
-    const angle = (i * Math.PI * 2) / 10;
-    box(
-      flywheel,
-      [0.013, 0.02, 0.024],
-      m.metal,
-      [Math.cos(angle) * 0.164, Math.sin(angle) * 0.164, 0.015],
-      [0, 0, angle],
-    );
-  }
+  gear(flywheel, 0.16, 0.016, m.metal, [0, 0, 0.018], 40);
 
   const k1 = part(
     root,
     'k1-odd',
     'K1 and inner shaft',
     [0, 0.48, -1.17],
-    [0.37, 0.12, 0.08],
+    [0.43, 0.16, 0.12],
     'Outer wet clutch K1 couples the engine to inner shaft 1. That path serves gears 1, 3, 5 and 7 plus reverse. Hydraulic pressure clamps the discs; their drawn count and spacing are schematic.',
     [0, 0.135, 0.0525],
   );
   ring(k1, 0.105, 0.17, 0.105, [0, 0, 0], m.dark);
   for (let i = 0; i < 6; i++) ring(k1, 0.108, 0.155, 0.009, [0, 0, -0.043 + i * 0.016], i % 2 ? m.metal : m.warm);
-  cylinder(k1, 0.023, 0.65, m.warm, [0, 0, -0.31], [Math.PI / 2, 0, 0]);
-  ring(k1, 0.025, 0.098, 0.012, [0, 0, -0.057], m.metal);
+  // Inner shaft 1 extends forward to the front (engine-side) hub disc at z = +0.057,
+  // bridging cleanly ahead of K2's hollow outer shaft without intersecting it.
+  cylinder(k1, 0.023, 0.7, m.warm, [0, 0, -0.285], [Math.PI / 2, 0, 0]);
+  ring(k1, 0.024, 0.115, 0.012, [0, 0, 0.057], m.metal);
   for (const angle of [Math.PI * 0.4, Math.PI, Math.PI * 1.6])
     beam(
       k1,
-      [Math.cos(angle) * 0.03, Math.sin(angle) * 0.03, -0.057],
-      [Math.cos(angle) * 0.115, Math.sin(angle) * 0.115, -0.057],
+      [Math.cos(angle) * 0.026, Math.sin(angle) * 0.026, 0.057],
+      [Math.cos(angle) * 0.118, Math.sin(angle) * 0.118, 0.057],
       0.009,
       m.metal,
     );
@@ -200,7 +193,7 @@ export function createAssembly() {
     'k2-even',
     'K2 and hollow shaft',
     [0, 0.48, -1.17],
-    [-0.37, 0.12, -0.03],
+    [-0.5, 0.14, -0.08],
     'Inner wet clutch K2 couples the engine to hollow outer shaft 2, which surrounds shaft 1 and serves gears 2, 4 and 6. The two input shafts share a centreline but can turn at different speeds.',
     [0, 0.075, 0.051],
   );
@@ -221,6 +214,8 @@ export function createAssembly() {
     for (const [i, z] of [-0.2, -0.07, 0.08].entries())
       gear(gears, 0.058 + i * 0.007, 0.028, m.metal, [x, -0.045, z], 16);
   }
+  // Schematic final-drive pinion cue on the forward countershaft end meeting the ring gear.
+  gear(gears, 0.042, 0.032, m.warm, [0.14, -0.045, 0.275], 12);
   for (const z of [-0.2, -0.07, 0.08]) gear(gears, 0.069, 0.022, m.dark, [0, 0, z], 16);
   for (const x of [-0.2, 0.2]) {
     beam(gears, [x, 0.09, -0.22], [x, 0.09, 0.22], 0.009, m.warm);
@@ -235,17 +230,20 @@ export function createAssembly() {
     'final-drive',
     'Final drive and outputs',
     [0, 0.345, -1.2075],
-    [0, -0.12, 0.32],
+    [0, -0.26, 0.36],
     'Both gear paths feed the final drive. PET distinguishes short and long output flanges connecting to the rear driveshafts. Their unequal lengths are represented schematically; differential operation is not simulated.',
   );
-  annulus(finalDrive, 0.13, 0.09, 0.022, m.metal);
+  const finalRing = gear(finalDrive, 0.122, 0.024, m.metal, [0.085, 0, 0], 28);
+  finalRing.rotation.y = Math.PI / 2;
+  annulus(finalDrive, 0.112, 0.078, 0.026, m.metal, [0.085, 0, 0]);
   cylinder(finalDrive, 0.075, 0.18, m.dark);
   // Unequal internal output reach is shown without claiming factory dimensions.
   beam(finalDrive, [-0.12, 0, 0], [0.25, 0, 0], 0.025, m.dark);
   for (const x of [-0.12, 0.25]) cylinder(finalDrive, 0.047, 0.035, m.warm, [x, 0, 0]);
   for (const side of [-1, 1]) {
     beam(finalDrive, [side < 0 ? -0.135 : 0.27, 0, 0], [side * 0.69, -0.016, 0], 0.018, m.metal);
-    cylinder(finalDrive, 0.038, 0.045, m.black, [side * 0.25, 0, 0]);
+    // Offset each inner CV boot outboard of its respective output flange (-0.12 and +0.25).
+    cylinder(finalDrive, 0.038, 0.045, m.black, [side < 0 ? -0.21 : 0.34, side < 0 ? -0.002 : -0.003, 0]);
     cylinder(finalDrive, 0.038, 0.045, m.black, [side * 0.65, -0.016, 0]);
   }
 
@@ -254,7 +252,7 @@ export function createAssembly() {
     'hydraulic-block',
     'Hydraulic valve block',
     [0, 0.255, -1.58],
-    [0, -0.28, -0.1],
+    [0, -0.34, -0.14],
     'The hydraulic unit sits above the oil sump and directs pressure to clutch circuits and gear actuators. It is distinct from the remote electronic ECU. Its channels and solenoids are schematic, not a valve inventory.',
   );
   box(hydraulic, [0.35, 0.045, 0.42], m.metal);
@@ -284,7 +282,7 @@ export function createAssembly() {
     'cooler',
     'Exchanger and pipes',
     [0.29, 0.5, -1.47],
-    [0.4, 0.12, -0.3],
+    [0.52, 0.16, -0.34],
     'Oil pipes join the external exchanger to the gearbox; separate coolant hoses carry heat away. PET also identifies the coolant-side disc valve. The pipe shapes are illustrative; gear oil remains a separate volume.',
   );
   for (let i = 0; i < 10; i++) box(cooler, [0.12, 0.006, 0.18], i % 2 ? m.metal : m.dark, [0, -0.045 + i * 0.01, 0]);
@@ -321,7 +319,7 @@ export function createAssembly() {
     'housing',
     'Housing, sump and supports',
     [0, 0.45, -1.46],
-    [0.48, -0.15, 0.05],
+    [0.68, -0.32, 0.08],
     'The engine bolts to the bellhousing; left and right brackets support the gearbox. A bolted sump closes the hydraulic-unit area below. The open housing sectors expose the internals and do not reproduce a casting.',
   );
   // Partial rings and one lower wall deliberately leave the teaching internals visible.
@@ -343,10 +341,11 @@ export function createAssembly() {
     'selector',
     'Selector and parking cable',
     [0, 0.52, 0.005],
-    [-0.3, 0.14, 0.15],
+    [-0.36, 0.34, 0.18],
     'The cabin selector sends drive requests electronically. Its separate mechanical cable operates the parking-lock mechanism at the gearbox. It does not directly select each forward gear; the cable route is illustrative.',
     [0, 0.18, 0.0075],
   );
+  selector.userData.inspectionBounds = { min: [-0.09, -0.07, -0.14], max: [0.09, 0.24, 0.13] };
   box(selector, [0.11, 0.07, 0.19], m.dark);
   beam(selector, [0, 0.025, 0], [0, 0.17, -0.02], 0.012, m.metal);
   box(selector, [0.04, 0.055, 0.055], m.black, [0, 0.18, -0.02]);

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 950" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="950" viewBox="0 0 420 950" role="img" aria-labelledby="title desc">
 <title id="title">The Boxster 2.9 flat-six: layout and crank connection</title>
-<desc id="desc">A simplified plan viewed from above shows three cylinders in each staggered bank, one outer head per bank and two overhead camshafts per head. Each piston has a rod connected to its own crankpin. The plan projects all six crankpins onto the central shaft axis and does not depict crank phasing. A separate generic cross-section shows the piston pin, connecting rod, offset crankpin and crankshaft rotation axis. Camshafts are separated for clarity. Vehicle front and rear, valve positions, dimensions and actual crank angles are not assigned.</desc>
+<desc id="desc">A simplified plan viewed from above shows three cylinders in each staggered bank, one outer head per bank and two overhead camshafts per head. Each piston carries three rings and has a rod connected to its own crankpin. The plan projects all six crankpins onto the central shaft axis and does not depict crank phasing. A separate generic cross-section shows the head chamber and valve silhouette, three-ring piston, piston pin, connecting rod, offset crankpin with web shading, and crankshaft rotation axis. Camshafts are separated for clarity. Vehicle front and rear, valve positions, dimensions and actual crank angles are not assigned.</desc>
 <defs>
   <marker id="layout-travel-arrow" markerWidth="5" markerHeight="5" refX="5" refY="2.5" orient="auto-start-reverse"><path d="M0 0 5 2.5 0 5z" fill="#526e5c"/></marker>
 </defs>
@@ -30,8 +30,9 @@
     <path d="M119 154H143V202H119z M119 247H143V295H119z M119 340H143V388H119z"/>
     <path d="M277 172H301V220H277z M277 265H301V313H277z M277 358H301V406H277z"/>
   </g>
-  <g fill="none" stroke="#294c39" stroke-width="2">
-    <path d="M124 155V201 M128 155V201 M124 248V294 M128 248V294 M124 341V387 M128 341V387 M292 173V219 M296 173V219 M292 266V312 M296 266V312 M292 359V405 M296 359V405"/>
+  <g fill="none" stroke="#294c39" stroke-width="1.5">
+    <path d="M122.5 155V201 M125.8 155V201 M129.1 155V201 M122.5 248V294 M125.8 248V294 M129.1 248V294 M122.5 341V387 M125.8 341V387 M129.1 341V387"/>
+    <path d="M290.9 173V219 M294.2 173V219 M297.5 173V219 M290.9 266V312 M294.2 266V312 M297.5 266V312 M290.9 359V405 M294.2 359V405 M297.5 359V405"/>
   </g>
   <g fill="#f5f3eb" stroke="#294c39" stroke-width="2">
     <circle cx="135" cy="178" r="4"/><circle cx="135" cy="271" r="4"/><circle cx="135" cy="364" r="4"/>
@@ -44,6 +45,8 @@
   </g>
   <text x="44" y="139" font-size="19">Head</text>
   <text x="376" y="139" font-size="19">Head</text>
+  <path d="M35 408L44 426L53 408" fill="none" stroke="#335f4b" stroke-width="1.5"/>
+  <text x="44" y="445" font-size="16" font-weight="600" fill="#335f4b">2 cams</text>
   <text x="210" y="447" font-size="20" font-weight="700">Crankshaft</text>
   <text x="210" y="475" font-size="19">Two overhead cams/head (separated)</text>
   <text x="210" y="504" font-size="19">Six rods use six separate crankpins.</text>
@@ -57,14 +60,23 @@
 
   <!-- One-cylinder slider-crank detail, deliberately not a MA120 crank angle. -->
   <rect x="24" y="704" width="44" height="90" rx="4" fill="#b4c9ba" stroke="#526e5c" stroke-width="2"/>
+  <!-- Subtle combustion-chamber recess and schematic angled valves inside head block. -->
+  <path d="M68 725L55 734V766L68 775Z" fill="#dce4dc" stroke="#6e8678" stroke-width="1.5"/>
+  <g stroke="#4b6b59" stroke-linecap="round" fill="none">
+    <path d="M31 726L56 739 M53 745L59 733" stroke-width="2.5"/>
+    <path d="M31 774L56 761 M53 755L59 767" stroke-width="2.5"/>
+  </g>
   <path d="M68 718H220 M68 782H220" fill="none" stroke="#81958a" stroke-width="5"/>
   <path d="M69 721H132V779H69z" fill="#e2e7df"/>
   <path d="M68 750H353" stroke="#81958a" stroke-width="1.5" stroke-dasharray="5 5"/>
   <circle cx="319" cy="750" r="40" fill="none" stroke="#ad713a" stroke-width="2" stroke-dasharray="5 5"/>
-  <path d="M319 750 299 715" stroke="#ad713a" stroke-width="17" stroke-linecap="round"/>
+  <!-- Subtle crankpin counterweight and shaded crank web. -->
+  <path d="M306 708C323 704 338 728 342 752C345 768 332 778 318 773C306 768 302 752 292 722C289 714 296 710 306 708Z" fill="#c9955e" stroke="#8a5628" stroke-width="1.8"/>
+  <path d="M319 750 299 715" stroke="#ad713a" stroke-width="16" stroke-linecap="round"/>
+  <path d="M317 748 301 719" stroke="#d8ab7a" stroke-width="4" stroke-linecap="round"/>
   <path d="M148 750 299 715" stroke="#6e8678" stroke-width="11" stroke-linecap="round"/>
   <rect x="132" y="722" width="30" height="56" fill="#718e7c" stroke="#294c39" stroke-width="2"/>
-  <path d="M137 723V777 M142 723V777" stroke="#294c39" stroke-width="2"/>
+  <path d="M135.5 723V777 M138.3 723V777 M141.1 723V777" stroke="#294c39" stroke-width="1.5"/>
   <circle cx="148" cy="750" r="6" fill="#f5f3eb" stroke="#294c39" stroke-width="2"/>
   <circle cx="299" cy="715" r="12" fill="#6e8678" stroke="#294c39" stroke-width="2"/>
   <circle cx="299" cy="715" r="7" fill="#ad713a" stroke="#294c39" stroke-width="2"/>
@@ -80,7 +92,7 @@
   <text x="350" y="834" font-size="19">Shaft axis</text>
   <text x="210" y="863" font-size="19">Rod pivots at the piston pin.</text>
   <text x="210" y="889" font-size="18">Its big end follows the offset crankpin.</text>
-  <text x="210" y="920" font-size="17">Schematic: no valve positions, crank phasing</text>
-  <text x="210" y="942" font-size="17">or assembly dimensions are specified.</text>
+  <text x="210" y="916" font-size="16.5">Schematic: no valve positions, crank phasing</text>
+  <text x="210" y="938" font-size="16.5">or assembly dimensions are specified.</text>
 </g>
 </svg>

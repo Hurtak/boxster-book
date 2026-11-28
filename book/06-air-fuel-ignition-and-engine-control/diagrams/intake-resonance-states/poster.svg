@@ -1,9 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="790" viewBox="0 0 800 790" role="img" aria-labelledby="title desc">
-<title id="title">Photo-guided 2.9 intake assembly — Low range</title>
-<desc id="desc">A broad ribbed centre distributor joins two three-runner bank modules through oval sleeve and clamp joints. Two vacuum actuators sit on the centre assembly. The separate enlarged half-oval flap sections show distribution closed and tuning closed. Internal routes and dimensions are illustrative.</desc>
-<defs><marker id="air-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2c7895"/></marker></defs>
-<rect width="800" height="790" fill="#fff"/>
-<g font-family="Arial,sans-serif" fill="#243e34"><text x="30" y="42" font-size="31" font-weight="600">Low range</text><text x="30" y="75" font-size="22" fill="#526b5d">Assembly proportions guided by the reference photographs</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="980" viewBox="0 0 800 980" role="img" aria-labelledby="title desc">
+<title id="title">2010 Boxster 2.9 resonance intake assembly and all three flap states</title>
+<desc id="desc">Photo-guided 2.9 intake assembly with numbered key: 1 centre distributor, 2 three-runner bank modules, 3 oval sleeves and clamps, 4 vacuum units. Below the key, a three-column comparison shows all three published switching states using longitudinal bank-to-bank flap cutaways: low range has both flaps closed by vacuum; above 3,800 rpm opens the distribution flap while the tuning flap stays closed; above 5,500 rpm opens both flaps. Internal cutaway routes and dimensions are illustrative.</desc>
+<defs>
+  <marker id="air-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <path d="M0 0L10 5L0 10Z" fill="#2c7895"/>
+  </marker>
+  <g id="flap-closed-mini">
+    <rect x="-56" y="-14" width="112" height="28" fill="#e7eeea" stroke="none"/>
+    <rect x="-56" y="-21" width="112" height="7" rx="1.5" fill="#b4c8b9" stroke="#2c4337" stroke-width="1.6"/>
+    <rect x="-56" y="14" width="112" height="7" rx="1.5" fill="#b4c8b9" stroke="#2c4337" stroke-width="1.6"/>
+    <path d="M-56 -14V14 M56 -14V14" stroke="#8aa394" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+    <rect x="-3" y="-13" width="6" height="26" rx="1.5" fill="#d5ad85" stroke="#a9632a" stroke-width="2"/>
+    <circle cx="0" cy="0" r="3.5" fill="#a9632a"/>
+  </g>
+  <g id="flap-open-mini">
+    <rect x="-56" y="-14" width="112" height="28" fill="#e7eeea" stroke="none"/>
+    <rect x="-56" y="-21" width="112" height="7" rx="1.5" fill="#b4c8b9" stroke="#2c4337" stroke-width="1.6"/>
+    <rect x="-56" y="14" width="112" height="7" rx="1.5" fill="#b4c8b9" stroke="#2c4337" stroke-width="1.6"/>
+    <path d="M-56 -14V14 M56 -14V14" stroke="#8aa394" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>
+    <path d="M-46 -8H46" stroke="#2c7895" stroke-width="2.4" fill="none" marker-end="url(#air-arrow)"/>
+    <path d="M46 8H-46" stroke="#2c7895" stroke-width="2.4" fill="none" marker-end="url(#air-arrow)"/>
+    <rect x="-18" y="-2.5" width="36" height="5" rx="2" fill="#176b53"/>
+    <circle cx="0" cy="0" r="3.5" fill="#fff" stroke="#176b53" stroke-width="2"/>
+  </g>
+</defs>
+<rect width="800" height="980" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#243e34">
+  <text x="30" y="42" font-size="30" font-weight="600">Two flaps change the intake connections</text>
+  <text x="30" y="74" font-size="21" fill="#526b5d">2010 Boxster 2.9 · photo-guided assembly and three switching states</text>
+</g>
 <g stroke="#2c4337" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
 <g data-part="bank-1-3" transform="">
 <path d="M71 227Q96 213 121 232L131 444Q103 468 72 447Z" fill="#b6c6bb"/>
@@ -69,14 +94,70 @@
 <path d="M401 132L401 265" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="401" cy="265" r="4" fill="#176b53" stroke="none"/><circle cx="401" cy="115" r="18" fill="#fff" stroke="#176b53"/><text x="401" y="124" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">1</text>
 <path d="M87 174L201 208" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="201" cy="208" r="4" fill="#176b53" stroke="none"/><circle cx="87" cy="157" r="18" fill="#fff" stroke="#176b53"/><text x="87" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">2</text>
 <path d="M241 136L248 233" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="248" cy="233" r="4" fill="#176b53" stroke="none"/><circle cx="241" cy="119" r="18" fill="#fff" stroke="#176b53"/><text x="241" y="128" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">3</text>
-<path d="M576 160L466 164" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="466" cy="164" r="4" fill="#176b53" stroke="none"/><circle cx="576" cy="143" r="18" fill="#fff" stroke="#176b53"/><text x="576" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">4</text>
-</g><g font-family="Arial,sans-serif" fill="#243e34"><text x="449" y="486" font-size="25">From throttle</text><text x="30" y="536" font-size="25" font-weight="600">Flap sections · enlarged, separate views</text></g>
-<g data-flap="distribution" data-open="false"><text x="206" y="574" text-anchor="middle" font-size="28" font-family="Arial,sans-serif" fill="#243e34" font-weight="600">Distribution flap</text>
-<ellipse cx="206" cy="633" rx="74" ry="43" fill="#e7eeea" stroke="#718e7b" stroke-width="3"/><path d="M206 590V676" stroke="#577660" stroke-width="4"/>
-<path d="M211 595C294 595 294 671 211 671Z" fill="#d5ad85" stroke="#a9632a" stroke-width="3"/><path d="M212 633H271" stroke="#a9632a" stroke-width="5"/>
-<text x="206" y="724" text-anchor="middle" font-size="29" font-family="Arial,sans-serif" fill="#a9632a" font-weight="600">CLOSED</text><text x="206" y="760" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" fill="#526b5d">Vacuum applied</text></g>
-<g data-flap="tuning" data-open="false"><text x="594" y="574" text-anchor="middle" font-size="28" font-family="Arial,sans-serif" fill="#243e34" font-weight="600">Tuning flap</text>
-<ellipse cx="594" cy="633" rx="74" ry="43" fill="#e7eeea" stroke="#718e7b" stroke-width="3"/><path d="M594 590V676" stroke="#577660" stroke-width="4"/>
-<path d="M599 595C682 595 682 671 599 671Z" fill="#d5ad85" stroke="#a9632a" stroke-width="3"/><path d="M600 633H659" stroke="#a9632a" stroke-width="5"/>
-<text x="594" y="724" text-anchor="middle" font-size="29" font-family="Arial,sans-serif" fill="#a9632a" font-weight="600">CLOSED</text><text x="594" y="760" text-anchor="middle" font-size="24" font-family="Arial,sans-serif" fill="#526b5d">Vacuum applied</text></g>
+<path d="M559 132L466 164" stroke="#82998a" stroke-width="2" fill="none"/><circle cx="466" cy="164" r="4" fill="#176b53" stroke="none"/><circle cx="576" cy="126" r="18" fill="#fff" stroke="#176b53"/><text x="576" y="135" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#176b53" stroke="none">4</text>
+</g>
+<text x="449" y="486" font-family="Arial,sans-serif" font-size="23" fill="#243e34">From throttle</text>
+
+<!-- Embedded 1-4 callout key -->
+<rect x="24" y="510" width="752" height="82" rx="6" fill="#f3f6f4" stroke="#c7d5cb" stroke-width="1.5"/>
+<g font-family="Arial,sans-serif" font-size="20" fill="#243e34">
+  <circle cx="54" cy="536" r="13" fill="#fff" stroke="#176b53" stroke-width="2"/><text x="54" y="542" text-anchor="middle" font-size="17" font-weight="600" fill="#176b53">1</text>
+  <text x="76" y="543">Centre distributor</text>
+  <circle cx="412" cy="536" r="13" fill="#fff" stroke="#176b53" stroke-width="2"/><text x="412" y="542" text-anchor="middle" font-size="17" font-weight="600" fill="#176b53">2</text>
+  <text x="434" y="543">Three-runner bank modules</text>
+  <circle cx="54" cy="570" r="13" fill="#fff" stroke="#176b53" stroke-width="2"/><text x="54" y="576" text-anchor="middle" font-size="17" font-weight="600" fill="#176b53">3</text>
+  <text x="76" y="577">Oval sleeves and clamps</text>
+  <circle cx="412" cy="570" r="13" fill="#fff" stroke="#176b53" stroke-width="2"/><text x="412" y="576" text-anchor="middle" font-size="17" font-weight="600" fill="#176b53">4</text>
+  <text x="434" y="577">Vacuum units + valves</text>
+</g>
+
+<!-- Compact 3-column switching state comparison -->
+<text x="24" y="624" font-family="Arial,sans-serif" font-size="22" font-weight="600" fill="#243e34">Switching states · longitudinal bank ↔ bank flap cutaways</text>
+
+<!-- Column 1: Low range -->
+<rect x="24" y="640" width="234" height="292" rx="6" fill="#f9faf8" stroke="#c7d5cb" stroke-width="1.6"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+  <text x="141" y="669" font-size="21" font-weight="600" fill="#243e34">Low range</text>
+  <text x="141" y="693" font-size="17" fill="#526b5d">Idle &amp; low speed</text>
+  <text x="141" y="722" font-size="17" font-weight="600" fill="#243e34">Distribution: <tspan fill="#a9632a">CLOSED</tspan></text>
+  <use href="#flap-closed-mini" x="141" y="754"/>
+  <text x="141" y="809" font-size="17" font-weight="600" fill="#243e34">Tuning: <tspan fill="#a9632a">CLOSED</tspan></text>
+  <use href="#flap-closed-mini" x="141" y="841"/>
+  <text x="141" y="894" font-size="17" fill="#526b5d">Both held closed</text>
+  <text x="141" y="916" font-size="17" fill="#526b5d">by vacuum</text>
+</g>
+
+<!-- Progression arrow 1 -> 2 -->
+<path d="M262 664H277 M272 659L278 664L272 669" stroke="#526b5d" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- Column 2: >3,800 rpm -->
+<rect x="283" y="640" width="234" height="292" rx="6" fill="#f9faf8" stroke="#c7d5cb" stroke-width="1.6"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+  <text x="400" y="669" font-size="21" font-weight="600" fill="#243e34">Above 3,800 rpm</text>
+  <text x="400" y="693" font-size="17" fill="#526b5d">Mid-range stage</text>
+  <text x="400" y="722" font-size="17" font-weight="600" fill="#243e34">Distribution: <tspan fill="#176b53">OPEN</tspan></text>
+  <use href="#flap-open-mini" x="400" y="754"/>
+  <text x="400" y="809" font-size="17" font-weight="600" fill="#243e34">Tuning: <tspan fill="#a9632a">CLOSED</tspan></text>
+  <use href="#flap-closed-mini" x="400" y="841"/>
+  <text x="400" y="894" font-size="17" fill="#526b5d">Distribution vented;</text>
+  <text x="400" y="916" font-size="17" fill="#526b5d">tuning still closed</text>
+</g>
+
+<!-- Progression arrow 2 -> 3 -->
+<path d="M521 664H536 M531 659L537 664L531 669" stroke="#526b5d" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- Column 3: >5,500 rpm -->
+<rect x="542" y="640" width="234" height="292" rx="6" fill="#f9faf8" stroke="#c7d5cb" stroke-width="1.6"/>
+<g font-family="Arial,sans-serif" text-anchor="middle">
+  <text x="659" y="669" font-size="21" font-weight="600" fill="#243e34">Above 5,500 rpm</text>
+  <text x="659" y="693" font-size="17" fill="#526b5d">Upper-range stage</text>
+  <text x="659" y="722" font-size="17" font-weight="600" fill="#243e34">Distribution: <tspan fill="#176b53">OPEN</tspan></text>
+  <use href="#flap-open-mini" x="659" y="754"/>
+  <text x="659" y="809" font-size="17" font-weight="600" fill="#243e34">Tuning: <tspan fill="#176b53">OPEN</tspan></text>
+  <use href="#flap-open-mini" x="659" y="841"/>
+  <text x="659" y="894" font-size="17" fill="#526b5d">Both actuators vented;</text>
+  <text x="659" y="916" font-size="17" fill="#526b5d">both passages open</text>
+</g>
+
+<text x="400" y="962" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#526b5d">Visible proportions follow part photographs; internal cutaways and axes are illustrative.</text>
 </svg>

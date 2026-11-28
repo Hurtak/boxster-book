@@ -80,13 +80,17 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           .attr('stroke-width', arrowStrokeWidth)
           .attr('stroke-linejoin', 'round');
       };
-      const narrow = diagramWidth < 330;
-      const boxWidth = (diagramWidth - (narrow ? 32 : 54)) / 2;
-      const boxTitleSize = narrow ? 15.5 : 18;
-      const boxBodySize = narrow ? 14 : 16;
+      const narrow = diagramWidth < 360;
+      const ultraNarrow = diagramWidth < 300;
+      const gap = ultraNarrow ? 58 : narrow ? 64 : 92;
+      const boxWidth = (diagramWidth - gap) / 2;
+      const boxTitleSize = ultraNarrow ? 12.5 : narrow ? 14 : 18;
+      const boxBodySize = ultraNarrow ? 11.5 : narrow ? 12.5 : 16;
+      const arrowLabelSize = ultraNarrow ? 11 : narrow ? 12 : 15;
       const right = diagramWidth - boxWidth;
       const centreLeft = boxWidth / 2;
       const centreRight = right + boxWidth / 2;
+      const centreMid = diagramWidth / 2;
       const box = (x: number, y: number, lines: (string | number)[]) => {
         g.append('rect')
           .attr('x', x)
@@ -117,6 +121,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         signalColour,
         true,
       );
+      text(centreMid, 86, 'Command', arrowLabelSize, 'middle', signalColour);
       arrow(
         [
           [centreRight, 141 + sourceClearance],
@@ -131,6 +136,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         ],
         flowColour,
       );
+      text(centreMid, 260, 'Exhaust', arrowLabelSize, 'middle', flowColour);
       arrow(
         [
           [centreLeft, 225 - sourceClearance],

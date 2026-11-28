@@ -1,87 +1,105 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="1110" viewBox="0 0 360 1110" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="700" viewBox="0 0 540 700" role="img" aria-labelledby="title desc">
   <title id="title">Strut support and wheel location on the 2010 Boxster 2.9</title>
-  <desc id="desc">A conceptual suspension corner, viewed across the car. The hub joins the wheel to its carrier; the carrier joins the lower arm and the structural strut, whose upper mount attaches to the body. The coil spring bears on upper and lower seats. Orange arrows trace the principal vertical support route from the tyre through the carrier and spring to the body. Blue arrows indicate a sideways tyre force and reactions through the lower arm and strut. A separate connection key shows the fore-and-aft guide joining the lower arm to the chassis, and a separate tie or toe link joining the carrier. At the front the steering rack moves the tie rod; at the rear the toe link guides wheel direction without a steering rack. Force paths interact; no exact geometry, load shares or force magnitudes are represented.</desc>
+  <desc id="desc">A conceptual suspension corner, viewed across the car. The hub joins the wheel to its carrier; the carrier joins the lower arm and the structural strut, whose upper mount attaches to the body. The coil spring bears on upper and lower seats. Orange arrows trace the principal vertical support route from the tyre through the carrier and spring to the body. Blue arrows indicate an inward sideways tyre force at the ground reacted inward through the lower arm and horizontally outward at the top mount. A connection key below separates the fore-and-aft guide joining the lower arm from the tie or toe link joining the carrier. Force paths interact; no exact geometry, load shares or magnitudes are represented.</desc>
   <defs>
     <marker id="vertical-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a6552b"/></marker>
     <marker id="location-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#27627b"/></marker>
   </defs>
-  <rect width="360" height="1110" fill="#faf8f1"/>
-  <g font-family="Arial,sans-serif" fill="#273e35" font-size="18">
-    <text x="180" y="29" text-anchor="middle" font-size="21" font-weight="bold">One corner, several force paths</text>
-    <text x="180" y="55" text-anchor="middle" font-size="16">Across the car · simplified front view</text>
-    <!-- The carrier, hub and strut are physically joined. The two spring
-         seats close the spring's support path to the body and carrier. -->
-    <path d="M15 112H323M15 112V379" fill="none" stroke="#273e35" stroke-width="10"/>
-    <rect x="218" y="103" width="33" height="18" rx="7" fill="#82988d" stroke="#273e35" stroke-width="2"/>
-    <path d="M225 121L221 150M243 121L239 152" stroke="#82988d" stroke-width="4"/>
-    <path d="M234 121L226 190" stroke="#82988d" stroke-width="8"/>
-    <path d="M226 190L209 329" stroke="#27627b" stroke-width="14"/>
-    <path d="M211 149L247 153M193 279L229 283" stroke="#273e35" stroke-width="7" stroke-linecap="round"/>
-    <path d="M230 151L245 164L210 178L241 192L207 206L238 221L204 235L234 250L200 265L211 281" fill="none" stroke="#a6552b" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M200 319L224 319L231 348L222 371L205 371Z" fill="#82988d" stroke="#273e35" stroke-width="2"/>
-    <rect x="253" y="285" width="39" height="124" rx="11" fill="#273e35"/>
-    <path d="M222 347H273" stroke="#82988d" stroke-width="15"/>
-    <circle cx="272" cy="347" r="8" fill="#faf8f1" stroke="#82988d" stroke-width="3"/>
-    <path d="M15 379L207 370" stroke="#637a6e" stroke-width="11"/>
-    <circle cx="15" cy="379" r="7" fill="#faf8f1" stroke="#273e35" stroke-width="3"/>
-    <circle cx="207" cy="370" r="8" fill="#faf8f1" stroke="#273e35" stroke-width="3"/>
-    <path d="M24 412H334" stroke="#82988d" stroke-width="2"/>
+  <rect width="540" height="700" fill="#faf8f1"/>
+  <g font-family="Arial,sans-serif" fill="#273e35" font-size="17">
+    <text x="270" y="30" text-anchor="middle" font-size="22" font-weight="bold">One corner, several force paths</text>
+    <text x="270" y="54" text-anchor="middle" font-size="16" fill="#526159">Across the car · simplified front view</text>
+
+    <!-- Body corner structure: vertical inboard wall at x=22, top rail at y=98. -->
+    <path d="M22 98H388M22 98V376" fill="none" stroke="#273e35" stroke-width="10"/>
+    <!-- Top mount housing -->
+    <rect x="276" y="88" width="38" height="20" rx="6" fill="#82988d" stroke="#273e35" stroke-width="2"/>
+    <!-- Damper rod & structural strut body (no stray side bars) -->
+    <path d="M295 108L285 184" stroke="#82988d" stroke-width="8"/>
+    <path d="M285 184L266 322" stroke="#27627b" stroke-width="14"/>
+    <!-- Upper and lower spring seats -->
+    <path d="M270 139L310 144M251 271L291 276" stroke="#273e35" stroke-width="7" stroke-linecap="round"/>
+    <!-- Coil spring -->
+    <path d="M290 142L305 155L270 169L302 183L267 197L298 212L264 226L295 241L260 256L271 273" fill="none" stroke="#a6552b" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Carrier -->
+    <path d="M256 312L281 312L289 342L279 366L261 366Z" fill="#82988d" stroke="#273e35" stroke-width="2"/>
+    <!-- Wheel / tyre and hub spindle -->
+    <rect x="330" y="272" width="44" height="130" rx="11" fill="#273e35"/>
+    <path d="M280 338H352" stroke="#82988d" stroke-width="15"/>
+    <circle cx="352" cy="338" r="8" fill="#faf8f1" stroke="#82988d" stroke-width="3"/>
+    <!-- Lower control arm -->
+    <path d="M22 376L264 366" stroke="#637a6e" stroke-width="11"/>
+    <circle cx="22" cy="376" r="7" fill="#faf8f1" stroke="#273e35" stroke-width="3"/>
+    <circle cx="264" cy="366" r="8" fill="#faf8f1" stroke="#273e35" stroke-width="3"/>
+    <!-- Ground line -->
+    <path d="M28 405H508" stroke="#82988d" stroke-width="2"/>
+
+    <!-- Clean leader lines; all left labels sit at x >= 44, completely clear of the x=22 body wall. -->
     <g fill="none" stroke="#82988d" stroke-width="1.5">
-      <path d="M122 88L220 107"/>
-      <path d="M117 180H210"/>
-      <path d="M145 230L219 239"/>
-      <path d="M107 323L201 335"/>
-      <path d="M125 354L129 374"/>
-      <path d="M319 325L280 343"/>
+      <path d="M180 78L276 92"/>
+      <path d="M138 182H268"/>
+      <path d="M168 236L275 246"/>
+      <path d="M114 316L255 330"/>
+      <path d="M150 350L154 369"/>
+      <path d="M408 308L362 332"/>
     </g>
-    <text x="20" y="91">Top mount</text>
-    <text x="20" y="140" font-size="16">Body</text>
-    <text x="20" y="184">Coil spring</text>
-    <text x="20" y="234">Damper / strut</text>
-    <text x="20" y="327">Carrier</text>
-    <text x="79" y="350">Lower arm</text>
-    <text x="299" y="319" font-size="16">Hub</text>
-    <!-- Orange support route; blue wheel-guidance reactions. Arrows show
-         one example direction, never relative force magnitudes. -->
-    <g fill="none" stroke="#a6552b" stroke-width="3" marker-end="url(#vertical-arrow)">
-      <path d="M272 408V356.5"/>
-      <path d="M261 347H237L212 320L216.805 285.165"/>
-      <path d="M231 144L234 122"/>
+    <text x="90" y="82">Top mount</text>
+    <text x="44" y="130" font-size="16" fill="#526159">Body</text>
+    <text x="44" y="187">Coil spring</text>
+    <text x="44" y="241">Damper / strut</text>
+    <text x="44" y="321">Carrier</text>
+    <text x="108" y="346">Lower arm</text>
+    <text x="414" y="308" font-size="16">Hub</text>
+
+    <!-- Orange vertical support arrows routed clear of dark tyre & body wall -->
+    <g fill="none" stroke="#a6552b" stroke-width="3.2" marker-end="url(#vertical-arrow)">
+      <path d="M392 401V344"/>
+      <path d="M312 326L320 264"/>
+      <path d="M299 134L302 110"/>
     </g>
-    <g fill="none" stroke="#27627b" stroke-width="3" marker-end="url(#location-arrow)">
-      <path d="M329 409H281"/>
-      <path d="M189 371L23.491 378.61"/>
-      <path d="M214 309L218 279"/>
-      <path d="M244 142V122"/>
+
+    <!-- Blue lateral force & body-reaction arrows: inward at road & lower arm, HORIZONTALLY OUTWARD at top mount -->
+    <g fill="none" stroke="#27627b" stroke-width="3.2" marker-end="url(#location-arrow)">
+      <path d="M474 401H384"/>
+      <path d="M244 385L44 393"/>
+      <path d="M318 98H382"/>
     </g>
-    <text x="20" y="435" fill="#a6552b" font-weight="bold">↑ Vertical support</text>
-    <text x="20" y="461" fill="#27627b" font-weight="bold">← Side force: routes to body</text>
-    <path d="M20 482H340" stroke="#c9d1c8"/>
-    <text x="20" y="511" font-weight="bold">Support and guidance overlap</text>
-    <text x="20" y="541"><tspan x="20">The spring carries body load through</tspan><tspan x="20" dy="24">its seats. The damper resists motion.</tspan></text>
-    <text x="20" y="598"><tspan x="20">The structural strut and lower arm</tspan><tspan x="20" dy="24">also react sideways tyre loads.</tspan></text>
-    <path d="M20 644H340" stroke="#c9d1c8"/>
-    <text x="20" y="674" font-weight="bold">Links out of the front view</text>
-    <text x="20" y="700" font-size="16">Connection key · not a plan of the axle</text>
-    <!-- A connection graph, deliberately not a projected axle layout.
-         The guide attaches to the arm, the tie/toe link to the carrier. -->
-    <path d="M45 738V870" stroke="#273e35" stroke-width="10"/>
-    <path d="M284 786V870" stroke="#82988d" stroke-width="14"/>
-    <path d="M45 808H284" stroke="#637a6e" stroke-width="9"/>
-    <path d="M45 745L151 808" stroke="#637a6e" stroke-width="8"/>
-    <path d="M45 862H284" stroke="#27627b" stroke-width="7"/>
+    <text x="392" y="92" font-size="15" font-weight="bold" fill="#27627b">Top-mount</text>
+    <text x="392" y="110" font-size="15" font-weight="bold" fill="#27627b">side reaction →</text>
+
+    <!-- Force legend -->
+    <text x="28" y="434" fill="#a6552b" font-weight="bold" font-size="16">↑ Vertical support</text>
+    <text x="214" y="434" fill="#27627b" font-weight="bold" font-size="16">← → Side force &amp; reactions</text>
+
+    <path d="M24 452H516" stroke="#c9d1c8" stroke-width="1.5"/>
+
+    <!-- Lower two-column section: Connection key (left) + Guidance & front/rear notes (right) -->
+    <text x="28" y="480" font-weight="bold" font-size="18">Links out of the front view</text>
+    <text x="266" y="480" font-size="14.5" fill="#526159">Connection key · not a plan</text>
+
+    <!-- Left column: Connection key -->
+    <path d="M48 504V622" stroke="#273e35" stroke-width="10"/>
+    <path d="M254 544V622" stroke="#82988d" stroke-width="13"/>
+    <path d="M48 564H254" stroke="#637a6e" stroke-width="9"/>
+    <path d="M48 510L142 564" stroke="#637a6e" stroke-width="8"/>
+    <path d="M48 614H254" stroke="#27627b" stroke-width="7"/>
     <g fill="#faf8f1" stroke="#273e35" stroke-width="2">
-      <circle cx="45" cy="745" r="6"/><circle cx="45" cy="808" r="6"/><circle cx="45" cy="862" r="6"/>
-      <circle cx="151" cy="808" r="6"/><circle cx="284" cy="808" r="6"/><circle cx="284" cy="862" r="6"/>
+      <circle cx="48" cy="510" r="6"/><circle cx="48" cy="564" r="6"/><circle cx="48" cy="614" r="6"/>
+      <circle cx="142" cy="564" r="6"/><circle cx="254" cy="564" r="6"/><circle cx="254" cy="614" r="6"/>
     </g>
-    <text x="73" y="741">Fore/aft guide</text>
-    <text x="139" y="792">Lower arm</text>
-    <text x="99" y="846" fill="#27627b">Tie / toe link</text>
-    <text x="20" y="897" font-size="16">Inboard mounts</text>
-    <text x="250" y="897" font-size="16">Carrier</text>
-    <text x="20" y="930"><tspan font-weight="bold">Front:</tspan><tspan> tie rod joins rack to carrier.</tspan><tspan x="20" dy="24">Rack movement steers the wheel.</tspan></text>
-    <text x="20" y="986"><tspan font-weight="bold">Rear:</tspan><tspan> toe link guides direction.</tspan><tspan x="20" dy="24">No steering rack commands it.</tspan></text>
-    <text x="20" y="1042"><tspan x="20">Fore/aft tyre loads reach the chassis</tspan><tspan x="20" dy="24">through the arm and guide system.</tspan></text>
-    <text x="180" y="1096" text-anchor="middle" font-size="15">Schematic only · no geometry or load shares</text>
+    <text x="74" y="510" font-size="16">Fore/aft guide</text>
+    <text x="148" y="550" font-size="16">Lower arm</text>
+    <text x="102" y="598" font-size="16" fill="#27627b">Tie / toe link</text>
+    <text x="28" y="648" font-size="15" fill="#526159">Inboard mounts</text>
+    <text x="224" y="648" font-size="15" fill="#526159">Carrier</text>
+
+    <!-- Right column: concise explanations -->
+    <g font-size="14">
+      <text x="292" y="508"><tspan font-weight="bold">Support &amp; guidance overlap:</tspan><tspan x="292" dy="18">spring carries load; damper</tspan><tspan x="292" dy="18">resists motion; strut &amp; arm</tspan><tspan x="292" dy="18">also react side forces.</tspan></text>
+      <text x="292" y="586"><tspan font-weight="bold">Front:</tspan><tspan> tie rod links rack to</tspan><tspan x="292" dy="18">carrier to steer the wheel.</tspan></text>
+      <text x="292" y="630"><tspan font-weight="bold">Rear:</tspan><tspan> toe link guides wheel</tspan><tspan x="292" dy="18">direction (no steering rack).</tspan></text>
+    </g>
+
+    <text x="270" y="684" text-anchor="middle" font-size="14" fill="#526159">Schematic only · no measured geometry or load shares</text>
   </g>
 </svg>

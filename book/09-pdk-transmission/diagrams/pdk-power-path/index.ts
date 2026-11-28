@@ -1,4 +1,3 @@
-import { Selection } from 'd3-selection';
 import { svgDiagram } from '../../../../interactive/svg.ts';
 import { initializeState, type DiagramContext } from '../../../../interactive/types';
 import { panel, slider } from '../../../../interactive/ui.ts';
@@ -42,9 +41,9 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
     title: 'A selected gear can turn behind an open clutch',
     description:
       'Choose a shift, then follow engine drive and the gear already selected on the other path. An open clutch disconnects the engine; it does not stop that input shaft.',
-    note: 'Functional paths unfolded side by side; the input shafts are actually concentric. Clutch symbols show friction contact or an open gap, not disc count or geometry. Transfer uses regulated slip, never two rigidly locked ratios. Stages have no calibrated timing; the next gear is an illustrative prediction.',
+    note: 'Functional paths unfolded side by side; the input shafts are actually concentric. Wet multi-disc pack symbols show clamped contact, controlled slip or an open clearance, not disc count or measured geometry. Transfer uses regulated slip, never two rigidly locked ratios. Stages have no calibrated timing; the next gear is an illustrative prediction.',
   });
-  stage.style.height = '620px';
+  stage.style.height = '640px';
   const wrapper = document.createElement('div');
   const label = document.createElement('label');
   const select = document.createElement('select');
@@ -70,6 +69,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       svg.selectAll('*').remove();
       const model = shiftState(state.shift, state.phase);
       const cx = width / 2;
+      const narrow = width < 340;
       const ink = '#243c32';
       const drive = '#176b53';
       const passive = '#697c71';
@@ -79,10 +79,11 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       svg
         .append('desc')
         .text(
-          'Two unfolded clutch and selected-gear paths share an output. A visible gap marks an open clutch. Green arrows show engine drive, grey upward arrows show a selected shaft being turned from the output, and amber shows regulated frictional handover. The real input shafts are concentric.',
+          'Two unfolded wet multi-disc clutch and selected-gear paths share an output. Clear plate gaps mark an open clutch; clamped interleaved plates show closed drive; amber releasing and applying cues mark regulated frictional handover with slip. Green arrows show engine drive and grey upward arrows show a selected shaft turned from the output. The real input shafts are concentric.',
         );
-      const text = (x: number, y: number, value: string | number, size = 20, colour: string = ink) =>
-        svg
+
+      const text = (x: number, y: number, value: string | number, size = 19, colour: string = ink, weight?: string) => {
+        const node = svg
           .append('text')
           .attr('x', x)
           .attr('y', y)
@@ -90,8 +91,9 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           .attr('font-size', size)
           .attr('fill', colour)
           .text(value);
-      const halo = (node: Selection<SVGTextElement, unknown, null, undefined>) =>
-        node.attr('stroke', '#f1f3f2').attr('stroke-width', 7).attr('paint-order', 'stroke');
+        if (weight) node.attr('font-weight', weight);
+        return node;
+      };
       const line = (x1: number, y1: number, x2: number, y2: number, colour: string, weight = 4) =>
         svg
           .append('line')
@@ -101,17 +103,28 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           .attr('y2', y2)
           .attr('stroke', colour)
           .attr('stroke-width', weight);
-      const box = (x: number, y: number, w: number, h: number, fill: string, stroke: string) =>
+      const box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, rx = 6) =>
         svg
           .append('rect')
           .attr('x', x)
           .attr('y', y)
           .attr('width', w)
           .attr('height', h)
-          .attr('rx', 5)
+          .attr('rx', rx)
           .attr('fill', fill)
           .attr('stroke', stroke)
           .attr('stroke-width', 2);
+      const pill = (x: number, y: number, w: number, h: number, fill: string, stroke: string, rx = 12) =>
+        svg
+          .append('rect')
+          .attr('x', x - w / 2)
+          .attr('y', y - h / 2)
+          .attr('width', w)
+          .attr('height', h)
+          .attr('rx', rx)
+          .attr('fill', fill)
+          .attr('stroke', stroke)
+          .attr('stroke-width', 1.5);
       const arrow = (x: number, y: number, down: boolean, colour: string) =>
         svg
           .append('path')
@@ -125,41 +138,126 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           .attr('stroke', colour)
           .attr('stroke-width', 3);
 
-      box(cx - 68, 12, 136, 42, '#edf3ee', '#526c5d');
-      text(cx, 40, 'Engine', 23);
-      line(cx, 54, cx, 78, ink);
-      line(width * 0.25, 78, width * 0.75, 78, ink);
+      // Engine header
+      box(cx - 66, 10, 132, 40, '#edf3ee', '#526c5d');
+      text(cx, 37, 'Engine', 22, ink, '700');
+      line(cx, 50, cx, 72, ink);
+      line(width * 0.25, 72, width * 0.75, 72, ink);
+
+      const pillMaxW = Math.min(148, width * 0.44);
       for (const clutch of [1, 2]) {
         const x = width * (clutch === 1 ? 0.25 : 0.75);
         const status = model.clutches[clutch];
         const active = status !== 'open';
+        const isReleasing = status === 'releasing';
+        const isApplying = status === 'applying';
         const colour = transfer ? amber : active ? drive : passive;
-        const lowerPlate = active ? 156 : 178;
-        line(x, 78, x, 150, ink);
-        halo(text(x, 114, `Clutch K${clutch}`, 21));
-        // The two faces touch when clamped or slipping; only an open clutch has a gap.
-        line(x - 30, 150, x + 30, 150, ink, 6);
-        line(x - 30, lowerPlate, x + 30, lowerPlate, colour, 6);
-        line(x, lowerPlate, x, 314, colour, active ? 6 : 3);
-        halo(text(x, 212, status, 20, colour));
-        halo(text(x, 255, `Shaft ${clutch}`, 21));
-        halo(text(x, 282, clutch === 1 ? 'inner · odd + R' : 'hollow · even', 18));
-        const card = Math.min(156, width * 0.45);
-        box(x - card / 2, 314, card, 70, '#fff', colour);
-        text(x, 342, `Gear ${model.gears[clutch]}`, 23);
-        text(x, 369, transfer ? 'handover' : active ? 'engine drive' : 'output-driven', 18, colour);
-        line(x, 384, x, 432, colour, active ? 6 : 3);
-        arrow(x, active ? 419 : 398, active, colour);
+        const bathFill = transfer ? '#fdf3e4' : active ? '#e3f1ea' : '#f4f6f4';
+
+        // Vertical engine feed into wet clutch pack
+        line(x, 72, x, 136, ink);
+
+        // Clutch title on solid rounded pill background (shaft line never slices behind text)
+        pill(x, 104, Math.min(114, pillMaxW), 28, '#f8faf8', '#b8c7be', 14);
+        text(x, 110, `Clutch K${clutch}`, narrow ? 16 : 18, ink, '700');
+
+        // Compact multi-disc interleaved wet-pack symbol (y = 136..188)
+        const packW = narrow ? 54 : 62;
+        const packH = 44;
+        const packTop = 136;
+        svg
+          .append('rect')
+          .attr('x', x - packW / 2)
+          .attr('y', packTop)
+          .attr('width', packW)
+          .attr('height', packH)
+          .attr('rx', 6)
+          .attr('fill', bathFill)
+          .attr('stroke', ink)
+          .attr('stroke-width', 2);
+        // Edge-on plate stack: outer plates (basket, ink) alternate with inner
+        // friction discs (hub, path colour). A closed or slipping clutch is
+        // clamped, so neighbouring plates touch; an open clutch shows running
+        // clearance between every plate.
+        const pitch = active ? 3.2 : 6.5;
+        const stackBottom = packTop + packH / 2 + 2 * pitch;
+        let topDisc = stackBottom;
+        for (let k = 0; k < 5; k++) {
+          const plateY = stackBottom - k * pitch;
+          if (k % 2 === 0) {
+            line(x - packW / 2, plateY, x - 7, plateY, ink, 3);
+            line(x + 7, plateY, x + packW / 2, plateY, ink, 3);
+          } else {
+            line(x - packW / 2 + 4, plateY, x + packW / 2 - 4, plateY, colour, 3.5);
+            topDisc = plateY;
+          }
+        }
+        line(x, topDisc, x, packTop + packH + 10, colour, active ? 5 : 3);
+        // Subtle slip indicator waves & directional actuation cue during Transfer phase
+        if (transfer) {
+          const cueX = clutch === 1 ? x - packW / 2 - 14 : x + packW / 2 + 14;
+          if (isReleasing) {
+            line(cueX, packTop + 34, cueX, packTop + 10, amber, 2.5);
+            arrow(cueX, packTop + 10, false, amber);
+          } else if (isApplying) {
+            line(cueX, packTop + 10, cueX, packTop + 34, amber, 2.5);
+            arrow(cueX, packTop + 34, true, amber);
+          }
+          // Subtle opposing slip ticks inside wet bath
+          svg
+            .append('path')
+            .attr('d', `M${x - 10},${packTop + 6} q4,-3 8,0 t8,0 M${x - 10},${packTop + 39} q4,3 8,0 t8,0`)
+            .attr('fill', 'none')
+            .attr('stroke', amber)
+            .attr('stroke-width', 1.6)
+            .attr('opacity', 0.85);
+        }
+
+        // Shaft line down to gear card
+        line(x, packTop + packH + 10, x, 326, colour, active ? 6 : 3);
+
+        // Status pill with directional cue in Transfer phase
+        const statusLabel = isReleasing ? 'releasing ↑' : isApplying ? 'applying ↓' : status;
+        const statusFill = transfer ? '#fdf3e4' : active ? '#e5f2ec' : '#f4f6f4';
+        pill(x, 214, Math.min(126, pillMaxW), 28, statusFill, colour, 14);
+        text(x, 220, statusLabel, narrow ? 15 : 17, colour, '700');
+
+        // Combined Shaft pill (solid rounded rect cleanly masks vertical shaft line)
+        pill(x, 274, pillMaxW, 50, '#ffffff', '#c5d1ca', 10);
+        text(x, 268, `Shaft ${clutch}`, narrow ? 17 : 19, ink, '700');
+        text(x, 290, clutch === 1 ? 'inner · odd + R' : 'hollow · even', narrow ? 13.5 : 15.5, '#465a50');
+
+        // Gear card
+        const cardW = Math.min(156, width * 0.45);
+        box(x - cardW / 2, 326, cardW, 70, '#fff', colour);
+        text(x, 354, `Gear ${model.gears[clutch]}`, narrow ? 20 : 22, ink, '700');
+        text(
+          x,
+          381,
+          transfer ? (isReleasing ? 'handing off' : 'taking load') : active ? 'engine drive' : 'output-driven',
+          narrow ? 15 : 17,
+          colour,
+          '600',
+        );
+
+        // Path into common output
+        line(x, 396, x, 444, colour, active ? 6 : 3);
+        arrow(x, active ? 430 : 410, active, colour);
       }
-      line(width * 0.25, 432, width * 0.75, 432, ink, 5);
-      line(cx, 432, cx, 487, ink, 5);
-      halo(text(cx, 465, 'Common output', 21));
-      box(cx - 106, 487, 212, 68, '#edf3ee', '#526c5d');
-      text(cx, 513, 'Final drive', 22);
-      text(cx, 544, 'then differential', 20);
-      line(cx, 555, cx, 571, ink, 4);
-      arrow(cx, 571, true, ink);
-      text(cx, 604, 'Rear wheels', 21);
+
+      // Common output collector + solid rounded pill
+      line(width * 0.25, 444, width * 0.75, 444, ink, 5);
+      line(cx, 444, cx, 504, ink, 5);
+      pill(cx, 474, Math.min(168, width * 0.62), 28, '#f8faf8', '#b8c7be', 14);
+      text(cx, 480, 'Common output', narrow ? 17 : 19, ink, '700');
+
+      box(cx - 102, 504, 204, 66, '#edf3ee', '#526c5d');
+      text(cx, 530, 'Final drive', 21, ink, '700');
+      text(cx, 556, 'then differential', 18, '#465a50');
+      line(cx, 570, cx, 594, ink, 4);
+      arrow(cx, 594, true, ink);
+      text(cx, 624, 'Rear wheels', 20, ink, '700');
+
       const detail = [
         `Gear ${model.from} drives through K${model.outgoing}, which is closed. Gear ${model.to} is already selected on the other path, but K${model.incoming} is open. The common output turns the selected ${model.to} path back towards open K${model.incoming}; its shaft can run at a different speed from the engine. The grey upward arrow shows this mechanical connection, not a second engine-drive path.`,
         `Both gears stay selected. K${model.outgoing} releases as K${model.incoming} applies. Regulated clutch slip allows the engine speed to ${model.to > model.from ? 'fall for this upshift' : 'rise for this downshift'} towards the new ratio while drive is handed over. Amber indicates frictional handover, not fixed shares of torque or two rigidly locked clutches.`,

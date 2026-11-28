@@ -1,38 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="740" viewBox="0 0 400 740" role="img" aria-labelledby="title desc" font-family="sans-serif">
   <title id="title">Ideal third-gear speed, total torque and conserved power</title>
-  <desc id="desc">At 3,000 engine rpm and 200 Nm, the 2.9 manual's third ratio, 1.407, times its 3.875 final drive gives 5.452 total reduction. Wheel speed is 550 rpm; an illustrative 2.10 metre rolling circumference gives 69.3 kilometres per hour. Total torque after the final drive is 1,090 Nm, before division between the two rear wheels. Input and output power are both 62.8 kW, assuming a locked clutch, equal wheel speeds, no slip and no losses. Six bars compare ideal road speeds at the same engine rpm on a fixed zero to 300 kilometre per hour scale. This is gearing arithmetic, not an engine map or achievable top-speed prediction.</desc>
-  <rect width="360" height="640" fill="#f1f4ef"/>
+  <desc id="desc">At 3,000 engine rpm and 200 Nm, the 2.9 manual's third ratio, 1.407, times its 3.875 final drive gives 5.452 total reduction. Wheel speed is 550 rpm; an illustrative 2.10 metre rolling circumference gives 69.3 kilometres per hour. Total torque after the final drive is 1,090 Nm, before division between the two rear wheels. Input and output power are both 62.8 kW, assuming a locked clutch, equal wheel speeds, no slip and no losses. Paired bars for gears one to six compare ideal road speed on a fixed zero to 300 kilometre per hour scale against total axle torque on a fixed zero to 4,500 Newton-metre scale, showing the inverse speed-versus-torque trade-off across ratios. This is gearing arithmetic, not an engine map or achievable top-speed prediction.</desc>
+  <rect width="400" height="740" fill="#f1f4ef"/>
   <g fill="#243d32" text-anchor="middle">
-    <text x="180" y="27" font-size="22">Gear 3 · 1.407 : 1</text>
-    <text x="180" y="56" font-size="18">× 3.875 final drive = 5.452 total</text>
-    <text x="180" y="91" font-size="18">Ideal road speed</text>
-    <text x="180" y="133" font-size="34">69.3 km/h</text>
-    <text x="180" y="164" font-size="18">550 wheel rpm</text>
-    <text x="180" y="207" font-size="28">1,090 Nm total</text>
-    <text x="180" y="237" font-size="18">after final drive · from 200 Nm</text>
-    <text x="180" y="277" font-size="22">62.8 kW in = 62.8 kW out</text>
-    <text x="180" y="306" font-size="18">Ideal power is conserved</text>
-    <text x="180" y="350" font-size="21">Speed by gear · km/h</text>
-    <text x="180" y="379" font-size="18">3,000 engine rpm · fixed scale</text>
+    <text x="200" y="26" font-size="22" font-weight="700">Gear 3 · 1.407 : 1</text>
+    <text x="200" y="51" font-size="17" fill="#4c6155">× 3.875 final drive = 5.452 total</text>
+    <text x="200" y="82" font-size="16" fill="#4c6155">Ideal road speed</text>
+    <text x="200" y="118" font-size="34" font-weight="700" fill="#1d5038">69.3 km/h</text>
+    <text x="200" y="144" font-size="17">550 wheel rpm</text>
+    <text x="200" y="184" font-size="28" font-weight="700" fill="#8f4a1c">1,090 Nm total</text>
+    <text x="200" y="210" font-size="17" fill="#4c6155">after final drive · from 200 Nm</text>
+    <text x="200" y="246" font-size="21" font-weight="600">62.8 kW in = 62.8 kW out</text>
+    <text x="200" y="270" font-size="16" fill="#4c6155">Ideal power is conserved</text>
+    <text x="200" y="312" font-size="19" font-weight="700">Speed vs total axle torque by gear</text>
+    <text x="200" y="336" font-size="16" fill="#4c6155">3,000 rpm · 200 Nm · fixed scales</text>
   </g>
-  <path d="M0 323H360" fill="none" stroke="#c2cec5"/>
-  <path d="M32 412V603M118.667 412V603M205.333 412V603M292 412V603" fill="none" stroke="#d5ded6"/>
-  <g fill="#243d32" text-anchor="middle" font-size="16">
-    <text x="32" y="405">0</text><text x="118.667" y="405">100</text><text x="205.333" y="405">200</text><text x="292" y="405">300</text>
+  <path d="M0 286H400" fill="none" stroke="#c2cec5"/>
+  <rect x="62" y="349" width="12" height="12" rx="2" fill="#286449"/>
+  <text x="79" y="360" font-size="14" font-weight="600" fill="#1d5038">Speed (km/h)</text>
+  <rect x="210" y="349" width="12" height="12" rx="2" fill="#b86b35"/>
+  <text x="227" y="360" font-size="14" font-weight="600" fill="#8f4a1c">Torque (Nm)</text>
+  <path d="M32 398V662M120 398V662M208 398V662M296 398V662" fill="none" stroke="#d5ded6"/>
+  <g fill="#1d5038" text-anchor="middle" font-size="13">
+    <text x="32" y="391">0</text><text x="120" y="391">100</text><text x="208" y="391">200</text><text x="296" y="391">300</text>
   </g>
-  <g fill="#c2cec5">
-    <rect x="32" y="416" width="23.055" height="22"/>
-    <rect x="32" y="448" width="41.240" height="22"/>
-    <rect x="32" y="480" width="60.087" height="22" fill="#286449"/>
-    <rect x="32" y="512" width="74.616" height="22"/>
-    <rect x="32" y="544" width="86.975" height="22"/>
-    <rect x="32" y="576" width="100.525" height="22"/>
+  <g fill="#8f4a1c" text-anchor="middle" font-size="13">
+    <text x="32" y="678">0</text><text x="120" y="678">1,500</text><text x="208" y="678">3,000</text><text x="296" y="678">4,500</text>
+  </g>
+  <rect x="4" y="487" width="392" height="40" rx="4" fill="#e3ece4" stroke="#b9cbbd"/>
+  <g fill="#95b2a2">
+    <rect x="32" y="403" width="23.409" height="14" rx="2"/>
+    <rect x="32" y="447" width="41.874" height="14" rx="2"/>
+    <rect x="32" y="491" width="61.011" height="14" rx="2" fill="#286449"/>
+    <rect x="32" y="535" width="75.766" height="14" rx="2"/>
+    <rect x="32" y="579" width="88.315" height="14" rx="2"/>
+    <rect x="32" y="623" width="102.072" height="14" rx="2"/>
+  </g>
+  <g fill="#d5b396">
+    <rect x="32" y="420" width="166.726" height="14" rx="2"/>
+    <rect x="32" y="464" width="93.207" height="14" rx="2"/>
+    <rect x="32" y="508" width="63.972" height="14" rx="2" fill="#b86b35"/>
+    <rect x="32" y="552" width="51.514" height="14" rx="2"/>
+    <rect x="32" y="596" width="44.194" height="14" rx="2"/>
+    <rect x="32" y="640" width="38.237" height="14" rx="2"/>
   </g>
   <g fill="#243d32" font-size="18" text-anchor="middle">
-    <text x="12" y="434">1</text><text x="12" y="466">2</text><text x="12" y="498">3</text><text x="12" y="530">4</text><text x="12" y="562">5</text><text x="12" y="594">6</text>
+    <text x="16" y="424">1</text>
+    <text x="16" y="468">2</text>
+    <text x="16" y="512" fill="#1d5038" font-weight="700">3</text>
+    <text x="16" y="556">4</text>
+    <text x="16" y="600">5</text>
+    <text x="16" y="644">6</text>
   </g>
-  <g fill="#4c6155" font-size="18" text-anchor="end">
-    <text x="358" y="434">26.6</text><text x="358" y="466">47.6</text><text x="358" y="498" fill="#1d5038">69.3</text><text x="358" y="530">86.1</text><text x="358" y="562">100.4</text><text x="358" y="594">116.0</text>
+  <g fill="#3f584b" font-size="13" text-anchor="end">
+    <text x="390" y="414">26.6 km/h</text>
+    <text x="390" y="458">47.6 km/h</text>
+    <text x="390" y="502" fill="#1d5038" font-weight="700">69.3 km/h</text>
+    <text x="390" y="546">86.1 km/h</text>
+    <text x="390" y="590">100.4 km/h</text>
+    <text x="390" y="634">116.0 km/h</text>
   </g>
-  <text x="180" y="631" font-size="18" text-anchor="middle" fill="#243d32">Ideal gearing, not a top-speed forecast</text>
+  <g fill="#734b2a" font-size="13" text-anchor="end">
+    <text x="390" y="431">2,842 Nm</text>
+    <text x="390" y="475">1,589 Nm</text>
+    <text x="390" y="519" fill="#8f4a1c" font-weight="700">1,090 Nm</text>
+    <text x="390" y="563">878 Nm</text>
+    <text x="390" y="607">753 Nm</text>
+    <text x="390" y="651">652 Nm</text>
+  </g>
+  <text x="200" y="706" font-size="14" text-anchor="middle" fill="#4c6155">Illustrative 2.10 m tyre · lossless</text>
+  <text x="200" y="728" font-size="16" text-anchor="middle" fill="#243d32">Ideal gearing, not a top-speed forecast</text>
 </svg>

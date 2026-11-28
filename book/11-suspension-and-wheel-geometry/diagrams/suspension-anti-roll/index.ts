@@ -31,14 +31,19 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       const diagramWidth = Math.min(width, 460);
       const drawing = svg.append('g').attr('transform', `translate(${(width - diagramWidth) / 2},0)`);
       const centreX = diagramWidth / 2;
-      const leftX = 47;
-      const rightX = diagramWidth - 81;
-      const barY = 128;
-      const armTip = (x: number, travel: number): [number, number] => [x + 28 * Math.cos(travel * 0.018), 198 - travel];
+      const leftX = 48;
+      const rightX = diagramWidth - 88;
+      const barY = 124;
+      // Constant-length oblique foreshortened rotating arm across -30..+30 mm.
+      const armTip = (x: number, travel: number): [number, number] => {
+        const angle = 0.85 - (travel / 30) * 0.52;
+        return [x + 42 * Math.cos(angle), barY + 54 * Math.sin(angle)];
+      };
       const leftTip = armTip(leftX, state.leftMm);
       const rightTip = armTip(rightX, state.rightMm);
       const diff = differentialTravel(state.leftMm, state.rightMm);
       const colour = Math.abs(diff) < 0.01 ? '#637a6e' : '#a6552b';
+      const signed = (value: number) => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value)}`;
       const text = (x: number, y: number, content: string | number, size = 16, fill = '#273e35') =>
         drawing
           .append('text')
@@ -88,20 +93,28 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       };
 
       text(centreX, 23, 'Body held level', 18);
-      text(centreX, 47, 'Bushes allow bar rotation');
+      text(centreX, 46, 'Bushes allow bar rotation');
       path(
         [
-          [27, 72],
-          [diagramWidth - 27, 72],
+          [24, 70],
+          [diagramWidth - 24, 70],
         ],
         '#273e35',
         10,
       );
-      const mountXs = [leftX + 40, rightX - 22];
+      drawing
+        .append('text')
+        .attr('x', 26)
+        .attr('y', 60)
+        .attr('text-anchor', 'start')
+        .attr('font-size', 14)
+        .attr('fill', '#526159')
+        .text('Body');
+      const mountXs = [leftX + 42, rightX - 24];
       for (const x of mountXs)
         path(
           [
-            [x, 77],
+            [x, 75],
             [x, barY - 11],
           ],
           '#82988d',
@@ -136,10 +149,10 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           7,
         );
       }
-      text(centreX, 111, 'Torsion section');
+      text(centreX, 108, 'Torsion section');
       path(
         [
-          [centreX, 115],
+          [centreX, 112],
           [centreX, barY - 4.5],
         ],
         '#82988d',
@@ -150,13 +163,13 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         [rightX, rightTip],
       ] as const) {
         path([[x, barY], tip], colour, 7);
-        path([tip, [tip[0], tip[1] + 70]], '#273e35', 3);
+        path([tip, [tip[0], tip[1] + 62]], '#273e35', 3);
         joint(...tip);
-        joint(tip[0], tip[1] + 70);
+        joint(tip[0], tip[1] + 62);
         drawing
           .append('rect')
           .attr('x', tip[0] - 15)
-          .attr('y', tip[1] + 55)
+          .attr('y', tip[1] + 47)
           .attr('width', 30)
           .attr('height', 50)
           .attr('rx', 7)
@@ -164,14 +177,14 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         drawing
           .append('circle')
           .attr('cx', tip[0])
-          .attr('cy', tip[1] + 70)
+          .attr('cy', tip[1] + 62)
           .attr('r', 5)
           .attr('fill', '#faf8f1');
       }
-      text(centreX, 185, 'Lever arms');
+      text(centreX, 174, 'Lever arms');
       path(
         [
-          [centreX - 44, 180],
+          [centreX - 44, 169],
           [(leftX + leftTip[0]) / 2, (barY + leftTip[1]) / 2],
         ],
         '#82988d',
@@ -179,41 +192,58 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       );
       path(
         [
-          [centreX + 44, 180],
+          [centreX + 44, 169],
           [(rightX + rightTip[0]) / 2, (barY + rightTip[1]) / 2],
         ],
         '#82988d',
         1.5,
       );
-      text(centreX, 232, 'Drop links');
+      text(centreX, 224, 'Drop links');
       path(
         [
-          [centreX - 42, 238],
-          [leftTip[0], leftTip[1] + 35],
+          [centreX - 42, 220],
+          [leftTip[0], leftTip[1] + 31],
         ],
         '#82988d',
         1.5,
       );
       path(
         [
-          [centreX + 42, 238],
-          [rightTip[0], rightTip[1] + 35],
+          [centreX + 42, 220],
+          [rightTip[0], rightTip[1] + 31],
         ],
         '#82988d',
         1.5,
       );
-      const signed = (value: number) => `${value > 0 ? '+' : ''}${value}`;
-      text(leftX + 28, 350, `Left ${signed(state.leftMm)} mm`);
-      text(rightX + 28, 350, `Right ${signed(state.rightMm)} mm`);
+      text(centreX, 278, 'Suspension', 15, '#526159');
+      path(
+        [
+          [centreX - 42, 274],
+          [leftTip[0] + 15, leftTip[1] + 72],
+        ],
+        '#82988d',
+        1.2,
+      );
+      path(
+        [
+          [centreX + 42, 274],
+          [rightTip[0] - 15, rightTip[1] + 72],
+        ],
+        '#82988d',
+        1.2,
+      );
+      // Generous clearance (>= 16 px) below wheel blocks even at -30 mm rebound.
+      text(leftX + 24, 314, `Left ${signed(state.leftMm)} mm`);
+      text(rightX + 24, 314, `Right ${signed(state.rightMm)} mm`);
       if (diff !== 0) {
-        arrow(leftTip[0] - 29, leftTip[1] + 80, diff > 0);
-        arrow(rightTip[0] + 29, rightTip[1] + 80, diff < 0);
+        arrow(leftTip[0] - 27, leftTip[1] + 72, diff > 0);
+        arrow(rightTip[0] + 27, rightTip[1] + 72, diff < 0);
       }
-      text(centreX, 374, diff === 0 ? 'No added bar force in this ideal case' : 'Arrows: bar force on suspension');
+      text(centreX, 344, diff === 0 ? 'No added bar force in this ideal case' : 'Arrows: bar force on suspension');
       path(
         [
-          [14, 393],
-          [diagramWidth - 14, 393],
+          [14, 366],
+          [diagramWidth - 14, 366],
         ],
         '#c2cbc5',
         1,
@@ -221,21 +251,44 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
 
       // Overlay both end orientations as seen from ONE direction along the shaft.
       // The visual angles are deliberately exaggerated, not a kinematic solution.
-      text(centreX, 421, 'Compare both bar ends');
-      text(centreX, 443, 'Same viewing direction along the shaft', 15);
-      const dialY = 493;
+      text(centreX, 396, 'Compare both bar ends', 17);
+      text(centreX, 418, 'Same viewing direction along the shaft', 15);
+      const dialY = 474;
       drawing
         .append('circle')
         .attr('cx', centreX)
         .attr('cy', dialY)
-        .attr('r', 35)
+        .attr('r', 36)
         .attr('fill', 'none')
         .attr('stroke', '#c2cbc5')
         .attr('stroke-width', 2);
+      // Shaded twist-angle sector between Left and Right spoke orientations.
+      const angleL = Math.PI / 2 + state.leftMm * 0.018;
+      const angleR = Math.PI / 2 + state.rightMm * 0.018;
+      if (Math.abs(diff) > 0.01) {
+        const startA = Math.min(angleL, angleR);
+        const endA = Math.max(angleL, angleR);
+        const rSector = 33;
+        const x1 = centreX + rSector * Math.cos(startA);
+        const y1 = dialY + rSector * Math.sin(startA);
+        const x2 = centreX + rSector * Math.cos(endA);
+        const y2 = dialY + rSector * Math.sin(endA);
+        drawing
+          .append('path')
+          .attr('d', `M${centreX},${dialY}L${x1},${y1}A${rSector},${rSector} 0 0 1 ${x2},${y2}Z`)
+          .attr('fill', '#a6552b')
+          .attr('fill-opacity', 0.22);
+        drawing
+          .append('path')
+          .attr('d', `M${x1},${y1}A${rSector},${rSector} 0 0 1 ${x2},${y2}`)
+          .attr('fill', 'none')
+          .attr('stroke', '#a6552b')
+          .attr('stroke-width', 2.5);
+      }
       path(
         [
           [centreX, dialY],
-          [centreX, dialY + 35],
+          [centreX, dialY + 36],
         ],
         '#82988d',
         2,
@@ -251,28 +304,28 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           sw,
         );
       };
-      spoke(state.leftMm, '#273e35', 35, 6);
-      spoke(state.rightMm, '#a6552b', 27, 3);
-      text(centreX - 104, 478, 'Left end');
+      spoke(state.leftMm, '#273e35', 36, 6);
+      spoke(state.rightMm, '#a6552b', 28, 3);
+      text(centreX - 104, 460, 'Left end');
       path(
         [
-          [centreX - 123, 491],
-          [centreX - 85, 491],
+          [centreX - 123, 473],
+          [centreX - 85, 473],
         ],
         '#273e35',
         6,
       );
-      text(centreX + 104, 478, 'Right end');
+      text(centreX + 104, 460, 'Right end');
       path(
         [
-          [centreX + 85, 491],
-          [centreX + 123, 491],
+          [centreX + 85, 473],
+          [centreX + 123, 473],
         ],
         '#a6552b',
         3,
       );
-      text(centreX, 553, `${Math.abs(diff)} mm wheel-travel difference`, 18);
-      text(centreX, 575, diff === 0 ? 'Ends match: no added twist' : 'Ends differ: added torsional twist');
+      text(centreX, 540, `${Math.abs(diff)} mm wheel-travel difference`, 18);
+      text(centreX, 566, diff === 0 ? 'Ends match: no added twist' : 'Ends differ: added torsional twist');
       explanation.textContent =
         diff === 0
           ? `${state.leftMm === 0 ? 'Both wheels are at the zero-travel reference; there is no added rotation or twist.' : `Equal ${signed(state.leftMm)} mm travel turns both arms together: the bar rotates in its body bushes without added torsional twist.`} The individual road springs still respond to body-relative travel. The dashed inset line marks the zero-travel orientation.`
@@ -291,7 +344,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
     min: -30,
     max: 30,
     value: state.leftMm,
-    format: (v) => `${v} mm`,
+    format: (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)} mm`,
     signal,
     onChange: (value) => {
       state.leftMm = value;
@@ -303,7 +356,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
     min: -30,
     max: 30,
     value: state.rightMm,
-    format: (v) => `${v} mm`,
+    format: (v) => `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)} mm`,
     signal,
     onChange: (value) => {
       state.rightMm = value;

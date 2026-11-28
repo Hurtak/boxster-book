@@ -174,8 +174,8 @@ export function roofArtwork(position: number) {
       <path d="M309 108 L311 115 L318 115" fill="none" stroke="#637b70" stroke-width="2"/>
       <path d="M${hx} ${hy + 8} l${position === 0 ? '3 3 v4 h-5' : '-6 9 h-6 l-2 -3'}" fill="none" stroke="#a56d34" stroke-width="2.7"/>
       ${position > 1 ? `<path d="M${hx} ${hy + 3} l-4 -2" stroke="#c7b28d" stroke-width="2.5"/>` : ''}
-      ${position === 2 ? '<path d="M328 79 Q342 55 370 59 M360 54 L370 59 L361 66" fill="none" stroke="#a56d34" stroke-width="2"/>' : ''}
-      ${position === 3 ? '<path d="M402 110 Q401 151 420 169 M411 164 L420 169 L421 159" fill="none" stroke="#a56d34" stroke-width="2"/>' : ''}
+      ${position === 2 ? '<path d="M342 74 Q356 54 382 58 M372 53 L382 58 L373 65" fill="none" stroke="#a56d34" stroke-width="2"/>' : ''}
+      ${position === 3 ? '<path d="M418 106 Q418 136 430 156 M421 152 L430 156 L430 146" fill="none" stroke="#a56d34" stroke-width="2"/>' : ''}
     </g>`;
 }
 
@@ -196,35 +196,35 @@ export function roofCallouts(s: number) {
         [384, 62],
         [508, 115],
         [567, 119],
-        [466, 268],
+        [452, 268],
       ],
       [
         [294, 75],
         [384, 62],
         [508, 115],
         [567, 119],
-        [466, 268],
+        [452, 268],
       ],
       [
-        [347, 54],
-        [431, 53],
-        [503, 127],
-        [575, 81],
-        [466, 268],
+        [312, 50],
+        [428, 48],
+        [490, 86],
+        [582, 84],
+        [452, 268],
       ],
       [
-        [410, 92],
-        [483, 75],
-        [523, 163],
-        [575, 91],
-        [466, 268],
+        [416, 72],
+        [483, 66],
+        [546, 146],
+        [582, 88],
+        [452, 268],
       ],
       [
-        [382, 268],
-        [450, 125],
-        [424, 268],
-        [562, 110],
-        [466, 268],
+        [352, 268],
+        [468, 108],
+        [400, 268],
+        [562, 106],
+        [448, 268],
       ],
     ][s],
   };
@@ -287,9 +287,9 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         // component targets stay unchanged as the composition gets narrower.
         const stowedOffsets: Record<number, number> = { 0: -1, 2: 0, 4: 1 };
         const slot = stowedOffsets[i];
-        const centre = offset + 424 * scale;
+        const centre = offset + 400 * scale;
         const bx =
-          s === 4 && slot !== undefined ? centre + slot * Math.max(24, 42 * scale) : offset + marker[0] * scale;
+          s === 4 && slot !== undefined ? centre + slot * Math.max(26, 48 * scale) : offset + marker[0] * scale;
         const by = top + marker[1] * scale;
         svg
           .append('path')
@@ -321,7 +321,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       });
       const driveTop = keyTop + (compact ? 5 : 3) * 24 + 15;
       stage.style.height = `${Math.max(compact ? 420 : 500, Math.ceil(driveTop + 28))}px`;
-      text(0, driveTop, '1 motor → 2 flexible drive shafts', 14);
+      text(0, driveTop, '1 motor → 2 flexible rotary shafts', 14);
       text(0, driveTop + 22, '→ left/right gearboxes → roof + cover', 14);
       explanation.textContent = stages[s][1];
       host.dataset.roofStage = String(s);

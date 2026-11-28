@@ -180,6 +180,7 @@ export function createAssembly() {
     [0, 0.255, 0.1],
     [0, -0.28, 0],
     'PET 801-020 separates the formed floor from the left and right seat-support frames. Its raised centre is the tunnel, shown separately here to explain the section. Ribs, dimensions and seams remain illustrative rather than a factory pressing or weld map.',
+    [0.38, 0.02, 0.38],
   );
   for (const side of [-1, 1]) {
     box(floor, [0.52, 0.025, 1.55], m.metal, [side * 0.38, 0, 0]);
@@ -197,11 +198,19 @@ export function createAssembly() {
     [0, 0.285, 0.1],
     [0, 0.24, 0.1],
     'PET 801-020, item 2, identifies separate left and right formed seat-support frames beside the centre tunnel. Their open shapes support the seat mounting regions above the floor. They are joined body parts; the separation here does not imply bolt-on removal.',
+    [0.38, 0.055, -0.18],
   );
   for (const side of [-1, 1]) {
     const centre = side * 0.38;
-    for (const x of [-0.225, 0.225]) box(supports, [0.045, 0.065, 1.02], m.warm, [centre + x, 0.025, 0]);
-    for (const z of [-0.49, 0.03, 0.49]) box(supports, [0.49, 0.065, 0.055], m.warm, [centre, 0.025, z]);
+    for (const x of [-0.225, 0.225]) {
+      box(supports, [0.045, 0.065, 1.02], m.warm, [centre + x, 0.025, 0]);
+      // Lower floor-mounting flange rails visually tie the support frame to the floor pan.
+      box(supports, [0.072, 0.012, 1.06], m.metal, [centre + x, -0.008, 0]);
+    }
+    for (const z of [-0.49, 0.03, 0.49]) {
+      box(supports, [0.49, 0.065, 0.055], m.warm, [centre, 0.025, z]);
+      box(supports, [0.49, 0.012, 0.08], m.metal, [centre, -0.008, z]);
+    }
   }
   const left = part(
     root,
@@ -230,6 +239,7 @@ export function createAssembly() {
     [0, 0.285, 0.1],
     [0, 0.3, 0],
     'The raised centre tunnel is a formed region of the lower shell. It joins the floor areas and transverse regions; it is not a separate ladder chassis. Trim above it is not represented.',
+    [0, 0.165, -0.22],
   );
   box(tunnel, [0.19, 0.025, 1.55], m.green, [0, 0.145, 0]);
   for (const side of [-1, 1]) {
@@ -246,8 +256,15 @@ export function createAssembly() {
     'Ahead of the footwells, the front bulkhead region joins the lower cabin, the side structures and the base of the windscreen frame. Its transverse connection is part of the shell rather than a luggage lid.',
   );
   formedWall(front, m.warm, 1.42, 0.32);
+  // Subtle crossmember relief and footwell stiffening ribs along the cabin face.
+  box(front, [1.34, 0.032, 0.028], m.metal, [0, 0.215, -0.02]);
+  box(front, [1.34, 0.026, 0.026], m.green, [0, 0.095, -0.022]);
   // Two shallow toe-board slopes connect the wall to the floor.
-  for (const side of [-1, 1]) box(front, [0.49, 0.024, 0.25], m.metal, [side * 0.36, 0.035, -0.11], [0.18, 0, 0]);
+  for (const side of [-1, 1]) {
+    box(front, [0.49, 0.024, 0.25], m.metal, [side * 0.36, 0.035, -0.11], [0.18, 0, 0]);
+    for (const dx of [-0.12, 0.12])
+      box(front, [0.022, 0.016, 0.21], m.warm, [side * 0.36 + dx, 0.052, -0.11], [0.18, 0, 0]);
+  }
   const rear = part(
     root,
     'rear-bulkhead',
@@ -262,8 +279,9 @@ export function createAssembly() {
     'rear-service-cover',
     'Rear-wall service cover',
     [0, 0.285, -0.642],
-    [0.58, 0.58, 0.25],
+    [-0.12, 0.56, 0.28],
     'The separate rear-wall engine-access cover is PET 807-005, item 10, behind cabin trim items 11 and 12. It is different from the top engine cover, item 5, and its seal, item 7. The lower notch and stiffening ribs are schematic; no removal sequence or seal specification is inferred.',
+    [0, 0.24, 0.018],
   );
   const cover = new THREE.Shape();
   accessOutline(cover);
@@ -278,6 +296,7 @@ export function createAssembly() {
     [0, 0, 0],
     [0, 0.38, 0.1],
     'The windscreen frame contains a reinforced steel element and continues into the front cabin structure. Its outer shape is shared with the car; the internal steel reinforcement is not separately sectioned. Glass stays with the fading car context. This is not a folding roof bow.',
+    [0, 1.202, 0.112],
   );
   windscreenFrame(frame, palette());
   for (const side of [-1, 1]) {

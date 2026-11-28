@@ -41,6 +41,8 @@ export const config: ExplorerConfig = {
   finishInstallation(model) {
     const m = materials(),
       lamp = model.getObjectByName('headlamp')!;
+    model.updateMatrixWorld(true);
+    const rearPoints: THREE.Vector3[] = [];
     for (const name of ['projector-1', 'high-beam-reflector-1']) {
       const optic = lamp.getObjectByName(name)!;
       cylinder(optic, 0.011, 0.035, m.black, [0, 0, -0.045], [Math.PI / 2, 0, 0]);
@@ -55,10 +57,22 @@ export const config: ExplorerConfig = {
         0.0012,
         m.warm,
       );
+      const rear = new THREE.Vector3(0, 0, -0.068);
+      optic.localToWorld(rear);
+      rearPoints.push(lamp.worldToLocal(rear));
     }
+    // Subtle mounting carrier tray and rear multi-pin connector behind the optics.
+    const [mainRear, highRear] = rearPoints;
+    const mid = mainRear.clone().add(highRear).multiplyScalar(0.5);
+    const trayY = Math.min(mainRear.y, highRear.y) - 0.052;
+    box(lamp, [0.16, 0.011, 0.1], m.dark, [mid.x, trayY, mid.z - 0.012]);
+    for (const p of rearPoints) beam(lamp, [p.x, p.y - 0.016, p.z], [p.x, trayY, p.z], 0.0065, m.dark);
+    box(lamp, [0.042, 0.026, 0.028], m.black, [mid.x, trayY + 0.019, mid.z - 0.052]);
+    for (const dx of [-0.01, 0, 0.01])
+      cylinder(lamp, 0.0024, 0.012, m.warm, [mid.x + dx, trayY + 0.019, mid.z - 0.069], [Math.PI / 2, 0, 0]);
   },
   direction: [1.15, 0.9, 1.65],
-  note: 'Standard halogen, left-hand-drive layout. UK right-hand-drive controls, fuse carrier and cables differ. Harness routes, distributor mounting, fuse count and lamp/internal geometry are illustrative; no pinouts or ratings are supplied.',
+  note: 'Standard halogen, left-hand-drive layout. UK right-hand-drive controls, fuse carrier and cables differ. Amber dashed links: electrical power; slate-blue links: control signals. Harness routes, distributor mounting, fuse count and lamp/internal geometry are illustrative; no pinouts or ratings are supplied.',
   connections: [
     {
       from: 'battery',
@@ -290,12 +304,14 @@ export function createAssembly() {
     'earth-return',
     'Body and engine earth',
     [0, 0.27, 0],
-    [0.3, -0.1, 0],
+    [0, -0.34, 0],
     'Battery negative connects to the body, and a separate earth strap joins the engine to the body. Conductive joints complete return paths. The visible rails stand for body continuity, not dedicated return cables running their full length.',
+    [0.42, 0.04, -0.87],
   );
-  for (const x of [-0.54, 0.54]) beam(earth, [x, 0, -1.2], [x, 0, 1.15], 0.014, m.metal);
-  beam(earth, [-0.54, 0, 0.7], [0.54, 0, 0.7], 0.014, m.metal);
-  beam(earth, [-0.54, 0, -0.9], [0.54, 0, -0.9], 0.014, m.metal);
+  // Thin schematic continuity rails emphasize body conductivity rather than heavy cables.
+  for (const x of [-0.54, 0.54]) beam(earth, [x, 0, -1.2], [x, 0, 1.15], 0.0075, m.metal);
+  beam(earth, [-0.54, 0, 0.7], [0.54, 0, 0.7], 0.0075, m.metal);
+  beam(earth, [-0.54, 0, -0.9], [0.54, 0, -0.9], 0.0075, m.metal);
   tube(
     earth,
     [
@@ -307,8 +323,8 @@ export function createAssembly() {
     0.012,
     m.black,
   );
-  // Parallel strands suggest a flexible bonding strap, not a harness pinout.
-  for (const dy of [-0.006, 0, 0.006])
+  // Parallel braided strands highlight the flexible body-to-engine bonding strap.
+  for (const dy of [-0.009, -0.003, 0.003, 0.009])
     tube(
       earth,
       [
@@ -316,15 +332,18 @@ export function createAssembly() {
         [0.42, 0.04 + dy, -0.87],
         [0.28, 0.13 + dy, -0.87],
       ],
-      0.003,
+      0.0032,
       m.warm,
     );
   for (const p of [
     [-0.54, 0, 1.07],
     [0.54, 0, -0.88],
     [0.28, 0.13, -0.87],
-  ] as const)
-    lug(earth, p, m.metal);
+  ] as const) {
+    box(earth, [0.036, 0.022, 0.036], m.dark, [p[0], p[1] - 0.006, p[2]]);
+    lug(earth, p, m.warm);
+    cylinder(earth, 0.0075, 0.024, m.metal, [p[0], p[1] + 0.006, p[2]], [0, 0, 0]);
+  }
 
   const starter = part(
     root,
@@ -375,7 +394,7 @@ export function createAssembly() {
     'alternator-drive',
     'Alternator and belt drive',
     [0.12, 0.65, -0.57],
-    [-0.36, 0.28, -0.15],
+    [-0.42, 0.3, -0.15],
     'The engine belt turns the alternator pulley and rotor. Windings generate AC; rectification supplies DC to the vehicle. This cutaway omits most casing and shows only part of the accessory belt circuit.',
   );
   mesh(
@@ -425,65 +444,15 @@ export function createAssembly() {
     [0.26, 0.18, 0.2],
     'The standard main headlamp contains separate H7 and H9 halogen road-light bulbs and a direction-indicator bulb. A carrier and connector locate the assembly. The lower module combines a rectangular fog lamp with an LED position-light module. These optics are illustrative.',
   );
-  const reflector = m.metal.clone();
-  reflector.side = THREE.DoubleSide;
-  const profile = [
-    [0.014, -0.055],
-    [0.035, -0.048],
-    [0.07, -0.025],
-    [0.105, 0.02],
-    [0.12, 0.06],
-  ].map(([r, y]) => new THREE.Vector2(r, y));
-  const mainReflector = mesh(
-    headlamp,
-    new THREE.LatheGeometry(profile, 40),
-    reflector,
-    [0.032, 0.027, 0.01],
-    longitudinal,
-  );
-  mainReflector.scale.setScalar(0.65);
-  const secondReflector = mesh(
-    headlamp,
-    new THREE.LatheGeometry(profile, 32),
-    reflector,
-    [-0.055, -0.051, 0.025],
-    longitudinal,
-  );
-  secondReflector.scale.setScalar(0.36);
-  sphere(headlamp, 0.122, m.glass, [0, 0, 0.068], [1, 1, 0.24]);
-  for (const [x, y] of [
-    [0.032, 0.027],
-    [-0.055, -0.051],
-  ]) {
-    cylinder(headlamp, 0.011, 0.035, m.black, [x, y, -0.013], longitudinal);
-    sphere(headlamp, 0.015, m.glass, [x, y, 0.015], [0.7, 0.7, 1.3]);
-    for (const dx of [-0.003, 0.003]) beam(headlamp, [x + dx, y, 0], [x + dx, y, 0.026], 0.0012, m.metal);
-    tube(
-      headlamp,
-      [
-        [x - 0.003, y, 0.026],
-        [x, y + 0.003, 0.028],
-        [x + 0.003, y, 0.026],
-      ],
-      0.0012,
-      m.warm,
-    );
-  }
-  box(headlamp, [0.075, 0.015, 0.014], m.warm, [0.018, -0.086, 0.052]);
-  ringZ(headlamp, 0.125, 0.118, 0.018, m.black, [0, 0, 0.06]);
-  box(headlamp, [0.23, 0.012, 0.13], m.dark, [0, -0.13, -0.018]);
-  box(headlamp, [0.04, 0.028, 0.025], m.black, [0, -0.1, -0.05]);
-  box(headlamp, [0.2, 0.06, 0.06], m.dark, [0, -0.19, 0.095]);
-  box(headlamp, [0.075, 0.032, 0.011], m.metal, [-0.052, -0.19, 0.128]);
-  box(headlamp, [0.065, 0.022, 0.006], m.glass, [-0.052, -0.19, 0.137]);
-  for (let i = 0; i < 5; i++) box(headlamp, [0.018, 0.012, 0.008], m.glass, [-0.02 + i * 0.027, -0.18, 0.129]);
+  // Replaced on installation by reuseCarParts; minimal placeholder keeps standalone bounds valid.
+  box(headlamp, [0.22, 0.28, 0.24], m.dark, [-0.04, -0.06, 0.04]);
 
   const controls = part(
     root,
     'request-controls',
     'Ignition and lighting controls',
     [0.43, 0.7, 0.51],
-    [0.13, 0.34, 0],
+    [0.48, 0.24, -0.14],
     'The ignition system checks the code in the key’s transponder before permitting starting; a separate circuit requests cranking. The lighting switch requests a lighting mode. These controls and symbolic electronics do not depict module brackets, CAN topology or security procedures.',
   );
   cylinder(controls, 0.028, 0.035, m.metal, [0, 0, 0], longitudinal);

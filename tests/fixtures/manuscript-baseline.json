@@ -2133,10 +2133,10 @@
           "captionHash": "478b46fae27850dad77ab0a6b2374d203781e555e8ace35b4662a2140550ebbf"
         },
         {
-          "alt": "Factory rear axle with numbered strut, lower arm, guide link, toe link and drive shaft.",
+          "alt": "Factory rear axle with numbered strut, lower arm, anti-roll bar drop link, anti-roll bar and drive shaft.",
           "width": "385",
           "style": null,
-          "captionHash": "3845a2c372ba55a518a22f5b44cdab7bb6241eb12505540d889310a34bd59431"
+          "captionHash": "84cf9bb9f707965726b15348ce2ca75949b0539968365630615a1dcff23dc886"
         },
         {
           "alt": "A conceptual Boxster suspension corner routes vertical load through its coil-over strut and reacts tyre forces through the carrier, lower arm, guide and body. A key distinguishes the front steering tie rod from the rear toe-control link.",
@@ -2270,7 +2270,7 @@
         }
       ],
       "diagrams": ["suspension-explorer", "suspension-spring-damper", "suspension-anti-roll"],
-      "textHash": "3e27a5c3050c941546cc89c5b24a992f81ea8a98ad60fb0df6b0653df4466223"
+      "textHash": "152ca189e7a0d7878ee20d6b870e397651ab5e412c29195896e9c684fcb6efc7"
     },
     {
       "id": "steering-and-tyres",

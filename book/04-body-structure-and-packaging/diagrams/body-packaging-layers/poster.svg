@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" font-family="'Source Sans 3', Arial, sans-serif" role="img" aria-label="Rear-body cutaway: separate roof cover, boot lid and internal engine cover" viewBox="0 0 720 760">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="796" font-family="'Source Sans 3', Arial, sans-serif" role="img" aria-label="Rear-body cutaway: separate roof cover, boot lid and internal engine cover" viewBox="0 0 720 796">
   <title>Three spaces behind the seats, with different access covers</title>
-  <desc>Photo-guided rear-half centre cutaway, front to the left, with a rear wheel shown beyond the section. The reclining seat and rollover bar locate the roof bay above the engine. The engine is ahead of the rear axle; the separate 130-litre rear boot is farther back. A shallow roof-compartment cover and a different rear boot lid follow the curved rear deck. The carpet, ribbed top engine cover and perimeter seal are together in the car and separated only in the detail below. A second detail shows the oil and coolant filler cup behind its small flap inside the boot. Shapes and section positions are approximate, not measured CAD or removal instructions.</desc>
-  <rect width="720" height="760" fill="#f7f6f0"/>
+  <desc>Photo-guided rear-half centre cutaway, front to the left, with a rear wheel shown beyond the section. The reclining seat and rollover bar locate the roof bay above the engine. The engine is ahead of the rear axle; the separate 130-litre rear boot is farther back. A shallow roof-compartment cover and a different rear boot lid follow the curved rear deck. A separate orange rear-wall cover sits on the cabin rear wall. The carpet, ribbed top engine cover and perimeter seal are together in the car and separated only in the detail below. A second detail shows the oil and coolant filler cup behind its small flap inside the boot. Shapes and section positions are approximate, not measured CAD or removal instructions.</desc>
+  <rect width="720" height="796" fill="#f7f6f0"/>
   <text x="22" y="34" text-anchor="start" font-size="25" fill="#63736a">← Front</text>
   <text x="698" y="34" text-anchor="end" font-size="25" fill="#63736a">Rear →</text>
   <path d="M24 303H204Q219 298 231 264Q266 230 363 236L444 238Q561 233 653 266Q690 279 696 307L701 351Q704 386 686 418L679 438H604C601 361 568 313 516 313S430 356 427 438H24Z" fill="#e5eae2" stroke="#9aaa9d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -17,7 +17,7 @@
   <path d="M506.2917960675006 395.94657697249033L470.9607293518761 379.07377799390287L482.5409895214841 364.50981140863865L508.1272916521139 393.94348503732675" fill="#f6f6f1" stroke="#a7b3a8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M519.7082039324994 391.58732180445816L524.8372893047001 352.7714989498489L542.2669418204127 359.2844676641923L522.1804568989206 392.71399239157466" fill="#f6f6f1" stroke="#a7b3a8" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
   <circle cx="516" cy="403" r="14" fill="#b5c1b7" stroke="#899d8e" stroke-width="1.5"/>
-  <circle cx="516" cy="403" r="5" fill="#eaf0e8" stroke="none" stroke-width="2"/>
+  <circle cx="516" cy="403" r="5" fill="#eaf0e8" stroke="none"/>
   <path d="M433 438C435 365 466 319 516 319S594 361 598 438" fill="none" stroke="#a6b3a7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M433 483H603" fill="none" stroke="#d1d8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M166 386Q174 356 185 304L201 231Q210 213 208 190Q207 177 194 177H184Q174 178 171 192L163 226Q157 254 149 286L132 366Q129 378 116 378L56 375Q41 375 39 389L39 398Q40 407 55 409L153 414Q169 411 166 397Z" fill="#c5bba4" stroke="#59695e" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
@@ -26,9 +26,11 @@
   <path d="M219 269L224 183Q225 170 235 170Q245 170 247 183L250 257" fill="none" stroke="#829686" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M215 277L225 344L227 427" fill="none" stroke="#85998b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M222 341L231 345L232 398L225 403" fill="none" stroke="#a35d32" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="227" cy="352" r="2.5" fill="#a35d32" stroke="none" stroke-width="2"/>
-  <circle cx="229" cy="392" r="2.5" fill="#a35d32" stroke="none" stroke-width="2"/>
-  <text x="88" y="478" text-anchor="middle" font-size="24" fill="#63736a">Seat</text>
+  <circle cx="227" cy="352" r="2.5" fill="#a35d32" stroke="none"/>
+  <circle cx="229" cy="392" r="2.5" fill="#a35d32" stroke="none"/>
+  <text x="82" y="464" text-anchor="middle" font-size="24" fill="#63736a">Seat</text>
+  <path d="M226 404L178 498" fill="none" stroke="#a35d32" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="110" y="521" text-anchor="middle" font-size="22" fill="#a35d32">Rear-wall cover</text>
   <path d="M252 244Q326 228 431 241L429 248Q330 236 254 251Z" fill="#c7c299" stroke="#8a7e34" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M444 242Q551 237 652 269L650 276Q548 247 444 249Z" fill="#a9c4cf" stroke="#357694" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M437 242L437 253" fill="none" stroke="#f7f6f0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
@@ -36,19 +38,22 @@
   <path d="M332 94V182L356 235.315" fill="none" stroke="#8a7e34" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
   <text x="564" y="81" text-anchor="middle" font-size="27" fill="#357694">Rear boot lid</text>
   <path d="M564 94V199L579 250.846" fill="none" stroke="#357694" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M248 258Q324 247 429 257L424 310Q351 321 249 314L239 285Z" fill="#e5e2c8" stroke="#8a7e34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M254 294Q281 283 302 293L326 301Q346 304 363 292L407 284L417 294Q388 311 357 309L309 308Q280 301 254 306Z" fill="#b7af7d" stroke="#8a7e34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M260 293L295 300L339 300L396 289M264 307L300 312L356 312L405 299" fill="none" stroke="#6e653d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M319 296L335 291L383 282L394 286L344 300Z" fill="#c5d2ca" stroke="#838d80" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="330" y="280" text-anchor="middle" font-size="25" fill="#253d32">Roof bay</text>
+  <path d="M248 255Q324 245 429 255L424 310Q351 321 249 314L239 285Z" fill="#e5e2c8" stroke="#8a7e34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M254 298Q281 289 302 297L326 304Q346 306 363 297L407 290L417 298Q388 313 357 311L309 310Q280 304 254 308Z" fill="#b7af7d" stroke="#8a7e34" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M260 298L295 304L339 304L396 294M264 308L300 313L356 313L405 302" fill="none" stroke="#6e653d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M319 299L335 295L383 289L394 293L344 303Z" fill="#c5d2ca" stroke="#838d80" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="330" y="274" text-anchor="middle" font-size="23" fill="#253d32">Roof bay</text>
   <path d="M244 319Q325 322 421 316" fill="none" stroke="#697a64" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M243 326Q324 330 421 323L419 329Q326 335 244 332Z" fill="#cfb191" stroke="#a35d32" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M245 334Q326 338 419 331" fill="none" stroke="#665f50" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="254" cy="326" r="2" fill="#a35d32" stroke="none" stroke-width="2"/>
-  <circle cx="294" cy="326" r="2" fill="#a35d32" stroke="none" stroke-width="2"/>
-  <circle cx="335" cy="326" r="2" fill="#a35d32" stroke="none" stroke-width="2"/>
-  <circle cx="376" cy="326" r="2" fill="#a35d32" stroke="none" stroke-width="2"/>
-  <circle cx="411" cy="326" r="2" fill="#a35d32" stroke="none" stroke-width="2"/>
+  <circle cx="254" cy="326" r="2" fill="#a35d32" stroke="none"/>
+  <circle cx="294" cy="326" r="2" fill="#a35d32" stroke="none"/>
+  <circle cx="335" cy="326" r="2" fill="#a35d32" stroke="none"/>
+  <circle cx="376" cy="326" r="2" fill="#a35d32" stroke="none"/>
+  <circle cx="411" cy="326" r="2" fill="#a35d32" stroke="none"/>
+  <path d="M242 318H237V334H242" fill="none" stroke="#a35d32" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M237 334V552" fill="none" stroke="#a35d32" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <path d="M232 546L237 553L242 546" fill="none" stroke="#a35d32" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M245 370Q244 352 265 351L382 348Q404 348 410 371L416 409L403 432H255L241 413Z" fill="#c9d9ca" stroke="#176b53" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M263 352Q261 340 274 339L375 337Q388 338 390 350L378 360H278Z" fill="#99b7a1" stroke="#176b53" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M264 386Q256 365 270 356Q280 350 289 362" fill="none" stroke="#53836a" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
@@ -61,46 +66,49 @@
   <path d="M415 386L438 390L453 399H504L534 413L555 417L551 436H451L438 429H411Z" fill="#d3dcd1" stroke="#9daa9c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M438 397V426M451 403V430M466 406V432M480 408V433M496 410V433M510 413V434" fill="none" stroke="#afbcad" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M516 403V483" fill="none" stroke="#8e9e91" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
-  <text x="326" y="461" text-anchor="middle" font-size="26" fill="#176b53">Engine</text>
-  <text x="326" y="489" text-anchor="middle" font-size="23" fill="#63736a">ahead of rear axle</text>
-  <text x="516" y="510" text-anchor="middle" font-size="24" fill="#63736a">Rear axle</text>
+  <text x="332" y="461" text-anchor="middle" font-size="25" fill="#176b53">Engine</text>
+  <text x="332" y="487" text-anchor="middle" font-size="21" fill="#63736a">ahead of rear axle</text>
+  <text x="516" y="514" text-anchor="middle" font-size="23" fill="#63736a">Rear axle</text>
   <path d="M448 257Q550 253 647 283L651 321Q649 347 629 352L493 355Q470 351 464 330Z" fill="#dae8ed" stroke="#357694" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M458 265Q551 262 639 289L641 320Q639 337 623 342L494 346Q479 342 475 327" fill="none" stroke="#84a7b4" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M491 346L622 342M493 350L625 346" fill="none" stroke="#80a1aa" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="556" y="308" text-anchor="middle" font-size="25" fill="#253d32">Rear boot</text>
-  <text x="556" y="338" text-anchor="middle" font-size="25" fill="#357694">130 L</text>
+  <text x="558" y="308" text-anchor="middle" font-size="25" fill="#253d32">Rear boot</text>
+  <text x="558" y="338" text-anchor="middle" font-size="25" fill="#357694">130 L</text>
   <path d="M457 269L488 272L490 294L462 294Z" fill="#d5b99d" stroke="#a35d32" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
   <path d="M469 285L480 286" fill="none" stroke="#785e42" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M488.909 282H688V596.5H655.25" fill="none" stroke="#a35d32" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
-  <path d="M22 535H698" fill="none" stroke="#d1d8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="22" y="569" text-anchor="start" font-size="26" fill="#a35d32">Internal access · detail</text>
-  <text x="445" y="569" text-anchor="start" font-size="26" fill="#a35d32">Boot service flap</text>
-  <path d="M33 605Q36 592 52 590L122 582Q138 580 154 586L211 610Q222 615 218 628L199 640Q188 643 172 637L47 618Q32 616 33 605Z" fill="#c4cbb8" stroke="#6f7d69" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M53 600L177 620M65 591L193 631M90 588L207 620M53 611L152 591M84 623L178 602" fill="none" stroke="#8d9982" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="48" cy="604" r="3" fill="#f7f6f0" stroke="#6f7d69" stroke-width="1.5"/>
-  <circle cx="127" cy="590" r="3" fill="#f7f6f0" stroke="#6f7d69" stroke-width="1.5"/>
-  <circle cx="205" cy="619" r="3" fill="#f7f6f0" stroke="#6f7d69" stroke-width="1.5"/>
-  <circle cx="183" cy="635" r="3" fill="#f7f6f0" stroke="#6f7d69" stroke-width="1.5"/>
-  <path d="M33 649Q36 636 52 634L122 626Q138 624 154 630L211 654Q222 659 218 672L199 684Q188 687 172 681L47 662Q32 660 33 649Z" fill="#dfcab1" stroke="#a35d32" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M49 647L126 638L203 663L186 674L57 654ZM69 644L179 670M100 640L151 665M68 656L139 641M119 664L176 654" fill="none" stroke="#b38c62" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="47" cy="647" r="3" fill="#f7f6f0" stroke="#a35d32" stroke-width="1.5"/>
-  <circle cx="128" cy="634" r="3" fill="#f7f6f0" stroke="#a35d32" stroke-width="1.5"/>
-  <circle cx="207" cy="664" r="3" fill="#f7f6f0" stroke="#a35d32" stroke-width="1.5"/>
-  <circle cx="184" cy="678" r="3" fill="#f7f6f0" stroke="#a35d32" stroke-width="1.5"/>
-  <path d="M35 695Q38 682 55 681L124 674Q138 673 153 678L212 701Q222 706 217 716L198 727Q188 731 173 726L49 706Q34 704 35 695Z" fill="none" stroke="#665f50" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="247" y="615" text-anchor="start" font-size="25" fill="#253d32">Carpet</text>
-  <text x="247" y="660" text-anchor="start" font-size="25" fill="#a35d32">Top cover</text>
-  <text x="247" y="705" text-anchor="start" font-size="25" fill="#253d32">Seal</text>
-  <path d="M201.5 606H236M203.875 651H236M199.174 696H236" fill="none" stroke="#a35d32" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M453 600Q454 590 466 589L645 593Q658 593 660 607L664 683L447 683Z" fill="#d3ddd0" stroke="#6b786c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M466 610Q468 603 478 604L633 606Q643 607 644 617L646 667H462Z" fill="#a9b9aa" stroke="#6b786c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="505" cy="638" r="23" fill="#475c50" stroke="#304a3b" stroke-width="2"/>
-  <path d="M588 616L608 616L620 628L621 647L608 659L590 659L577 647L577 628Z" fill="#69a0b7" stroke="#357694" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M591 622L606 622L614 631V644L605 652H592L584 643V631Z" fill="none" stroke="#a7c8ce" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M484 627L490 621M480 641L485 648M500 660H508M523 644L528 637M520 621L514 617" fill="none" stroke="#304a3b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M494 635H510L514 640H504L501 647H496L493 640H489M498 630V635M589 638Q594 632 599 638T609 638M589 645Q594 639 599 645T609 645" fill="none" stroke="#edf2e6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M447 683L664 683L645 707L462 705Z" fill="#c4cdbd" stroke="#6b786c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M469 680V689M640 680V689M533 696H572" fill="none" stroke="#5c6d5b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="555.5" y="739" text-anchor="middle" font-size="24" fill="#a35d32">Oil + coolant fillers</text>
-  <text x="22" y="750" text-anchor="start" font-size="21" fill="#63736a">Layers separated only in detail</text>
+  <circle cx="464" cy="286" r="2.5" fill="#a35d32" stroke="none"/>
+  <path d="M462 288L426 320V638H447" fill="none" stroke="#a35d32" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4 5"/>
+  <path d="M22 542H226M248 542H414M438 542H698" fill="none" stroke="#d1d8cc" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="22" y="576" text-anchor="start" font-size="25" fill="#a35d32">Internal access · detail</text>
+  <text x="445" y="576" text-anchor="start" font-size="25" fill="#a35d32">Boot service flap</text>
+  <path d="M33 611Q36 598 52 596L122 588Q138 586 154 592L211 616Q222 621 218 634L199 646Q188 649 172 643L47 624Q32 622 33 611Z" fill="#c4cbb8" stroke="#6f7d69" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M53 606L177 626M65 597L193 637M90 594L207 626M53 617L152 597M84 629L178 608" fill="none" stroke="#8d9982" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="48" cy="610" r="3" fill="#f7f6f0" stroke="#6f7d69" stroke-width="1.5"/>
+  <circle cx="127" cy="596" r="3" fill="#f7f6f0" stroke="#6f7d69" stroke-width="1.5"/>
+  <circle cx="205" cy="625" r="3" fill="#f7f6f0" stroke="#6f7d69" stroke-width="1.5"/>
+  <circle cx="183" cy="641" r="3" fill="#f7f6f0" stroke="#6f7d69" stroke-width="1.5"/>
+  <path d="M33 655Q36 642 52 640L122 632Q138 630 154 636L211 660Q222 665 218 678L199 690Q188 693 172 687L47 668Q32 666 33 655Z" fill="#dfcab1" stroke="#a35d32" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M49 653L126 644L203 669L186 680L57 660ZM69 650L179 676M100 646L151 671M68 662L139 647M119 670L176 660" fill="none" stroke="#b38c62" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="47" cy="653" r="3" fill="#f7f6f0" stroke="#a35d32" stroke-width="1.5"/>
+  <circle cx="128" cy="640" r="3" fill="#f7f6f0" stroke="#a35d32" stroke-width="1.5"/>
+  <circle cx="207" cy="670" r="3" fill="#f7f6f0" stroke="#a35d32" stroke-width="1.5"/>
+  <circle cx="184" cy="684" r="3" fill="#f7f6f0" stroke="#a35d32" stroke-width="1.5"/>
+  <path d="M35 701Q38 688 55 687L124 680Q138 679 153 684L212 707Q222 712 217 722L198 733Q188 737 173 732L49 712Q34 710 35 701Z" fill="none" stroke="#665f50" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="247" y="621" text-anchor="start" font-size="25" fill="#253d32">Carpet</text>
+  <text x="247" y="666" text-anchor="start" font-size="25" fill="#a35d32">Top cover</text>
+  <text x="247" y="711" text-anchor="start" font-size="25" fill="#253d32">Seal</text>
+  <path d="M201.5 612H236M203.875 657H236M199.174 702H236" fill="none" stroke="#a35d32" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M453 604Q454 594 466 593L645 597Q658 597 660 611L664 704L447 704Z" fill="#d3ddd0" stroke="#6b786c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M466 614Q468 607 478 608L633 610Q643 611 644 621L646 689H462Z" fill="#a9b9aa" stroke="#6b786c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="505" cy="639" r="21" fill="#475c50" stroke="#304a3b" stroke-width="2"/>
+  <path d="M589 619L608 619L619 630L620 648L608 659L591 659L579 648L579 630Z" fill="#69a0b7" stroke="#357694" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M592 625L606 625L613 633V645L605 653H593L586 644V633Z" fill="none" stroke="#a7c8ce" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M486 629L491 623M482 642L487 648M501 659H508M522 645L526 638M519 623L513 619" fill="none" stroke="#304a3b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M495 636H510L513 641H504L501 647H497L494 641H490M498 631V636M590 639Q595 633 599 639T608 639M590 645Q595 639 599 645T608 645" fill="none" stroke="#edf2e6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="505" y="681" text-anchor="middle" font-size="19" fill="#253d32">Oil</text>
+  <text x="599" y="681" text-anchor="middle" font-size="19" fill="#253d32">Coolant</text>
+  <path d="M447 704L664 704L645 728L462 726Z" fill="#c4cdbd" stroke="#6b786c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M469 701V710M640 701V710M533 717H572" fill="none" stroke="#5c6d5b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="555.5" y="758" text-anchor="middle" font-size="23" fill="#a35d32">Oil + coolant fillers</text>
+  <text x="22" y="783" text-anchor="start" font-size="22" fill="#63736a">Layers separated only in detail</text>
 </svg>

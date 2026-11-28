@@ -22,7 +22,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       'Change compression and velocity independently. These are two properties of one instant, not a simulated journey over a bump. The body is held fixed to make relative movement clear.',
     note: 'Illustrative linear model: spring 20 N/mm; damper 1,500 N·s/m. Spring force is extra beyond static support; the ideal damper shows only velocity force. Solid arrows show force direction on the body (up is positive); the lower mounting feels equal, opposite forces. The separated spring and simplified hydraulic symbol explain functions, not measured Boxster geometry or calibration. The car uses coil-over struts.',
   });
-  stage.style.height = '452px';
+  stage.style.height = '466px';
   const redraw = svgDiagram(
     stage,
     'A spring responds to compression while a damper opposes motion',
@@ -139,7 +139,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
         .attr('width', 40)
         .attr('height', 10)
         .attr('fill', '#27627b');
-      for (const offset of [-10, 10])
+      for (const offset of [-10, 10]) {
         path(
           [
             [dx + offset, pistonY - 5],
@@ -148,6 +148,23 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           '#faf8f1',
           3,
         );
+        // Subtle oil-flow chevrons through piston orifices: bump forces oil up, rebound down.
+        if (Math.abs(state.velocityMs) >= 0.001) {
+          const flowDir = state.velocityMs > 0 ? -1 : 1;
+          for (const dy of [-13, 13]) {
+            const cy = pistonY + dy;
+            path(
+              [
+                [dx + offset - 3.5, cy - flowDir * 3],
+                [dx + offset, cy + flowDir * 2.5],
+                [dx + offset + 3.5, cy - flowDir * 3],
+              ],
+              '#27627b',
+              2,
+            );
+          }
+        }
+      }
       // Leaders label functional parts without implying a Porsche valve circuit.
       const labelX = width * 0.47;
       text(labelX, 101, 'Rod');
@@ -202,12 +219,14 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
             ? 'Dashed: moving down (rebound)'
             : 'Lower mounting stationary',
       );
-      text(sx, 404, 'Spring force', '#a6552b');
-      text(dx, 404, 'Damper force', '#27627b');
+      text(sx, 398, 'Spring force', '#a6552b');
+      text(dx, 398, 'Damper force', '#27627b');
+      text(sx, 416, '(on body)', '#526159').attr('font-size', 13);
+      text(dx, 416, '(on body)', '#526159').attr('font-size', 13);
       const forceLabel = (value: number) =>
         `${Math.abs(value).toFixed(0)} N${value > 0 ? ' ↑' : value < 0 ? ' ↓' : ''}`;
-      text(sx, 431, forceLabel(springForceN));
-      text(dx, 431, forceLabel(damperBodyForceN));
+      text(sx, 444, forceLabel(springForceN));
+      text(dx, 444, forceLabel(damperBodyForceN));
       explanation.textContent = `At ${state.compressionMm} mm extra compression, the spring adds ${springForceN.toFixed(0)} N upward on the body. ${state.velocityMs === 0 ? 'With no relative motion, the ideal damper has no velocity force; spring support remains.' : `During ${state.velocityMs > 0 ? 'compression' : 'rebound'}, the damper pushes the body ${state.velocityMs > 0 ? 'upward' : 'downward'} with ${Math.abs(damperForceN).toFixed(0)} N and the lower mounting ${state.velocityMs > 0 ? 'downward' : 'upward'}. This opposes their relative movement. Oil passing through valves converts mechanical energy into heat.`}`;
       Object.assign(host.dataset, {
         compressionMm: state.compressionMm,

@@ -1,21 +1,95 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 625" role="img" aria-labelledby="timeline-transition-title timeline-transition-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="760" viewBox="0 0 640 760" role="img" aria-labelledby="timeline-transition-title timeline-transition-desc">
 <title id="timeline-transition-title">Two generations around 2012</title>
-<desc id="timeline-transition-desc">The outgoing 987.2 base Boxster uses a 2.9-litre port-injected engine with 188 kW or 255 PS, the same family as the 2010 reference car. The incoming 981 base Boxster uses a 2.7-litre direct-injected engine with 195 kW or 265 PS. It was announced in January 2012, with a planned Dutch dealer introduction of 14 April 2012. The announcement is not a first-delivery record. First registration in 2012 does not establish which generation it is. Check the generation, model year, build date and original market before choosing a brochure.</desc>
-<rect width="600" height="625" fill="#f5f3eb"/>
-<g font-family="sans-serif" fill="#233e33">
-<text x="28" y="43" font-size="28" font-weight="700">2012: identify the generation</text>
-<rect x="28" y="68" width="544" height="178" fill="#e1e8df"/>
-<text x="48" y="108" font-size="28" font-weight="700">Outgoing 987.2 · base Boxster</text>
-<text x="48" y="149" font-size="26">2.9 litres · port injection</text>
-<text x="48" y="190" font-size="28">188 kW / 255 PS</text>
-<text x="48" y="226" font-size="25">The 2010 reference car’s family.</text>
-<rect x="28" y="266" width="544" height="214" fill="#ede0d0"/>
-<text x="48" y="306" font-size="28" font-weight="700">Incoming 981 · base Boxster</text>
-<text x="48" y="347" font-size="26">2.7 litres · direct injection</text>
-<text x="48" y="388" font-size="28">195 kW / 265 PS</text>
-<text x="48" y="428" font-size="25">Announced January 2012</text>
-<text x="48" y="462" font-size="25">Dutch launch planned: 14 April 2012</text>
-<text x="28" y="524" font-size="26" font-weight="600">2012 registration? Check generation,</text>
-<text x="28" y="560" font-size="26">model year, build date and market.</text>
-<text x="28" y="596" font-size="26">Then choose the matching brochure.</text>
-</g></svg>
+<desc id="timeline-transition-desc">A 2012 registration-window timeline shows the outgoing 987.2 base Boxster (with an unverified final build cutoff) overlapping calendar year 2012 with the incoming 981 base Boxster, announced 12 January 2012 with a planned Dutch dealer introduction on 14 April 2012. Paired rows compare base models: 2.9-litre port-injected 188 kW / 255 PS, hydraulic steering and type 987 chassis (2,415 mm wheelbase) on 987.2 versus 2.7-litre direct-injected 195 kW / 265 PS, electromechanical steering and new longer-wheelbase 981 chassis on 981. A caution notes that earlier 987.1 base cars were also 2.7 litres, so a 2012 registration or 2.7 label alone cannot identify the generation.</desc>
+<defs>
+  <linearGradient id="transition-987-fade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#176b53" stop-opacity=".85"/>
+    <stop offset="100%" stop-color="#176b53" stop-opacity=".08"/>
+  </linearGradient>
+</defs>
+<rect width="640" height="760" rx="10" fill="#f4f7f3"/>
+<g font-family="'Source Sans 3', sans-serif" fill="#243e34">
+  <text x="28" y="44" font-size="30" font-weight="700">2012: identify the generation</text>
+  <text x="28" y="76" font-size="21" fill="#536c5d">Base Boxster models overlapping in calendar year 2012</text>
+
+  <!-- 2012 Calendar overlap band -->
+  <rect x="28" y="96" width="584" height="164" rx="8" fill="#ffffff" stroke="#c8d4ca" stroke-width="1.5"/>
+  <text x="46" y="124" font-size="21" font-weight="700">2012 registration window</text>
+  <text x="594" y="124" font-size="18.5" text-anchor="end" fill="#536c5d">Calendar year 2012</text>
+
+  <!-- Outgoing 987.2 bar with faded unverified tail -->
+  <rect x="52" y="140" width="212" height="30" rx="4" fill="#176b53"/>
+  <rect x="260" y="140" width="136" height="30" rx="4" fill="url(#transition-987-fade)"/>
+  <text x="64" y="161" font-size="18.5" font-weight="600" fill="#fff">Outgoing 987.2</text>
+  <text x="406" y="161" font-size="17.5" fill="#536c5d">final build cutoff unverified</text>
+
+  <!-- Incoming 981 bar: 12 Jan announcement -> 14 Apr NL planned launch -->
+  <rect x="70" y="182" width="138" height="30" rx="4" fill="#f7ece0" stroke="#ad622d" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="139" y="203" font-size="17.5" font-weight="600" text-anchor="middle" fill="#8d4d20">Ann. 12 Jan</text>
+  <rect x="208" y="182" width="380" height="30" rx="4" fill="#ad622d"/>
+  <text x="220" y="203" font-size="18.5" font-weight="600" fill="#fff">Incoming 981 · planned NL launch 14 Apr</text>
+
+  <!-- Calendar axis and ticks -->
+  <path d="M52 224H588M52 224v7M208 224v7M340 224v7M468 224v7M588 224v7" fill="none" stroke="#8b9f92" stroke-width="1.5"/>
+  <path d="M70 178V224M208 178V224" stroke="#ad622d" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <g font-size="18" fill="#536c5d">
+    <text x="52" y="248">Jan</text>
+    <text x="208" y="248" text-anchor="middle" font-weight="600" fill="#8d4d20">14 Apr</text>
+    <text x="340" y="248" text-anchor="middle">Jul</text>
+    <text x="468" y="248" text-anchor="middle">Oct</text>
+    <text x="588" y="248" text-anchor="end">Dec</text>
+  </g>
+
+  <!-- Paired comparison table -->
+  <rect x="148" y="276" width="226" height="58" rx="6" fill="#176b53"/>
+  <text x="162" y="303" font-size="22" font-weight="700" fill="#fff">Outgoing 987.2</text>
+  <text x="162" y="325" font-size="17.5" fill="#d9ede2">2010 reference family</text>
+
+  <rect x="386" y="276" width="226" height="58" rx="6" fill="#ad622d"/>
+  <text x="400" y="303" font-size="22" font-weight="700" fill="#fff">Incoming 981</text>
+  <text x="400" y="325" font-size="17.5" fill="#f7e3d2">New generation</text>
+
+  <!-- Column backgrounds -->
+  <rect x="148" y="338" width="226" height="260" rx="6" fill="#e4ece6"/>
+  <rect x="386" y="338" width="226" height="260" rx="6" fill="#f4e9dc"/>
+
+  <!-- Row dividers -->
+  <path d="M28 403H612M28 468H612M28 533H612" stroke="#c8d4ca" stroke-width="1.5"/>
+
+  <!-- Row 1: Engine -->
+  <text x="32" y="376" font-size="20" font-weight="700" fill="#425b4f">Engine</text>
+  <text x="162" y="366" font-size="20" font-weight="700">2.9 L flat-six</text>
+  <text x="162" y="391" font-size="18.5" fill="#3a5448">Port injection (MPI)</text>
+  <text x="400" y="366" font-size="20" font-weight="700">2.7 L flat-six</text>
+  <text x="400" y="391" font-size="18.5" fill="#5c422c">Direct injection (DFI)</text>
+
+  <!-- Row 2: Output -->
+  <text x="32" y="442" font-size="20" font-weight="700" fill="#425b4f">Output</text>
+  <text x="162" y="442" font-size="21" font-weight="700">188 kW / 255 PS</text>
+  <text x="400" y="442" font-size="21" font-weight="700">195 kW / 265 PS</text>
+
+  <!-- Row 3: Steering -->
+  <text x="32" y="506" font-size="20" font-weight="700" fill="#425b4f">Steering</text>
+  <text x="162" y="496" font-size="20" font-weight="700">Hydraulic</text>
+  <text x="162" y="521" font-size="18.5" fill="#3a5448">power assistance</text>
+  <text x="400" y="496" font-size="20" font-weight="700">Electromechanical</text>
+  <text x="400" y="521" font-size="18.5" fill="#5c422c">electric assistance</text>
+
+  <!-- Row 4: Chassis -->
+  <text x="32" y="571" font-size="20" font-weight="700" fill="#425b4f">Chassis</text>
+  <text x="162" y="561" font-size="20" font-weight="700">Type 987 chassis</text>
+  <text x="162" y="586" font-size="18.5" fill="#3a5448">2,415 mm wheelbase</text>
+  <text x="400" y="561" font-size="20" font-weight="700">New 981 chassis</text>
+  <text x="400" y="586" font-size="18.5" fill="#5c422c">Longer wheelbase</text>
+
+  <!-- Compact 987.1 2.7 L caution box -->
+  <rect x="28" y="614" width="584" height="72" rx="6" fill="#f5ebe0" stroke="#c89265" stroke-width="1.5"/>
+  <rect x="28" y="614" width="7" height="72" rx="3" fill="#ad622d"/>
+  <text x="48" y="643" font-size="19.5" font-weight="700" fill="#7d431a">Watch “2.7”: earlier 987.1 base cars were also 2.7 L.</text>
+  <text x="48" y="672" font-size="19" fill="#4c3a2b">Confirm generation, model year, build date and market.</text>
+
+  <!-- Footer -->
+  <text x="28" y="718" font-size="18" fill="#536c5d">12 Jan announcement &amp; 14 Apr NL launch are prospective dates,</text>
+  <text x="28" y="744" font-size="18" fill="#536c5d">not delivery records. Base Boxster only (S / specials omitted).</text>
+</g>
+</svg>

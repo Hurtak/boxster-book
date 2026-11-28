@@ -1,62 +1,90 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="830" viewBox="0 0 360 830" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="620" viewBox="0 0 480 620" role="img" aria-labelledby="title desc">
 <title id="title">Anti-roll bar: rotation versus added torsional twist</title>
-<desc id="desc">An oblique functional schematic shows a shaft supported in body-mounted bushes, lever arms, and separate drop links to moving suspension. With only the left wheel in bump, the bar resists with downward force on the left suspension and upward force on the right. End-orientation comparisons use the same viewing direction: equal 25 millimetre bump on both sides rotates the bar without added twist; left 25 and right zero adds twist. All travel, angles, geometry and arrow lengths are illustrative, not Boxster measurements.</desc>
-<rect width="360" height="830" fill="#faf8f1"/>
-<g font-family="Arial,sans-serif" font-size="16" fill="#273e35" text-anchor="middle">
-  <text x="180" y="28" font-size="20" font-weight="bold">Rotation or added twist?</text>
-  <text x="180" y="53">Functional view; illustrative travel</text>
-  <text x="180" y="88" font-size="18">Body held level</text>
-  <text x="180" y="111">Bushes allow bar rotation</text>
+<desc id="desc">An oblique functional schematic shows a shaft supported in body-mounted bushes, constant-length lever arms, and separate drop links to moving suspension. With only the left wheel in +25 mm bump, the bar twists and resists with downward force on the left suspension and upward force on the right. Two side-by-side end-orientation dials compare equal +25 mm travel (bar rotates together with no added twist) against unequal +25 and 0 mm travel (shaded twist-angle sector shows added torsional twist). All travel, angles and forces are illustrative, not Boxster measurements.</desc>
+<rect width="480" height="620" fill="#faf8f1"/>
+<g font-family="Arial,sans-serif" fill="#273e35" text-anchor="middle">
+  <text x="240" y="30" font-size="22" font-weight="bold">Rotation or added twist?</text>
+  <text x="240" y="54" font-size="16" fill="#526159">Body held level · bushes allow bar rotation</text>
+
+  <!-- Body rail and bushes -->
+  <text x="38" y="80" text-anchor="start" font-size="16" fill="#526159">Body</text>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M28 134H332" stroke="#273e35" stroke-width="10"/>
-    <path d="M96 139V178M257 139V178" stroke="#82988d" stroke-width="6"/>
-    <path d="M48 190H284M48 190L73 235M284 190L312 260" stroke="#a6552b" stroke-width="8"/>
-    <path d="M73 235V305M312 260V330" stroke="#273e35" stroke-width="3"/>
+    <path d="M32 90H448" stroke="#273e35" stroke-width="10"/>
+    <path d="M126 95V130M348 95V130" stroke="#82988d" stroke-width="6"/>
+    <!-- Bar axis y=142, leftX=82, rightX=374; foreshortened rotating lever arms:
+         Left (+25 mm): angle=0.417 -> tip (120.4, 163.9); Right (0 mm): angle=0.85 -> tip (401.7, 182.6). -->
+    <path d="M82 142H374M82 142L120.4 163.9M374 142L401.7 182.6" stroke="#a6552b" stroke-width="8"/>
+    <path d="M120.4 163.9V225.9M401.7 182.6V244.6" stroke="#273e35" stroke-width="3"/>
   </g>
   <g fill="#faf8f1" stroke="#273e35" stroke-width="2">
-    <rect x="87" y="178" width="18" height="24" rx="5"/>
-    <rect x="248" y="178" width="18" height="24" rx="5"/>
-    <circle cx="73" cy="235" r="4"/><circle cx="312" cy="260" r="4"/>
+    <rect x="117" y="130" width="18" height="24" rx="5"/>
+    <rect x="339" y="130" width="18" height="24" rx="5"/>
+    <circle cx="120.4" cy="163.9" r="4.5"/><circle cx="401.7" cy="182.6" r="4.5"/>
   </g>
-  <path d="M91 190H101M252 190H262" stroke="#a6552b" stroke-width="7" stroke-linecap="round"/>
-  <text x="180" y="172">Torsion section</text>
-  <path d="M180 176V186" stroke="#82988d" stroke-width="1.5"/>
-  <text x="180" y="244">Lever arms</text>
-  <path d="M134 239L60.5 212.5M226 239L298 225" stroke="#82988d" stroke-width="1.5" fill="none"/>
-  <text x="180" y="290">Drop links</text>
-  <path d="M137 296L73 270M223 296L312 295" stroke="#82988d" stroke-width="1.5"/>
-  <g fill="#273e35"><rect x="58" y="290" width="30" height="50" rx="7"/><rect x="297" y="315" width="30" height="50" rx="7"/></g>
-  <g fill="#faf8f1"><circle cx="73" cy="305" r="5"/><circle cx="312" cy="330" r="5"/></g>
-  <path d="M43 296V334M38 327L43 334L48 327M341 354V316M336 323L341 316L346 323" fill="none" stroke="#a6552b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="75" y="395">Left +25 mm</text><text x="298" y="395">Right 0 mm</text>
-  <text x="180" y="420">Arrows: bar force on suspension</text>
-  <path d="M18 442H342" stroke="#c2cbc5"/>
-  <text x="180" y="472" font-size="18">Compare both bar ends</text>
-  <text x="180" y="495">Same viewing direction along the shaft</text>
+  <path d="M121 142H131M343 142H353" stroke="#a6552b" stroke-width="7" stroke-linecap="round"/>
+
+  <text x="240" y="124" font-size="17">Torsion section</text>
+  <path d="M240 128V137" stroke="#82988d" stroke-width="1.5"/>
+
+  <text x="240" y="176" font-size="17">Lever arms</text>
+  <path d="M188 171L104 154M292 171L388 162" stroke="#82988d" stroke-width="1.5" fill="none"/>
+
+  <text x="240" y="218" font-size="17">Drop links</text>
+  <path d="M192 214L122 195M288 214L400 214" stroke="#82988d" stroke-width="1.5"/>
+
+  <!-- Suspension blocks -->
+  <g fill="#273e35">
+    <rect x="105.4" y="210.9" width="30" height="50" rx="7"/>
+    <rect x="386.7" y="229.6" width="30" height="50" rx="7"/>
+  </g>
+  <g fill="#faf8f1">
+    <circle cx="120.4" cy="225.9" r="5"/><circle cx="401.7" cy="244.6" r="5"/>
+  </g>
+  <text x="240" y="264" font-size="16" fill="#526159">Suspension</text>
+  <path d="M190 259L138 242M290 259L384 256" stroke="#82988d" stroke-width="1.5"/>
+
+  <!-- Resisting bar forces on suspension -->
+  <g fill="none" stroke="#a6552b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 216V256M79 248L84 256L89 248"/>
+    <path d="M438 274V234M433 242L438 234L443 242"/>
+  </g>
+
+  <text x="120" y="308" font-size="17" font-weight="bold">Left +25 mm</text>
+  <text x="400" y="308" font-size="17" font-weight="bold">Right 0 mm</text>
+  <text x="240" y="334" font-size="16" fill="#a6552b">Arrows: bar force on suspension</text>
+
+  <path d="M24 352H456" stroke="#c2cbc5" stroke-width="1.5"/>
+
+  <!-- End-orientation comparison dials side by side -->
+  <text x="240" y="380" font-size="19" font-weight="bold">Compare both bar ends</text>
+  <text x="240" y="402" font-size="14.5" fill="#526159">Same view along shaft · dashed = zero reference</text>
   <g stroke-linecap="round">
-    <path d="M70 520H100" stroke="#273e35" stroke-width="6"/>
-    <path d="M239 520H269" stroke="#a6552b" stroke-width="3"/>
+    <path d="M140 422H172" stroke="#273e35" stroke-width="6"/>
+    <path d="M268 422H300" stroke="#a6552b" stroke-width="3"/>
   </g>
-  <text x="133" y="525">Left</text><text x="303" y="525">Right</text>
-  <!-- Equal displacement: both witness spokes rotate together from the dashed reference. -->
-  <circle cx="72" cy="583" r="35" fill="none" stroke="#c2cbc5" stroke-width="2"/>
-  <path d="M72 583V618" stroke="#82988d" stroke-width="2" stroke-dasharray="4 4"/>
-  <path d="M72 583L56.8 614.5" stroke="#273e35" stroke-width="6" stroke-linecap="round"/>
-  <path d="M72 583L60.3 607.3" stroke="#a6552b" stroke-width="3" stroke-linecap="round"/>
-  <text x="228" y="562">Both wheels +25 mm</text>
-  <text x="228" y="586">0 mm difference</text>
-  <text x="228" y="610">Rotate together</text>
-  <text x="228" y="634">No added twist</text>
-  <!-- Unequal displacement: orientation difference represents added twist, not a measured angle. -->
-  <circle cx="72" cy="696" r="35" fill="none" stroke="#c2cbc5" stroke-width="2"/>
-  <path d="M72 696V731" stroke="#82988d" stroke-width="2" stroke-dasharray="4 4"/>
-  <path d="M72 696L56.8 727.5" stroke="#273e35" stroke-width="6" stroke-linecap="round"/>
-  <path d="M72 696V723" stroke="#a6552b" stroke-width="3" stroke-linecap="round"/>
-  <text x="228" y="680">Left +25; right 0 mm</text>
-  <text x="228" y="704">25 mm difference</text>
-  <text x="228" y="728">Added torsional twist</text>
-  <text x="180" y="769" font-size="14">Dashed line: zero-travel orientation.</text>
-  <text x="180" y="790" font-size="14">Ideal symmetric, initially unpreloaded bar.</text>
-  <text x="180" y="811" font-size="14">Angles and forces have no measured scale.</text>
+  <text x="206" y="427" font-size="16">Left</text>
+  <text x="336" y="427" font-size="16">Right</text>
+
+  <path d="M240 442V564" stroke="#dde3db" stroke-width="1.5"/>
+
+  <!-- Left dial: Both wheels +25 mm (rotate together, no twist) -->
+  <circle cx="122" cy="476" r="35" fill="none" stroke="#c2cbc5" stroke-width="2"/>
+  <path d="M122 476V511" stroke="#82988d" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M122 476L106.8 507.5" stroke="#273e35" stroke-width="6" stroke-linecap="round"/>
+  <path d="M122 476L110.3 500.3" stroke="#a6552b" stroke-width="3" stroke-linecap="round"/>
+  <text x="122" y="534" font-size="16" font-weight="bold">Both +25 mm (0 diff.)</text>
+  <text x="122" y="556" font-size="16" fill="#526159">Rotate together · no twist</text>
+
+  <!-- Right dial: Left +25, Right 0 mm (shaded orange twist sector) -->
+  <circle cx="358" cy="476" r="35" fill="none" stroke="#c2cbc5" stroke-width="2"/>
+  <path d="M358 476V509A33 33 0 0 1 343.6 505.7Z" fill="#a6552b" fill-opacity=".22"/>
+  <path d="M358 509A33 33 0 0 1 343.6 505.7" fill="none" stroke="#a6552b" stroke-width="2.5"/>
+  <path d="M358 476V511" stroke="#82988d" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M358 476L342.8 507.5" stroke="#273e35" stroke-width="6" stroke-linecap="round"/>
+  <path d="M358 476V503" stroke="#a6552b" stroke-width="3" stroke-linecap="round"/>
+  <text x="358" y="534" font-size="16" font-weight="bold">Left +25, right 0 mm</text>
+  <text x="358" y="556" font-size="16" fill="#a6552b">25 mm diff. · added twist</text>
+
+  <text x="240" y="592" font-size="14" fill="#526159">Ideal symmetric bar · illustrative angles &amp; forces only</text>
 </g>
 </svg>

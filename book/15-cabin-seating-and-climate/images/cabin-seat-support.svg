@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1190" viewBox="0 0 480 1190" font-family="sans-serif" role="img" aria-labelledby="cabin-seat-title cabin-seat-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1212" viewBox="0 0 480 1212" font-family="sans-serif" role="img" aria-labelledby="cabin-seat-title cabin-seat-desc">
   <title id="cabin-seat-title">Standard Boxster seat: support and adjustment</title>
-  <desc id="cabin-seat-desc">Simplified side view of the MY2010 UK standard seat. Foam and trim spread seated weight over the cushion suspension and frame, which are supported through the runners and their attachments to the body floor. The integrated head restraint has no separate adjustment. Manual fore-and-aft adjustment releases the runner lock; manual height adjustment moves the seat above the runners; an electric switch changes backrest angle about its lower pivot. Geometry and travel are illustrative.</desc>
+  <desc id="cabin-seat-desc">Simplified side view of the MY2010 UK standard seat. Foam and trim spread seated weight over the cushion suspension and frame, which are supported through the runners and their attachments to the body floor. The integrated head restraint has no separate adjustment, and the backrest pivots at the lower recline pivot. Manual fore-and-aft adjustment releases the runner lock; manual height adjustment moves the seat above the runners; an electric switch changes backrest angle about its lower pivot. Geometry and travel are illustrative.</desc>
   <defs>
-    <marker id="cabin-seat-motion" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#27684d"/></marker>
+    <marker id="cabin-seat-motion" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3.8" markerHeight="3.8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#27684d"/></marker>
     <marker id="cabin-seat-load" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#9b6137"/></marker>
     <pattern id="cabin-seat-floor" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12 12 0" stroke="#a8b6ae" stroke-width="2"/></pattern>
   </defs>
-  <rect width="480" height="1190" fill="#fafbf9"/>
+  <rect width="480" height="1212" fill="#fafbf9"/>
   <g fill="#263e34">
     <text x="24" y="38" font-size="27">Seat support and position</text>
     <text x="24" y="72" font-size="21">Standard seat · MY2010 UK Boxster</text>
   </g>
 
-  <rect x="16" y="96" width="448" height="596" rx="12" fill="#fff" stroke="#d7dfd9" stroke-width="2"/>
+  <rect x="16" y="96" width="448" height="618" rx="12" fill="#fff" stroke="#d7dfd9" stroke-width="2"/>
   <text x="32" y="134" font-size="24" fill="#263e34">Support through the seat</text>
   <!-- Side-view cutaway: frame, padding, suspended cushion and floor. -->
   <path d="M127 220 Q122 200 141 199 Q157 199 159 222 L188 467 H387 V518 H166 L153 481Z" fill="#a8b6ae" stroke="#263e34" stroke-width="3"/>
@@ -33,22 +33,25 @@
   <g fill="none" stroke="#52665b" stroke-width="2">
     <path d="M226 191 H187 L153 215"/>
     <path d="M258 305 H193 L169 320"/>
-    <path d="M121 366 H138 L149 405"/>
-    <path d="M153 469 H163 L241 480"/>
-    <path d="M152 526 H162 L182 506"/>
-    <path d="M129 575 H145 L159 571.5"/>
+    <path d="M121 342 H138 L149 385"/>
+    <path d="M153 434 H174 L219 480"/>
+    <path d="M104 486 H156"/>
+    <path d="M152 539 H162 L182 511"/>
+    <path d="M129 581 H145 L159 572"/>
     <path d="M339 637 V617"/>
   </g>
   <g font-size="22" fill="#263e34">
     <text x="232" y="184">Fixed head</text>
-    <text x="232" y="211">restraint</text>
+    <text x="232" y="212">restraint</text>
     <text x="266" y="313">Foam + trim</text>
-    <text x="32" y="354">Backrest</text>
-    <text x="32" y="381">frame</text>
-    <text x="32" y="454">Cushion</text>
-    <text x="32" y="481">suspension</text>
-    <text x="32" y="533">Base frame</text>
-    <text x="32" y="583">Runners</text>
+    <text x="32" y="328">Backrest</text>
+    <text x="32" y="356">frame</text>
+    <text x="32" y="414">Cushion</text>
+    <text x="32" y="442">suspension</text>
+    <text x="32" y="484" font-size="19">Recline</text>
+    <text x="32" y="510" font-size="19">pivot</text>
+    <text x="32" y="546">Base frame</text>
+    <text x="32" y="588">Runners</text>
     <text x="339" y="661" text-anchor="middle">Body floor</text>
   </g>
   <text x="283" y="378" text-anchor="middle" font-size="22" fill="#9b6137">Seated weight</text>
@@ -60,34 +63,34 @@
     <path d="M181 581 V603.5"/>
     <path d="M383 581 V603.5"/>
   </g>
-  <text x="32" y="682" font-size="18" fill="#52665b">Orange arrows: simplified weight-support path.</text>
+  <text x="32" y="694" font-size="18" fill="#52665b">Orange arrows: simplified weight-support path.</text>
 
-  <text x="24" y="734" font-size="24" fill="#263e34">Three adjustments</text>
+  <text x="24" y="756" font-size="24" fill="#263e34">Three adjustments</text>
   <g fill="#263e34" font-size="22">
-    <text x="164" y="779">Fore-and-aft · manual</text>
-    <text x="164" y="812">Lift lever to unlock;</text>
-    <text x="164" y="839">slide, then re-engage.</text>
-    <text x="164" y="904">Height · manual</text>
-    <text x="164" y="937">Pump lever to raise</text>
-    <text x="164" y="964">or lower the seat.</text>
-    <text x="164" y="1029">Recline · electric</text>
-    <text x="164" y="1062">Switch tilts backrest;</text>
-    <text x="164" y="1089">head restraint follows.</text>
+    <text x="164" y="801">Fore-and-aft · manual</text>
+    <text x="164" y="834">Lift lever to unlock;</text>
+    <text x="164" y="861">slide, then re-engage.</text>
+    <text x="164" y="926">Height · manual</text>
+    <text x="164" y="959">Pump lever to raise</text>
+    <text x="164" y="986">or lower the seat.</text>
+    <text x="164" y="1051">Recline · electric</text>
+    <text x="164" y="1084">Switch tilts backrest;</text>
+    <text x="164" y="1111">head restraint follows.</text>
   </g>
-  <g stroke="#d7dfd9" stroke-width="2"><path d="M24 865 H456"/><path d="M24 990 H456"/></g>
+  <g stroke="#d7dfd9" stroke-width="2"><path d="M24 887 H456"/><path d="M24 1012 H456"/></g>
   <!-- Adjustment icons separate direction arrows from the weight path. -->
   <g fill="none" stroke="#263e34" stroke-width="5" stroke-linejoin="round">
-    <path d="M59 771 67 810 H132 M49 823 H142"/>
-    <path d="M65 895 73 934 H137 M52 956 H142"/>
-    <path d="M76 1005 88 1064 H141 M64 1078 H144"/>
+    <path d="M59 793 67 832 H132 M49 845 H142"/>
+    <path d="M65 917 73 956 H137 M52 978 H142"/>
+    <path d="M76 1027 88 1086 H141 M64 1100 H144"/>
   </g>
-  <path d="M43 844 H140" fill="none" stroke="#27684d" stroke-width="4" marker-start="url(#cabin-seat-motion)" marker-end="url(#cabin-seat-motion)"/>
-  <path d="M37 903 V945" fill="none" stroke="#27684d" stroke-width="4" marker-start="url(#cabin-seat-motion)" marker-end="url(#cabin-seat-motion)"/>
-  <path d="M49.593 1020.539 A58 58 0 0 1 109.883 1010.287" fill="none" stroke="#27684d" stroke-width="4" marker-start="url(#cabin-seat-motion)" marker-end="url(#cabin-seat-motion)"/>
-  <path d="M49.593 1020.539 88 1064 109.883 1010.287" fill="none" stroke="#a8b6ae" stroke-width="2" stroke-dasharray="4 5"/>
-  <circle cx="88" cy="1064" r="6" fill="#fff" stroke="#263e34" stroke-width="3"/>
+  <path d="M43 866 H140" fill="none" stroke="#27684d" stroke-width="4" marker-start="url(#cabin-seat-motion)" marker-end="url(#cabin-seat-motion)"/>
+  <path d="M37 916 V978" fill="none" stroke="#27684d" stroke-width="4" marker-start="url(#cabin-seat-motion)" marker-end="url(#cabin-seat-motion)"/>
+  <path d="M49.593 1042.539 A58 58 0 0 1 109.883 1032.287" fill="none" stroke="#27684d" stroke-width="4" marker-start="url(#cabin-seat-motion)" marker-end="url(#cabin-seat-motion)"/>
+  <path d="M49.593 1042.539 88 1086 109.883 1032.287" fill="none" stroke="#a8b6ae" stroke-width="2" stroke-dasharray="4 5"/>
+  <circle cx="88" cy="1086" r="6" fill="#fff" stroke="#263e34" stroke-width="3"/>
   <g fill="#52665b" font-size="19">
-    <text x="24" y="1140">Functional side view; shapes and travel illustrative.</text>
-    <text x="24" y="1170">Head restraint has no separate adjustment.</text>
+    <text x="24" y="1162">Functional side view; shapes and travel illustrative.</text>
+    <text x="24" y="1192">Head restraint has no separate adjustment.</text>
   </g>
 </svg>

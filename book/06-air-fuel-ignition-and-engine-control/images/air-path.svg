@@ -1,94 +1,153 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1100" role="img" aria-labelledby="air-title air-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="1235" viewBox="0 0 640 1235" role="img" aria-labelledby="air-title air-desc">
   <title id="air-title">The 2.9-litre intake path: air first, fuel at the ports</title>
-  <desc id="air-desc">Functional flow, not physical hose routing. Incoming air passes through a cylindrical pleated filter, mass-air-flow sensor and electronic throttle. The resonance intake has connected passages and vacuum-operated tuning flaps, controlled through electrical change-over valves, and an air plenum for each cylinder bank. Three runners per bank lead to the inlet ports for three cylinders. One port injector per cylinder adds fuel there, before the charge passes the inlet valves into the cylinders. Green arrows show the direction of air and charge flow; amber arrows show fuel joining the air.</desc>
+  <desc id="air-desc">Functional flow, not physical hose routing. Incoming air passes through a cylindrical pleated filter, mass-air-flow sensor and electronic throttle. The resonance intake has connected passages and vacuum-operated twin tuning flaps, controlled through electrical change-over valves, and an air plenum for each cylinder bank (Bank 1–3 and Bank 4–6). Three runners per bank lead to the inlet ports for three cylinders. One port injector per cylinder adds fuel at approximately 4 bar there, before the charge passes the inlet valves into the cylinders. Green arrows show the direction of air and charge flow; amber arrows show fuel joining the air.</desc>
   <defs>
-    <marker id="air-arrow" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0L12 6L0 12Z" fill="#276950"/>
+    <marker id="air-arrow" markerWidth="11" markerHeight="11" refX="11" refY="5.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L11 5.5L0 11Z" fill="#276950"/>
     </marker>
-    <marker id="air-fuel-arrow" markerWidth="12" markerHeight="12" refX="12" refY="6" orient="auto" markerUnits="userSpaceOnUse">
-      <path d="M0 0L12 6L0 12Z" fill="#986121"/>
+    <marker id="air-fuel-arrow" markerWidth="11" markerHeight="11" refX="11" refY="5.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L11 5.5L0 11Z" fill="#986121"/>
     </marker>
+    <g id="mini-injector">
+      <rect x="-5" y="-12" width="10" height="16" rx="2" fill="#b56a31" stroke="#80501b" stroke-width="1.5"/>
+      <path d="M-3 4H3L2 11H-2Z" fill="#718678" stroke="#202d27" stroke-width="1.2"/>
+      <circle cx="-3" cy="15" r="1.4" fill="#b56a31"/>
+      <circle cx="0" cy="17" r="1.4" fill="#b56a31"/>
+      <circle cx="3" cy="15" r="1.4" fill="#b56a31"/>
+    </g>
   </defs>
-  <rect width="600" height="1100" fill="#f4f5ef"/>
+  <rect width="640" height="1235" fill="#f4f5ef"/>
   <g font-family="'Source Sans 3', sans-serif" fill="#202d27" text-anchor="middle">
-    <text x="300" y="39" font-size="30" font-weight="600">Air first; fuel at the inlet ports</text>
-    <text x="300" y="74" font-size="26" fill="#52685b">2.9-litre port-injected engine</text>
+    <text x="320" y="40" font-size="29" font-weight="600">Air first; fuel at the inlet ports</text>
+    <text x="320" y="74" font-size="24" fill="#52685b">2.9-litre port-injected engine</text>
 
-    <text x="300" y="117" font-size="26" fill="#276950">Incoming air</text>
-    <path d="M300 126V152" fill="none" stroke="#276950" stroke-width="4" marker-end="url(#air-arrow)"/>
+    <text x="320" y="116" font-size="24" fill="#276950">Incoming air</text>
+    <path d="M320 126V154" fill="none" stroke="#276950" stroke-width="4" marker-end="url(#air-arrow)"/>
 
     <g fill="#fff" stroke="#276950" stroke-width="2">
-      <rect x="100" y="152" width="400" height="76" rx="5"/>
-      <rect x="100" y="267" width="400" height="76" rx="5"/>
-      <rect x="100" y="382" width="400" height="76" rx="5"/>
-    </g>
-    <text x="300" y="184" font-size="28" font-weight="600">Air cleaner</text>
-    <text x="300" y="215" font-size="26" fill="#52685b">Cylindrical pleated filter</text>
-    <text x="300" y="299" font-size="28" font-weight="600">Mass-air-flow sensor (MAF)</text>
-    <text x="300" y="330" font-size="26" fill="#52685b">Measures incoming air mass</text>
-    <text x="300" y="414" font-size="28" font-weight="600">Electronic throttle</text>
-    <text x="300" y="445" font-size="26" fill="#52685b">Controls the air restriction</text>
-    <g fill="none" stroke="#276950" stroke-width="4" marker-end="url(#air-arrow)">
-      <path d="M300 228V267"/>
-      <path d="M300 343V382"/>
-      <path d="M300 458V497"/>
+      <rect x="90" y="154" width="460" height="78" rx="5"/>
+      <rect x="90" y="268" width="460" height="78" rx="5"/>
+      <rect x="90" y="382" width="460" height="78" rx="5"/>
     </g>
 
-    <rect x="20" y="497" width="560" height="269" rx="5" fill="#dce8df" stroke="#276950" stroke-width="2"/>
-    <text x="300" y="533" font-size="28" font-weight="600">Resonance intake system</text>
-    <text x="300" y="568" font-size="26">Vacuum-operated tuning flaps</text>
-    <text x="300" y="602" font-size="26">Alter pressure waves between banks</text>
-    <g fill="none" stroke="#276950" stroke-width="4" marker-end="url(#air-arrow)">
-      <path d="M300 619V636H150V657"/>
-      <path d="M300 636H450V657"/>
+    <!-- Compact schematic icon: cylindrical pleated filter -->
+    <g transform="translate(134 193)">
+      <rect x="-20" y="-14" width="40" height="28" rx="4" fill="#e9d9be" stroke="#80501b" stroke-width="1.8"/>
+      <path d="M-13 -13V13 M-6 -13V13 M1 -13V13 M8 -13V13 M14 -13V13" stroke="#b08754" stroke-width="1.4"/>
+      <rect x="-23" y="-16" width="5" height="32" rx="1.5" fill="#52685b"/>
+      <rect x="18" y="-16" width="5" height="32" rx="1.5" fill="#52685b"/>
     </g>
+    <text x="356" y="187" font-size="26" font-weight="600">Air cleaner</text>
+    <text x="356" y="217" font-size="22" fill="#52685b">Cylindrical pleated filter</text>
+
+    <!-- Compact schematic icon: MAF tube & hot-film probe -->
+    <g transform="translate(134 307)">
+      <rect x="-22" y="-11" width="44" height="22" rx="3" fill="#e7eeea" stroke="#276950" stroke-width="1.8"/>
+      <rect x="-9" y="-21" width="18" height="10" rx="2" fill="#52685b"/>
+      <path d="M0 -11V5" stroke="#202d27" stroke-width="2.5"/>
+      <circle cx="0" cy="4" r="2.5" fill="#b56a31"/>
+    </g>
+    <text x="356" y="301" font-size="25" font-weight="600">Mass-air-flow sensor (MAF)</text>
+    <text x="356" y="331" font-size="22" fill="#52685b">Measures incoming air mass</text>
+
+    <!-- Compact schematic icon: throttle butterfly -->
+    <g transform="translate(134 421)">
+      <circle cx="0" cy="0" r="18" fill="#e7eeea" stroke="#276950" stroke-width="2"/>
+      <path d="M-13 9L13 -9" stroke="#80501b" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="3" fill="#202d27"/>
+    </g>
+    <text x="356" y="415" font-size="26" font-weight="600">Electronic throttle</text>
+    <text x="356" y="445" font-size="22" fill="#52685b">Controls the air restriction</text>
+
+    <g fill="none" stroke="#276950" stroke-width="4" marker-end="url(#air-arrow)">
+      <path d="M320 232V268"/>
+      <path d="M320 346V382"/>
+      <path d="M320 460V498"/>
+    </g>
+
+    <!-- Resonance intake system container; bank plenums sit flush at bottom (y=782) so runner arrows never cross a border. -->
+    <rect x="20" y="498" width="600" height="284" rx="6" fill="#dce8df" stroke="#276950" stroke-width="2"/>
+    <text x="320" y="534" font-size="27" font-weight="600">Resonance intake system</text>
+    <text x="320" y="566" font-size="22">Vacuum-operated tuning flaps</text>
+    <text x="320" y="595" font-size="22">Alter pressure waves between banks</text>
+
+    <g fill="none" stroke="#276950" stroke-width="4" marker-end="url(#air-arrow)">
+      <path d="M320 608V634H155V666"/>
+      <path d="M320 634H485V666"/>
+    </g>
+    <!-- Compact schematic twin-flap icons on the bank-to-bank bridge -->
+    <g transform="translate(274 634)">
+      <circle cx="0" cy="0" r="11" fill="#fff" stroke="#276950" stroke-width="2"/>
+      <path d="M-7 5L7 -5" stroke="#80501b" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(366 634)">
+      <circle cx="0" cy="0" r="11" fill="#fff" stroke="#276950" stroke-width="2"/>
+      <path d="M-7 5L7 -5" stroke="#80501b" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
     <g fill="#fff" stroke="#276950" stroke-width="2">
-      <rect x="35" y="657" width="230" height="89" rx="5"/>
-      <rect x="335" y="657" width="230" height="89" rx="5"/>
+      <rect x="38" y="666" width="234" height="116" rx="5"/>
+      <rect x="368" y="666" width="234" height="116" rx="5"/>
     </g>
-    <g font-size="28" font-weight="600">
-      <text x="150" y="693">Air plenum</text>
-      <text x="450" y="693">Air plenum</text>
+    <g font-size="25" font-weight="600">
+      <text x="155" y="703">Air plenum</text>
+      <text x="485" y="703">Air plenum</text>
     </g>
-    <g font-size="26" fill="#52685b">
-      <text x="150" y="728">One cylinder bank</text>
-      <text x="450" y="728">Other cylinder bank</text>
+    <g font-size="21" font-weight="600" fill="#276950">
+      <text x="155" y="734">Bank 1–3</text>
+      <text x="485" y="734">Bank 4–6</text>
+    </g>
+    <g font-size="18" fill="#52685b">
+      <text x="155" y="762">One cylinder bank</text>
+      <text x="485" y="762">Other cylinder bank</text>
     </g>
 
+    <!-- Widened runner & fuel zone (y=782..992) with generous 44 px gap between '3 runners' and central Fuel box -->
     <g fill="none" stroke="#276950" stroke-width="4" marker-end="url(#air-arrow)">
-      <path d="M90 746V890"/><path d="M150 746V890"/><path d="M210 746V890"/>
-      <path d="M390 746V890"/><path d="M450 746V890"/><path d="M510 746V890"/>
+      <path d="M76 782V992"/><path d="M126 782V992"/><path d="M176 782V992"/>
+      <path d="M464 782V992"/><path d="M514 782V992"/><path d="M564 782V992"/>
     </g>
     <g fill="#f4f5ef">
-      <rect x="80" y="794" width="140" height="36"/>
-      <rect x="380" y="794" width="140" height="36"/>
+      <rect x="70" y="844" width="112" height="34" rx="3"/>
+      <rect x="458" y="844" width="112" height="34" rx="3"/>
     </g>
-    <text x="150" y="821" font-size="26" fill="#276950">3 runners</text>
-    <text x="450" y="821" font-size="26" fill="#276950">3 runners</text>
+    <text x="126" y="869" font-size="22" font-weight="600" fill="#276950">3 runners</text>
+    <text x="514" y="869" font-size="22" font-weight="600" fill="#276950">3 runners</text>
 
-    <rect x="225" y="781" width="150" height="65" rx="5" fill="#f5e8d4" stroke="#986121" stroke-width="2"/>
-    <text x="300" y="823" font-size="28" font-weight="600" fill="#80501b">Fuel</text>
+    <rect x="224" y="822" width="192" height="82" rx="5" fill="#f5e8d4" stroke="#986121" stroke-width="2"/>
+    <text x="320" y="857" font-size="26" font-weight="600" fill="#80501b">Fuel</text>
+    <text x="320" y="888" font-size="21" fill="#80501b">≈ 4 bar</text>
+
     <g fill="none" stroke="#986121" stroke-width="4" marker-end="url(#air-fuel-arrow)">
-      <path d="M300 846V863H240V890"/>
-      <path d="M300 863H360V890"/>
+      <path d="M320 904V936H226V992"/>
+      <path d="M320 936H414V992"/>
     </g>
+    <!-- Compact schematic port-injector glyphs flanking the fuel feed entries -->
+    <use href="#mini-injector" transform="translate(254 962) rotate(22)"/>
+    <use href="#mini-injector" transform="translate(386 962) rotate(-22)"/>
+
     <g fill="#fff" stroke="#276950" stroke-width="2">
-      <rect x="35" y="890" width="230" height="94" rx="5"/>
-      <rect x="335" y="890" width="230" height="94" rx="5"/>
+      <rect x="38" y="992" width="234" height="108" rx="5"/>
+      <rect x="368" y="992" width="234" height="108" rx="5"/>
     </g>
-    <g font-size="28" font-weight="600">
-      <text x="150" y="926">Inlet ports</text>
-      <text x="450" y="926">Inlet ports</text>
+    <g font-size="24" font-weight="600">
+      <text x="155" y="1028">Inlet ports</text>
+      <text x="485" y="1028">Inlet ports</text>
     </g>
-    <g font-size="26" fill="#80501b">
-      <text x="150" y="962">+ 3 port injectors</text>
-      <text x="450" y="962">+ 3 port injectors</text>
+    <g font-size="20" font-weight="600" fill="#80501b">
+      <text x="155" y="1059">+ 3 port injectors</text>
+      <text x="485" y="1059">+ 3 port injectors</text>
     </g>
+    <g font-size="18" fill="#52685b">
+      <text x="155" y="1085">Bank 1–3</text>
+      <text x="485" y="1085">Bank 4–6</text>
+    </g>
+
     <g fill="none" stroke="#276950" stroke-width="4" marker-end="url(#air-arrow)">
-      <path d="M150 984V1013"/>
-      <path d="M450 984V1013"/>
+      <path d="M155 1100V1134"/>
+      <path d="M485 1100V1134"/>
     </g>
-    <text x="300" y="1046" font-size="26">Air + fuel → inlet valves → cylinders</text>
-    <text x="300" y="1080" font-size="22" fill="#52685b">Functional sequence, not physical hose routing</text>
+    <text x="320" y="1172" font-size="24">Air + fuel → inlet valves → cylinders</text>
+    <text x="320" y="1208" font-size="20" fill="#52685b">Functional sequence, not physical hose routing</text>
   </g>
 </svg>

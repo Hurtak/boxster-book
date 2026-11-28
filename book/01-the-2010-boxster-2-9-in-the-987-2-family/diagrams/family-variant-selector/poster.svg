@@ -1,32 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="740" viewBox="0 0 600 740" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="820" viewBox="0 0 600 820" role="img" aria-labelledby="title desc">
 <title id="title">Boxster S compared with the reference 2010 Boxster 2.9</title>
-<desc id="desc">Example selection: the ordinary 2010 Boxster S. The reference produces 188 kW / 255 PS; the S produces 228 kW / 310 PS. Both bars use the same zero to 320 PS scale. The 2.9-litre reference injects fuel into the inlet ports; the 3.4-litre S uses direct injection into the cylinders. Both have a powered fabric roof.</desc>
-<rect width="600" height="740" rx="10" fill="#f4f7f3"/>
-<g font-family="'Source Sans 3', sans-serif" fill="#263d34">
-<text x="28" y="48" font-size="32" font-weight="bold">Boxster S vs the 2.9</text>
-<text x="28" y="98" font-size="28">Reference · 188 kW / 255 PS</text>
-<rect x="28" y="112" width="544" height="24" rx="4" fill="#e0e7e0"/>
-<rect x="28" y="112" width="433.5" height="24" rx="4" fill="#8a9d91"/>
-<text x="28" y="181" font-size="28">Selected · 228 kW / 310 PS</text>
-<rect x="28" y="195" width="544" height="24" rx="4" fill="#e0e7e0"/>
-<rect x="28" y="195" width="527" height="24" rx="4" fill="#176b53"/>
-<text x="28" y="260" font-size="28">0</text>
-<text x="572" y="260" font-size="28" text-anchor="end">320 PS</text>
-<g font-size="28">
-<text x="28" y="330" font-weight="600">Feature</text>
-<text x="198" y="330"><tspan font-weight="600">Reference</tspan><tspan x="198" dy="35">2010 2.9</tspan></text>
-<text x="398" y="330"><tspan font-weight="600">Selected</tspan><tspan x="398" dy="35">Boxster S</tspan></text>
-<path d="M28 386H572 M28 462H572 M28 568H572 M28 674H572" stroke="#c7d2ca"/>
-<text x="28" y="430" font-weight="600">Capacity</text>
-<text x="198" y="430">2.9 litres</text>
-<text x="398" y="430">3.4 litres</text>
-<text x="28" y="506" font-weight="600"><tspan x="28">Fuel</tspan><tspan x="28" dy="35">injection</tspan></text>
-<text x="198" y="506"><tspan x="198">Multipoint</tspan><tspan x="198" dy="35">injection</tspan></text>
-<text x="398" y="506"><tspan x="398">Direct fuel</tspan><tspan x="398" dy="35">injection</tspan></text>
-<text x="28" y="612" font-weight="600">Roof</text>
-<text x="198" y="612"><tspan x="198">Powered</tspan><tspan x="198" dy="35">fabric roof</tspan></text>
-<text x="398" y="612"><tspan x="398">Powered</tspan><tspan x="398" dy="35">fabric roof</tspan></text>
-</g>
-<text x="28" y="715" font-size="26">Example selection: Boxster S.</text>
+<desc id="desc">Example selection: the ordinary 2010 Boxster S. The reference 2.9 produces 188 kW / 255 PS and 290 Nm; the S produces 228 kW / 310 PS (+55 PS) and 360 Nm. Both bars use the same zero to 320 PS scale with ticks at 0, 100, 200, 300 and 320 PS and a dashed reference line from 255 PS. The 2.9-litre reference injects fuel into the inlet ports; the 3.4-litre S uses direct injection into the cylinders. Both have a powered fabric roof.</desc>
+<rect width="600" height="820" rx="10" fill="#f4f7f3"/>
+<g font-family="'Source Sans 3', sans-serif" fill="#243e34">
+  <text x="28" y="46" font-size="30" font-weight="700">Boxster S vs the 2.9</text>
+
+  <!-- Subtle vertical gridlines (bar spans x=28..508, width=480 -> 1.5 px/PS) -->
+  <g stroke="#dce4de" stroke-width="1.5">
+    <path d="M178 106V232M328 106V232M478 106V232"/>
+  </g>
+
+  <text x="28" y="96" font-size="25" fill="#425b4f">Reference · 188 kW / 255 PS</text>
+  <rect x="28" y="110" width="480" height="24" rx="4" fill="#e0e7e0"/>
+  <rect x="28" y="110" width="382.5" height="24" rx="4" fill="#83978a"/>
+
+  <text x="28" y="178" font-size="25" font-weight="600">Selected · 228 kW / 310 PS</text>
+  <rect x="468" y="152" width="104" height="32" rx="16" fill="#dcebe3"/>
+  <text x="520" y="176" font-size="22" font-weight="700" text-anchor="middle" fill="#176b53">+55 PS</text>
+  <rect x="28" y="192" width="480" height="24" rx="4" fill="#e0e7e0"/>
+  <rect x="28" y="192" width="465" height="24" rx="4" fill="#176b53"/>
+
+  <!-- Dashed 255 PS reference line crossing comparison bar -->
+  <path d="M410.5 106V232" stroke="#243e34" stroke-width="2" stroke-dasharray="5 4" opacity=".75"/>
+
+  <!-- Axis ticks: 0, 100, 200, 300, 320 PS -->
+  <path d="M28 232H508M28 232v8M178 232v8M328 232v8M478 232v8M508 232v8" fill="none" stroke="#8c9f93" stroke-width="1.8"/>
+  <g font-size="22" fill="#536c5d">
+    <text x="28" y="266">0</text>
+    <text x="178" y="266" text-anchor="middle">100</text>
+    <text x="328" y="266" text-anchor="middle">200</text>
+    <text x="484" y="266" text-anchor="end">300</text>
+    <text x="506" y="266" fill="#243e34" font-weight="600">320 PS</text>
+  </g>
+
+  <!-- Feature comparison table including Peak torque -->
+  <g font-size="25">
+    <text x="28" y="330" font-weight="700">Feature</text>
+    <text x="200" y="330"><tspan font-weight="700">Reference</tspan><tspan x="200" dy="30" font-size="22" fill="#536c5d">2010 2.9</tspan></text>
+    <text x="398" y="330"><tspan font-weight="700">Selected</tspan><tspan x="398" dy="30" font-size="22" fill="#176b53">Boxster S</tspan></text>
+    <path d="M28 380H572 M28 450H572 M28 520H572 M28 624H572 M28 728H572" stroke="#c7d2ca" stroke-width="1.5"/>
+
+    <text x="28" y="424" font-weight="600">Capacity</text>
+    <text x="200" y="424">2.9 litres</text>
+    <text x="398" y="424">3.4 litres</text>
+
+    <text x="28" y="494" font-weight="600">Peak torque</text>
+    <text x="200" y="494">290 Nm</text>
+    <text x="398" y="494">360 Nm</text>
+
+    <text x="28" y="562" font-weight="600"><tspan x="28">Fuel</tspan><tspan x="28" dy="32">injection</tspan></text>
+    <text x="200" y="562"><tspan x="200">Multipoint</tspan><tspan x="200" dy="32">injection</tspan></text>
+    <text x="398" y="562"><tspan x="398">Direct fuel</tspan><tspan x="398" dy="32">injection</tspan></text>
+
+    <text x="28" y="666" font-weight="600">Roof</text>
+    <text x="200" y="666"><tspan x="200">Powered</tspan><tspan x="200" dy="32">fabric roof</tspan></text>
+    <text x="398" y="666"><tspan x="398">Powered</tspan><tspan x="398" dy="32">fabric roof</tspan></text>
+  </g>
+  <text x="28" y="772" font-size="22" fill="#536c5d">Example selection: Boxster S. Live selector also</text>
+  <text x="28" y="800" font-size="22" fill="#536c5d">compares Spyder and Boxster S Black Edition.</text>
 </g>
 </svg>

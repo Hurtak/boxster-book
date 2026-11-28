@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 530" width="480" height="530" role="img" aria-labelledby="title desc">
 <title id="title">Uncoupled tappet for 3.6 mm inlet lift</title>
-<desc id="desc">Photo-guided cylindrical tappet cutaway with three adjacent cam profiles, concentric inner and outer members, one coupling pin, hydraulic clearance compensation and an internal return spring. The valve stem continues below. Profiles and internal clearances are explanatory.</desc>
+<desc id="desc">Photo-guided cylindrical tappet cutaway with three adjacent cam profiles, concentric inner and outer members, one coupling pin, hydraulic clearance compensation and an internal return spring seated on internal shoulders. The valve stem continues below. Profiles and internal clearances are explanatory.</desc>
 <defs><pattern id="cut" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V7" stroke="#83988d" stroke-width="1"/></pattern></defs>
 <rect width="480" height="530" fill="#fff"/>
 <g stroke="#243e34" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -20,6 +20,9 @@
 <path d="M100 207L116 224V395L100 395Z M364 224L380 207V395L364 395Z" fill="url(#cut)"/>
 <path d="M116 230H177V265H116Z M303 230H364V265H303Z" fill="#dbe1de"/>
 <path d="M128 240H177V256H128 M303 240H352V256H303" fill="#fff"/>
+<!-- Upper and lower internal seating shoulders for return spring (6). -->
+<path d="M144 265H172V284H144Z M308 265H336V284H308Z" fill="#c9d3cc"/>
+<path d="M116 393H168V403L116 396Z M312 393H364V396L312 403Z" fill="#c9d3cc"/>
 <path d="M177 206V277Q240 301 303 277V206Z" fill="#e9cdaa" stroke="#9d693a"/>
 <ellipse cx="240" cy="206" rx="63" ry="14" fill="#e9cdaa" stroke="#9d693a"/>
 <path d="M181 229Q240 242 299 229" fill="none" stroke="#b28a60"/>
@@ -39,8 +42,7 @@
 <path d="M326 294C326 308 154 308 154 320" fill="none" stroke="#5c7365" stroke-width="5"/>
 <path d="M326 320C326 334 154 334 154 346" fill="none" stroke="#5c7365" stroke-width="5"/>
 <path d="M326 346C326 360 154 360 154 372" fill="none" stroke="#5c7365" stroke-width="5"/>
-<path d="M326 372C326 386 154 386 154 398" fill="none" stroke="#5c7365" stroke-width="5"/>
-<path d="M100 395Q104 416 116 418 M364 418Q378 415 380 395" fill="none"/>
+<path d="M326 372C326 386 154 386 154 396" fill="none" stroke="#5c7365" stroke-width="5"/>
 <path d="M408 87L337 103" stroke="#8a9f93" stroke-width="1.5" fill="none"/><circle cx="337" cy="103" r="3" fill="#176b53" stroke="none"/><circle cx="421" cy="87" r="13" fill="#fff" stroke="#176b53"/><text x="421" y="92" fill="#176b53" stroke="none" font-family="Arial,sans-serif" font-size="16" text-anchor="middle">1</text>
 <path d="M408 302L373 300" stroke="#8a9f93" stroke-width="1.5" fill="none"/><circle cx="373" cy="300" r="3" fill="#176b53" stroke="none"/><circle cx="421" cy="302" r="13" fill="#fff" stroke="#176b53"/><text x="421" y="307" fill="#176b53" stroke="none" font-family="Arial,sans-serif" font-size="16" text-anchor="middle">2</text>
 <path d="M68 192L210 204" stroke="#8a9f93" stroke-width="1.5" fill="none"/><circle cx="210" cy="204" r="3" fill="#176b53" stroke="none"/><circle cx="55" cy="192" r="13" fill="#fff" stroke="#176b53"/><text x="55" y="197" fill="#176b53" stroke="none" font-family="Arial,sans-serif" font-size="16" text-anchor="middle">3</text>

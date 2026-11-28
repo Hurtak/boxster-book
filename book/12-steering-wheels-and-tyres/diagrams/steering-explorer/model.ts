@@ -90,17 +90,17 @@ function frontLink(root: THREE.Object3D, side: number, m: ReturnType<typeof mate
     'The inner joint under the protective bellows joins the rack to the threaded rod; the outer ball-jointed end turns the carrier through its steering arm. The carrier locates the bearing; the hub and wheel rotate within it. PET 403-000 items 2/6/8 and 401-005 items 1/2/9 identify these parts. Suspension arms and the brake are omitted.',
   );
   const local = ([x, y, z]: readonly number[]) => [x - base[0], y - base[1], z - base[2]];
-  const inner = [side * 0.43, 0.33, 1.19],
+  const inner = [side * 0.43, 0.33, 1.095],
     outer = [side * 0.675, 0.33, 1.09];
   beam(object, local(inner), local(outer), 0.012, m.metal);
   // PET 403-000 item 6: an articulated inner connection, protected by item 2.
-  sphere(object, 0.021, m.dark, local([side * 0.435, 0.33, 1.188]));
+  sphere(object, 0.021, m.dark, local([side * 0.435, 0.33, 1.095]));
   for (let i = 0; i < 7; i++) {
     const x = side * (0.425 + i * 0.011);
-    cylinder(object, 0.032 - i * 0.0015, 0.009, m.black, local([x, 0.33, 1.19 - i * 0.002]));
+    cylinder(object, 0.032 - i * 0.0015, 0.009, m.black, local([x, 0.33, 1.095]));
   }
   ballJoint(object, local(outer), m.metal, m.black);
-  cylinder(object, 0.018, 0.025, m.warm, local([side * 0.575, 0.33, 1.13]));
+  cylinder(object, 0.018, 0.025, m.warm, local([side * 0.575, 0.33, 1.092]));
   const bearing = local([side * 0.74, 0.329, 1.2075]);
   annulus(object, 0.083, 0.045, 0.065, m.metal, bearing);
   cylinder(object, 0.041, 0.105, m.dark, local([side * 0.765, 0.329, 1.2075]));
@@ -127,7 +127,7 @@ export function createAssembly() {
   const joints = [
     [0.345, 0.795, 0.225],
     [0.3, 0.58, 0.62],
-    [0.2, 0.375, 1.155],
+    [0.2, 0.375, 1.06],
   ];
   for (let i = 1; i < joints.length; i++) {
     beam(column, joints[i - 1], joints[i], 0.018, m.metal);
@@ -139,37 +139,51 @@ export function createAssembly() {
     root,
     'rack',
     'Rack and assistance',
-    [0, 0.33, 1.19],
+    [0, 0.33, 1.095],
     [0, -0.12, 0.36],
     'The pinion converts column rotation into transverse rack travel. A fluid-pressure difference across the rack piston supplies assistance. The open half casing exposes that principle rather than Porsche’s exact internal machining.',
   );
+  // Central rack shaft; smooth hydraulic piston section (-0.26..-0.02) stays strictly
+  // separated from the toothed pinion-engagement section (+0.04..+0.26).
   cylinder(rack, 0.018, 0.87, m.metal);
-  for (const x of [-0.31, 0.31]) {
-    annulus(rack, 0.055, 0.023, 0.19, m.dark, [x, 0, 0]);
-    annulus(rack, 0.065, 0.053, 0.025, m.metal, [x + Math.sign(x) * 0.065, 0, 0]);
+  for (const x of [-0.34, 0.34]) {
+    annulus(rack, 0.055, 0.023, 0.14, m.dark, [x, 0, 0]);
+    annulus(rack, 0.065, 0.053, 0.024, m.metal, [x + Math.sign(x) * 0.05, 0, 0]);
     box(rack, [0.055, 0.04, 0.095], m.green, [x, -0.052, 0]);
   }
+  // Smooth sealed hydraulic power cylinder (-0.26..-0.02) with bulkhead seals and piston.
   mesh(
     rack,
-    new THREE.CylinderGeometry(0.052, 0.052, 0.43, 32, 1, true, 0, Math.PI),
+    new THREE.CylinderGeometry(0.052, 0.052, 0.24, 32, 1, true, 0, Math.PI),
     m.metal,
-    [0, 0, 0],
+    [-0.14, 0, 0],
     [0, 0, Math.PI / 2],
   );
-  cylinder(rack, 0.046, 0.025, m.blue, [-0.11, 0, 0]);
-  for (const x of [-0.18, -0.15, -0.12, -0.09, -0.06, -0.03, 0, 0.03, 0.06, 0.09, 0.12, 0.15, 0.18])
-    box(rack, [0.016, 0.016, 0.025], m.metal, [x, 0.02, 0]);
+  for (const x of [-0.26, -0.02]) annulus(rack, 0.054, 0.02, 0.016, m.dark, [x, 0, 0]);
+  cylinder(rack, 0.046, 0.026, m.blue, [-0.14, 0, 0]);
+  annulus(rack, 0.048, 0.044, 0.008, m.black, [-0.14, 0, 0]);
+  // Separate toothed pinion-engagement region (+0.04..+0.26) under the pinion.
+  mesh(
+    rack,
+    new THREE.CylinderGeometry(0.048, 0.048, 0.24, 32, 1, true, 0, Math.PI),
+    m.dark,
+    [0.15, 0, 0],
+    [0, 0, Math.PI / 2],
+  );
+  for (const x of [0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.225, 0.25])
+    box(rack, [0.014, 0.015, 0.024], m.metal, [x, 0.02, 0]);
   cylinder(rack, 0.043, 0.1, m.dark, [0.2, 0.045, -0.035], [0.9, 0, 0]);
-  for (const x of [-0.2, 0.25]) {
-    cylinder(rack, 0.012, 0.045, m.warm, [x, 0.052, -0.025], [0, 0, 0]);
+  // Two hydraulic chamber ports flanking the piston routed back to the rotary valve.
+  for (const x of [-0.22, -0.06]) {
+    cylinder(rack, 0.011, 0.042, m.warm, [x, 0.052, -0.022], [0, 0, 0]);
     tube(
       rack,
       [
-        [x, 0.07, -0.025],
-        [x, 0.08, -0.06],
-        [0.2, 0.075, -0.08],
+        [x, 0.068, -0.022],
+        [x, 0.078, -0.06],
+        [0.2, 0.072, -0.072],
       ],
-      0.006,
+      0.0055,
       m.warm,
     );
   }
@@ -227,9 +241,9 @@ export function createAssembly() {
       [0.182, 0.33, -0.747],
       [0.2, 0.08, -0.6],
       [0.18, -0.015, -0.3],
-      [0.18, -0.015, 0.6],
-      [0.24, 0.05, 0.9],
-      [0.25, 0.1, 0.915],
+      [0.18, -0.015, 0.55],
+      [0.21, 0.045, 0.78],
+      [0.22, 0.09, 0.8],
     ],
     0.012,
     m.warm,
@@ -237,8 +251,8 @@ export function createAssembly() {
   tube(
     lines,
     [
-      [-0.2, 0.1, 0.915],
-      [-0.12, 0.035, 0.7],
+      [0.16, 0.09, 0.8],
+      [0.06, 0.035, 0.68],
       [-0.12, -0.015, -0.3],
       [-0.12, 0.03, -0.65],
       [0.14, 0.2, -0.84],
@@ -260,6 +274,7 @@ export function createAssembly() {
     [0.76, 0.329, 1.2075],
     [0.52, 0.06, 0.15],
     'The standard front rim is 7J×17 ET55: 7 inches between flange faces, a 17-inch bead-seat diameter and a mounting face 55 mm outboard of its centre plane. PET 601-000 lists the wheel, valve and balance weights separately. The hub centre locates the wheel; five wheel bolts clamp it to the hub. Valve position, spoke form and balance weight are illustrative. Optional TPM sensor hardware is not shown.',
+    [0.06, 0.2, -0.1],
   );
   annulus(rim, 0.216, 0.204, 0.1778, m.metal);
   // 7 inches is the separation of the inner flange faces, not flange centrelines.
@@ -294,6 +309,7 @@ export function createAssembly() {
     [0.76, 0.329, 1.2075],
     [0.95, 0.06, 0.15],
     'The nominal 205/55 front tyre seats on a 17-inch rim. Reinforced beads locate its inner edges; the sidewall flexes and the tread meets the road. This unladen geometric model does not predict loaded radius, grip or an exact footprint.',
+    [0.08, 0.12, -0.3],
   );
   // [radial distance, axial distance], in metres. Outer/inner skins meet
   // around each bead; the air cavity is open towards the rim, not filled rubber.

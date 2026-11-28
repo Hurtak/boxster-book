@@ -39,7 +39,7 @@ export function energyDiagram(host: HTMLElement, { state: saved, signal }: Diagr
       svg
         .append('desc')
         .text(
-          `${summary} The vertical scale stays fixed. The solid blue curve uses the selected mass; the dashed grey curve always uses ${format(',')(referenceMass)} kg.`,
+          `${summary} The vertical scale stays fixed. The solid blue curve uses the selected mass; the dashed grey curve always uses ${format(',')(referenceMass)} kg. A hollow blue ring marks 100 km/h on the selected curve.`,
         );
       const grid = svg
         .append('g')
@@ -63,6 +63,7 @@ export function energyDiagram(host: HTMLElement, { state: saved, signal }: Diagr
       axis.attr('font-family', 'inherit');
       axis.selectAll('text').attr('font-size', 15).attr('fill', '#526159');
       axis.selectAll('path,line').attr('stroke', '#9aa3af');
+      axis.select('.tick:first-of-type text').attr('dx', 6);
       axis.select('.tick:last-child text').attr('text-anchor', 'end');
       svg
         .append('text')
@@ -125,17 +126,54 @@ export function energyDiagram(host: HTMLElement, { state: saved, signal }: Diagr
         .attr('y1', y(0))
         .attr('y2', y(reference))
         .attr('stroke', '#1d5fbf')
-        .attr('opacity', 0.5)
+        .attr('opacity', 0.35)
         .attr('stroke-dasharray', '4 4');
-      svg.append('circle').attr('cx', x(100)).attr('cy', y(reference)).attr('r', 4).attr('fill', '#1d5fbf');
+      // The 100 km/h benchmark lies on the selected-mass curve, so it takes that
+      // curve's colour; the hollow ring keeps it distinct from the active point.
       svg
         .append('circle')
-        .attr('cx', x(state.speed))
-        .attr('cy', y(energy))
+        .attr('data-energy-marker', 'benchmark')
+        .attr('cx', x(100))
+        .attr('cy', y(reference))
+        .attr('r', 4.5)
+        .attr('fill', '#fff')
+        .attr('stroke', '#1d5fbf')
+        .attr('stroke-width', 2);
+      const activeX = x(state.speed);
+      const activeY = y(energy);
+      svg
+        .append('line')
+        .attr('x1', activeX)
+        .attr('x2', activeX)
+        .attr('y1', y(0))
+        .attr('y2', activeY)
+        .attr('stroke', '#1d5fbf')
+        .attr('opacity', 0.5)
+        .attr('stroke-dasharray', '3 3');
+      svg
+        .append('circle')
+        .attr('cx', activeX)
+        .attr('cy', activeY)
         .attr('r', 6)
         .attr('fill', '#1d5fbf')
         .attr('stroke', '#fff')
         .attr('stroke-width', 2);
+      const readout = `${format(',.0f')(energy)} kJ`;
+      const placeLeft = state.speed > 135;
+      const readoutX = Math.max(margin.left + 8, Math.min(width - margin.right - 8, activeX + (placeLeft ? -12 : 12)));
+      const readoutY = Math.max(margin.top + 14, activeY - 10);
+      svg
+        .append('text')
+        .attr('x', readoutX)
+        .attr('y', readoutY)
+        .attr('text-anchor', placeLeft ? 'end' : 'start')
+        .attr('font-size', 14)
+        .attr('font-weight', 600)
+        .attr('fill', '#1d5fbf')
+        .attr('stroke', '#f1f3f2')
+        .attr('stroke-width', 4)
+        .attr('paint-order', 'stroke')
+        .text(readout);
       explanation.textContent = summary;
       host.dataset.energyKj = String(energy);
     },

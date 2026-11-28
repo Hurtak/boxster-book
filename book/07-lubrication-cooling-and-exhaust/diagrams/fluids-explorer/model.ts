@@ -192,6 +192,7 @@ export function createAssembly() {
     // Target the top exchanger plate rather than its long filler hose.
     [0, 0.096, 0],
   );
+  exchanger.userData.inspectionBounds = { min: [-0.27, -0.22, -0.17], max: [0.16, 0.11, 0.17] };
   box(exchanger, [0.4, 0.045, 0.23], m.dark, [-0.055, -0.035, 0]);
   for (let i = 0; i < 6; i++) box(exchanger, [0.25, 0.012, 0.19], m.metal, [0, i * 0.018, 0]);
   cylinder(exchanger, 0.044, 0.1, m.tan, [-0.2, -0.12, 0], [0, 0, 0]);
@@ -220,9 +221,9 @@ export function createAssembly() {
     root,
     'coolant-pump',
     'Pump and thermostat',
-    [0.37, 0.49, -0.44],
-    [0.44, 0.05, 0.36],
-    'The pulley drives a separate coolant pump. A distinct thermostat insert sits in its own neighbouring housing, connected by water guides and pipes. The impeller is shown outside the pump casing; the thermostat spring remains enclosed in its separate housing. Vane count and routing are schematic.',
+    [-0.37, 0.49, -0.44],
+    [-0.48, 0.14, 0.42],
+    'The pulley drives a separate coolant pump on the bank 1–3 (right) side of the crankcase. A distinct thermostat insert sits in its own neighbouring housing, connected by water guides and pipes. The impeller is shown outside the pump casing; a cutaway sector in the thermostat housing reveals its internal spring. Vane count and routing are schematic.',
   );
   cylinder(pump, 0.09, 0.1, m.metal, [0, 0, 0], zAxis);
   cylinder(pump, 0.065, 0.018, m.dark, [0, 0, 0.065], zAxis);
@@ -237,23 +238,35 @@ export function createAssembly() {
       [0, 0, angle + 0.5],
     );
   }
-  cylinder(pump, 0.062, 0.08, m.metal, [-0.16, -0.035, -0.015], zAxis);
-  cylinder(pump, 0.045, 0.012, m.warm, [-0.16, -0.035, 0.035], zAxis);
-  for (let i = 0; i < 4; i++) {
-    const spring = annulus(pump, 0.021, 0.016, 0.003, m.dark, [-0.16, -0.035, -0.045 + i * 0.014]);
+  // Cutaway sector faces the front-left-top camera (+X/+Y) so the internal thermostat spring is visible.
+  const thermoShape = new THREE.Shape();
+  const thermoStart = Math.PI * 0.62;
+  const thermoEnd = Math.PI * 1.92;
+  thermoShape.absarc(0, 0, 0.062, thermoStart, thermoEnd, false);
+  thermoShape.lineTo(Math.cos(thermoEnd) * 0.047, Math.sin(thermoEnd) * 0.047);
+  thermoShape.absarc(0, 0, 0.047, thermoEnd, thermoStart, true);
+  thermoShape.closePath();
+  const thermoGeom = new THREE.ExtrudeGeometry(thermoShape, { depth: 0.08, bevelEnabled: false, curveSegments: 28 });
+  thermoGeom.translate(0, 0, -0.04);
+  mesh(pump, thermoGeom, m.metal, [0.16, -0.035, -0.015]);
+  cylinder(pump, 0.062, 0.008, m.metal, [0.16, -0.035, -0.055], zAxis);
+  cylinder(pump, 0.045, 0.012, m.warm, [0.16, -0.035, 0.032], zAxis);
+  cylinder(pump, 0.011, 0.068, m.warm, [0.16, -0.035, -0.015], zAxis);
+  for (let i = 0; i < 5; i++) {
+    const spring = annulus(pump, 0.028, 0.021, 0.005, m.dark, [0.16, -0.035, -0.042 + i * 0.013]);
     spring.rotation.set(0, 0, 0);
   }
   tube(
     pump,
     [
-      [-0.035, -0.04, -0.04],
-      [-0.1, -0.065, -0.04],
-      [-0.16, -0.035, -0.015],
+      [0.035, -0.04, -0.04],
+      [0.1, -0.065, -0.04],
+      [0.16, -0.035, -0.015],
     ],
     0.026,
     m.blue,
   );
-  cylinder(pump, 0.028, 0.09, m.blue, [-0.19, -0.035, 0.05], zAxis);
+  cylinder(pump, 0.028, 0.09, m.blue, [0.19, -0.035, 0.05], zAxis);
 
   const radiators = part(
     root,
@@ -263,12 +276,15 @@ export function createAssembly() {
     [0, 0.25, 0.5],
     'Each front module combines a coolant radiator, rear fan and fan shroud with separate air guides. Supply and return hoses join the coolant pipes. The A/C condenser is a separate neighbouring circuit, omitted here, as is the conditional centre radiator.',
   );
+  const radiatorCore = new THREE.MeshStandardMaterial({ color: '#dce4e7', metalness: 0.48, roughness: 0.3 });
   for (const side of [-1, 1]) {
     const module = group('radiator-module', radiators, [side * 0.55, 0, 0]);
     module.rotation.y = side * -0.22;
-    box(module, [0.37, 0.3, 0.065], m.dark);
-    box(module, [0.33, 0.25, 0.072], m.metal);
-    for (let i = 0; i < 15; i++) box(module, [0.007, 0.245, 0.008], m.dark, [-0.15 + i * 0.0214, 0, 0.041]);
+    box(module, [0.37, 0.3, 0.065], m.metal);
+    for (const endX of [-0.175, 0.175]) box(module, [0.026, 0.304, 0.072], m.dark, [endX, 0, 0]);
+    box(module, [0.326, 0.256, 0.072], radiatorCore);
+    for (let i = 0; i < 15; i++) box(module, [0.006, 0.25, 0.008], m.dark, [-0.148 + i * 0.0211, 0, 0.039]);
+    for (let j = 0; j < 7; j++) box(module, [0.32, 0.005, 0.006], m.metal, [0, -0.105 + j * 0.035, 0.041]);
     const shroud = new THREE.Shape();
     shroud.moveTo(-0.18, -0.145);
     shroud.lineTo(0.18, -0.145);
@@ -280,8 +296,8 @@ export function createAssembly() {
     shroud.holes.push(fanOpening);
     mesh(module, new THREE.ExtrudeGeometry(shroud, { depth: 0.015, bevelEnabled: false }), m.dark, [0, 0, -0.075]);
     cylinder(module, 0.028, 0.038, m.black, [0, 0, -0.085], zAxis);
-    for (const side of [-1, 1]) box(module, [0.018, 0.29, 0.11], m.black, [side * 0.18, 0, 0.09]);
-    for (const side of [-1, 1]) box(module, [0.36, 0.018, 0.11], m.black, [0, side * 0.14, 0.09]);
+    for (const guideSide of [-1, 1]) box(module, [0.016, 0.29, 0.085], m.dark, [guideSide * 0.18, 0, 0.078]);
+    for (const guideSide of [-1, 1]) box(module, [0.36, 0.016, 0.085], m.dark, [0, guideSide * 0.14, 0.078]);
     for (let i = 0; i < 5; i++) {
       const angle = (i * Math.PI * 2) / 5;
       box(
@@ -387,7 +403,7 @@ export function createAssembly() {
     'exhaust-system',
     'Converters and silencers',
     [0, 0.24, -1.22],
-    [0, -0.04, -0.58],
+    [-0.18, -0.22, -0.68],
     'Each bank has a manifold-integrated converter with two bricks, two oxygen-sensor positions and a rear silencer. Flanged joints, catalyst heat shields and a rear retainer locate the installed assemblies. Connecting pipes lead to the 2.9’s single outlet; the open shells are teaching cutaways, not factory sections.',
   );
   for (const side of [-1, 1]) {

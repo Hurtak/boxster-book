@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
+import { layoutPosterBadges, POSTER_BADGE_RADIUS } from './poster-badge-layout.ts';
 // Render the chapter's actual procedural assembly, then add vector location and
 // part labels. Posters are source assets; the normal book build needs no browser.
 const root = resolve(import.meta.dirname, '..');
@@ -91,30 +92,15 @@ try {
     svg += `<path d="M65 ${planY + 30} Q100 ${planY + 6} 135 ${planY + 30} L147 ${planY + 163} Q100 ${planY + 190} 53 ${planY + 163} Z" fill="#dbe5df" stroke="#6d887b" stroke-width="2"/><rect x="66" y="${planY + 77}" width="68" height="65" rx="10" fill="#f2f4f7"/><path d="M61 ${planY + 62} H139 M57 ${planY + 153} H143" stroke="#a9b9ae" stroke-width="6"/><text x="100" y="${planY + 4}" text-anchor="middle" font-size="22">Front</text><circle cx="${pinX}" cy="${pinY}" r="16" fill="#2165a6"/><text x="${pinX}" y="${pinY + 8}" text-anchor="middle" font-size="24" fill="white">${focusNumber}</text>`;
     svg += textLines(config.location, 185, planY + 36, 28, 25, 29);
     svg += `<image x="0" y="${renderY}" width="600" height="400" href="${image}"/>`;
-    const placed: { x: number; y: number }[] = [];
-    for (const p of parts) {
-      const offsets = [
-        [0, -25],
-        [-35, -20],
-        [35, -20],
-        [-35, 25],
-        [35, 25],
-        [0, 45],
-        [-65, -35],
-        [65, 35],
-      ];
-      const [dx, dy] = offsets.find(
-        ([dx, dy]) =>
-          p.x + dx >= 18 &&
-          p.x + dx <= 582 &&
-          p.y + dy >= 18 &&
-          p.y + dy <= 382 &&
-          placed.every((q) => Math.hypot(p.x + dx - q.x, p.y + dy - q.y) >= 36),
-      ) ?? [0, 0];
-      const x = p.x + dx,
-        y = p.y + dy;
-      placed.push({ x, y });
-      svg += `<path d="M${p.x} ${renderY + p.y} L${x} ${renderY + y}" stroke="#526159"/><circle cx="${x}" cy="${renderY + y}" r="16" fill="#34443e"/><text x="${x}" y="${renderY + y + 8}" text-anchor="middle" font-size="24" fill="white">${p.number}</text>`;
+    // Draw every leader before any badge, so no leader is painted over a number.
+    const badges = layoutPosterBadges(parts);
+    for (const [i, p] of parts.entries()) {
+      const { x, y } = badges[i]!;
+      svg += `<path d="M${p.x.toFixed(1)} ${(renderY + p.y).toFixed(1)} L${x.toFixed(1)} ${(renderY + y).toFixed(1)}" stroke="#526159" stroke-width="1.5"/><circle cx="${p.x.toFixed(1)}" cy="${(renderY + p.y).toFixed(1)}" r="2.5" fill="#526159"/>`;
+    }
+    for (const [i, p] of parts.entries()) {
+      const { x, y } = badges[i]!;
+      svg += `<circle cx="${x.toFixed(1)}" cy="${(renderY + y).toFixed(1)}" r="${POSTER_BADGE_RADIUS}" fill="#34443e" stroke="#f2f4f7" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(renderY + y + 8).toFixed(1)}" text-anchor="middle" font-size="24" fill="white">${p.number}</text>`;
       const col = (p.number - 1) % 2,
         row = Math.floor((p.number - 1) / 2);
       svg += textLines(`${p.number} ${p.label}`, 20 + col * 295, legendY + row * 70, 20, 26, 29);

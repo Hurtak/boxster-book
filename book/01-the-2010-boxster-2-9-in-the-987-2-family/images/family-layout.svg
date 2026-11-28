@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="865" viewBox="0 0 600 865" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="880" viewBox="0 0 600 880" role="img" aria-labelledby="title desc">
 <title id="title">Boxster mid-engine packaging and rear-wheel drive</title>
-<desc id="desc">Photo-guided side cutaway of the 2010 European/UK Boxster 987.2 2.9, facing left, with its roof lowered. Body length, wheelbase and nominal standard 17-inch wheel and tyre diameters share one scale. The long low nose, raked windscreen, shaped seat with integrated head restraint, fixed rear roll hoop and curved rear deck follow contemporary Porsche photographs. Front luggage is ahead of the two-seat cabin. The low flat-six engine sits immediately behind the seats, ahead of the rear axle; the manual transaxle extends rearwards below the rear luggage compartment. The body and rear wheel are transparent to reveal this arrangement. Internal outlines and installation positions are simplified, not factory CAD. A separate connection diagram traces torque from engine through gearbox, final drive and differential to both rear wheels.</desc>
+<desc id="desc">Photo-guided side cutaway of the 2010 European/UK Boxster 987.2 2.9, facing left, with its roof lowered. Body length, wheelbase and nominal standard 17-inch wheel and tyre diameters share one scale. Front luggage (150 L VDA) sits ahead of the two-seat cabin, the folded fabric roof stows in its own well behind the roll hoop above the engine, and the rear luggage compartment (130 L VDA) sits behind the engine over the transaxle. Dashed vertical axle centrelines align the wheel hub centres and show the low flat-six engine ahead of the rear axle while the manual transaxle differential aligns with the rear axle. Internal outlines and installation positions are simplified, not factory CAD. A symmetric connection diagram below traces torque from engine through the transaxle (gearbox, final drive and differential) via two driveshafts to the left and right rear wheels.</desc>
 <defs>
   <marker id="family-layout-torque" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#176b53"/></marker>
   <linearGradient id="family-layout-body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dce6dd"/><stop offset="1" stop-color="#bdcfc1"/></linearGradient>
@@ -16,28 +16,40 @@
     <g fill="#64796b"><circle cy="-4.6" r=".9"/><circle cx="4.4" cy="-1.4" r=".9"/><circle cx="2.7" cy="3.7" r=".9"/><circle cx="-2.7" cy="3.7" r=".9"/><circle cx="-4.4" cy="-1.4" r=".9"/></g>
   </g>
 </defs>
-<rect width="600" height="865" rx="10" fill="#f4f7f3"/>
-<g font-family="sans-serif" fill="#263d34">
-  <text x="28" y="43" font-size="30" font-weight="bold">Mid-engine, rear-wheel drive</text>
-  <text x="28" y="80" font-size="25">2010 2.9 manual · front ←</text>
-  <g font-size="27">
-    <text x="29" y="130">Front<tspan x="29" dy="31">luggage</tspan></text>
-    <text x="215" y="130">Two seats</text>
-    <text x="436" y="130">Rear<tspan x="436" dy="31">luggage</tspan></text>
-  </g>
-  <g fill="none" stroke="#647d6a" stroke-width="1.8">
-    <path d="M126 171V288.40"/><path d="M294 143V209L357 250"/><path d="M530 171V289.15"/>
+<rect width="600" height="880" rx="10" fill="#f4f7f3"/>
+<g font-family="'Source Sans 3', sans-serif" fill="#243e34">
+  <text x="28" y="42" font-size="30" font-weight="700">Mid-engine, rear-wheel drive</text>
+  <text x="28" y="74" font-size="23" fill="#536c5d">2010 2.9 manual · front ←</text>
+
+  <!-- Top space labels with verified VDA luggage volumes and folded roof well -->
+  <g font-size="22" font-weight="600">
+    <text x="28" y="122">Front luggage</text>
+    <text x="28" y="149" font-size="20" font-weight="400" fill="#536c5d">150 L (VDA)</text>
+
+    <text x="196" y="122">Two seats</text>
+
+    <text x="334" y="122">Folded</text>
+    <text x="334" y="149">roof well</text>
+
+    <text x="572" y="122" text-anchor="end">Rear luggage</text>
+    <text x="572" y="149" text-anchor="end" font-size="20" font-weight="400" fill="#536c5d">130 L (VDA)</text>
   </g>
 
   <!-- Body 544 units / wheelbase 302.57 units = UK 4342 / 2415 mm.
        Axle placement within the overhangs and the open profile are photo-guided.
        Nominal 205/55 R17 and 235/50 R17 tyre diameters; not loaded radii. -->
   <path d="M28 333C28 321 39 313 48 306C67 293 90 286 116 280C141 273 163 272 183 275L236 280C284 282 334 283 365 278C383 271 403 267 428 269C477 269 512 274 540 288C558 296 568 306 571 321L572 346Q568 358 554 362L513.57 366V347A46 46 0 0 0 421.57 347V366H210V347A45 45 0 0 0 120 347V366L57 359Q35 354 29 345Z" fill="url(#family-layout-body)" fill-opacity=".72" stroke="#3c5e4d" stroke-width="2.5" stroke-linejoin="round"/>
+
   <!-- Luggage cavities follow the brochure's front well and shallow rear space. -->
-  <path d="M78 295Q119 285 198 288L211 303 200 332H97L82 322Z" fill="#a8c3b1" fill-opacity=".75" stroke="#6d907b" stroke-width="1.5"/>
+  <path d="M78 295Q119 285 198 288L211 303 200 332H97L82 322Z" fill="#a8c3b1" fill-opacity=".78" stroke="#6d907b" stroke-width="1.5"/>
   <path d="M88 297Q132 291 198 294M95 319H202" fill="none" stroke="#e1ebe3" stroke-width="2"/>
-  <path d="M485 282Q521 283 550 297L548 315 492 313 483 302Z" fill="#a8c3b1" fill-opacity=".8" stroke="#6d907b" stroke-width="1.5"/>
+  <path d="M485 282Q521 283 550 297L548 315 492 313 483 302Z" fill="#a8c3b1" fill-opacity=".82" stroke="#6d907b" stroke-width="1.5"/>
   <path d="M492 289Q521 290 544 300" fill="none" stroke="#e1ebe3" stroke-width="2"/>
+
+  <!-- Folded fabric roof stowage well behind the roll hoop, above the engine -->
+  <path d="M399 274Q437 271 477 277L475 291Q438 287 400 290Z" fill="#dfd2be" fill-opacity=".88" stroke="#8e775a" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M406 280Q438 277 470 282M407 285Q438 283 468 286" fill="none" stroke="#b29c7e" stroke-width="1.4" stroke-linecap="round"/>
+
   <!-- Open cockpit: one side projection of the two side-by-side seats/hoops. -->
   <path d="M234 279 284 226Q289 223 295 227L244 280Z" fill="#c7dedc" stroke="#3c5e4d" stroke-width="2.2"/>
   <path d="M284 226 299 228M235 280 247 281" fill="none" stroke="#3c5e4d" stroke-width="4" stroke-linecap="round"/>
@@ -50,6 +62,7 @@
   <path d="M379 276 379 252Q378 240 387 239Q397 240 397 252V275" fill="none" stroke="#536c5d" stroke-width="5" stroke-linecap="round"/>
   <path d="M383 273V253Q382 245 387 245Q392 245 392 253V272" fill="none" stroke="#dde6dd" stroke-width="1.5"/>
   <path d="M397 277Q413 272 435 276" fill="none" stroke="#536c5d" stroke-width="2.2"/>
+
   <!-- Flat-six silhouette: low head/bank, sump, intake and front accessory face.
        Case contours/ribs are assembly cues, not an internal section or exact fit. -->
   <g stroke="#176b53" stroke-linejoin="round">
@@ -62,6 +75,7 @@
     <ellipse cx="386" cy="331" rx="4" ry="10" fill="#a4bca9" stroke-width="1.7"/>
     <circle cx="385" cy="332" r="2" fill="#176b53"/>
   </g>
+
   <!-- Manual transaxle: flared engine joint, side output/differential region,
        tapering ribbed gearbox case to the rear; reference PET 302-000. -->
   <g stroke="#536c5d" stroke-linejoin="round">
@@ -70,6 +84,7 @@
     <path d="M461 324Q469 318 476 326V342Q469 350 461 342Z" fill="#b6c8b8" stroke-width="1.5"/>
     <ellipse cx="468" cy="334" rx="6" ry="8" fill="#8ba18e" stroke-width="1.2"/>
   </g>
+
   <!-- Retain body identification details over the transparent cutaway. -->
   <g fill="none" stroke="#6c8774" stroke-width="1.5" opacity=".75">
     <path d="M237 283 239 343Q239 355 251 356H373Q384 356 386 344L393 283"/>
@@ -85,46 +100,90 @@
   <path d="M33 329 46 327M33 335 45 333" stroke="#b7c8bc" stroke-width="1.5"/>
   <path d="M548 295 565 305 568 315 549 309Z" fill="#9eada1" stroke="#647d6a" stroke-width="1.3"/>
   <path d="M555 344 570 340" stroke="#738c7a" stroke-width="2"/>
+
   <!-- Near front wheel opaque; rear wheel deliberately transparent for the cutaway. -->
   <g transform="translate(165 347)">
-    <circle r="41.18" fill="#34483b" stroke="#263d34" stroke-width="1.5"/>
+    <circle r="41.18" fill="#34483b" stroke="#243e34" stroke-width="1.5"/>
     <circle r="36.8" fill="none" stroke="#596b5e" stroke-width="1.2"/>
     <use href="#family-layout-rim"/>
   </g>
   <g transform="translate(467.57 347)" opacity=".32">
-    <circle r="41.77" fill="#617467" stroke="#263d34" stroke-width="1.5"/>
+    <circle r="41.77" fill="#617467" stroke="#243e34" stroke-width="1.5"/>
     <circle r="37.4" fill="none" stroke="#536c5d" stroke-width="1.2"/>
     <use href="#family-layout-rim"/>
   </g>
-  <path d="M29 390H571" stroke="#c4d2c5" stroke-width="1.5"/>
-  <g fill="none" stroke="#829888" stroke-width="1.8" stroke-dasharray="5 4">
-    <path d="M165 389V409M467.57 389V409"/>
-  </g>
-  <g font-size="26" text-anchor="middle">
-    <text x="165" y="435">Front axle</text><text x="467.57" y="435">Rear axle</text>
-  </g>
-  <g fill="none" stroke="#647d6a" stroke-width="1.8">
-    <path d="M409 354V398L354 450"/><path d="M522 349.76 551 403 520 450"/>
-  </g>
-  <g font-size="27" text-anchor="middle">
-    <text x="354" y="481">Engine</text><text x="520" y="481">Transaxle</text>
-  </g>
-  <text x="28" y="520" font-size="23" fill="#536c5d">Engine ahead of rear axle</text>
 
-  <path d="M28 543H572" stroke="#c4d2c5" stroke-width="2"/>
-  <text x="28" y="580" font-size="28" font-weight="bold">Torque path · connections only</text>
-  <rect x="28" y="605" width="158" height="63" rx="7" fill="#176b53"/>
-  <text x="107" y="646" text-anchor="middle" font-size="28" fill="#fff">Engine</text>
-  <path d="M186 636.5H232" fill="none" stroke="#176b53" stroke-width="4" marker-end="url(#family-layout-torque)"/>
-  <rect x="233" y="605" width="339" height="119" rx="7" fill="#dce8de" stroke="#536c5d" stroke-width="2"/>
-  <text x="402.5" y="640" text-anchor="middle" font-size="28" font-weight="bold">Transaxle</text>
-  <text x="402.5" y="675" text-anchor="middle" font-size="26">Gearbox, final drive</text>
-  <text x="402.5" y="706" text-anchor="middle" font-size="26">and differential</text>
-  <g fill="none" stroke="#176b53" stroke-width="4" marker-end="url(#family-layout-torque)">
-    <path d="M402.5 725V746H120V792"/><path d="M402.5 746H480V792"/>
+  <!-- Ground reference line -->
+  <path d="M29 390H571" stroke="#c4d2c5" stroke-width="1.5"/>
+
+  <!-- Top leaders terminating cleanly INSIDE each cavity/component with terminal dots -->
+  <g fill="none" stroke="#536c5d" stroke-width="1.8">
+    <path d="M110 158V308"/>
+    <path d="M264 134V180L358 252"/>
+    <path d="M406 160V220L436 282"/>
+    <path d="M524 158V300"/>
   </g>
-  <text x="300" y="780" text-anchor="middle" font-size="26">Driveshafts</text>
-  <g font-size="27" text-anchor="middle"><text x="120" y="821">Rear wheel</text><text x="480" y="821">Rear wheel</text></g>
-  <text x="28" y="851" font-size="21" fill="#536c5d">Body/rear wheel transparent · internals simplified</text>
+  <g fill="#176b53" stroke="#f4f7f3" stroke-width="1.2">
+    <circle cx="110" cy="308" r="3.8"/>
+    <circle cx="358" cy="252" r="3.8"/>
+    <circle cx="436" cy="282" r="3.8" fill="#8e775a"/>
+    <circle cx="524" cy="300" r="3.8"/>
+  </g>
+
+  <!-- Dashed vertical axle centrelines extending up to hub centres (y=347) and rear differential alignment -->
+  <g fill="none" stroke="#5b7365" stroke-width="1.7" stroke-dasharray="5 4">
+    <path d="M165 347V409"/>
+    <path d="M467.57 322V409"/>
+  </g>
+  <g fill="#243e34" stroke="#f4f7f3" stroke-width="1">
+    <circle cx="165" cy="347" r="3"/>
+    <circle cx="467.57" cy="347" r="3"/>
+  </g>
+  <g font-size="22" font-weight="600" text-anchor="middle" fill="#425b4f">
+    <text x="165" y="432">Front axle</text>
+    <text x="467.57" y="432">Rear axle</text>
+  </g>
+
+  <!-- Clean Engine and Transaxle leaders clearing Rear axle without outward doglegs -->
+  <g fill="none" stroke="#536c5d" stroke-width="1.8">
+    <path d="M412 344V396L346 456"/>
+    <path d="M524 342V456"/>
+  </g>
+  <g fill="#176b53" stroke="#f4f7f3" stroke-width="1.2">
+    <circle cx="412" cy="344" r="3.8"/>
+    <circle cx="524" cy="342" r="3.8" fill="#536c5d"/>
+  </g>
+  <g font-size="24" font-weight="600" text-anchor="middle">
+    <text x="346" y="482">Engine</text>
+    <text x="524" y="482">Transaxle</text>
+  </g>
+  <text x="28" y="516" font-size="18.5" fill="#536c5d">Engine sits ahead of the rear axle; differential aligns with the hubs.</text>
+
+  <!-- Symmetric torque path diagram -->
+  <path d="M28 538H572" stroke="#c4d2c5" stroke-width="2"/>
+  <text x="28" y="572" font-size="26" font-weight="700">Torque path · connections only</text>
+
+  <rect x="190" y="590" width="220" height="48" rx="7" fill="#176b53"/>
+  <text x="300" y="622" text-anchor="middle" font-size="24" font-weight="700" fill="#fff">Engine (2.9)</text>
+
+  <path d="M300 638V666" fill="none" stroke="#176b53" stroke-width="3.5" marker-end="url(#family-layout-torque)"/>
+
+  <rect x="104" y="668" width="392" height="72" rx="7" fill="#dce8de" stroke="#536c5d" stroke-width="2"/>
+  <text x="300" y="698" text-anchor="middle" font-size="24" font-weight="700">Transaxle</text>
+  <text x="300" y="726" text-anchor="middle" font-size="21" fill="#3a5448">Gearbox · final drive · differential</text>
+
+  <g fill="none" stroke="#176b53" stroke-width="3.5" marker-end="url(#family-layout-torque)">
+    <path d="M300 740V764H140V798"/>
+    <path d="M300 764H460V798"/>
+  </g>
+  <text x="300" y="791" text-anchor="middle" font-size="21" font-weight="600" fill="#176b53">Driveshafts</text>
+
+  <rect x="44" y="802" width="192" height="40" rx="6" fill="#e4ece5" stroke="#8aa192" stroke-width="1.5"/>
+  <rect x="364" y="802" width="192" height="40" rx="6" fill="#e4ece5" stroke="#8aa192" stroke-width="1.5"/>
+  <g font-size="22" font-weight="600" text-anchor="middle">
+    <text x="140" y="829">Left rear wheel</text>
+    <text x="460" y="829">Right rear wheel</text>
+  </g>
+  <text x="28" y="868" font-size="17.5" fill="#536c5d">Body and rear wheel transparent · internals simplified, not factory CAD</text>
 </g>
 </svg>

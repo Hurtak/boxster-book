@@ -9,6 +9,7 @@ import {
   gear,
   group,
   materials,
+  mesh,
   part,
   sphere,
   tube,
@@ -108,14 +109,14 @@ export function createAssembly() {
     'engine-interface',
     'Engine interface',
     [0, 0.47, -1.03],
-    [0, 0, 0.31],
+    [0, -0.02, 0.44],
     'The rear crankshaft flange drives the flywheel. This small engine-end section locates the connection; the flat-six itself is explained in the engine chapter.',
   );
   cylinder(engine, 0.075, 0.115, m.metal, [0, 0, 0.045], zAxis);
   cylinder(engine, 0.112, 0.018, m.dark, [0, 0, -0.016], zAxis);
-  for (const a of [0, 1, 2, 3, 4, 5]) {
-    const angle = (a * Math.PI) / 3;
-    cylinder(engine, 0.008, 0.02, m.metal, [Math.cos(angle) * 0.087, Math.sin(angle) * 0.087, -0.029], zAxis);
+  for (let i = 0; i < 10; i++) {
+    const angle = (i * Math.PI * 2) / 10;
+    cylinder(engine, 0.007, 0.02, m.metal, [Math.cos(angle) * 0.082, Math.sin(angle) * 0.082, -0.029], zAxis);
   }
 
   const flywheel = part(
@@ -123,7 +124,7 @@ export function createAssembly() {
     'flywheel',
     'Dual-mass flywheel',
     [0, 0.47, -1.14],
-    [0, 0.2, 0.2],
+    [0, 0.14, 0.22],
     'Engine-side and clutch-side masses remain connected through torsional springs. Their relative movement is angular; the displayed separation only exposes the concept.',
   );
   axialRing(flywheel, 0.145, 0.039, 0.024, m.dark, 0.017);
@@ -140,7 +141,7 @@ export function createAssembly() {
     'clutch',
     'Dry clutch',
     [0, 0.47, -1.1855],
-    [0, 0.4, -0.04],
+    [0, 0.28, -0.04],
     'One driven plate has friction lining on both faces. The pressure plate clamps it against the flywheel; its central splined hub drives the gearbox input.',
   );
   axialRing(clutch, 0.115, 0.045, 0.009, m.dark, 0.015);
@@ -176,22 +177,30 @@ export function createAssembly() {
     'release',
     'Clutch release',
     [0, 0.47, -1.245],
-    [0.42, 0.14, 0.01],
+    [0.46, 0.08, 0.04],
     'A separate slave pushes the pivoted lever. The release bearing slides on a guide sleeve around the input shaft and acts on the diaphragm; it relieves spring clamping force. PET 301-000 items 3–5 and 10; 301-005 item 1.',
   );
   axialRing(release, 0.042, 0.021, 0.027, m.metal);
   // The stationary sleeve fits inside the sliding bearing, clear of the shaft.
   axialRing(release, 0.0205, 0.0185, 0.075, m.dark, -0.021);
-  for (const y of [-0.036, 0.036]) beam(release, [0.026, y, -0.003], [0.145, y * 0.4, -0.025], 0.009, m.green);
-  beam(release, [0.145, -0.018, -0.025], [0.145, 0.075, -0.085], 0.012, m.green);
-  sphere(release, 0.016, m.metal, [0.145, -0.018, -0.025]);
-  cylinder(release, 0.025, 0.1, m.metal, [0.145, 0.075, -0.16], zAxis);
-  beam(release, [0.145, 0.075, -0.11], [0.145, 0.075, -0.085], 0.009, m.metal);
+  // Class 2 end-pivoted fork (PET 301-000 item 3): ball-stud pivot at one end,
+  // forked window around the release bearing in the middle, slave pushrod at the far end.
+  for (const side of [-1, 1]) {
+    const ox = -0.53 * side * 0.046;
+    const oy = 0.848 * side * 0.046;
+    beam(release, [-0.105, -0.065, -0.024], [ox, oy, -0.022], 0.009, m.green);
+    beam(release, [ox, oy, -0.022], [0.135, 0.085, -0.024], 0.009, m.green);
+    beam(release, [ox, oy, -0.022], [ox * 0.82, oy * 0.82, -0.005], 0.008, m.green);
+  }
+  sphere(release, 0.014, m.metal, [-0.105, -0.065, -0.036]);
+  beam(release, [-0.105, -0.065, -0.036], [-0.105, -0.065, -0.062], 0.007, m.dark);
+  cylinder(release, 0.022, 0.09, m.metal, [0.135, 0.085, -0.125], zAxis);
+  beam(release, [0.135, 0.085, -0.08], [0.135, 0.085, -0.024], 0.008, m.metal);
   tube(
     release,
     [
-      [0.145, 0.075, -0.2],
-      [0.17, 0.12, -0.18],
+      [0.135, 0.085, -0.17],
+      [0.165, 0.13, -0.155],
       [0.18, 0.16, -0.11],
     ],
     0.009,
@@ -245,11 +254,14 @@ export function createAssembly() {
     'geartrain',
     'Gearbox and input',
     [0, 0.47, -1.55],
-    [0, -0.08, -0.25],
+    [0, -0.1, -0.26],
     'Two representative constant-mesh pairs show an input and a selected output path. They do not reproduce all six ratios, reverse, or the real G87/10 shaft and bearing layout.',
   );
   beam(transmission, [0, 0, 0.39], [0, 0, -0.235], 0.018, m.metal);
-  beam(transmission, [0.17, 0, 0.19], [0.17, 0, -0.235], 0.021, m.metal);
+  beam(transmission, [0.17, 0, 0.355], [0.17, 0, -0.235], 0.021, m.metal);
+  // Schematic bevel pinion at the forward end of the output shaft engaging the final-drive ring gear.
+  mesh(transmission, new THREE.CylinderGeometry(0.032, 0.046, 0.044, 24), m.metal, [0.17, 0, 0.338], zAxis);
+  gear(transmission, 0.044, 0.028, m.metal, [0.17, 0, 0.336], 12);
   for (const [z, a, b] of [
     [0.09, 0.065, 0.105],
     [-0.09, 0.095, 0.075],
@@ -272,7 +284,7 @@ export function createAssembly() {
     'synchroniser',
     'Synchroniser and fork',
     [0.17, 0.47, -1.55],
-    [0.35, 0.32, -0.17],
+    [0.42, 0.44, -0.34],
     'A shaft-linked hub carries a sliding sleeve. Cone friction matches speed before dog teeth lock the selected gear; the fork moves the sleeve, not the working gear pair out of mesh.',
   );
   axialRing(synchroniser, 0.052, 0.021, 0.025, m.dark);
@@ -298,7 +310,7 @@ export function createAssembly() {
     'selector',
     'Lever and cables',
     [0, 0, 0],
-    [0, 0.25, 0.18],
+    [0, 0.62, 0.18],
     'The cabin lever sends cross-gate and fore-and-aft commands through two cables to the gearbox selector. Brackets retain the cable housings; the inner cables move. PET 701-000 items 1, 3, 25–26; routes and joints are schematic.',
     [0, 0.656, -0.015],
   );
@@ -325,7 +337,7 @@ export function createAssembly() {
     'final-drive',
     'Final drive and shafts',
     [0, 0.329, -1.2075],
-    [0, -0.23, -0.13],
+    [0, -0.28, -0.11],
     'The transaxle final drive turns longitudinal input into drive for the rear differential and half-shafts. The two shafts reach rotating hubs; their articulated joints accommodate suspension movement.',
   );
   cylinder(final, 0.082, 0.24, m.dark);

@@ -1,46 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" role="img" aria-labelledby="fluid-heat-title fluid-heat-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="710" viewBox="0 0 600 710" role="img" aria-labelledby="fluid-heat-title fluid-heat-desc">
   <title id="fluid-heat-title">Oil and coolant exchange heat through a separating wall</title>
-  <desc id="fluid-heat-desc">Enlarged conceptual section of two adjacent passages. Oil occupies the upper channel and coolant the lower channel, with a continuous metal wall between them. Brown arrows show heat passing from the hotter oil through the wall into cooler coolant, not liquid passing between the channels. If coolant is hotter than oil, heat transfer reverses. The section does not depict the Porsche exchanger's plate count or internal routing; wall thickness is exaggerated.</desc>
+  <desc id="fluid-heat-desc">Enlarged conceptual section of two adjacent open-ended passages with wavy break edges indicating continuous channels. Oil occupies the upper channel and coolant the lower channel, with a continuous metal wall between them. Brown arrows show heat passing from hotter oil through the wall into cooler coolant, not liquid passing between channels. A reverse-gradient inset illustrates that when coolant is warmer than cold oil, heat passes upward into the oil. The section does not depict the Porsche exchanger's plate count or internal routing; wall thickness is exaggerated.</desc>
   <defs>
     <pattern id="fluid-heat-metal" width="10" height="10" patternUnits="userSpaceOnUse">
       <rect width="10" height="10" fill="#dce0d8"/>
       <path d="M-2 2L2-2M0 10L10 0M8 12L12 8" fill="none" stroke="#788878" stroke-width="1.5"/>
     </pattern>
-    <marker id="fluid-heat-arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto">
-      <path d="M0 0L7 3.5L0 7Z" fill="#8d5933"/>
+    <marker id="fluid-heat-arrow" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="12" refY="7" orient="auto">
+      <path d="M1 1.5L13 7L1 12.5Z" fill="#8d5933"/>
     </marker>
+    <marker id="fluid-heat-arrow-sm" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1.5L9 5L1 8.5Z" fill="#8d5933"/>
+    </marker>
+    <clipPath id="fluid-heat-wave-clip">
+      <path d="M62 126Q72 195 62 264Q52 333 62 406H538Q528 333 538 264Q548 195 538 126Z"/>
+    </clipPath>
   </defs>
-  <rect width="600" height="700" fill="#f7f7f2"/>
+  <rect width="600" height="710" fill="#f7f7f2"/>
   <g font-family="sans-serif" fill="#24342c" text-anchor="middle">
-    <text x="300" y="44" font-size="32" font-weight="700">Heat crosses the wall</text>
-    <text x="300" y="84" font-size="27">Oil and coolant remain separate</text>
+    <text x="300" y="42" font-size="31" font-weight="700">Heat crosses the wall</text>
+    <text x="300" y="78" font-size="25">Oil and coolant remain separate</text>
 
-    <!-- Open ends indicate passages continuing beyond this enlarged section. -->
-    <rect x="60" y="146" width="480" height="112" fill="#f2ddb9"/>
-    <rect x="60" y="278" width="480" height="112" fill="#d5e8ef"/>
-    <g fill="url(#fluid-heat-metal)" stroke="#788878" stroke-width="2">
-      <rect x="60" y="132" width="480" height="14"/>
-      <rect x="60" y="258" width="480" height="20"/>
-      <rect x="60" y="390" width="480" height="14"/>
+    <!-- Open-ended wavy break edges show continuous passages without asserting flow direction. -->
+    <g clip-path="url(#fluid-heat-wave-clip)">
+      <rect x="48" y="142" width="504" height="110" fill="#f2ddb9"/>
+      <rect x="48" y="272" width="504" height="110" fill="#d5e8ef"/>
+      <g fill="url(#fluid-heat-metal)" stroke="#788878" stroke-width="2">
+        <rect x="48" y="128" width="504" height="14"/>
+        <rect x="48" y="252" width="504" height="20"/>
+        <rect x="48" y="382" width="504" height="14"/>
+      </g>
+    </g>
+    <!-- Subtle wavy section-break strokes on left and right open ends -->
+    <path d="M62 126Q72 195 62 264Q52 333 62 400" fill="none" stroke="#788878" stroke-width="2" stroke-dasharray="5 4"/>
+    <path d="M538 126Q548 195 538 264Q528 333 538 400" fill="none" stroke="#788878" stroke-width="2" stroke-dasharray="5 4"/>
+
+    <text x="195" y="186" font-size="27" font-weight="700">Oil channel</text>
+    <text x="195" y="222" font-size="24">Hotter here</text>
+    <text x="195" y="318" font-size="27" font-weight="700">Coolant channel</text>
+    <text x="195" y="354" font-size="24">Cooler here</text>
+
+    <text x="444" y="176" font-size="26" font-weight="700" fill="#8d5933">Heat</text>
+    <g fill="none" stroke="#8d5933" stroke-width="4.5" marker-end="url(#fluid-heat-arrow)">
+      <path d="M412 198V320"/>
+      <path d="M476 198V320"/>
     </g>
 
-    <text x="190" y="191" font-size="29" font-weight="700">Oil channel</text>
-    <text x="190" y="231" font-size="27">Hotter here</text>
-    <text x="190" y="325" font-size="29" font-weight="700">Coolant channel</text>
-    <text x="190" y="365" font-size="27">Cooler here</text>
-    <text x="447.5" y="181" font-size="28" font-weight="700" fill="#8d5933">Heat</text>
-    <g fill="none" stroke="#8d5933" stroke-width="5" marker-end="url(#fluid-heat-arrow)">
-      <path d="M415 207V325"/>
-      <path d="M480 207V325"/>
+    <!-- Centred separating-wall label with clean leader from right edge of wall -->
+    <path d="M538 262H568V438H444" fill="none" stroke="#536557" stroke-width="2"/>
+    <circle cx="538" cy="262" r="4" fill="#536557"/>
+    <text x="300" y="446" font-size="25" font-weight="600">Metal separating wall</text>
+
+    <text x="300" y="498" font-size="25" font-weight="700">Heat: hotter fluid → cooler fluid</text>
+
+    <!-- Reverse-gradient explanation paired with a compact visual cue -->
+    <rect x="44" y="520" width="512" height="102" rx="10" fill="#eef1ea" stroke="#c3ccc4" stroke-width="1.5"/>
+    <g text-anchor="start">
+      <text x="64" y="558" font-size="21" font-weight="700">Warm-up reverse gradient</text>
+      <text x="64" y="586" font-size="19.5">When coolant is warmer than cold oil,</text>
+      <text x="64" y="610" font-size="19.5">heat passes upward into the oil.</text>
+    </g>
+    <!-- Mini cutaway icon showing upward heat arrow from warm coolant into cold oil -->
+    <g transform="translate(422 534)">
+      <rect x="0" y="0" width="114" height="32" rx="3" fill="#f2ddb9" stroke="#ad6924" stroke-width="1.5"/>
+      <text x="40" y="21" font-size="14" font-weight="600" fill="#24342c" text-anchor="middle">Cold oil</text>
+      <rect x="0" y="32" width="114" height="10" fill="url(#fluid-heat-metal)" stroke="#788878" stroke-width="1.2"/>
+      <rect x="0" y="42" width="114" height="32" rx="3" fill="#d5e8ef" stroke="#2c7895" stroke-width="1.5"/>
+      <text x="40" y="63" font-size="13.5" font-weight="600" fill="#24342c" text-anchor="middle">Coolant</text>
+      <path d="M93 64V13" fill="none" stroke="#8d5933" stroke-width="3.5" marker-end="url(#fluid-heat-arrow-sm)"/>
     </g>
 
-    <path d="M540 268H570V444H452" fill="none" stroke="#536557" stroke-width="2"/>
-    <circle cx="540" cy="268" r="4" fill="#536557"/>
-    <text x="292" y="453" font-size="28">Metal separating wall</text>
-    <text x="300" y="511" font-size="28" font-weight="700">Heat: hotter fluid → cooler fluid</text>
-    <text x="300" y="554" font-size="28">If coolant is warmer,</text>
-    <text x="300" y="592" font-size="28">heat passes towards the oil.</text>
-    <text x="300" y="642" font-size="24">Conceptual section; wall thickness exaggerated.</text>
-    <text x="300" y="676" font-size="24">No plate count or internal routing shown.</text>
+    <text x="300" y="658" font-size="20" fill="#46574c">Conceptual section; wall thickness exaggerated.</text>
+    <text x="300" y="688" font-size="20" fill="#46574c">No plate count or internal routing shown.</text>
   </g>
 </svg>

@@ -1,69 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="840" viewBox="0 0 360 840" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="760" viewBox="0 0 460 760" role="img" aria-labelledby="title desc">
   <title id="title">Camber, caster and toe use three different viewing directions</title>
-  <desc id="desc">Three exaggerated angle diagrams. From the front, negative camber is the inward tilt of the wheel plane from a dashed vertical reference. From the side, positive caster is the rearward tilt of the steering axis from vertical; the tyre touches the ground and a separate arrow points forward to the right. From above, toe-in points the wheel fronts towards each other, with each wheel's angle marked against a dashed straight-ahead reference and forward pointing up. Orange arcs identify the angles. These are definitions, not Boxster alignment targets or measured geometry.</desc>
+  <desc id="desc">Three exaggerated angle diagrams. From the front, negative camber tilts the wheel tops inward toward the faint car centreline from a dashed vertical reference. From the side, positive caster tilts the steering axis rearward at the top relative to a dashed vertical through the wheel centre, meeting the ground ahead of the tyre contact patch to create mechanical trail. From above, toe-in angles the wheel fronts closer together toward the car centreline against dashed straight-ahead lines. Orange arcs identify each angle. Definitions only, not Boxster alignment targets.</desc>
   <defs>
     <marker id="alignment-forward" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M0 0L10 5L0 10Z" fill="#27627b"/>
     </marker>
   </defs>
-  <rect width="360" height="840" fill="#faf8f1"/>
-  <g font-family="Arial,sans-serif" fill="#273e35" font-size="16">
-    <text x="180" y="29" text-anchor="middle" font-size="20" font-weight="bold">Three angles, three views</text>
+  <rect width="460" height="760" fill="#faf8f1"/>
+  <g font-family="Arial,sans-serif" fill="#273e35" font-size="18">
+    <text x="230" y="30" text-anchor="middle" font-size="22" font-weight="bold">Three angles, three views</text>
 
-    <text x="22" y="65" font-weight="bold">CAMBER · front view</text>
-    <text x="22" y="90">Negative: wheel tops lean inward</text>
-    <text x="22" y="116" fill="#526159">Vertical</text>
-    <path d="M88 120V224M272 120V224" fill="none" stroke="#82988d" stroke-width="2" stroke-dasharray="5 5"/>
+    <!-- Panel 1: CAMBER (front view) -->
+    <text x="24" y="62" font-weight="bold" font-size="18">CAMBER · front view</text>
+    <text x="24" y="86" font-size="17" fill="#526159">Negative: wheel tops lean inward</text>
+
+    <!-- Faint car centreline -->
+    <path d="M230 102V220" fill="none" stroke="#b8c4bc" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <text x="230" y="213" text-anchor="middle" font-size="14" fill="#67796f">Car centreline</text>
+
+    <!-- Dashed vertical references through wheel centres -->
+    <path d="M114 114V222M346 114V222" fill="none" stroke="#82988d" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="102" y="138" text-anchor="end" font-size="16" fill="#526159">Vertical</text>
+
     <g fill="#273e35">
-      <rect x="76" y="145" width="24" height="78" rx="5" transform="rotate(18 88 184)"/>
-      <rect x="260" y="145" width="24" height="78" rx="5" transform="rotate(-18 272 184)"/>
+      <rect x="101" y="144" width="26" height="76" rx="5" transform="rotate(18 114 182)"/>
+      <rect x="333" y="144" width="26" height="76" rx="5" transform="rotate(-18 346 182)"/>
     </g>
-    <path d="M112.04 110L75 224M247.96 110L285 224" fill="none" stroke="#a6552b" stroke-width="2.5"/>
-    <path d="M88 184V123A61 61 0 0 1 106.85 125.99ZM272 184V123A61 61 0 0 0 253.15 125.99Z" fill="#a6552b" fill-opacity=".14"/>
-    <path d="M88 123A61 61 0 0 1 106.85 125.99M272 123A61 61 0 0 0 253.15 125.99" fill="none" stroke="#a6552b" stroke-width="3"/>
-    <text x="126" y="135" fill="#a6552b">Camber</text>
-    <path d="M122 137L101 125" fill="none" stroke="#a6552b" stroke-width="1.5"/>
-    <path d="M28 224H332" stroke="#82988d" stroke-width="2"/>
-    <text x="270" y="246" fill="#526159">Ground</text>
-    <text x="180" y="270" text-anchor="middle">Wheel plane against vertical</text>
-    <path d="M22 289H338" stroke="#c9d1c8"/>
+    <!-- Wheel-plane axis lines stopping neatly at the outer arc edge -->
+    <path d="M135.6 115.4L101 222M324.4 115.4L359 222" fill="none" stroke="#a6552b" stroke-width="2.6"/>
+    <!-- Camber angle sectors & arcs (r=64) -->
+    <path d="M114 182V118A64 64 0 0 1 133.8 121.1Z M346 182V118A64 64 0 0 0 326.2 121.1Z" fill="#a6552b" fill-opacity=".16"/>
+    <path d="M114 118A64 64 0 0 1 133.8 121.1M346 118A64 64 0 0 0 326.2 121.1" fill="none" stroke="#a6552b" stroke-width="3"/>
+    <!-- Camber label routed cleanly outside/above the arc with zero line crossing -->
+    <text x="166" y="110" font-size="18" font-weight="bold" fill="#a6552b">Camber</text>
+    <path d="M162 106L125 117" fill="none" stroke="#a6552b" stroke-width="1.6"/>
 
-    <text x="22" y="319" font-weight="bold">CASTER · front wheel, side view</text>
-    <text x="22" y="344">Positive: upper point is rearward</text>
-    <text x="22" y="378" fill="#a6552b">Steering</text>
-    <text x="22" y="397" fill="#a6552b">axis</text>
-    <path d="M83 383L112 376" fill="none" stroke="#a6552b" stroke-width="1.5"/>
-    <text x="166" y="377" fill="#526159">Vertical</text>
-    <circle cx="126" cy="447" r="41" fill="none" stroke="#273e35" stroke-width="12"/>
-    <path d="M152 366V494" stroke="#82988d" stroke-width="2" stroke-dasharray="5 5"/>
-    <path d="M108 367L163.88 494" fill="none" stroke="#a6552b" stroke-width="3"/>
-    <path d="M152 467V389A78 78 0 0 0 120.59 395.61Z" fill="#a6552b" fill-opacity=".14"/>
-    <path d="M152 389A78 78 0 0 0 120.59 395.61" fill="none" stroke="#a6552b" stroke-width="3"/>
-    <text x="178" y="405" fill="#a6552b">Caster</text>
-    <path d="M174 401L138 391" fill="none" stroke="#a6552b" stroke-width="1.5"/>
-    <path d="M234 445H322" fill="none" stroke="#27627b" stroke-width="2.5" marker-end="url(#alignment-forward)"/>
-    <text x="235" y="429" fill="#27627b">Forward</text>
-    <path d="M28 494H332" stroke="#82988d" stroke-width="2"/>
-    <path d="M116 494H136" stroke="#273e35" stroke-width="4"/>
-    <text x="270" y="516" fill="#526159">Ground</text>
-    <text x="180" y="540" text-anchor="middle">Steering axis against vertical</text>
-    <path d="M22 559H338" stroke="#c9d1c8"/>
+    <path d="M28 222H432" stroke="#82988d" stroke-width="2"/>
+    <text x="430" y="242" text-anchor="end" font-size="15" fill="#526159">Ground</text>
+    <text x="24" y="244" font-size="16">Wheel plane against vertical</text>
+    <path d="M24 258H436" stroke="#c9d1c8" stroke-width="1.5"/>
 
-    <text x="22" y="589" font-weight="bold">TOE · looking down</text>
-    <text x="22" y="614">Toe-in: wheel fronts are closer</text>
-    <text x="180" y="640" text-anchor="middle" fill="#27627b">Forward</text>
-    <path d="M180 758V652" fill="none" stroke="#27627b" stroke-width="2.5" marker-end="url(#alignment-forward)"/>
-    <path d="M88 650V773M272 650V773" fill="none" stroke="#82988d" stroke-width="2" stroke-dasharray="5 5"/>
+    <!-- Panel 2: CASTER (side view) -->
+    <text x="24" y="286" font-weight="bold" font-size="18">CASTER · front wheel, side view</text>
+    <text x="24" y="310" font-size="17" fill="#526159">Positive: upper steering axis is rearward</text>
+
+    <!-- Wheel centred at (180, 408), outer r=48 (contact patch at y=462) -->
+    <circle cx="180" cy="408" r="46" fill="none" stroke="#273e35" stroke-width="12"/>
+    <circle cx="180" cy="408" r="5" fill="#273e35"/>
+    <!-- Vertical reference through wheel centre down to contact patch (180, 462) -->
+    <path d="M180 330V462" fill="none" stroke="#82988d" stroke-width="2" stroke-dasharray="5 5"/>
+    <!-- Steering axis tilted 24 deg (tan 24 = 0.4452) through wheel centre (180, 408) to ground at x=204.0 -->
+    <path d="M145.3 330L204 462" fill="none" stroke="#a6552b" stroke-width="3"/>
+    <!-- Caster angle sector & arc (r=70 around wheel centre 180, 408) -->
+    <path d="M180 408V338A70 70 0 0 0 151.5 344.1Z" fill="#a6552b" fill-opacity=".16"/>
+    <path d="M180 338A70 70 0 0 0 151.5 344.1" fill="none" stroke="#a6552b" stroke-width="3"/>
+
+    <!-- Clean outside labels with zero crossings -->
+    <text x="24" y="366" font-size="18" fill="#a6552b">Steering</text>
+    <text x="24" y="387" font-size="18" fill="#a6552b">axis</text>
+    <path d="M98 370L154 358" fill="none" stroke="#a6552b" stroke-width="1.6"/>
+
+    <text x="202" y="340" font-size="18" font-weight="bold" fill="#a6552b">Caster</text>
+    <path d="M198 334L168 338" fill="none" stroke="#a6552b" stroke-width="1.6"/>
+    <text x="192" y="368" font-size="16" fill="#526159">Vertical</text>
+
+    <path d="M294 404H416" fill="none" stroke="#27627b" stroke-width="3" marker-end="url(#alignment-forward)"/>
+    <text x="355" y="392" text-anchor="middle" font-size="18" fill="#27627b">Forward</text>
+
+    <path d="M28 462H432" stroke="#82988d" stroke-width="2"/>
+    <path d="M168 462H192" stroke="#273e35" stroke-width="5"/>
+    <!-- Mechanical trail bracket ahead of contact patch (x=180 to x=204) -->
+    <path d="M180 466V482M204 466V482M180 476H204" fill="none" stroke="#a6552b" stroke-width="2.2"/>
+    <text x="214" y="483" font-size="17" font-weight="bold" fill="#a6552b">Mechanical trail</text>
+    <text x="430" y="483" text-anchor="end" font-size="15" fill="#526159">Ground</text>
+    <path d="M24 500H436" stroke="#c9d1c8" stroke-width="1.5"/>
+
+    <!-- Panel 3: TOE (top view) -->
+    <text x="24" y="528" font-weight="bold" font-size="18">TOE · looking down</text>
+    <text x="24" y="552" font-size="17" fill="#526159">Toe-in: wheel fronts point closer together</text>
+
+    <!-- Faint car centreline + Forward arrow -->
+    <path d="M230 584V702" fill="none" stroke="#b8c4bc" stroke-width="1.6" stroke-dasharray="3 4"/>
+    <text x="230" y="576" text-anchor="middle" font-size="17" fill="#27627b">Forward</text>
+    <path d="M230 668V588" fill="none" stroke="#27627b" stroke-width="3" marker-end="url(#alignment-forward)"/>
+    <text x="230" y="692" text-anchor="middle" font-size="14" fill="#67796f">Car centreline</text>
+
+    <!-- Dashed straight-ahead references -->
+    <path d="M114 584V700M346 584V700" fill="none" stroke="#82988d" stroke-width="2" stroke-dasharray="5 5"/>
     <g fill="#273e35">
-      <rect x="76" y="693" width="24" height="78" rx="5" transform="rotate(18 88 732)"/>
-      <rect x="260" y="693" width="24" height="78" rx="5" transform="rotate(-18 272 732)"/>
+      <rect x="101" y="616" width="26" height="76" rx="5" transform="rotate(18 114 654)"/>
+      <rect x="333" y="616" width="26" height="76" rx="5" transform="rotate(-18 346 654)"/>
     </g>
-    <path d="M114.64 650L74.68 773M245.36 650L285.32 773" fill="none" stroke="#a6552b" stroke-width="2.5"/>
-    <path d="M88 732V671A61 61 0 0 1 106.85 673.99ZM272 732V671A61 61 0 0 0 253.15 673.99Z" fill="#a6552b" fill-opacity=".14"/>
-    <path d="M88 671A61 61 0 0 1 106.85 673.99M272 671A61 61 0 0 0 253.15 673.99" fill="none" stroke="#a6552b" stroke-width="3"/>
-    <text x="127" y="681" fill="#a6552b">Toe</text>
-    <path d="M123 681L101 673" fill="none" stroke="#a6552b" stroke-width="1.5"/>
-    <text x="180" y="797" text-anchor="middle">Each wheel against straight ahead</text>
-    <text x="180" y="825" text-anchor="middle" font-size="14">Exaggerated; no alignment targets.</text>
+    <!-- Wheel-plane axis lines stopping neatly at outer arc edge -->
+    <path d="M135.6 587.4L101 694M324.4 587.4L359 694" fill="none" stroke="#a6552b" stroke-width="2.6"/>
+    <!-- Toe angle sectors & arcs (r=64) -->
+    <path d="M114 654V590A64 64 0 0 1 133.8 593.1Z M346 654V590A64 64 0 0 0 326.2 593.1Z" fill="#a6552b" fill-opacity=".16"/>
+    <path d="M114 590A64 64 0 0 1 133.8 593.1M346 590A64 64 0 0 0 326.2 593.1" fill="none" stroke="#a6552b" stroke-width="3"/>
+    <!-- Toe label routed cleanly outside/above the arc with zero crossing -->
+    <text x="156" y="582" font-size="18" font-weight="bold" fill="#a6552b">Toe</text>
+    <path d="M152 578L125 589" fill="none" stroke="#a6552b" stroke-width="1.6"/>
+
+    <text x="230" y="724" text-anchor="middle" font-size="16">Each wheel compared against straight ahead</text>
+    <text x="230" y="746" text-anchor="middle" font-size="14" fill="#526159">Exaggerated definitions · no Boxster alignment targets</text>
   </g>
 </svg>

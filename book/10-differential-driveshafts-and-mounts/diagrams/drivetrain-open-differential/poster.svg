@@ -1,23 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 650" font-family="'Source Sans 3', sans-serif" fill="#243e35" role="img" aria-labelledby="t d">
-<title id="t">An open differential: gears and output-speed averaging</title>
-<desc id="d">The ring gear drives the carrier and its cross-pin. Spider pinions on that pin mesh with both side gears, each fixed to an output shaft. With the carrier at 300 rpm, prescribed outputs of 240 and 360 rpm average back to 300 rpm. The pinions spin on the cross-pin to allow this difference. This is a functional section, not measured gear geometry or a tyre-slip simulation.</desc>
-<rect width="360" height="650" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="710" viewBox="0 0 360 710" font-family="'Source Sans 3', sans-serif" fill="#243e35" role="img" aria-labelledby="t d">
+<title id="t">An open differential: speed averaging and the unequal-grip torque ceiling</title>
+<desc id="d">The ring gear drives the carrier and its cross-pin. Spider pinions on that pin have their wide bases near the outer carrier wall and taper inward to share interleaved bevel teeth with both output side gears. With the carrier at 300 rpm, prescribed outputs of 240 and 360 rpm average back to 300 rpm while the pinions spin on the cross-pin. Under unequal grip, both outputs still receive equal torque limited by the weaker tyre: with 100 Nm left capacity, 600 Nm right capacity and 800 Nm requested, each wheel gets 100 Nm for 200 Nm total. Functional section; illustrative values only.</desc>
+<rect width="360" height="710" fill="#fff"/>
 <g text-anchor="middle">
 <text x="180" y="22" font-size="19">Ring gear drives the carrier</text>
-<text x="180" y="55" font-size="24" fill="#176b53">Carrier: 300 rpm</text>
+<text x="180" y="50" font-size="23" fill="#176b53">Carrier: 300 rpm</text>
 </g>
-<g fill="none" stroke="#176b53" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M180 64V78M175 73L180 79L185 73"/></g>
-<rect x="52" y="81" width="256" height="181" rx="12" fill="#f6f8f5" stroke="#176b53" stroke-width="3"/>
-<path d="M180 84V259" fill="none" stroke="#6c7b72" stroke-width="5" stroke-linecap="round"/>
-<path d="M27 171H97M333 171H263" fill="none" stroke="#176b53" stroke-width="12" stroke-linecap="round"/>
-<g fill="#dbeae1" stroke="#176b53" stroke-width="2.5" stroke-linejoin="round"><path d="M96 116L143 144V198L96 226Z"/><path d="M264 116L217 144V198L264 226Z"/></g>
-<g fill="none" stroke="#176b53" stroke-width="1.5" stroke-linecap="round"><path d="M111 125L122 145M125 134L135 153M111 217L122 197M125 208L135 189M249 125L238 145M235 134L225 153M249 217L238 197M235 208L225 189"/></g>
-<g fill="#f1dbc9" stroke="#9a4e22" stroke-width="2.5" stroke-linejoin="round"><path d="M143 144L156 116H204L217 144Z"/><path d="M143 198L156 226H204L217 198Z"/></g>
-<rect x="116" y="88" width="128" height="23" fill="#f6f8f5"/>
-<rect x="138" y="158" width="84" height="25" rx="4" fill="#f6f8f5"/>
-<g text-anchor="middle" font-size="17"><text x="180" y="105" fill="#9a4e22">Spider pinions</text><text x="180" y="176" fill="#526159">Cross-pin</text></g>
-<path d="M96 226V278M264 226V278" fill="none" stroke="#176b53" stroke-width="1.5" stroke-linecap="round"/>
-<g text-anchor="middle" font-size="17" fill="#176b53"><text x="96" y="298">Left side gear</text><text x="264" y="298">Right side gear</text></g>
-<g fill="#eef3ee" stroke="#c9d5cc"><rect x="12" y="315" width="161" height="113" rx="12"/><rect x="187" y="315" width="161" height="113" rx="12"/></g>
-<g text-anchor="middle"><text x="92.5" y="340" font-size="19">Left output</text><text x="267.5" y="340" font-size="19">Right output</text><text x="92.5" y="376" font-size="27" fill="#176b53">240 rpm</text><text x="267.5" y="376" font-size="27" fill="#9a4e22">360 rpm</text><text x="92.5" y="406" font-size="16">−60 vs carrier</text><text x="267.5" y="406" font-size="16">+60 vs carrier</text><text x="180" y="461" font-size="18">Pinions also spin on the cross-pin.</text><text x="180" y="489" font-size="18">One side gains what the other loses.</text><text x="180" y="525" font-size="23" fill="#176b53">240 + 360 = 2 × 300</text><text x="180" y="563" font-size="16">Cross-pin fixed to carrier; pinions free to spin.</text><text x="180" y="600" font-size="16" fill="#526159">Functional section; illustrative speeds.</text><text x="180" y="624" font-size="16" fill="#526159">No tyre-slip or vehicle-motion calculation.</text></g>
+<g fill="none" stroke="#176b53" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M180 58V78M175 73L180 79L185 73"/></g>
+<!-- Schematic toothed ring-gear flange mounted to left of carrier (split around output shaft). -->
+<g fill="#c4d9cc" stroke="#176b53" stroke-width="2">
+<rect x="47" y="81" width="11" height="55" rx="2"/>
+<rect x="47" y="206" width="11" height="55" rx="2"/>
+</g>
+<path d="M42 87H47M42 98H47M42 109H47M42 120H47M42 131H47M42 212H47M42 223H47M42 234H47M42 245H47M42 256H47" fill="none" stroke="#176b53" stroke-width="3" stroke-linecap="round"/>
+<text x="46" y="74" font-size="14" fill="#176b53">Ring gear</text>
+<rect x="58" y="84" width="244" height="178" rx="12" fill="#f6f8f5" stroke="#176b53" stroke-width="3"/>
+<path d="M180 87V259" fill="none" stroke="#6c7b72" stroke-width="5" stroke-linecap="round"/>
+<path d="M29 171H96M331 171H264" fill="none" stroke="#176b53" stroke-width="12" stroke-linecap="round"/>
+<!-- Side gears with 45-degree bevel faces shared with the pinions. -->
+<g fill="#dbeae1" stroke="#176b53" stroke-width="2.5" stroke-linejoin="round">
+<polygon points="96,121 116,121 146,151 146,191 116,221 96,221"/>
+<polygon points="264,121 244,121 214,151 214,191 244,221 264,221"/>
+</g>
+<!-- Spider pinions: wide outer base near carrier wall, narrow bevel face inward; each shares its 45-degree pitch face with both side gears. -->
+<g fill="#f1dbc9" stroke="#9a4e22" stroke-width="2.5" stroke-linejoin="round">
+<polygon points="116,115 244,115 244,121 214,151 146,151 116,121"/>
+<polygon points="116,227 244,227 244,221 214,191 146,191 116,221"/>
+</g>
+<!-- Interleaved teeth cross each shared face, so the drive path is continuous. -->
+<g stroke-width="1.4" stroke-linejoin="round">
+<path fill="#dbeae1" stroke="#176b53" d="M118.9,125.9L123.9,122.5L126.5,125.1L123.1,130.1M127.9,134.9L132.9,131.5L135.5,134.1L132.1,139.1M136.9,143.9L141.9,140.5L144.5,143.1L141.1,148.1M241.1,125.9L236.1,122.5L233.5,125.1L236.9,130.1M232.1,134.9L227.1,131.5L224.5,134.1L227.9,139.1M223.1,143.9L218.1,140.5L215.5,143.1L218.9,148.1M118.9,216.1L123.9,219.5L126.5,216.9L123.1,211.9M127.9,207.1L132.9,210.5L135.5,207.9L132.1,202.9M136.9,198.1L141.9,201.5L144.5,198.9L141.1,193.9M241.1,216.1L236.1,219.5L233.5,216.9L236.9,211.9M232.1,207.1L227.1,210.5L224.5,207.9L227.9,202.9M223.1,198.1L218.1,201.5L215.5,198.9L218.9,193.9"/>
+<path fill="#f1dbc9" stroke="#9a4e22" d="M125.4,128.4L122,133.4L124.6,136L129.6,132.6M134.4,137.4L131,142.4L133.6,145L138.6,141.6M234.6,128.4L238,133.4L235.4,136L230.4,132.6M225.6,137.4L229,142.4L226.4,145L221.4,141.6M125.4,213.6L122,208.6L124.6,206L129.6,209.4M134.4,204.6L131,199.6L133.6,197L138.6,200.4M234.6,213.6L238,208.6L235.4,206L230.4,209.4M225.6,204.6L229,199.6L226.4,197L221.4,200.4"/>
+</g>
+<!-- Curved spin arrows on spider pinions showing relative rotation about the cross-pin. -->
+<g fill="none" stroke="#9a4e22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M158 135Q180 125 202 135M196 130L203 135L195 138"/>
+<path d="M202 207Q180 217 158 207M164 212L157 207L165 204"/>
+</g>
+<rect x="118" y="89" width="124" height="21" fill="#f6f8f5"/>
+<rect x="147" y="159" width="66" height="24" rx="4" fill="#f6f8f5"/>
+<rect x="146" y="250" width="68" height="22" rx="4" fill="#fff"/>
+<g text-anchor="middle"><text x="180" y="105" font-size="16" fill="#9a4e22">Spider pinions</text><text x="180" y="176" font-size="14" fill="#526159">Cross-pin</text><text x="180" y="266" font-size="15" fill="#176b53">Carrier</text></g>
+<path d="M102 221L92 279M258 221L268 279" fill="none" stroke="#176b53" stroke-width="1.5" stroke-linecap="round"/>
+<g text-anchor="middle" font-size="16" fill="#176b53"><text x="92" y="298">Left side gear</text><text x="268" y="298">Right side gear</text></g>
+<g fill="#eef3ee" stroke="#c9d5cc"><rect x="12" y="314" width="161" height="106" rx="12"/><rect x="187" y="314" width="161" height="106" rx="12"/></g>
+<g text-anchor="middle">
+<text x="92.5" y="338" font-size="18">Left output</text><text x="267.5" y="338" font-size="18">Right output</text>
+<text x="92.5" y="373" font-size="26" fill="#176b53">240 rpm</text><text x="267.5" y="373" font-size="26" fill="#9a4e22">360 rpm</text>
+<text x="92.5" y="403" font-size="16">−60 vs carrier</text><text x="267.5" y="403" font-size="16">+60 vs carrier</text>
+<text x="180" y="446" font-size="16">Pinions spin on the cross-pin:</text>
+<text x="180" y="467" font-size="16">one side gains what the other loses.</text>
+<text x="180" y="497" font-size="22" fill="#176b53">240 + 360 = 2 × 300</text>
+<text x="180" y="522" font-size="15">Cross-pin fixed to carrier; pinions spin.</text>
+</g>
+<!-- Compact unequal-grip summary strip so print/static answers both questions. -->
+<rect x="12" y="536" width="336" height="114" rx="12" fill="#f6f8f5" stroke="#c9d5cc"/>
+<text x="180" y="558" text-anchor="middle" font-size="15.5" font-weight="bold">Unequal grip: weaker tyre sets the limit</text>
+<text x="24" y="580" font-size="14">Left: 100 / 100 Nm</text>
+<rect x="24" y="587" width="144" height="12" rx="4" fill="#fff" stroke="#c9d5cc"/>
+<rect x="24" y="587" width="24" height="12" rx="4" fill="#176b53"/>
+<text x="192" y="580" font-size="14">Right: 100 / 600 Nm</text>
+<rect x="192" y="587" width="144" height="12" rx="4" fill="#d6e3db" stroke="#c9d5cc"/>
+<rect x="192" y="587" width="24" height="12" rx="4" fill="#176b53"/>
+<text x="180" y="620" text-anchor="middle" font-size="14.5" fill="#176b53">800 Nm requested → 100 Nm each (200 total)</text>
+<text x="180" y="639" text-anchor="middle" font-size="13.5" fill="#526159">Extra right-tyre grip goes unused here.</text>
+<g text-anchor="middle" font-size="14" fill="#526159">
+<text x="180" y="676">Functional section; illustrative values.</text>
+<text x="180" y="696">No tyre-slip, brake or motion solver.</text>
+</g>
 </svg>

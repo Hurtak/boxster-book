@@ -1,52 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 885" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="895" viewBox="0 0 420 895" role="img" aria-labelledby="title desc">
 <title id="title">VarioCam Plus inlet timing and two-stage lift</title>
 <desc id="desc">For the 2010 Boxster 2.9, a vane adjuster changes inlet cam phase over 40 degrees of crank angle, equivalent to 20 degrees at the half-speed camshaft. The upper plot compares the same profile at reference and advanced timing. The lower plot compares the documented 3.6 and 10.0 millimetre peak inlet lifts. A functional connection shows the vane adjuster, cam profiles and inlet valve. Curves, equal durations and mechanism symbols are illustrative, not measured valve profiles or ECU thresholds. Crank angle has no TDC reference here.</desc>
-<rect width="420" height="885" fill="#f5f3eb"/>
+<rect width="420" height="895" fill="#f5f3eb"/>
 <g font-family="'Source Sans 3', sans-serif" fill="#263d34">
 <text x="210" y="34" text-anchor="middle" font-size="25" font-weight="700">Timing and lift</text>
-<text x="210" y="65" text-anchor="middle" font-size="21">2010 Boxster 2.9 · inlet valves</text>
-<text x="24" y="110" font-size="23" font-weight="700">1  Timing changes when</text>
-<path d="M27 138H55" stroke="#87988c" stroke-width="3" stroke-dasharray="5 5"/>
-<text x="64" y="144" font-size="19">Reference</text>
-<path d="M230 138H258" stroke="#176b53" stroke-width="4"/>
-<text x="267" y="144" font-size="19">Advanced</text>
-<path d="M40 270H386M40 178V270" stroke="#87988c" fill="none" stroke-width="2"/>
-<path d="M137 269C162 269 169 190 225 190S288 269 315 269" fill="none" stroke="#87988c" stroke-width="3" stroke-dasharray="6 5"/>
-<path d="M77 269C102 269 109 190 165 190S228 269 255 269" fill="none" stroke="#176b53" stroke-width="4"/>
-<path d="M225 169H165m10-6-10 6 10 6" stroke="#176b53" stroke-width="3" fill="none"/>
-<text x="210" y="302" text-anchor="middle" font-size="20">Earlier ← crank angle → later</text>
-<text x="210" y="333" text-anchor="middle" font-size="20">40° crank range = 20° cam range</text>
-<text x="210" y="366" text-anchor="middle" font-size="20">The same profile moves earlier as a whole.</text>
+<text x="210" y="64" text-anchor="middle" font-size="20">2010 Boxster 2.9 · inlet valves</text>
 
-<text x="24" y="408" font-size="23" font-weight="700">2  Lift selects a profile</text>
-<path d="M40 555H386M40 435V555" stroke="#87988c" fill="none" stroke-width="2"/>
-<path d="M85 554C110 554 130 450 212 450S314 554 339 554" fill="none" stroke="#176b53" stroke-width="4"/>
-<path d="M85 554C110 554 130 517 212 517S314 554 339 554" fill="none" stroke="#a4712f" stroke-width="4"/>
-<text x="55" y="590" font-size="22" fill="#a4712f">3.6 mm low</text>
-<text x="235" y="590" font-size="22" fill="#176b53">10.0 mm high</text>
-<text x="210" y="623" text-anchor="middle" font-size="20">Two documented peak inlet lifts.</text>
+<text x="24" y="106" font-size="22" font-weight="700">1  Timing changes when</text>
+<path d="M27 134H55" stroke="#87988c" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="64" y="140" font-size="18">Reference</text>
+<path d="M230 134H258" stroke="#176b53" stroke-width="4"/>
+<text x="267" y="140" font-size="18">Advanced</text>
+<path d="M40 278H386M40 176V278" stroke="#87988c" fill="none" stroke-width="2"/>
+<path d="M137 277C162 277 169 198 225 198S288 277 315 277" fill="none" stroke="#87988c" stroke-width="3" stroke-dasharray="6 5"/>
+<path d="M77 277C102 277 109 198 165 198S228 277 255 277" fill="none" stroke="#176b53" stroke-width="4"/>
+<text x="195" y="167" text-anchor="middle" font-size="16" font-weight="600" fill="#176b53">40° crank</text>
+<path d="M225 180H165m10-6-10 6 10 6" stroke="#176b53" stroke-width="3" fill="none"/>
+<text x="210" y="309" text-anchor="middle" font-size="19">Earlier ← crank angle → later</text>
+<text x="210" y="338" text-anchor="middle" font-size="19">40° crank range = 20° cam range</text>
+<text x="210" y="368" text-anchor="middle" font-size="19">The same profile moves earlier as a whole.</text>
 
-<text x="24" y="671" font-size="23" font-weight="700">Functional connection</text>
+<text x="24" y="414" font-size="22" font-weight="700">2  Lift selects a profile</text>
+<g stroke="#d3dbd4" stroke-width="1.5" fill="none">
+  <path d="M64 456H386"/>
+  <path d="M64 523H386"/>
+</g>
+<path d="M64 561H386M64 438V561" stroke="#87988c" fill="none" stroke-width="2"/>
+<path d="M58 456H64M58 523H64M58 561H64" stroke="#87988c" stroke-width="2"/>
+<g font-size="15" text-anchor="end" fill="#526159">
+  <text x="54" y="438">mm</text>
+  <text x="54" y="461">10.0</text>
+  <text x="54" y="528">3.6</text>
+  <text x="54" y="566">0</text>
+</g>
+<path d="M92 560C117 560 137 456 220 456S323 560 348 560" fill="none" stroke="#176b53" stroke-width="4"/>
+<path d="M92 560C117 560 137 523 220 523S323 560 348 560" fill="none" stroke="#a4712f" stroke-width="4"/>
+<text x="64" y="596" font-size="21" font-weight="600" fill="#a4712f">3.6 mm low</text>
+<text x="236" y="596" font-size="21" font-weight="600" fill="#176b53">10.0 mm high</text>
+<text x="210" y="628" text-anchor="middle" font-size="19">Two documented peak inlet lifts.</text>
+
+<text x="24" y="676" font-size="22" font-weight="700">Functional connection</text>
 <g fill="none" stroke="#87988c" stroke-width="2">
-<path d="M104 721H168m-7-5 7 5-7 5M253 721H319m-7-5 7 5-7 5"/>
-<circle cx="69" cy="721" r="27" fill="#e4e9e2" stroke-width="3"/>
-<path d="M69 696V684" stroke-dasharray="3 3"/>
+  <path d="M113 726H172m-7-5 7 5-7 5M256 726H316m-7-5 7 5-7 5"/>
+  <circle cx="80" cy="726" r="27" fill="#e4e9e2" stroke-width="3"/>
 </g>
-<path d="M69 699V743M47 721H91" stroke="#176b53" stroke-width="7"/>
-<circle cx="69" cy="721" r="7" fill="#176b53"/>
-<path d="M193 741C173 741 177 719 193 708C209 719 213 741 193 741Z" fill="#a4712f"/>
-<path d="M227 741C205 741 207 717 227 696C247 717 249 741 227 741Z" fill="#176b53"/>
-<path d="M350 697V744M333 744H367" stroke="#176b53" stroke-width="3"/>
-<path d="M333 721H367" stroke="#87988c" stroke-width="2" stroke-dasharray="4 3"/>
-<g font-size="20" text-anchor="middle">
-<text x="69" y="778">Vane adjuster</text>
-<text x="210" y="778">Cam profiles</text>
-<text x="350" y="778">Inlet valve</text>
-<text x="210" y="813">Oil changes phase; profile choice sets lift.</text>
+<g stroke="#9aa99e" stroke-width="4.5" stroke-linecap="butt">
+  <line x1="98.4" y1="744.4" x2="93.4" y2="739.4"/>
+  <line x1="61.6" y1="744.4" x2="66.6" y2="739.4"/>
+  <line x1="61.6" y1="707.6" x2="66.6" y2="712.6"/>
+  <line x1="98.4" y1="707.6" x2="93.4" y2="712.6"/>
 </g>
-<g font-size="19" text-anchor="middle" fill="#526159">
-<text x="210" y="843">Curves, durations and symbols are illustrative.</text>
-<text x="210" y="877">No TDC reference or ECU thresholds shown.</text>
+<path d="M76 695H84L80 701Z" fill="#263d34"/>
+<path d="M80 704V748M58 726H102" stroke="#176b53" stroke-width="7"/>
+<circle cx="80" cy="726" r="7" fill="#176b53"/>
+<path d="M197 746C177 746 181 724 197 713C213 724 217 746 197 746Z" fill="#a4712f"/>
+<path d="M231 746C209 746 211 722 231 701C251 722 253 746 231 746Z" fill="#176b53"/>
+<path d="M344 702V749M328 749H360" stroke="#176b53" stroke-width="3"/>
+<path d="M328 726H360" stroke="#87988c" stroke-width="2" stroke-dasharray="4 3"/>
+<g font-size="18" text-anchor="middle">
+  <text x="80" y="782">Vane adjuster</text>
+  <text x="214" y="782">Cam profiles</text>
+  <text x="344" y="782">Inlet valve</text>
+  <text x="210" y="818" font-size="19">Oil changes phase; profile choice sets lift.</text>
+</g>
+<g font-size="16.5" text-anchor="middle" fill="#526159">
+  <text x="210" y="849">Curves, durations and symbols are illustrative.</text>
+  <text x="210" y="876">No TDC reference or ECU thresholds shown.</text>
 </g>
 </g>
 </svg>

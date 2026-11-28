@@ -1,49 +1,103 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="666" viewBox="0 0 360 666" role="img" aria-labelledby="title desc">
-<title id="title">Equal spring compression; different damper velocity</title>
-<desc id="desc">Both springs have 20 millimetres of extra compression and add 400 newtons upward on the body. The left lower mounting is still, so its ideal damper has no velocity force. The right mounting is moving upward at 0.1 metres per second: the damper pushes the body upward with 150 newtons and the lower mounting downward. Each rod and piston joins the body while its cylinder joins the lower mounting. Solid arrows show body forces; the dashed arrow shows lower-mount motion. Functional symbols and illustrative rates, not measured Boxster geometry or calibration.</desc>
-<rect width="360" height="666" fill="#faf8f1"/>
-<g font-family="Arial,sans-serif" fill="#273e35" text-anchor="middle" font-size="16">
-<text x="180" y="28" font-size="19" font-weight="bold">Spring position, damper motion</text>
-<text x="180" y="55">Same 20 mm extra compression</text>
-<text x="90" y="87" font-weight="bold">Still</text>
-<text x="270" y="87" font-weight="bold">Compressing</text>
-<!-- Each piston/rod is attached only to the upper bar; each fixed-length
-     cylinder and its bottom stem are attached to the lower bar. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="580" viewBox="0 0 500 580" role="img" aria-labelledby="title desc">
+<title id="title">Equal spring compression; still, bump and rebound damper velocities</title>
+<desc id="desc">Three columns all show 20 millimetres of extra spring compression, adding 400 newtons upward on the body. Left: stationary at 0 metres per second, so ideal damper force is 0 newtons. Middle: compressing at +0.10 metres per second, oil passes upward through the piston and the damper pushes the body upward with 150 newtons. Right: rebounding at −0.10 metres per second, oil passes downward and the damper pulls the body downward with 150 newtons. Direct labels identify the spring, rod, piston and cylinder. Solid arrows show forces on the body; dashed arrows show lower-mount motion. Illustrative rates only, not Boxster calibration.</desc>
+<rect width="500" height="580" fill="#faf8f1"/>
+<g font-family="Arial,sans-serif" fill="#273e35" text-anchor="middle">
+<text x="250" y="30" font-size="22" font-weight="bold">Spring position, damper motion</text>
+<text x="250" y="56" font-size="15.5" fill="#526159">All share 20 mm extra compression · body fixed</text>
+
+<!-- Column headers -->
+<text x="98" y="88" font-size="18" font-weight="bold">Still</text>
+<text x="262" y="88" font-size="18" font-weight="bold">Bump</text>
+<text x="418" y="88" font-size="18" font-weight="bold">Rebound</text>
+<text x="98" y="108" font-size="15" fill="#526159">0 m/s</text>
+<text x="262" y="108" font-size="15" fill="#27627b">+0.10 m/s</text>
+<text x="418" y="108" font-size="15" fill="#27627b">−0.10 m/s</text>
+
+<!-- Subtle vertical column dividers -->
+<path d="M188 72V492M342 72V492" stroke="#dde3db" stroke-width="1.5"/>
+
+<!-- Upper body bars and lower wheel-mounting bars -->
 <g fill="none" stroke="#273e35" stroke-width="9">
-<path d="M24 135H156M204 135H336M24 303H156M204 303H336"/>
+<path d="M24 166H172M202 166H326M356 166H480"/>
+<path d="M24 342H172M202 342H326M356 342H480"/>
 </g>
+
+<!-- Springs (orange) in all three columns -->
 <g fill="none" stroke="#a6552b" stroke-width="4" stroke-linejoin="round">
-<path d="M66 135V154L53 164L79 178L53 192L79 206L53 220L79 234L53 248L79 262L66 276V303"/>
-<path d="M246 135V154L233 164L259 178L233 192L259 206L233 220L259 234L233 248L259 262L246 276V303"/>
+<path d="M68 166V185L57 195L79 209L57 223L79 237L57 251L79 265L57 279L79 293L68 307V342"/>
+<path d="M236 166V185L225 195L247 209L225 223L247 237L225 251L247 265L225 279L247 293L236 307V342"/>
+<path d="M390 166V185L379 195L401 209L379 223L401 237L379 251L401 265L379 279L401 293L390 307V342"/>
 </g>
+
+<!-- Damper cylinders (attached to lower mounting) -->
 <g stroke="#27627b" stroke-width="3">
-<path d="M112 167H140V282H112ZM292 167H320V282H292Z" fill="#dbe7ed"/>
-<path d="M126 282V303M306 282V303" fill="none" stroke-width="4"/>
+<path d="M138 200H166V318H138ZM280 200H308V318H280ZM434 200H462V318H434Z" fill="#dbe7ed"/>
+<path d="M152 318V342M294 318V342M448 318V342" fill="none" stroke-width="4"/>
 </g>
-<path d="M126 135V208M306 135V208" stroke="#273e35" stroke-width="4"/>
-<path d="M113 208H139M293 208H319" stroke="#27627b" stroke-width="9"/>
-<path d="M120 203V213M132 203V213M300 203V213M312 203V213" stroke="#faf8f1" stroke-width="2"/>
-<!-- Solid arrows act on the body, so compression damping is upward here. -->
-<g fill="none" stroke-width="3" stroke-linejoin="round">
-<path d="M40 135V104M35 112L40 104L45 112M220 135V104M215 112L220 104L225 112" stroke="#a6552b"/>
-<path d="M332 135V109M327 117L332 109L337 117" stroke="#27627b"/>
-<path d="M345 301V267" stroke="#526159" stroke-dasharray="5 4"/>
-<path d="M340 275L345 267L350 275" stroke="#526159"/>
+
+<!-- Damper rods and pistons (attached to upper body) -->
+<path d="M152 166V248M294 166V248M448 166V248" stroke="#273e35" stroke-width="4.5"/>
+<path d="M139 248H165M281 248H307M435 248H461" stroke="#27627b" stroke-width="9"/>
+<path d="M145 243V253M159 243V253M287 243V253M301 243V253M441 243V253M455 243V253" stroke="#faf8f1" stroke-width="2.5"/>
+
+<!-- Oil-flow chevrons through piston orifices: upward during bump, downward during rebound -->
+<g fill="none" stroke="#27627b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M283.5 236L287 231L290.5 236M297.5 236L301 231L304.5 236M283.5 264L287 259L290.5 264M297.5 264L301 259L304.5 264"/>
+<path d="M437.5 231L441 236L444.5 231M451.5 231L455 236L458.5 231M437.5 259L441 264L444.5 259M451.5 259L455 264L458.5 259"/>
 </g>
-<text x="180" y="334">Upper bars: body; lower bars: wheel</text>
-<text x="90" y="371" fill="#a6552b">Spring: 400 N ↑</text>
-<text x="270" y="371" fill="#a6552b">Spring: 400 N ↑</text>
-<text x="90" y="401" fill="#27627b">Damper: 0 N</text>
-<text x="270" y="401" fill="#27627b">Damper: 150 N ↑</text>
-<text x="90" y="430">0 m/s</text>
-<text x="270" y="430">+0.10 m/s</text>
-<text x="180" y="465">Solid arrows: forces on the body.</text>
-<text x="180" y="489">Dashed arrow: lower-mount motion.</text>
-<text x="180" y="513">Lower mount feels opposite forces.</text>
-<text x="180" y="550">Rod and piston join the body.</text>
-<text x="180" y="574">Cylinder joins the lower mounting.</text>
-<text x="180" y="611">Separate symbols; Boxster is coil-over.</text>
-<text x="180" y="636" font-size="14">Illustrative: 20 N/mm and 1,500 N·s/m.</text>
-<text x="180" y="656" font-size="14">Static support omitted; not Porsche calibration.</text>
+
+<!-- Solid force arrows on the body: orange spring 400 N up; blue damper 0 / +150 up / -150 down -->
+<g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M42 166V132M37 140L42 132L47 140M218 166V132M213 140L218 132L223 140M372 166V132M367 140L372 132L377 140" stroke="#a6552b"/>
+<path d="M316 166V136M311 144L316 136L321 144" stroke="#27627b"/>
+<path d="M470 166V196M465 188L470 196L475 188" stroke="#27627b"/>
+<!-- Dashed lower-mount velocity arrows -->
+<path d="M328 340V304" stroke="#526159" stroke-dasharray="5 4"/>
+<path d="M323 312L328 304L333 312" stroke="#526159"/>
+<path d="M482 340V376" stroke="#526159" stroke-dasharray="5 4"/>
+<path d="M477 368L482 376L487 368" stroke="#526159"/>
+</g>
+
+<!-- Inline force cues above upper bars -->
+<g font-size="14" font-weight="bold">
+<text x="48" y="126" fill="#a6552b">400 N ↑</text>
+<text x="224" y="126" fill="#a6552b">400 N ↑</text>
+<text x="312" y="126" fill="#27627b">150 N ↑</text>
+<text x="378" y="126" fill="#a6552b">400 N ↑</text>
+<text x="466" y="156" fill="#27627b">150 N ↓</text>
+</g>
+
+<!-- Direct part labels in open corridors of the Still column (zero coil/cylinder overlap) -->
+<g font-size="14" fill="#526159">
+<text x="51" y="254" text-anchor="end">Spring</text>
+<text x="130" y="188" text-anchor="end">Rod</text>
+<path d="M133 184H149" stroke="#526159" stroke-width="1.2"/>
+<text x="130" y="253" text-anchor="end">Piston</text>
+<path d="M133 248H138" stroke="#526159" stroke-width="1.2"/>
+<text x="130" y="306" text-anchor="end">Cylinder</text>
+<path d="M133 302H138" stroke="#526159" stroke-width="1.2"/>
+</g>
+
+<!-- Body / wheel reference cue -->
+<text x="250" y="370" font-size="15" fill="#526159">Upper bar: body · Lower bar: wheel mounting</text>
+
+<!-- Per-column numeric summary (on body) -->
+<g font-size="16">
+<text x="98" y="402" fill="#a6552b" font-weight="bold">Spring: 400 N ↑</text>
+<text x="262" y="402" fill="#a6552b" font-weight="bold">Spring: 400 N ↑</text>
+<text x="418" y="402" fill="#a6552b" font-weight="bold">Spring: 400 N ↑</text>
+<text x="98" y="430" fill="#27627b" font-weight="bold">Damper: 0 N</text>
+<text x="262" y="430" fill="#27627b" font-weight="bold">Damper: 150 N ↑</text>
+<text x="418" y="430" fill="#27627b" font-weight="bold">Damper: 150 N ↓</text>
+<text x="98" y="458" font-size="15" fill="#526159">No oil flow</text>
+<text x="262" y="458" font-size="15" fill="#526159">Resists bump</text>
+<text x="418" y="458" font-size="15" fill="#526159">Reverses on rebound</text>
+</g>
+
+<path d="M24 488H476" stroke="#cdd6ce" stroke-width="1.5"/>
+<text x="250" y="516" font-size="16">Solid arrows: forces on the body · Dashed: wheel motion</text>
+<text x="250" y="542" font-size="14" fill="#526159">Illustrative: 20 N/mm, 1,500 N·s/m · static load omitted</text>
+<text x="250" y="564" font-size="15" fill="#526159">Separate symbols for clarity; Boxster uses coil-over struts</text>
 </g>
 </svg>

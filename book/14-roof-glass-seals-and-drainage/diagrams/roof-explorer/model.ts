@@ -255,7 +255,7 @@ export function createAssembly() {
     'rear-glass',
     'Rigid heated rear glass',
     [0, 0, 0],
-    [0, 0.17, -0.44],
+    [0, 0.34, -0.52],
     'The rear window stays one rigid pane while the surrounding roof folds. Its separate heating loom supplies resistance elements, independently of the roof motor. Element pattern and the short wire shown are illustrative, not factory wiring or routing.',
   );
   const glassPoint = (x: number, t: number) => [x, 1.205 - t * 0.36, -0.62 - t * 0.38 - 0.003];
@@ -315,6 +315,7 @@ export function createAssembly() {
     [0, 0, 0],
     [0, -0.16, 0.4],
     'Each side gearbox reduces speed and drives levers with jointed rods. These paths move the folding frame and compartment cover together. Left and right must remain coordinated; the displayed pivots are not setting positions.',
+    [0.57, 0.75, -0.83],
   );
   for (const side of [-1, 1]) {
     const x = side * 0.57,
@@ -347,27 +348,51 @@ export function createAssembly() {
   box(well, [1.22, 0.025, 0.43], m.black, [0, -0.015, 0]);
   for (const side of [-1, 1]) box(well, [0.025, 0.15, 0.43], m.dark, [side * 0.61, 0.045, 0]);
   box(well, [1.22, 0.15, 0.025], m.dark, [0, 0.045, -0.215]);
-  for (const side of [-1, 1])
-    panel(
-      well,
-      [
-        [side * 0.48, 0.19, 0.17],
-        [side * 0.69, 0.18, 0.17],
-        [side * 0.69, 0.18, -0.25],
-        [side * 0.48, 0.19, -0.25],
-      ],
-      m.green,
-    );
-  panel(
-    well,
-    [
-      [-0.69, 0.18, -0.25],
-      [0.69, 0.18, -0.25],
-      [0.59, 0.205, -0.39],
-      [-0.59, 0.205, -0.39],
-    ],
-    m.green,
-  );
+  // Translucent cutaway clamshell lid over the stowage well so the lid contour
+  // reads as one continuous body panel while keeping the well visible beneath.
+  const clamshell = new THREE.MeshStandardMaterial({
+    color: '#346557',
+    roughness: 0.35,
+    metalness: 0.35,
+    transparent: true,
+    opacity: 0.42,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const lidPoint = (u: number, v: number): [number, number, number] => {
+    const z = 0.17 - v * 0.56;
+    const rearTaper = v > 0.75 ? ((v - 0.75) / 0.25) * 0.1 : 0;
+    const halfW = 0.69 - rearTaper;
+    const x = (u * 2 - 1) * halfW;
+    const crown = Math.sin(u * Math.PI) * 0.024 + v * 0.022;
+    return [x, 0.18 + crown, z];
+  };
+  const lidVerts: number[] = [];
+  const lidIdx: number[] = [];
+  const lidRows = 6,
+    lidCols = 16;
+  for (let r = 0; r <= lidRows; r++) {
+    for (let c = 0; c <= lidCols; c++) {
+      lidVerts.push(...lidPoint(c / lidCols, r / lidRows));
+      if (r < lidRows && c < lidCols) {
+        const a = r * (lidCols + 1) + c;
+        lidIdx.push(a, a + 1, a + lidCols + 2, a, a + lidCols + 2, a + lidCols + 1);
+      }
+    }
+  }
+  const lidGeom = new THREE.BufferGeometry();
+  lidGeom.setAttribute('position', new THREE.Float32BufferAttribute(lidVerts, 3));
+  lidGeom.setIndex(lidIdx);
+  lidGeom.computeVertexNormals();
+  mesh(well, lidGeom, clamshell);
+  // Crisp solid perimeter flange framing the cutaway clamshell lid.
+  const lidRim = [
+    ...Array.from({ length: 17 }, (_, i) => lidPoint(i / 16, 0)),
+    ...Array.from({ length: 7 }, (_, i) => lidPoint(1, (i + 1) / 7)),
+    ...Array.from({ length: 16 }, (_, i) => lidPoint(1 - (i + 1) / 16, 1)),
+    ...Array.from({ length: 7 }, (_, i) => lidPoint(0, 1 - (i + 1) / 7)),
+  ];
+  tube(well, lidRim, 0.011, m.green);
   for (const side of [-1, 1]) beam(well, [side * 0.57, 0.11, -0.17], [side * 0.6, 0.2, -0.27], 0.012, m.metal);
 
   const drains = part(
@@ -377,6 +402,7 @@ export function createAssembly() {
     [0, 0, 0],
     [0, -0.32, 0.05],
     'Left and right drip pans have separate filter elements and drain pipes. The filters intercept debris but still need inspection and cleaning. Separate drive-area drain plates and compartment-seal hoses also appear in PET. These simplified drops do not map all concealed routes.',
+    [0.66, 0.7, -0.9],
   );
   for (const side of [-1, 1]) {
     const x = side * 0.66;
@@ -423,7 +449,7 @@ export function createAssembly() {
     'roof-seals',
     'Roof and compartment seals',
     [0, 0, 0],
-    [0.25, 0.18, 0.22],
+    [0, 0.48, 0.14],
     'Separate roof-frame, B-pillar and roof-arch seals meet neighbouring surfaces; retaining strips hold them to the frame. The stowage box has its own seal. Contact paths are schematic, with no seal profile, adjustment dimension or concealed drainage route implied.',
   );
   tube(

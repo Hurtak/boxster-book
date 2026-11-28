@@ -29,7 +29,7 @@ export const config: ExplorerConfig = {
     'The head-unit case and internal output board separate, while the speakers move clear of their mounting regions. Their open sections reveal magnet, voice coil and diaphragm relationships; these are display offsets, not a removal order.',
   focus: 'head-unit',
   hideCarParts: ['radio-unit', 'curved-windscreen'],
-  direction: [1.45, 0.95, -1.25],
+  direction: [1.15, 1.15, -1.25],
   note: 'Standard four-speaker CDR-30 layout; PCM, separate sound-package amplifiers and telephone options are omitted. PET 911-000/911-005 establishes the aerial amplifier, driver variants and mountings. Driver sections, antenna pattern, circuit boards, geometry and wire routes are illustrative.',
   connections: [
     {
@@ -183,7 +183,7 @@ export function createAssembly() {
     'head-unit',
     'CDR-30 head unit',
     [0, 0, 0],
-    [0, 0.12, -0.28],
+    [0, 0.08, -0.18],
     'The centre-console unit contains radio reception, the single CD drive, source selection and volume controls. The partial case exposes the source electronics; the optional six-disc changer and PCM are not shown.',
   );
   radioUnit(head, m);
@@ -193,7 +193,7 @@ export function createAssembly() {
     'output-stages',
     'Internal output stages',
     [0, 0.66, 0.338],
-    [0.27, -0.15, 0],
+    [0.25, -0.16, -0.04],
     'Two 25-watt output stages inside the head unit provide speaker-driving current. They use vehicle electrical energy under the programme signal’s control; this standard system has no separate BOSE or Sound Package Plus amplifier.',
   );
   output.rotation.x = -0.2;
@@ -212,7 +212,7 @@ export function createAssembly() {
       left ? 'left-tweeter' : 'right-tweeter',
       left ? 'Left dash tweeter' : 'Right dash tweeter',
       [side * 0.56, 0.797, 0.62],
-      [side * 0.17, 0.27, 0.02],
+      [side * 0.16, 0.17, -0.02],
       'One of the standard pair of dashboard high-range speakers, retained by two clips in PET 911-005 items 1–2. Its small diaphragm moves air at high frequencies; the enlarged open section explains the coil and magnet, not exact factory construction.',
       [0, 0.03068, 0], // Existing dome apex after the driver turns towards +Y.
     );
@@ -223,7 +223,7 @@ export function createAssembly() {
       left ? 'left-woofer' : 'right-woofer',
       left ? 'Left door woofer' : 'Right door woofer',
       [side * 0.654, 0.5, 0.05],
-      [side * 0.32, -0.08, -0.1],
+      [side * 0.26, -0.08, -0.05],
       'One of the standard pair of door low-range speakers. PET 911-005 items 7–8 distinguishes the standard bass-driver housing from Plus/BOSE variants and lists four mounting bolts per housing. The coil/magnet cutaway and mounting geometry are illustrative.',
     );
     const wooferUnit = driver(woofer, 0.087, m);
@@ -237,11 +237,32 @@ export function createAssembly() {
     'windscreen-aerial',
     'Radio aerial and amplifier',
     [0, 0, 0],
-    [0, 0.28, 0.14],
+    [0, 0.34, 0.08],
     'The aerial receives the broadcast; its signal amplifier and connection feed CDR-30 (PET 911-000 item 13 and radio cable). This reception amplifier does not drive the speakers. The windscreen pattern, amplifier position and cable route are schematic; GPS and telephone use distinct optional aerial hardware.',
     [ampAt[0], ampAt[1] + 0.012, ampAt[2]], // Amplifier cylinder surface, clear of its glazing context.
   );
   windscreenGlass(aerial, { glass: m.glass });
+  // Subtle perimeter glazing trim makes the windscreen outline legible in exploded view
+  // without altering the shared curved-windscreen mesh vertices.
+  const trimPath = new THREE.Path();
+  trimPath.moveTo(0.067, 0.015);
+  trimPath.lineTo(0.933, 0.015);
+  trimPath.quadraticCurveTo(0.985, 0.015, 0.985, 0.145);
+  trimPath.lineTo(0.985, 0.855);
+  trimPath.quadraticCurveTo(0.985, 0.985, 0.933, 0.985);
+  trimPath.lineTo(0.067, 0.985);
+  trimPath.quadraticCurveTo(0.015, 0.985, 0.015, 0.855);
+  trimPath.lineTo(0.015, 0.145);
+  trimPath.quadraticCurveTo(0.015, 0.015, 0.067, 0.015);
+  const trimPoints = trimPath
+    .getPoints(16)
+    .slice(0, -1)
+    .map(({ x, y }) => new THREE.Vector3(...windscreenPoint(x, y)));
+  mesh(
+    aerial,
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(trimPoints, true), 120, 0.0045, 8, true),
+    m.dark,
+  ).name = 'windscreen-perimeter-trim';
   const pattern = [
     [0.15, 0.12],
     [0.2, 0.88],
@@ -273,35 +294,38 @@ export function createAssembly() {
     'vehicle-supply',
     'Vehicle supply and earth',
     [0, 0.66, 1.1],
-    [-0.14, 0.08, 0.2],
+    [-0.18, 0.02, 0.06],
     'The battery-backed vehicle supply powers the head unit and its output stages. Earth connections complete the electrical circuit. The visible supply and return paths explain connectivity, not the fuse locations or harness route.',
     [0, 0, -0.09], // Existing case face; the long illustrative feed wire must not pull the target away.
   );
   box(power, [0.28, 0.15, 0.18], m.black);
   box(power, [0.29, 0.018, 0.19], m.dark, [0, 0.082, 0]);
-  cylinder(power, 0.011, 0.02, m.red, [-0.095, 0.1, 0], [0, 0, 0]);
-  cylinder(power, 0.011, 0.02, m.blue, [0.095, 0.1, 0], [0, 0, 0]);
+  // Match Chapter 16 polarity: positive (+, red) on +X, negative (-, black earth) on -X.
+  box(power, [0.036, 0.018, 0.032], m.red, [0.095, 0.098, 0]);
+  cylinder(power, 0.011, 0.024, m.metal, [0.095, 0.104, 0], [0, 0, 0]);
+  box(power, [0.036, 0.018, 0.032], m.black, [-0.095, 0.098, 0]);
+  cylinder(power, 0.011, 0.024, m.metal, [-0.095, 0.104, 0], [0, 0, 0]);
   tube(
     power,
     [
-      [-0.095, 0.11, 0],
-      [-0.16, 0.05, -0.1],
-      [-0.14, -0.02, -0.32],
+      [0.095, 0.105, 0],
+      [0.16, 0.05, -0.1],
+      [0.14, -0.02, -0.32],
       [0, 0.04, -0.78],
     ],
-    0.004,
-    m.warm,
+    0.0045,
+    m.red,
   );
   tube(
     power,
     [
-      [0.095, 0.11, 0],
-      [0.16, 0.02, -0.1],
-      [0.18, -0.12, -0.2],
+      [-0.095, 0.105, 0],
+      [-0.16, 0.02, -0.1],
+      [-0.18, -0.12, -0.2],
     ],
-    0.004,
-    m.blue,
+    0.0045,
+    m.black,
   );
-  ring(power, 0.014, 0.007, 0.005, m.metal, [0.18, -0.12, -0.2]);
+  ring(power, 0.014, 0.007, 0.005, m.metal, [-0.18, -0.12, -0.2]);
   return root;
 }

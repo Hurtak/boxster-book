@@ -1,11 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1010" role="img" aria-labelledby="title desc" font-family="sans-serif">
-<title id="title">Vacuum assistance and hydraulic pressure are separate</title><desc id="desc">The rear bank 4–6 exhaust camshaft drives a mechanical vacuum pump. A long air connection and non-return valve serve the front brake booster. A conceptual booster section shows an evacuated chamber and a pedal-controlled chamber admitting atmosphere during application, with a diaphragm between. The pressure difference assists the pushrod into the master cylinder; only the master cylinder and downstream pipes contain brake fluid. No vacuum level, diaphragm size, hose routing or service procedure is specified.</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker></defs>
-<rect width="600" height="1010" fill="#f1f4f2"/>
-<text x="300" y="44" text-anchor="middle" font-size="27" font-weight="bold" fill="#243a32">From rear vacuum pump to front booster</text><rect x="60" y="82" width="480" height="76" rx="4" fill="#dce8e1"/><text x="300.0" y="128.32" text-anchor="middle" font-size="26" font-weight="normal" fill="#243a32">Bank 4–6 exhaust camshaft</text><path d="M300 158V215" fill="none" stroke="#17654c" stroke-width="4" marker-end="url(#arrow)"/><rect x="90" y="215" width="420" height="76" rx="4" fill="#dce8e1"/><text x="300.0" y="261.32" text-anchor="middle" font-size="26" font-weight="normal" fill="#243a32">Mechanical vacuum pump</text><path d="M180 410H45V320H300V291" fill="none" stroke="#28647d" stroke-width="4" marker-end="url(#arrow)"/><text x="300" y="368" text-anchor="middle" font-size="24" font-weight="normal" fill="#28647d">Air is drawn towards the pump</text>
-<text x="300" y="399" text-anchor="middle" font-size="24" font-weight="normal" fill="#28647d">through a line + non-return valve</text><rect x="65" y="410" width="470" height="220" rx="34" fill="#dce8e1"/><path d="M300 419V621" stroke="#243a32" stroke-width="8"/><text x="180.5" y="458" text-anchor="middle" font-size="24" font-weight="normal" fill="#243a32">Evacuated</text>
-<text x="180.5" y="489" text-anchor="middle" font-size="24" font-weight="normal" fill="#243a32">chamber</text><text x="419.5" y="458" text-anchor="middle" font-size="24" font-weight="normal" fill="#243a32">Controlled</text>
-<text x="419.5" y="489" text-anchor="middle" font-size="24" font-weight="normal" fill="#243a32">chamber</text><path d="M570 546H485" fill="none" stroke="#28647d" stroke-width="4" marker-end="url(#arrow)"/><text x="419.5" y="540" text-anchor="middle" font-size="23" font-weight="normal" fill="#28647d">Atmosphere</text>
-<text x="419.5" y="570" text-anchor="middle" font-size="23" font-weight="normal" fill="#28647d">on application</text><path d="M340 584H272" fill="none" stroke="#17654c" stroke-width="4" marker-end="url(#arrow)"/><text x="180.5" y="574" text-anchor="middle" font-size="23" font-weight="normal" fill="#243a32">Pressure</text>
-<text x="180.5" y="604" text-anchor="middle" font-size="23" font-weight="normal" fill="#243a32">difference</text><text x="300" y="669" text-anchor="middle" font-size="24" font-weight="normal" fill="#243a32">Diaphragm assists the pushrod</text><rect x="80" y="720" width="440" height="82" rx="4" fill="#dce8e1"/><text x="300.0" y="769.32" text-anchor="middle" font-size="26" font-weight="normal" fill="#243a32">Pedal + assisted pushrod</text><path d="M300 802V855" fill="none" stroke="#17654c" stroke-width="4" marker-end="url(#arrow)"/><rect x="80" y="855" width="440" height="74" rx="4" fill="#dce8e1"/><text x="300.0" y="900.32" text-anchor="middle" font-size="26" font-weight="normal" fill="#243a32">Master cylinder → brake fluid</text><text x="300" y="972" text-anchor="middle" font-size="24" font-weight="normal" fill="#243a32">Air circuit above · hydraulic circuit below</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1060" viewBox="0 0 600 1060" role="img" aria-labelledby="title desc" font-family="'Source Sans 3', Arial, sans-serif">
+  <title id="title">Vacuum assistance and hydraulic pressure are separate</title>
+  <desc id="desc">In the rear engine zone, the bank 4–6 exhaust camshaft drives a mechanical vacuum pump. A long air line with an inline non-return check valve draws air out of the evacuated lower chamber of the front brake booster. In the front firewall and boot zone, the brake pedal rod runs continuously down through a pedal-operated air control valve and horizontal diaphragm into the assisted pushrod and hydraulic master cylinder. Pressing the pedal admits atmospheric air into the upper controlled chamber; the pressure difference across the diaphragm assists the pushrod into the master cylinder. Only the master cylinder and downstream pipes contain brake fluid. No vacuum level, diaphragm size, hose routing or service procedure is specified.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+  </defs>
+  <rect width="600" height="1060" fill="#f1f4f2"/>
+  <text x="300" y="42" text-anchor="middle" font-size="27" font-weight="600" fill="#243a32">From rear vacuum pump to front booster</text>
+
+  <!-- Rear (engine) zone -->
+  <rect x="24" y="64" width="552" height="236" rx="12" fill="#e8efea" stroke="#b9cabf" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="42" y="92" font-size="19" font-weight="600" fill="#4f665b">Rear (engine)</text>
+  <rect x="64" y="106" width="472" height="64" rx="6" fill="#d4e3da" stroke="#8aa596" stroke-width="1.5"/>
+  <text x="300" y="146" text-anchor="middle" font-size="25" fill="#243a32">Bank 4–6 exhaust camshaft</text>
+  <path d="M300 170V214" fill="none" stroke="#17654c" stroke-width="4" marker-end="url(#arrow)"/>
+  <rect x="94" y="216" width="412" height="64" rx="6" fill="#d4e3da" stroke="#8aa596" stroke-width="1.5"/>
+  <text x="300" y="256" text-anchor="middle" font-size="25" fill="#243a32">Mechanical vacuum pump</text>
+
+  <!-- Front (firewall / boot) zone -->
+  <rect x="24" y="418" width="552" height="584" rx="12" fill="#e8efea" stroke="#b9cabf" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="58" y="446" font-size="19" font-weight="600" fill="#4f665b">Front (firewall / boot)</text>
+
+  <!-- Continuous mechanical pedal -> air valve -> diaphragm -> assisted pushrod -> master cylinder -->
+  <rect x="130" y="460" width="340" height="56" rx="6" fill="#d4e3da" stroke="#8aa596" stroke-width="1.5"/>
+  <text x="300" y="496" text-anchor="middle" font-size="24" fill="#243a32">Brake pedal input</text>
+
+  <!-- Booster housing: horizontal diaphragm separates Controlled (top) from Evacuated (bottom) -->
+  <rect x="74" y="558" width="452" height="236" rx="28" fill="#dce8e1" stroke="#243a32" stroke-width="2.5"/>
+  <!-- Upper Controlled chamber labels -->
+  <text x="182" y="596" text-anchor="middle" font-size="23" fill="#243a32">Controlled</text>
+  <text x="182" y="624" text-anchor="middle" font-size="23" fill="#243a32">chamber</text>
+  <text x="418" y="596" text-anchor="middle" font-size="22" fill="#28647d">Atmosphere</text>
+  <text x="418" y="624" text-anchor="middle" font-size="22" fill="#28647d">on application</text>
+  <!-- Atmospheric inlet arrow enters cleanly at right wall clear of text -->
+  <path d="M584 610H530" fill="none" stroke="#28647d" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Horizontal moving diaphragm -->
+  <path d="M80 676H520" fill="none" stroke="#243a32" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Pressure-difference arrows pushing diaphragm downward -->
+  <path d="M182 648V704" fill="none" stroke="#17654c" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M418 648V704" fill="none" stroke="#17654c" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- Lower Evacuated chamber labels -->
+  <text x="182" y="742" text-anchor="middle" font-size="23" fill="#243a32">Evacuated</text>
+  <text x="182" y="770" text-anchor="middle" font-size="23" fill="#243a32">chamber</text>
+  <text x="418" y="742" text-anchor="middle" font-size="22" fill="#243a32">Pressure</text>
+  <text x="418" y="770" text-anchor="middle" font-size="22" fill="#243a32">difference</text>
+
+  <!-- Central continuous mechanical shaft + pedal-operated air control valve on diaphragm hub -->
+  <path d="M300 516V658" fill="none" stroke="#17654c" stroke-width="5" marker-end="url(#arrow)"/>
+  <rect x="272" y="658" width="56" height="36" rx="5" fill="#f1f4f2" stroke="#17654c" stroke-width="2.5"/>
+  <text x="300" y="681" text-anchor="middle" font-size="16" font-weight="600" fill="#17654c">Valve</text>
+  <path d="M300 694V900" fill="none" stroke="#17654c" stroke-width="6" marker-end="url(#arrow)"/>
+
+  <!-- Label for assisted pushrod -->
+  <text x="318" y="838" text-anchor="start" font-size="22" fill="#243a32">Diaphragm assists</text>
+  <text x="318" y="866" text-anchor="start" font-size="22" fill="#243a32">the pushrod</text>
+
+  <!-- Master cylinder -->
+  <rect x="80" y="904" width="440" height="74" rx="6" fill="#d4e3da" stroke="#8aa596" stroke-width="1.5"/>
+  <text x="300" y="949" text-anchor="middle" font-size="25" fill="#243a32">Master cylinder → brake fluid</text>
+
+  <!-- Blue vacuum extraction line entering cleanly perpendicular into left wall of Evacuated chamber -->
+  <path d="M74 748H40V334H300V284" fill="none" stroke="#28647d" stroke-width="4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <!-- Inline non-return check valve symbol on vacuum line -->
+  <circle cx="164" cy="334" r="15" fill="#f1f4f2" stroke="#28647d" stroke-width="2.5"/>
+  <path d="M157 327L171 334L157 341Z" fill="#28647d"/>
+  <path d="M172 326V342" stroke="#28647d" stroke-width="2.5" stroke-linecap="round"/>
+
+  <text x="322" y="370" text-anchor="middle" font-size="22" fill="#28647d">Air drawn towards pump</text>
+  <text x="322" y="398" text-anchor="middle" font-size="22" fill="#28647d">through line + non-return valve</text>
+
+  <text x="300" y="1038" text-anchor="middle" font-size="23" fill="#243a32">Air circuit above · hydraulic circuit below</text>
 </svg>

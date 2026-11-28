@@ -130,6 +130,7 @@ export function createAssembly() {
     [0.76, 0.329, 1.2075],
     [0.43, 0, 0],
     'The wheel bolts to the hub and turns with it. Its tyre transmits road forces. The translucent teaching wheel exposes the suspension; its style and dimensions are not a fitment specification.',
+    [0.04, 0.28, 0.15],
   );
   roadWheel(wheel, 'road-wheel', [0, 0, 0], m.metal);
 
@@ -144,7 +145,29 @@ export function createAssembly() {
   annulus(carrier, 0.077, 0.041, 0.055, m.dark, [-0.015, 0, 0]);
   annulus(carrier, 0.057, 0.029, 0.06, m.metal, [0.015, 0, 0]);
   annulus(carrier, 0.044, 0.026, 0.07, m.metal, [0.05, 0, 0]);
-  annulus(carrier, 0.091, 0.026, 0.017, m.metal, [0.085, 0, 0]);
+  // Perforated hub flange with five recessed lug-bolt holes (matching Porsche wheel bolts).
+  const hubFlange = new THREE.Shape();
+  hubFlange.absarc(0, 0, 0.091, 0, Math.PI * 2, false);
+  const hubBore = new THREE.Path();
+  hubBore.absarc(0, 0, 0.026, 0, Math.PI * 2, true);
+  hubFlange.holes.push(hubBore);
+  for (let i = 0; i < 5; i++) {
+    const a = (i * Math.PI * 2) / 5;
+    const hole = new THREE.Path();
+    hole.absarc(-Math.sin(a) * 0.065, Math.cos(a) * 0.065, 0.007, 0, Math.PI * 2, true);
+    hubFlange.holes.push(hole);
+  }
+  const hubFlangeGeometry = new THREE.ExtrudeGeometry(hubFlange, {
+    depth: 0.017,
+    bevelEnabled: false,
+    curveSegments: 28,
+  });
+  hubFlangeGeometry.translate(0, 0, -0.0085);
+  mesh(carrier, hubFlangeGeometry, m.metal, [0.085, 0, 0], [0, Math.PI / 2, 0]);
+  for (let i = 0; i < 5; i++) {
+    const a = (i * Math.PI * 2) / 5;
+    annulus(carrier, 0.0088, 0.0068, 0.016, m.dark, [0.085, Math.cos(a) * 0.065, Math.sin(a) * 0.065]);
+  }
   // PET 401-005 items 3/5/6: sensor and front retaining bolt/nut, not a driveshaft.
   cylinder(carrier, 0.013, 0.15, m.metal, [0.012, 0, 0]).name = 'front-hub-retaining-bolt';
   cylinder(carrier, 0.037, 0.012, m.metal, [-0.068, 0, 0]);
@@ -161,10 +184,6 @@ export function createAssembly() {
     0.003,
     m.black,
   ).name = 'wheel-speed-sensor-tail';
-  for (let i = 0; i < 5; i++) {
-    const a = (i * Math.PI * 2) / 5;
-    cylinder(carrier, 0.007, 0.018, m.black, [0.096, Math.cos(a) * 0.065, Math.sin(a) * 0.065]);
-  }
   beam(carrier, [-0.035, 0.015, 0], [-0.04, 0.101, 0], 0.031, m.metal);
   cylinder(carrier, 0.045, 0.075, m.metal, [-0.04, 0.101, 0], [0, 0, 0]);
   cylinder(carrier, 0.03, 0.079, m.black, [-0.04, 0.101, 0], [0, 0, 0]);
@@ -178,7 +197,7 @@ export function createAssembly() {
     'coilover',
     'Spring and strut',
     [0.69, 0.43, 1.2075],
-    [0.14, 0.17, 0.16],
+    [0.22, 0.24, 0.14],
     'The coil spring sits between seats around the hydraulic damper. Protective bellows and a compressible auxiliary stop surround the rod; a thrust bearing below the top mount permits steering rotation. The structural strut also guides the carrier. This shows the passive chassis, with no electronic damping actuator.',
   );
   const axis = [-0.12, 0.29, -0.0575];
@@ -200,7 +219,7 @@ export function createAssembly() {
     'body-mounts',
     'Body and mountings',
     [0.57, 0.72, 1.15],
-    [0, 0.35, -0.18],
+    [-0.2, 0.05, -0.22],
     'The top mount connects the strut to the body tower. The front crossmember supports the lower-arm bushes and rack; the separate guide reaches a forward body mounting. Anti-roll-bar bushes also join the front structure. These separated reference pieces locate that common support; their shapes are schematic.',
   );
   cylinder(body, 0.081, 0.028, m.green, [0, 0.025, 0], [0, 0, 0]);
@@ -243,7 +262,7 @@ export function createAssembly() {
     'guide-link',
     'Fore/aft guide',
     [0.42, 0.26, 1.22],
-    [-0.15, -0.1, 0.24],
+    [-0.18, -0.04, 0.18],
     'This separate link joins the lower arm to a body mounting ahead of it. It contributes fore/aft location while its joints allow suspension movement; it is not the steering tie rod.',
   );
   beam(guide, [0, 0.012, 0], [-0.19, 0.04, 0.4], 0.024, m.metal);
@@ -274,7 +293,7 @@ export function createAssembly() {
     'anti-roll-bar',
     'Anti-roll bar and link',
     [0, 0.29, 1.41],
-    [-0.03, -0.19, 0.27],
+    [0, -0.24, 0.34],
     'The transverse bar rotates in body bushes and twists when its ends move differently. The visible left drop link connects its arm to the strut; the opposite suspension connection is outside this single-corner view.',
   );
   tube(

@@ -1,1 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="550" viewBox="0 0 800 550" role="img" aria-labelledby="title desc"><title id="title">Reading a vehicle-data record</title><desc id="desc">Original explanatory section; profiles and spacing are schematic.</desc><defs><marker id="arrow-2c7895" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2c7895"/></marker><marker id="back-2c7895" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#2c7895"/></marker><marker id="arrow-176b53" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#176b53"/></marker><marker id="back-176b53" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#176b53"/></marker><marker id="arrow-ad622d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ad622d"/></marker><marker id="back-ad622d" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#ad622d"/></marker><marker id="arrow-243e34" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#243e34"/></marker><marker id="back-243e34" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#243e34"/></marker></defs><rect width="800" height="550" fill="#f5f6ef"/><g font-family="'Source Sans 3', Arial, sans-serif" fill="#243e34"><text x="28" y="43" font-size="29" fill="#243e34" text-anchor="start" font-weight="600">Reading a vehicle-data record</text><rect x="35" y="83" width="452" height="366" rx="3" fill="#fff" stroke="#243e34" stroke-width="2"/><text x="58" y="119" font-size="22" fill="#243e34" text-anchor="start" font-weight="600">ILLUSTRATIVE VEHICLE DATA</text><text x="58" y="160" font-size="17" fill="#5b7166" text-anchor="start">VIN</text><text x="58" y="184" font-size="21" fill="#243e34" text-anchor="start">WP0 … [identity omitted]</text><text x="58" y="219" font-size="17" fill="#5b7166" text-anchor="start">TYPE</text><text x="58" y="243" font-size="21" fill="#243e34" text-anchor="start">987 · Boxster</text><text x="58" y="278" font-size="17" fill="#5b7166" text-anchor="start">ENGINE / GEARBOX</text><text x="58" y="302" font-size="21" fill="#243e34" text-anchor="start">MA120 / G87/10</text><text x="58" y="337" font-size="17" fill="#5b7166" text-anchor="start">PAINT / TRIM</text><text x="58" y="361" font-size="21" fill="#243e34" text-anchor="start">[car-specific codes]</text><text x="58" y="396" font-size="17" fill="#5b7166" text-anchor="start">EQUIPMENT</text><text x="58" y="420" font-size="21" fill="#243e34" text-anchor="start">[car-specific PR codes]</text><path d="M488 176H512" stroke="#176b53" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="526" y="183" font-size="18" fill="#243e34" text-anchor="start">Identity, not first registration</text><path d="M488 235H512" stroke="#176b53" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="526" y="242" font-size="18" fill="#243e34" text-anchor="start">Model/type record</text><path d="M488 294H512" stroke="#176b53" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="526" y="301" font-size="18" fill="#243e34" text-anchor="start">Engine and transmission</text><path d="M488 353H512" stroke="#176b53" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="526" y="360" font-size="18" fill="#243e34" text-anchor="start">Colour and interior</text><path d="M488 412H512" stroke="#176b53" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round" /><text x="526" y="419" font-size="18" fill="#243e34" text-anchor="start">Decode each code separately</text><text x="35" y="492" font-size="22" fill="#243e34" text-anchor="start">A guide to fields, not a facsimile of a particular car’s sticker.</text><text x="35" y="525" font-size="21" fill="#5c7166" text-anchor="start">Sales option codes and PET production codes are different lists.</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="620" viewBox="0 0 680 620" role="img" aria-labelledby="title desc">
+  <title id="title">Reading a vehicle-data record</title>
+  <desc id="desc">Illustrative field guide to the five groups on Porsche's Maintenance-booklet vehicle-data label: VIN, Type, Engine and Gearbox (showing the manual MA120 / G87/10 example alongside PET codes A120 / G8710 and PDK CG200), Paint and Trim, and Equipment PR codes. Identity and car-specific codes are intentionally omitted; this is a reading guide, not a facsimile of an individual sticker.</desc>
+  <rect width="680" height="620" fill="#f5f6ef"/>
+  <g font-family="'Source Sans 3', Arial, sans-serif" fill="#243e34">
+    <text x="24" y="38" font-size="28" font-weight="700">Reading a vehicle-data record</text>
+
+    <!-- Sticker card -->
+    <rect x="24" y="58" width="300" height="476" rx="6" fill="#ffffff" stroke="#243e34" stroke-width="2"/>
+    <path d="M25 64a5 5 0 0 1 5-5h288a5 5 0 0 1 5 5v36H25Z" fill="#e5ece5"/>
+    <text x="40" y="86" font-size="16.5" font-weight="700">ILLUSTRATIVE VEHICLE DATA</text>
+
+    <!-- Row dividers inside sticker card -->
+    <path d="M24 100H324M24 176H324M24 252H324M24 338H324M24 414H324" stroke="#cfd9d2" stroke-width="1.5" fill="none"/>
+
+    <!-- Row 1: VIN -->
+    <text x="40" y="126" font-size="20" font-weight="600" fill="#52695d">VIN</text>
+    <text x="40" y="158" font-size="19.5">WP0 … [identity omitted]</text>
+    <circle cx="324" cy="138" r="4" fill="#176b53"/>
+    <path d="M324 138H350" stroke="#176b53" stroke-width="2" fill="none"/>
+    <text x="360" y="130" font-size="20">Vehicle identity, not its</text>
+    <text x="360" y="158" font-size="20">first-registration date</text>
+
+    <!-- Row 2: TYPE -->
+    <text x="40" y="202" font-size="20" font-weight="600" fill="#52695d">TYPE</text>
+    <text x="40" y="234" font-size="21">987 · Boxster</text>
+    <circle cx="324" cy="214" r="4" fill="#176b53"/>
+    <path d="M324 214H350" stroke="#176b53" stroke-width="2" fill="none"/>
+    <text x="360" y="221" font-size="20">Model / type record</text>
+
+    <!-- Row 3: ENGINE / GEARBOX -->
+    <text x="40" y="280" font-size="20" font-weight="600" fill="#52695d">ENGINE / GEARBOX</text>
+    <text x="40" y="312" font-size="21">MA120 / G87/10</text>
+    <circle cx="324" cy="295" r="4" fill="#176b53"/>
+    <path d="M324 295H350" stroke="#176b53" stroke-width="2" fill="none"/>
+    <text x="360" y="286" font-size="20" font-weight="600">Manual example · PET:</text>
+    <text x="360" y="314" font-size="20">A120 / G8710; PDK: CG200</text>
+
+    <!-- Row 4: PAINT / TRIM -->
+    <text x="40" y="364" font-size="20" font-weight="600" fill="#52695d">PAINT / TRIM</text>
+    <text x="40" y="396" font-size="21">[car-specific codes]</text>
+    <circle cx="324" cy="376" r="4" fill="#176b53"/>
+    <path d="M324 376H350" stroke="#176b53" stroke-width="2" fill="none"/>
+    <text x="360" y="383" font-size="20">Colour and interior codes</text>
+
+    <!-- Row 5: EQUIPMENT + PR-code schematic grid cue -->
+    <text x="40" y="440" font-size="20" font-weight="600" fill="#52695d">EQUIPMENT</text>
+    <text x="40" y="472" font-size="21">[car-specific PR codes]</text>
+    <g fill="#eef2ec" stroke="#b8c7bd" stroke-width="1.2">
+      <rect x="40" y="486" width="56" height="14" rx="2"/>
+      <rect x="104" y="486" width="56" height="14" rx="2"/>
+      <rect x="168" y="486" width="56" height="14" rx="2"/>
+      <rect x="232" y="486" width="56" height="14" rx="2"/>
+      <rect x="40" y="506" width="56" height="14" rx="2"/>
+      <rect x="104" y="506" width="56" height="14" rx="2"/>
+      <rect x="168" y="506" width="56" height="14" rx="2"/>
+      <rect x="232" y="506" width="56" height="14" rx="2"/>
+    </g>
+    <circle cx="324" cy="474" r="4" fill="#176b53"/>
+    <path d="M324 474H350" stroke="#176b53" stroke-width="2" fill="none"/>
+    <text x="360" y="466" font-size="20">Decode each code separately</text>
+    <text x="360" y="494" font-size="20" fill="#4f6559">Sales and PET lists differ</text>
+
+    <!-- Footer -->
+    <text x="24" y="568" font-size="20">Guide to fields, not a facsimile of an individual car’s sticker.</text>
+    <text x="24" y="598" font-size="20" fill="#4f6559">Sales option codes and PET production codes are different lists.</text>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 810" role="img" aria-labelledby="body-load-title body-load-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="810" viewBox="0 0 600 810" role="img" aria-labelledby="body-load-title body-load-desc">
   <title id="body-load-title">An open roof above a connected floor structure</title>
-  <desc id="body-load-desc">Conceptual plan of the passenger compartment, front at top. The left and right sills join the front and rear bulkhead regions. A centre tunnel and a transverse crossmember connect to this structure, while floor panels join the members between them. The cabin is open above these floor panels. Continuous connections allow loads to pass between members; no particular force direction, load magnitude, stress distribution or crash result is shown. Shapes and member spacing are illustrative, not measured Boxster geometry.</desc>
+  <desc id="body-load-desc">Conceptual plan of the passenger compartment, front at top. The left and right sills join the front and rear bulkhead regions with reinforced front sill-to-A-pillar corners. A centre tunnel and a transverse crossmember connect to this structure, while floor panels and paired seat-support zones join the members between them. The cabin is open above these floor panels. Continuous connections allow loads to pass between members; no particular force direction, load magnitude, stress distribution or crash result is shown. Shapes and member spacing are illustrative, not measured Boxster geometry.</desc>
   <rect width="600" height="810" fill="#f7f6f0"/>
   <g font-family="sans-serif" fill="#253d32" text-anchor="middle">
     <text x="300" y="43" font-size="31" font-weight="bold">Open roof, connected floor</text>
@@ -9,28 +9,42 @@
     <text x="300" y="132" font-size="28">Front bulkhead region</text>
 
     <!-- Topology only: the surrounding contour is not a measured body outline. -->
-    <path d="M115 177Q300 146 485 177L493 570Q300 619 107 570Z" fill="#e3e7df" stroke="#9aa99d" stroke-width="3"/>
+    <path d="M104 176Q300 142 496 176L502 578Q300 626 98 578Z" fill="#e3e7df" stroke="#9aa99d" stroke-width="3"/>
     <!-- Floor panels continue between and join the surrounding members. -->
-    <rect x="140" y="205" width="320" height="364" fill="#d1ded2"/>
-    <rect x="274" y="205" width="52" height="364" fill="#a4bda9"/>
-    <!-- All highlighted members meet; transverse regions include their joints. -->
-    <path d="M140 205V569M460 205V569M140 205H460M140 569H460" fill="none" stroke="#176b53" stroke-width="40" stroke-linejoin="round"/>
-    <path d="M140 492H460" fill="none" stroke="#176b53" stroke-width="44"/>
+    <rect x="140" y="205" width="320" height="347" fill="#d1ded2"/>
+    <rect x="274" y="205" width="52" height="347" fill="#a4bda9"/>
+    <!-- Paired seat-support frame zones on the floor panels beside the tunnel. -->
+    <g fill="#c2d4c5" fill-opacity="0.6" stroke="#6b8473" stroke-width="2">
+      <rect x="184" y="300" width="76" height="136" rx="4"/>
+      <path d="M184 334H260M184 402H260" fill="none" stroke-opacity="0.7"/>
+      <rect x="340" y="300" width="76" height="136" rx="4"/>
+      <path d="M340 334H416M340 402H416" fill="none" stroke-opacity="0.7"/>
+    </g>
+    <!-- Closed continuous perimeter frame with smooth corner joins well inside the outer silhouette. -->
+    <rect x="140" y="205" width="320" height="347" rx="4" fill="none" stroke="#176b53" stroke-width="40" stroke-linejoin="round"/>
+    <path d="M140 486H460" fill="none" stroke="#176b53" stroke-width="42"/>
+    <!-- Subtle structural corner-joint nodes at the front sill / A-pillar junctions. -->
+    <g>
+      <circle cx="140" cy="205" r="11" fill="#e8efe9" stroke="#176b53" stroke-width="3"/>
+      <circle cx="140" cy="205" r="4.5" fill="#176b53"/>
+      <circle cx="460" cy="205" r="11" fill="#e8efe9" stroke="#176b53" stroke-width="3"/>
+      <circle cx="460" cy="205" r="4.5" fill="#176b53"/>
+    </g>
 
     <!-- Leaders meet the highlighted bulkhead edges, above the enclosing contour. -->
     <path d="M300 144V185" fill="none" stroke="#253d32" stroke-width="2"/>
 
-    <rect x="173" y="238" width="254" height="211" rx="12" fill="none" stroke="#789582" stroke-width="2" stroke-dasharray="8 7"/>
-    <rect x="200" y="245" width="200" height="38" rx="5" fill="#f7f6f0"/>
-    <text x="300" y="274" font-size="28">Open above</text>
-    <text x="216" y="382" font-size="28">Floor</text>
-    <text x="384" y="382" font-size="28">Floor</text>
-    <text x="300" y="374" transform="rotate(-90 300 374)" dominant-baseline="central" font-size="28">Centre tunnel</text>
-    <text x="140" y="347.5" transform="rotate(-90 140 347.5)" dominant-baseline="central" font-size="28" fill="#fff">Sill below door</text>
-    <text x="460" y="347.5" transform="rotate(-90 460 347.5)" dominant-baseline="central" font-size="28" fill="#fff">Sill below door</text>
-    <text x="300" y="502" font-size="28" fill="#fff">Crossmember</text>
+    <rect x="173" y="236" width="254" height="220" rx="12" fill="none" stroke="#789582" stroke-width="2" stroke-dasharray="8 7"/>
+    <rect x="206" y="242" width="188" height="34" rx="5" fill="#f7f6f0"/>
+    <text x="300" y="267" font-size="25">Open above</text>
+    <text x="222" y="376" font-size="26">Floor</text>
+    <text x="378" y="376" font-size="26">Floor</text>
+    <text x="300" y="366" transform="rotate(-90 300 366)" dominant-baseline="central" font-size="23">Centre tunnel</text>
+    <text x="140" y="348" transform="rotate(-90 140 348)" dominant-baseline="central" font-size="27" fill="#fff">Sill below door</text>
+    <text x="460" y="348" transform="rotate(-90 460 348)" dominant-baseline="central" font-size="27" fill="#fff">Sill below door</text>
+    <text x="300" y="496" font-size="27" fill="#fff">Crossmember</text>
 
-    <path d="M300 589V614" fill="none" stroke="#253d32" stroke-width="2"/>
+    <path d="M300 572V614" fill="none" stroke="#253d32" stroke-width="2"/>
     <text x="300" y="648" font-size="28">Rear bulkhead region</text>
     <text x="300" y="696" font-size="28" font-weight="bold">Joined members share loads</text>
     <text x="300" y="731" font-size="26">The floor connects the routes too.</text>

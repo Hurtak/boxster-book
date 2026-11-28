@@ -69,6 +69,7 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
           .attr('stroke-linecap', 'round')
           .attr('stroke-linejoin', 'round');
       const rpm = (value: number) => String(Number(value.toFixed(1)));
+      const signedRpm = (value: number) => `${value > 0 ? '+' : value < 0 ? '−' : ''}${rpm(Math.abs(value))}`;
       const center = w / 2;
       const diagramW = Math.min(w - 24, 480);
       const cardW = (diagramW - 14) / 2;
@@ -83,84 +84,192 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
       host.dataset.drivetrainEachNm = String(eachNm);
       host.dataset.drivetrainTotalNm = String(totalNm);
 
-      text(center, 25, 'Ring gear drives the carrier', 20);
+      text(center, 22, 'Ring gear drives the carrier', 19);
       text(
         center,
-        55,
+        50,
         state.view === 'speed' ? `Carrier: ${state.carrierRpm} rpm` : `Axle request: ${state.requestedNm} Nm`,
-        24,
+        23,
         green,
       );
-      line(`M${center},64V78M${center - 5},73L${center},79L${center + 5},73`, green, 2.5);
+      line(`M${center},58V78M${center - 5},73L${center},79L${center + 5},73`, green, 2.5);
+      // Schematic toothed ring-gear flange bolted to the left side of the carrier;
+      // split in section so the left output shaft passes through its centre.
+      const carrierLeft = center - 122;
+      const carrierW = 244;
+      for (const [topY, botY] of [
+        [81, 136],
+        [206, 261],
+      ] as const) {
+        svg
+          .append('rect')
+          .attr('x', carrierLeft - 11)
+          .attr('y', topY)
+          .attr('width', 11)
+          .attr('height', botY - topY)
+          .attr('rx', 2)
+          .attr('fill', '#c4d9cc')
+          .attr('stroke', green)
+          .attr('stroke-width', 2);
+        for (let ty = topY + 6; ty <= botY - 6; ty += 11) {
+          line(`M${carrierLeft - 16},${ty}H${carrierLeft - 11}`, green, 3);
+        }
+      }
+      text(carrierLeft - 12, 74, 'Ring gear', 14, green, 'start');
+
       // Functional bevel-gear section: the carrier takes the cross-pin around
       // the output axis; the pinions can also turn about that cross-pin.
-      rect(center - 128, 81, 256, 181, '#f6f8f5')
-        .attr('stroke', green)
-        .attr('stroke-width', 3);
-      line(`M${center},84V259`, '#6c7b72', 5);
+      rect(carrierLeft, 84, carrierW, 178, '#f6f8f5').attr('stroke', green).attr('stroke-width', 3);
+      line(`M${center},87V259`, '#6c7b72', 5);
       for (const sign of [-1, 1]) {
-        const sideX = center + sign * 83;
-        line(`M${center + sign * 153},171H${sideX}`, green, 12);
+        const sideX = center + sign * 84;
+        line(`M${center + sign * 151},171H${sideX}`, green, 12);
         svg
           .append('polygon')
           .attr(
             'points',
-            `${center + sign * 84},116 ${center + sign * 37},144 ${center + sign * 37},198 ${center + sign * 84},226`,
+            `${center + sign * 84},121 ${center + sign * 64},121 ${center + sign * 34},151 ${center + sign * 34},191 ${center + sign * 64},221 ${center + sign * 84},221`,
           )
           .attr('fill', '#dbeae1')
           .attr('stroke', green)
-          .attr('stroke-width', 2.5);
-        // Tooth-contact marks identify the bevel meshes without implying tooth counts.
-        line(
-          `M${center + sign * 69},125L${center + sign * 58},145M${center + sign * 55},134L${center + sign * 45},153M${center + sign * 69},217L${center + sign * 58},197M${center + sign * 55},208L${center + sign * 45},189`,
-          green,
-          1.5,
-        );
+          .attr('stroke-width', 2.5)
+          .attr('stroke-linejoin', 'round');
       }
+      // Spider pinions: wide base near the outer carrier wall, narrow bevel nose inward.
+      // Each pinion shares its 45-degree pitch face with both side gears.
       for (const top of [true, false]) {
-        const points = top
-          ? `${center - 37},144 ${center - 24},116 ${center + 24},116 ${center + 37},144`
-          : `${center - 37},198 ${center - 24},226 ${center + 24},226 ${center + 37},198`;
+        const outerY = top ? 115 : 227;
+        const rimY = top ? 121 : 221;
+        const innerY = top ? 151 : 191;
         svg
           .append('polygon')
-          .attr('points', points)
+          .attr(
+            'points',
+            `${center - 64},${outerY} ${center + 64},${outerY} ${center + 64},${rimY} ${center + 34},${innerY} ${center - 34},${innerY} ${center - 64},${rimY}`,
+          )
           .attr('fill', '#f1dbc9')
           .attr('stroke', orange)
-          .attr('stroke-width', 2.5);
+          .attr('stroke-width', 2.5)
+          .attr('stroke-linejoin', 'round');
+        // Interleaved teeth cross each shared face: side-gear teeth enter the
+        // pinion and pinion teeth enter the side gear, so the mesh reads as one
+        // continuous drive path rather than two separate parts.
+        for (const sign of [-1, 1]) {
+          const x0 = center + sign * 64;
+          const x1 = center + sign * 34;
+          const length = Math.hypot(x1 - x0, innerY - rimY);
+          const ux = (x1 - x0) / length;
+          const uy = (innerY - rimY) / length;
+          const nx = -sign / Math.SQRT2;
+          const ny = (top ? -1 : 1) / Math.SQRT2;
+          const point = (along: number, depth: number) =>
+            `${(x0 + ux * along + nx * depth).toFixed(1)},${(rimY + uy * along + ny * depth).toFixed(1)}`;
+          const tooth = (t: number, into: 1 | -1, fill: string, stroke: string) => {
+            const a = t * length - 3;
+            const b = t * length + 3;
+            const root = -1.4 * into;
+            const tip = 4.5 * into;
+            svg
+              .append('path')
+              .attr('data-differential-tooth', into > 0 ? 'side-gear' : 'pinion')
+              .attr('d', `M${point(a, root)}L${point(a + 1.2, tip)}L${point(b - 1.2, tip)}L${point(b, root)}`)
+              .attr('fill', fill)
+              .attr('stroke', stroke)
+              .attr('stroke-width', 1.4)
+              .attr('stroke-linejoin', 'round');
+          };
+          for (const t of [0.2, 0.5, 0.8]) tooth(t, 1, '#dbeae1', green);
+          for (const t of [0.35, 0.65]) tooth(t, -1, '#f1dbc9', orange);
+        }
+        // Curved spin arrows when output speeds differ from the carrier.
+        if (state.view === 'speed' && state.differencePercent !== 0) {
+          const arcY = top ? 132 : 210;
+          if (top) {
+            line(`M${center - 22},${arcY + 3}Q${center},${arcY - 7} ${center + 22},${arcY + 3}`, orange, 2);
+            line(`M${center + 16},${arcY - 2}L${center + 23},${arcY + 3}L${center + 15},${arcY + 6}`, orange, 2);
+          } else {
+            line(`M${center + 22},${arcY - 3}Q${center},${arcY + 7} ${center - 22},${arcY - 3}`, orange, 2);
+            line(`M${center - 16},${arcY + 2}L${center - 23},${arcY - 3}L${center - 15},${arcY - 6}`, orange, 2);
+          }
+        }
       }
       // Labels sit in the open spaces of the schematic, away from the meshes.
       svg
         .append('rect')
-        .attr('x', center - 64)
-        .attr('y', 88)
-        .attr('width', 128)
-        .attr('height', 23)
+        .attr('x', center - 62)
+        .attr('y', 89)
+        .attr('width', 124)
+        .attr('height', 21)
         .attr('fill', '#f6f8f5');
-      text(center, 105, 'Spider pinions', 17, orange);
+      text(center, 105, 'Spider pinions', 16, orange);
       svg
         .append('rect')
-        .attr('x', center - 42)
-        .attr('y', 158)
-        .attr('width', 84)
-        .attr('height', 25)
+        .attr('x', center - 33)
+        .attr('y', 159)
+        .attr('width', 66)
+        .attr('height', 24)
         .attr('rx', 4)
         .attr('fill', '#f6f8f5');
-      text(center, 176, 'Cross-pin', 17, '#526159');
-      line(`M${center - 84},226V278M${center + 84},226V278`, green, 1.5);
-      text(center - 84, 298, 'Left side gear', 17, green);
-      text(center + 84, 298, 'Right side gear', 17, green);
+      text(center, 176, 'Cross-pin', 14, '#526159');
+      svg
+        .append('rect')
+        .attr('x', center - 34)
+        .attr('y', 250)
+        .attr('width', 68)
+        .attr('height', 22)
+        .attr('rx', 4)
+        .attr('fill', '#fff');
+      text(center, 266, 'Carrier', 15, green);
+      line(`M${center - 78},221L${center - 88},279M${center + 78},221L${center + 88},279`, green, 1.5);
+      text(center - 88, 298, 'Left side gear', 16, green);
+      text(center + 88, 298, 'Right side gear', 16, green);
 
       for (const [i, x] of cx.entries()) {
-        rect(left + i * (cardW + 14), 315, cardW, 113);
-        text(x, 340, i ? 'Right output' : 'Left output', 19);
+        const cardX = left + i * (cardW + 14);
+        rect(cardX, 314, cardW, 118);
+        text(x, 338, i ? 'Right output' : 'Left output', 18);
         if (state.view === 'speed') {
           const value = [leftRpm, rightRpm][i];
           const delta = value - state.carrierRpm;
-          text(x, 376, `${rpm(value)} rpm`, 27, i ? orange : green);
-          text(x, 406, `${delta > 0 ? '+' : ''}${rpm(delta)} vs carrier`, 16);
+          text(x, 375, `${rpm(value)} rpm`, 27, i ? orange : green);
+          text(x, 407, `${signedRpm(delta)} vs carrier`, 16);
         } else {
-          text(x, 374, `${eachNm} Nm`, 27, green);
-          text(x, 405, `Capacity: ${i ? 600 : state.leftCapacityNm} Nm`, 16);
+          const capacity = i ? 600 : state.leftCapacityNm;
+          const barX = cardX + 14;
+          const barW = cardW - 28;
+          const barY = 407;
+          const barH = 13;
+          text(x, 370, `${eachNm} Nm`, 26, green);
+          text(x, 396, `Capacity: ${capacity} Nm`, 15);
+          svg
+            .append('rect')
+            .attr('x', barX)
+            .attr('y', barY)
+            .attr('width', barW)
+            .attr('height', barH)
+            .attr('rx', 4)
+            .attr('fill', '#fff')
+            .attr('stroke', '#c9d5cc');
+          if (capacity > 0) {
+            svg
+              .append('rect')
+              .attr('x', barX)
+              .attr('y', barY)
+              .attr('width', (barW * capacity) / 600)
+              .attr('height', barH)
+              .attr('rx', 4)
+              .attr('fill', '#d6e3db');
+          }
+          if (eachNm > 0) {
+            svg
+              .append('rect')
+              .attr('x', barX)
+              .attr('y', barY)
+              .attr('width', (barW * eachNm) / 600)
+              .attr('height', barH)
+              .attr('rx', 4)
+              .attr('fill', green);
+          }
         }
       }
       if (state.view === 'speed') {

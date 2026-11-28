@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1550" viewBox="0 0 600 1550" role="img" aria-labelledby="brake-explorer-title brake-explorer-desc" font-family="'Source Sans 3', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1670" viewBox="0 0 600 1670" role="img" aria-labelledby="brake-explorer-title brake-explorer-desc" font-family="'Source Sans 3', Arial, sans-serif">
   <title id="brake-explorer-title">2010 Boxster 2.9 front brake in context</title>
-  <desc id="brake-explorer-desc">A schematic master cylinder connects hydraulically to all four wheel brakes. An exploded front assembly shows the hub, disc and wheel on one axis; they rotate together and are secured by wheel bolts. A separate stationary cover plate sits behind the disc. The standard front friction ring is 318 millimetres in diameter and 28 millimetres thick, with cross-drilled faces and internal ventilation. A caliper cutaway shows two pistons on each side pushing two pads towards opposite disc faces. The black aluminium monobloc fixed caliper stays attached to the wheel carrier. Pad retaining hardware, electrical pad-wear lead and hydraulic pipe and hose are distinct neighbouring parts. Pipe routes, hydraulic circuits, the ABS/PSM unit, bolt pattern, clearances and component shapes are simplified. This is not a service sequence.</desc>
+  <desc id="brake-explorer-desc">A schematic master cylinder connects hydraulically to all four wheel brakes. An exploded front assembly shows the hub, disc and wheel on one axis; they rotate together and are secured by wheel bolts. A separate stationary cover plate sits behind the disc. The standard front friction ring is 318 millimetres in diameter and 28 millimetres thick, with cross-drilled faces and internal ventilation. A caliper cutaway shows fluid chambers behind two pistons on each side pushing two pads towards opposite disc faces. The black aluminium monobloc fixed caliper stays attached to the wheel carrier. Pad retaining hardware, electrical pad-wear lead and hydraulic pipe and hose are distinct neighbouring parts. Pipe routes, hydraulic circuits, the ABS/PSM unit, bolt pattern, clearances and component shapes are simplified. This is not a service sequence.</desc>
   <defs>
     <marker id="brake-force" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#9d3e2c"/></marker>
     <marker id="brake-axis" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#526159"/></marker>
   </defs>
-  <rect width="600" height="1550" fill="#f1f3f2"/>
+  <rect width="600" height="1670" fill="#f1f3f2"/>
   <g fill="#1c2823">
     <text x="24" y="42" font-size="32" font-weight="600">Front brake in context</text>
     <text x="24" y="82" font-size="28">2010 Boxster 2.9 · standard iron brakes</text>
@@ -19,112 +19,121 @@
   </g>
   <g stroke="#1d5fbf" stroke-width="5" fill="none">
     <path d="M185 182 V200 H88 M185 200 H282 M185 200 V291 H88 M185 291 H282"/>
-    <rect x="163" y="160" width="44" height="22" rx="3" fill="#d4e3f6"/>
+    <rect x="163" y="156" width="44" height="22" rx="3" fill="#d4e3f6"/>
     <circle cx="82" cy="200" r="22" stroke-dasharray="4 4"/>
   </g>
-  <g fill="#1c2823" font-size="28">
-    <text x="330" y="166">Master</text><text x="330" y="210">cylinder</text>
-    <text x="330" y="267">Four wheel</text><text x="330" y="309">brakes</text>
+  <g fill="#1c2823" font-size="27">
+    <text x="330" y="170">Master</text><text x="330" y="206">cylinder</text>
+    <text x="330" y="272">Four wheel</text><text x="330" y="308">brakes</text>
   </g>
-  <path d="M321 181 H213 M321 284 H307" stroke="#526159" stroke-width="2" fill="none"/>
-  <text x="116" y="250" font-size="26" fill="#526159">Front ↑</text>
+  <path d="M322 162 H212 M322 291 H306" stroke="#526159" stroke-width="2" fill="none"/>
+  <text x="96" y="254" font-size="22" fill="#526159">Front ↑</text>
   <g fill="#526159" font-size="26">
     <text x="24" y="390">Connections only: pipe routes, circuits</text>
     <text x="24" y="428">and the ABS/PSM unit are omitted.</text>
   </g>
   <!-- The rotating stack is spread along its common wheel axis. -->
-  <text x="24" y="468" font-size="29" font-weight="600" fill="#1c2823">Hub, disc and wheel rotate together</text>
-  <text x="24" y="491" font-size="21" fill="#526159">Cover plate stays fixed; separated here for clarity.</text>
-  <path d="M64 524 H534" stroke="#526159" stroke-width="2" marker-end="url(#brake-axis)"/>
-  <text x="64" y="512" font-size="26" fill="#526159">Inboard</text>
-  <text x="534" y="512" text-anchor="end" font-size="26" fill="#526159">Outboard</text>
-  <path d="M50 648 H554" stroke="#7d9387" stroke-width="2" stroke-dasharray="7 7"/>
+  <text x="24" y="476" font-size="29" font-weight="600" fill="#1c2823">Hub, disc and wheel rotate together</text>
+  <text x="24" y="514" font-size="21" fill="#526159">Cover plate stays fixed; separated here for clarity.</text>
+  <text x="64" y="566" font-size="25" fill="#526159">Inboard</text>
+  <text x="534" y="566" text-anchor="end" font-size="25" fill="#526159">Outboard</text>
+  <path d="M64 578 H534" stroke="#526159" stroke-width="2" marker-end="url(#brake-axis)"/>
+  <path d="M50 704 H554" stroke="#7d9387" stroke-width="2" stroke-dasharray="7 7"/>
   <g stroke="#697d71" stroke-width="2">
-    <ellipse cx="88" cy="648" rx="31" ry="57" fill="#9ba5b3"/>
-    <ellipse cx="102" cy="648" rx="31" ry="57" fill="#bcc5cd"/>
-    <ellipse cx="112" cy="648" rx="12" ry="23" fill="#9ba5b3"/>
+    <ellipse cx="88" cy="704" rx="31" ry="57" fill="#9ba5b3"/>
+    <ellipse cx="102" cy="704" rx="31" ry="57" fill="#bcc5cd"/>
+    <ellipse cx="112" cy="704" rx="12" ry="23" fill="#9ba5b3"/>
   </g>
   <g fill="#526159">
-    <ellipse cx="102" cy="610" rx="4" ry="6"/><ellipse cx="123" cy="636" rx="4" ry="6"/>
-    <ellipse cx="115" cy="679" rx="4" ry="6"/><ellipse cx="89" cy="679" rx="4" ry="6"/><ellipse cx="81" cy="636" rx="4" ry="6"/>
+    <ellipse cx="102" cy="666" rx="4" ry="6"/><ellipse cx="123" cy="692" rx="4" ry="6"/>
+    <ellipse cx="115" cy="735" rx="4" ry="6"/><ellipse cx="89" cy="735" rx="4" ry="6"/><ellipse cx="81" cy="692" rx="4" ry="6"/>
   </g>
   <!-- Stationary plate is separated from the rotating stack for identification. -->
-  <path d="M190 563 A28 85 0 1 0 190 733 L190 716 A18 68 0 1 1 190 580Z" fill="#68736e" stroke="#526159" stroke-width="2"/>
+  <path d="M190 619 A28 85 0 1 0 190 789 L190 772 A18 68 0 1 1 190 636Z" fill="#68736e" stroke="#526159" stroke-width="2"/>
   <g stroke="#697d71" stroke-width="2">
-    <ellipse cx="251" cy="648" rx="28" ry="95" fill="#a9b3bf"/>
-    <ellipse cx="264" cy="648" rx="28" ry="95" fill="#cad2da"/>
-    <path d="M264 608L287 618V678L264 688" fill="#a9b3bf"/>
-    <ellipse cx="287" cy="648" rx="15" ry="32" fill="#d5dce1"/>
-    <ellipse cx="287" cy="648" rx="5.5" ry="13" fill="#f1f3f2"/>
+    <ellipse cx="251" cy="704" rx="28" ry="95" fill="#a9b3bf"/>
+    <ellipse cx="264" cy="704" rx="28" ry="95" fill="#cad2da"/>
+    <path d="M264 664L287 674V734L264 744" fill="#a9b3bf"/>
+    <ellipse cx="287" cy="704" rx="15" ry="32" fill="#d5dce1"/>
+    <ellipse cx="287" cy="704" rx="5.5" ry="13" fill="#f1f3f2"/>
     <g fill="#526159" stroke="none">
-      <ellipse cx="287" cy="625" rx="2.3" ry="3.5"/><ellipse cx="297" cy="641" rx="2.3" ry="3.5"/>
-      <ellipse cx="293" cy="666" rx="2.3" ry="3.5"/><ellipse cx="281" cy="666" rx="2.3" ry="3.5"/>
-      <ellipse cx="277" cy="641" rx="2.3" ry="3.5"/>
+      <ellipse cx="287" cy="681" rx="2.3" ry="3.5"/><ellipse cx="297" cy="697" rx="2.3" ry="3.5"/>
+      <ellipse cx="293" cy="722" rx="2.3" ry="3.5"/><ellipse cx="281" cy="722" rx="2.3" ry="3.5"/>
+      <ellipse cx="277" cy="697" rx="2.3" ry="3.5"/>
     </g>
   </g>
   <g fill="#697d71">
-    <ellipse cx="263" cy="574" rx="2.7" ry="4"/><ellipse cx="279" cy="601" rx="2.7" ry="4"/>
-    <ellipse cx="283" cy="646" rx="2.7" ry="4"/><ellipse cx="277" cy="694" rx="2.7" ry="4"/>
-    <ellipse cx="263" cy="722" rx="2.7" ry="4"/><ellipse cx="248" cy="696" rx="2.7" ry="4"/>
-    <ellipse cx="244" cy="650" rx="2.7" ry="4"/><ellipse cx="249" cy="603" rx="2.7" ry="4"/>
+    <ellipse cx="263" cy="630" rx="2.7" ry="4"/><ellipse cx="279" cy="657" rx="2.7" ry="4"/>
+    <ellipse cx="283" cy="702" rx="2.7" ry="4"/><ellipse cx="277" cy="750" rx="2.7" ry="4"/>
+    <ellipse cx="263" cy="778" rx="2.7" ry="4"/><ellipse cx="248" cy="752" rx="2.7" ry="4"/>
+    <ellipse cx="244" cy="706" rx="2.7" ry="4"/><ellipse cx="249" cy="659" rx="2.7" ry="4"/>
   </g>
   <g stroke="#24272c" stroke-width="2">
-    <ellipse cx="478" cy="648" rx="63" ry="113" fill="#414b45"/>
-    <ellipse cx="490" cy="648" rx="63" ry="113" fill="#24272c"/>
-    <ellipse cx="490" cy="648" rx="47" ry="88" fill="#aeb8c0"/>
-    <ellipse cx="490" cy="648" rx="37" ry="77" fill="#f1f3f2"/>
+    <ellipse cx="478" cy="704" rx="63" ry="113" fill="#414b45"/>
+    <ellipse cx="490" cy="704" rx="63" ry="113" fill="#24272c"/>
+    <ellipse cx="490" cy="704" rx="47" ry="88" fill="#aeb8c0"/>
+    <ellipse cx="490" cy="704" rx="37" ry="77" fill="#f1f3f2"/>
   </g>
-  <path d="M490 648 V569 M490 648 529 624 M490 648 514 712 M490 648 467 711 M490 648 452 624" stroke="#aeb8c0" stroke-width="10"/>
-  <ellipse cx="490" cy="648" rx="14" ry="25" fill="#aeb8c0"/>
-  <g fill="#1c2823" font-size="28" text-anchor="middle">
-    <text x="102" y="799">Hub</text><text x="184" y="799" font-size="24">Plate</text><text x="264" y="799">Disc</text><text x="490" y="799">Wheel</text>
+  <path d="M490 704 V625 M490 704 529 680 M490 704 514 768 M490 704 467 767 M490 704 452 680" stroke="#aeb8c0" stroke-width="10"/>
+  <ellipse cx="490" cy="704" rx="14" ry="25" fill="#aeb8c0"/>
+  <g stroke="#526159" stroke-width="2" fill="none">
+    <path d="M102 766 V834 M184 794 V834 M264 804 V834 M490 822 V834"/>
   </g>
-  <g stroke="#526159" stroke-width="2" fill="none"><path d="M102 709 V768 M264 747 V768 M490 765 V768"/></g>
+  <g fill="#1c2823" font-size="27" text-anchor="middle">
+    <text x="102" y="864">Hub</text><text x="184" y="864" font-size="24">Plate</text><text x="264" y="864">Disc</text><text x="490" y="864">Wheel</text>
+  </g>
   <g fill="#526159" font-size="26">
-    <text x="24" y="841">Wheel bolts clamp the rotating stack.</text>
-    <text x="24" y="881">Front disc: 318 × 28 mm nominal.</text>
+    <text x="24" y="908">Wheel bolts clamp the rotating stack.</text>
+    <text x="24" y="948">Front disc: 318 × 28 mm nominal.</text>
   </g>
   <!-- Separate cutaway explains the stationary parts around the rotating disc. -->
-  <text x="24" y="930" font-size="29" font-weight="600" fill="#1c2823">Four-piston fixed monobloc caliper</text>
-  <path d="M164 1092 V965 H436 V1092" stroke="#24272c" stroke-width="17" fill="none" stroke-linejoin="round"/>
-  <rect x="286" y="978" width="28" height="125" fill="#aeb8c0"/>
-  <rect x="296" y="978" width="8" height="125" fill="#f1f3f2"/>
-  <path d="M296 994 H304 M296 1022 H304 M296 1050 H304 M296 1078 H304" stroke="#697d71" stroke-width="4"/>
-  <g fill="#8f6546" stroke="#526159" stroke-width="2"><rect x="264" y="986" width="14" height="109"/><rect x="322" y="986" width="14" height="109"/></g>
+  <text x="24" y="998" font-size="29" font-weight="600" fill="#1c2823">Four-piston fixed monobloc caliper</text>
+  <path d="M164 1164 V1032 H436 V1164" stroke="#24272c" stroke-width="18" fill="none" stroke-linejoin="round"/>
+  <path d="M164 1138 V1032 H436 V1138" stroke="#6391cf" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <rect x="286" y="1044" width="28" height="126" fill="#aeb8c0"/>
+  <rect x="296" y="1044" width="8" height="126" fill="#f1f3f2"/>
+  <path d="M296 1060 H304 M296 1088 H304 M296 1116 H304 M296 1144 H304" stroke="#697d71" stroke-width="4"/>
+  <!-- Blue fluid chambers behind the four opposing pistons. -->
+  <g fill="#6391cf">
+    <rect x="173" y="1060" width="32" height="30"/><rect x="173" y="1124" width="32" height="30"/>
+    <rect x="395" y="1060" width="32" height="30"/><rect x="395" y="1124" width="32" height="30"/>
+  </g>
+  <g fill="#8f6546" stroke="#526159" stroke-width="2"><rect x="264" y="1052" width="14" height="109"/><rect x="322" y="1052" width="14" height="109"/></g>
   <g fill="#aeb8c0" stroke="#526159" stroke-width="2">
-    <rect x="174" y="994" width="83" height="30" rx="3"/><rect x="174" y="1058" width="83" height="30" rx="3"/>
-    <rect x="343" y="994" width="83" height="30" rx="3"/><rect x="343" y="1058" width="83" height="30" rx="3"/>
+    <rect x="205" y="1060" width="52" height="30" rx="3"/><rect x="205" y="1124" width="52" height="30" rx="3"/>
+    <rect x="343" y="1060" width="52" height="30" rx="3"/><rect x="343" y="1124" width="52" height="30" rx="3"/>
   </g>
   <g stroke="#9d3e2c" stroke-width="4" marker-end="url(#brake-force)">
-    <path d="M220 1009 H255"/><path d="M220 1073 H255"/>
-    <path d="M380 1009 H345"/><path d="M380 1073 H345"/>
+    <path d="M217 1075 H254"/><path d="M217 1139 H254"/>
+    <path d="M383 1075 H346"/><path d="M383 1139 H346"/>
   </g>
-  <g fill="#1c2823" font-size="28">
-    <text x="24" y="1015">2 pistons</text><text x="24" y="1058">per side</text>
-    <text x="455" y="1038">Pads</text>
+  <g fill="#1c2823" font-size="25">
+    <text x="20" y="1096">2 pistons</text><text x="20" y="1132">per side</text>
+    <text x="480" y="1108">Pads</text>
   </g>
-  <path d="M451 1048 H447 V1112 H271 V1098 M329 1112 V1098" stroke="#526159" stroke-width="1.5" fill="none"/>
-  <g fill="#526159" font-size="26">
-    <text x="24" y="1145">Arrows: hydraulic piston force, inward.</text>
-    <text x="24" y="1181">Black aluminium body fixed to carrier.</text>
-    <text x="24" y="1217">Schematic; not a workshop sequence.</text>
+  <path d="M124 1106 H138 M138 1075 V1139 M138 1075 H150 M138 1139 H150" stroke="#526159" stroke-width="2" fill="none"/>
+  <path d="M474 1100 H462 V1182 H271 V1165 M329 1182 V1165" stroke="#526159" stroke-width="2" fill="none"/>
+  <g fill="#526159" font-size="25">
+    <text x="24" y="1222">Arrows: hydraulic piston force, inward.</text>
+    <text x="24" y="1260">Black aluminium body fixed to carrier.</text>
+    <text x="24" y="1298">Schematic; not a workshop sequence.</text>
   </g>
-  <path d="M24 1244 H576" stroke="#aebbb4"/>
-  <text x="24" y="1284" font-size="29" font-weight="600" fill="#1c2823">Separate parts around the caliper</text>
+  <path d="M24 1326 H576" stroke="#aebbb4"/>
+  <text x="24" y="1366" font-size="29" font-weight="600" fill="#1c2823">Separate parts around the caliper</text>
   <g stroke="#697d71" stroke-width="4" fill="none">
-    <path d="M35 1330 H130 M50 1344 L65 1322 H100 L115 1344"/>
+    <path d="M35 1424 H130 M50 1438 L65 1416 H100 L115 1438"/>
   </g>
-  <g fill="#1c2823" font-size="26">
-    <text x="155" y="1325">Retaining pin and spring</text>
-    <text x="155" y="1357" fill="#526159">Locate the pads in the caliper</text>
+  <g fill="#1c2823">
+    <text x="155" y="1414" font-size="25">Retaining pin and spring</text>
+    <text x="155" y="1450" font-size="23" fill="#526159">Locate the pads in the caliper</text>
   </g>
-  <path d="M40 1400 Q65 1370 85 1400 T130 1400" fill="none" stroke="#496a42" stroke-width="5"/>
-  <rect x="124" y="1393" width="16" height="14" fill="#24272c"/>
-  <text x="155" y="1395" font-size="26" fill="#1c2823">Pad-wear lead: electrical</text>
-  <text x="155" y="1427" font-size="26" fill="#526159">Separate from wheel-speed sensing</text>
-  <path d="M35 1474 H70" fill="none" stroke="#9ba5b3" stroke-width="5"/>
-  <path d="M70 1474 Q85 1445 100 1474 T135 1474" fill="none" stroke="#24272c" stroke-width="7"/>
-  <text x="155" y="1467" font-size="26" fill="#1c2823">Pipe and flexible hose: fluid</text>
-  <text x="155" y="1499" font-size="26" fill="#526159">Flexes with wheel movement</text>
-  <text x="24" y="1535" font-size="22" fill="#526159">Parts identity: Porsche PET 602-000 / 604-010.</text>
+  <path d="M40 1508 Q65 1478 85 1508 T130 1508" fill="none" stroke="#496a42" stroke-width="5"/>
+  <rect x="124" y="1501" width="16" height="14" fill="#24272c"/>
+  <text x="155" y="1496" font-size="25" fill="#1c2823">Pad-wear lead: electrical</text>
+  <text x="155" y="1532" font-size="23" fill="#526159">Separate from wheel-speed sensing</text>
+  <path d="M35 1588 H70" fill="none" stroke="#9ba5b3" stroke-width="5"/>
+  <path d="M70 1588 Q85 1559 100 1588 T135 1588" fill="none" stroke="#24272c" stroke-width="7"/>
+  <text x="155" y="1578" font-size="25" fill="#1c2823">Pipe and flexible hose: fluid</text>
+  <text x="155" y="1614" font-size="23" fill="#526159">Flexes with wheel movement</text>
+  <text x="24" y="1654" font-size="21" fill="#526159">Parts identity: Porsche PET 602-000 / 604-010.</text>
 </svg>

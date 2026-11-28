@@ -43,7 +43,7 @@
     {
       "name": "inner-pad",
       "label": "Inner pad",
-      "offset": [-0.16, -0.04, 0],
+      "offset": [-0.08, -0.22, -0.18],
       "text": "Inboard means towards the vehicle's centre. Two pistons push this pad's backing plate so its brown friction lining presses the inboard disc face. The pad stays with the caliper while the disc rotates."
     },
     {
@@ -79,7 +79,7 @@
     {
       "name": "pad-retainers",
       "label": "Pad retaining hardware",
-      "offset": [0.18, 0.17, -0.24],
+      "offset": [0.34, 0.28, -0.22],
       "text": "A retaining pin, spring and securing hardware keep the pads located in the fixed caliper. These are separate from the hydraulic pistons that apply clamping force. The factory lists them as a fastener repair set; the simplified pieces are not a fitting sequence."
     },
     {

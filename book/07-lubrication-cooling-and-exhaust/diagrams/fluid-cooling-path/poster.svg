@@ -1,47 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 720" role="img" aria-labelledby="fluid-cooling-poster-title fluid-cooling-poster-desc" style="max-width:430px;margin-inline:auto">
+<svg xmlns="http://www.w3.org/2000/svg" width="342" height="740" viewBox="0 0 342 740" role="img" aria-labelledby="fluid-cooling-poster-title fluid-cooling-poster-desc" style="max-width:430px;margin-inline:auto">
   <title id="fluid-cooling-poster-title">Coolant circuit: warm-up example</title>
-  <desc id="fluid-cooling-poster-desc">The belt-driven pump circulates coolant through the engine jackets and short bypass while the thermostat restricts the long route to the front radiator pair. Orange return coolant has not passed through the radiators. Dashed green arrows show air, separate from liquid circulation; fans are not requested in this example. The expansion tank is a side connection that accommodates volume changes and provides a rear filling and level-checking point. Functional schematic, not actual pipe geometry: the radiator pair is grouped, tank plumbing is simplified and auxiliary branches are omitted. Thermostat opening is progressive.</desc>
+  <desc id="fluid-cooling-poster-desc">The belt-driven pump circulates coolant through the engine jackets and short bypass while the thermostat restricts the long route to the front radiator pair. Orange return coolant has not passed through the radiators; muted grey direction chevrons indicate the front radiator supply and return directions when open. Dashed green arrows show air, separate from liquid circulation; schematic fans behind the radiators are not requested in this example. The expansion tank is a side connection that accommodates volume changes and provides a rear filling and level-checking point. Functional schematic, not actual pipe geometry: the radiator pair is grouped, tank plumbing is simplified and auxiliary branches are omitted. Thermostat opening is progressive.</desc>
   <defs>
-    <marker id="fluid-cooling-poster-warm" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b35e37"/></marker>
-    <marker id="fluid-cooling-poster-air" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M1 1L5 3.5L1 6" fill="none" stroke="#52715a" stroke-width="1.5"/></marker>
+    <marker id="fluid-cooling-poster-warm" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1.5L11 6L1 10.5Z" fill="#b35e37"/></marker>
+    <marker id="fluid-cooling-poster-muted" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1.5L11 6L1 10.5Z" fill="#9ea8a0"/></marker>
+    <marker id="fluid-cooling-poster-air" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="#52715a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
   </defs>
-  <rect width="342" height="720" fill="#f7f7f2"/>
-  <g fill="none" stroke-width="4">
-    <path d="M83 515H16V270" stroke="#b35e37"/>
-    <path d="M16 270V105H83M259 105H326V325H259" stroke="#aab1aa" stroke-dasharray="6 5"/>
+  <rect width="342" height="740" fill="#f7f7f2"/>
+  <g fill="none" stroke-width="4" stroke-linejoin="round">
+    <path d="M79 538H18V290" stroke="#b35e37"/>
+    <path d="M18 422V396" stroke="#b35e37" marker-end="url(#fluid-cooling-poster-warm)"/>
+    <path d="M18 290V100H79M263 100H324V350H263" stroke="#9ea8a0" stroke-dasharray="6 5"/>
+    <!-- Subtle grey chevrons show supply (left, up) and return (right, down) direction on the inactive loop. -->
+    <path d="M18 206V180" stroke="#9ea8a0" stroke-width="3" marker-end="url(#fluid-cooling-poster-muted)"/>
+    <path d="M324 200V226" stroke="#9ea8a0" stroke-width="3" marker-end="url(#fluid-cooling-poster-muted)"/>
     <g stroke="#b35e37" marker-end="url(#fluid-cooling-poster-warm)">
-      <path d="M16 270H171V294"/><path d="M171 356V392"/>
-      <path d="M171 448V484"/><path d="M79 515H26"/>
+      <path d="M18 290H171V318"/>
+      <path d="M121 290H153"/>
+      <path d="M171 382V416"/>
+      <path d="M171 472V506"/>
+      <path d="M73 538H44"/>
     </g>
-    <path d="M171 363H283V606H261" stroke="#7c897c" stroke-width="2"/>
+    <path d="M171 394H285V629H263" stroke="#7c897c" stroke-width="2"/>
   </g>
-  <circle cx="171" cy="363" r="3" fill="#7c897c"/>
-  <g stroke="#52715a" stroke-width="2.5" fill="none" stroke-dasharray="6 5" marker-end="url(#fluid-cooling-poster-air)">
-    <path d="M123 36V60"/><path d="M171 36V60"/><path d="M219 36V60"/>
-    <path d="M123 148V176"/><path d="M171 148V176"/><path d="M219 148V176"/>
+  <circle cx="171" cy="394" r="3.5" fill="#7c897c"/>
+
+  <!-- Schematic fan icons behind radiator pair (inactive in warm-up example). -->
+  <g stroke="#9ea8a0" stroke-width="1.5">
+    <circle cx="127" cy="148" r="12" fill="#eef1ea"/>
+    <path d="M127 148L135.9 151.3M127 148L123.7 156.9M127 148L118.1 144.7M127 148L130.3 139.1" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="127" cy="148" r="2.8" fill="#9ea8a0" stroke="none"/>
+    <circle cx="215" cy="148" r="12" fill="#eef1ea"/>
+    <path d="M215 148L223.9 151.3M215 148L211.7 156.9M215 148L206.1 144.7M215 148L218.3 139.1" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="215" cy="148" r="2.8" fill="#9ea8a0" stroke="none"/>
   </g>
-  <rect x="83" y="70" width="176" height="68" rx="8" fill="#edf0e9" stroke="#aab1aa" stroke-width="2"/>
-  <rect x="83" y="294" width="176" height="62" rx="8" fill="#f2ddb9" stroke="#526455" stroke-width="2"/>
-  <rect x="83" y="392" width="176" height="56" rx="8" fill="#e0ebdf" stroke="#236148" stroke-width="2"/>
-  <rect x="83" y="484" width="176" height="62" rx="8" fill="#e0ebdf" stroke="#236148" stroke-width="2"/>
-  <rect x="81" y="572" width="180" height="66" rx="8" fill="#eef1ea" stroke="#7c897c" stroke-width="2"/>
+
+  <g stroke="#52715a" stroke-width="2.3" fill="none" stroke-dasharray="6 5" marker-end="url(#fluid-cooling-poster-air)">
+    <path d="M127 34V59"/><path d="M171 34V59"/><path d="M215 34V59"/>
+    <path d="M127 165V192"/><path d="M171 138V192"/><path d="M215 165V192"/>
+  </g>
+
+  <rect x="79" y="66" width="184" height="64" rx="8" fill="#edf0e9" stroke="#9ea8a0" stroke-width="2"/>
+  <rect x="79" y="318" width="184" height="64" rx="8" fill="#f2ddb9" stroke="#526455" stroke-width="2"/>
+  <!-- Schematic thermostat valve symbol showing bypass open and radiator return restricted. -->
+  <circle cx="241" cy="350" r="13" fill="#f7f7f2" stroke="#526455" stroke-width="1.8"/>
+  <path d="M241 337V342M241 358V363" stroke="#b35e37" stroke-width="3"/>
+  <path d="M249 350H254" stroke="#9ea8a0" stroke-width="3"/>
+  <path d="M235 354L248 349" stroke="#24342c" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="235" cy="354" r="2.5" fill="#24342c"/>
+
+  <rect x="79" y="416" width="184" height="56" rx="8" fill="#e0ebdf" stroke="#236148" stroke-width="2"/>
+  <rect x="79" y="506" width="184" height="62" rx="8" fill="#e0ebdf" stroke="#236148" stroke-width="2"/>
+  <rect x="79" y="596" width="184" height="64" rx="8" fill="#eef1ea" stroke="#7c897c" stroke-width="2"/>
+
   <g font-family="'Source Sans 3',sans-serif" fill="#24342c" text-anchor="middle">
-    <text x="171" y="23" font-size="16" font-weight="600">FRONT · WARM-UP EXAMPLE</text>
-    <text x="171" y="96" font-size="20" font-weight="600">Front radiator</text>
-    <text x="171" y="126" font-size="20">pair</text>
-    <text x="171" y="199" font-size="17" font-weight="600">Airflow depends on conditions</text>
-    <text x="171" y="222" font-size="16">Fans: not requested in this example</text>
-    <text x="171" y="254" font-size="18" font-weight="600">Short bypass</text>
-    <text x="171" y="320" font-size="20" font-weight="600">Thermostat</text>
-    <text x="171" y="343" font-size="16">Radiator restricted</text>
-    <text x="171" y="414" font-size="20" font-weight="600">Coolant pump</text>
-    <text x="171" y="441" font-size="17">Belt driven</text>
-    <text x="171" y="508" font-size="20" font-weight="600">Engine jackets</text>
-    <text x="171" y="535" font-size="17">Heat enters coolant</text>
-    <text x="171" y="598" font-size="20" font-weight="600">Expansion tank</text>
-    <text x="171" y="622" font-size="16">Expansion + fill / level</text>
-    <text x="171" y="658" font-size="16" font-weight="600">REAR / ENGINE AREA</text>
-    <text x="171" y="686" font-size="15">Functional schematic; branches omitted</text>
-    <text x="171" y="708" font-size="15">Solid: coolant · green dashes: air</text>
+    <text x="171" y="22" font-size="15" font-weight="600" fill="#46574c">FRONT · WARM-UP EXAMPLE</text>
+    <text x="171" y="93" font-size="20" font-weight="600">Front radiator</text>
+    <text x="171" y="118" font-size="19">pair</text>
+    <text x="171" y="214" font-size="17" font-weight="600">Airflow depends on conditions</text>
+    <text x="171" y="236" font-size="15.5" fill="#46574c">Fans: not requested in this example</text>
+    <text x="171" y="274" font-size="17" font-weight="600">Short bypass</text>
+    <text x="157" y="344" font-size="19" font-weight="600">Thermostat</text>
+    <text x="157" y="367" font-size="15">Radiator restricted</text>
+    <text x="171" y="440" font-size="20" font-weight="600">Coolant pump</text>
+    <text x="171" y="463" font-size="16">Belt driven</text>
+    <text x="171" y="531" font-size="20" font-weight="600">Engine jackets</text>
+    <text x="171" y="556" font-size="16">Heat enters coolant</text>
+    <text x="171" y="622" font-size="20" font-weight="600">Expansion tank</text>
+    <text x="171" y="646" font-size="16">Expansion + fill / level</text>
+    <text x="171" y="681" font-size="15" font-weight="600" fill="#46574c">REAR / ENGINE AREA</text>
+    <text x="171" y="707" font-size="14.5" fill="#46574c">Functional schematic; branches omitted</text>
+    <text x="171" y="728" font-size="14.5" fill="#46574c">Solid: coolant · green dashes: air</text>
   </g>
 </svg>

@@ -1,10 +1,20 @@
 import { scalePoint } from 'd3';
 import { svgDiagram } from '../../../../interactive/svg.ts';
-import { initializeState, SvgSelection, type DiagramContext } from '../../../../interactive/types';
+import { initializeState, type DiagramContext } from '../../../../interactive/types';
 import { buttons, panel, slider } from '../../../../interactive/ui.ts';
 
-const years = [2008, 2009, 2010, 2011, 2012];
-const evidence = {
+const years = [2008, 2009, 2010, 2011, 2012] as const;
+type YearKey = (typeof years)[number];
+type EvidenceMode = 'calendar' | 'labels';
+
+const evidence: Record<
+  YearKey,
+  {
+    calendar: [string, string][];
+    labels: [string, string][];
+    explanation: string;
+  }
+> = {
   2008: {
     calendar: [
       ['19 November', 'Revised range announced'],
@@ -20,6 +30,7 @@ const evidence = {
   2009: {
     calendar: [
       ['February · Porsche SE', 'Range reported available'],
+      ['31 August · build date', 'Extra roof-drain filters fitted'],
       ['6 November · Netherlands', 'Spyder announced'],
     ],
     labels: [
@@ -27,7 +38,7 @@ const evidence = {
       ['08/08 · early catalogue', 'Some option dates qualified'],
     ],
     explanation:
-      'Porsche SE’s April 2009 report states that the revised ordinary range has been available since February. This does not date an individual delivery. The early UK catalogue gives April for sports exhaust and May for the manual locking differential as earliest planned availability, rather than verified delivery dates. The Dutch Spyder announcement follows in November.',
+      'Porsche SE’s April 2009 report states that the revised ordinary range has been available since February. This does not date an individual delivery. The early UK catalogue gives April for sports exhaust and May for the manual locking differential as earliest planned availability, rather than verified delivery dates. From 31 August 2009, Porsche fitted extra roof-compartment drain filters on the line (with a retrofit for earlier cars). The Dutch Spyder announcement follows in November.',
   },
   2010: {
     calendar: [
@@ -67,9 +78,9 @@ const evidence = {
   },
 };
 
-function wrap(svg: SvgSelection, content: string, x: number, y: number, maxCharacters: number, fontSize = 20) {
+function splitLines(content: string, maxCharacters: number): string[] {
   const words = content.split(' ');
-  const lines = [];
+  const lines: string[] = [];
   let line = '';
   for (const word of words) {
     if (line && `${line} ${word}`.length > maxCharacters) {
@@ -78,104 +89,301 @@ function wrap(svg: SvgSelection, content: string, x: number, y: number, maxChara
     } else line = line ? `${line} ${word}` : word;
   }
   if (line) lines.push(line);
-  const text = svg.append('text').attr('x', x).attr('y', y).attr('font-size', fontSize).attr('fill', '#233e33');
-  lines.forEach((value, index) =>
-    text
-      .append('tspan')
-      .attr('x', x)
-      .attr('dy', index ? 24 : 0)
-      .text(value),
-  );
-  return text;
+  return lines;
 }
 
 export function mount(host: HTMLElement, { state: saved, signal }: DiagramContext) {
   const state = initializeState(saved, { year: 2010, mode: 'calendar' });
-  if (!years.includes(state.year)) state.year = 2010;
-  if (!['calendar', 'labels'].includes(state.mode)) state.mode = 'calendar';
+  if (!years.includes(state.year as YearKey)) state.year = 2010;
+  if (state.mode !== 'calendar' && state.mode !== 'labels') state.mode = 'calendar';
   const { stage, controls, explanation } = panel(host, {
     title: 'A year is not a specification',
     description:
-      'Choose a calendar year. Compare the dated events with the labels used by contemporary documents and later summaries.',
+      'Choose a calendar year (with the slider or by clicking a year node). Compare dated events with the labels used by contemporary documents and later summaries.',
     note: 'European chronology, with US model-year labels identified separately. An earliest planned option date is not proof of the first delivered car. No complete annual UK equipment history is implied.',
   });
   stage.style.height = '380px';
   let modeButtons: HTMLDivElement;
+  let yearSlider: ReturnType<typeof slider> | undefined;
+
+  const selectYear = (year: YearKey) => {
+    if (yearSlider) {
+      yearSlider.set(year, true);
+    } else {
+      state.year = year;
+      redraw();
+    }
+  };
+
   const redraw = svgDiagram(
     stage,
     'Boxster calendar events and evidence labels from 2008 to 2012',
     (svg, { width }) => {
       svg.selectAll('*').remove();
-      const selectedTitle = `${state.year} · ${state.mode === 'calendar' ? 'Calendar events' : 'Evidence labels'}`;
+      const currentYear = state.year as YearKey;
+      const currentMode = state.mode as EvidenceMode;
+      const entry = evidence[currentYear];
+      const selectedTitle = `${currentYear} · ${currentMode === 'calendar' ? 'Calendar events' : 'Evidence labels'}`;
       svg.attr('aria-label', selectedTitle);
       svg.append('title').text(selectedTitle);
-      svg.append('desc').text(evidence[state.year as 2008 | 2009 | 2010 | 2011 | 2012].explanation);
+      svg.append('desc').text(entry.explanation);
+
+      const compact = width < 360;
+      const padX = compact ? 26 : 32;
       const point = scalePoint<number>()
         .domain(years)
-        .range([28, width - 28]);
+        .range([padX, width - padX]);
+      const px = (y: YearKey) => point(y)!;
+
+      // Heading
       svg
         .append('text')
         .attr('x', 8)
-        .attr('y', 30)
-        .attr('font-size', 23)
+        .attr('y', 28)
+        .attr('font-size', compact ? 20 : 23)
         .attr('font-weight', 700)
-        .attr('fill', '#233e33')
+        .attr('fill', '#243e34')
         .text(selectedTitle);
+
+      // Subtle vertical indicator dropping from the selected year down through the range span strip
+      const activeX = px(currentYear);
       svg
         .append('line')
-        .attr('x1', point(2008)!)
-        .attr('x2', point(2012)!)
-        .attr('y1', 77)
-        .attr('y2', 77)
+        .attr('x1', activeX)
+        .attr('x2', activeX)
+        .attr('y1', 64)
+        .attr('y2', 184)
+        .attr('stroke', '#243e34')
+        .attr('stroke-width', 1.5)
+        .attr('stroke-dasharray', '3 3')
+        .attr('opacity', 0.28);
+
+      // Main 2008–2012 axis spine
+      svg
+        .append('line')
+        .attr('x1', px(2008))
+        .attr('x2', px(2012))
+        .attr('y1', 64)
+        .attr('y2', 64)
         .attr('stroke', '#9ba99f')
         .attr('stroke-width', 3);
+
+      // Clickable year nodes (circle + label + transparent hit area) synced with slider
+      for (const year of years) {
+        const x = px(year);
+        const isSelected = year === currentYear;
+        const node = svg
+          .append('g')
+          .attr('class', 'timeline-year-node')
+          .style('cursor', 'pointer')
+          .on('click', () => selectYear(year));
+        node.append('title').text(`Select ${year}`);
+        node
+          .append('rect')
+          .attr('x', x - 24)
+          .attr('y', 42)
+          .attr('width', 48)
+          .attr('height', 56)
+          .attr('fill', 'transparent');
+        if (isSelected) {
+          node
+            .append('circle')
+            .attr('cx', x)
+            .attr('cy', 64)
+            .attr('r', 13)
+            .attr('fill', '#dce9e1')
+            .attr('stroke', '#176b53')
+            .attr('stroke-width', 1.5);
+        }
+        node
+          .append('circle')
+          .attr('cx', x)
+          .attr('cy', 64)
+          .attr('r', isSelected ? 8 : 5.5)
+          .attr('fill', isSelected ? '#176b53' : '#637e6d');
+        node
+          .append('text')
+          .attr('class', 'year')
+          .attr('x', x)
+          .attr('y', 92)
+          .attr('text-anchor', 'middle')
+          .attr('font-size', compact ? 16 : 19)
+          .attr('font-weight', isSelected ? 700 : 400)
+          .attr('fill', isSelected ? '#176b53' : '#243e34')
+          .text(String(year));
+      }
+
+      // Subtle range-timeline span cue along the 2008-2012 axis
+      const spanFont = compact ? 12.5 : 13.5;
+      // Row 1: 987.2 ordinary (2009–2012) and 981 transition (2012)
+      const x987Start = px(2009);
+      const x987End = px(2012) - 8;
       svg
-        .selectAll('circle')
-        .data(years)
-        .join('circle')
-        .attr('cx', (d) => point(d)!)
-        .attr('cy', 77)
-        .attr('r', (d) => (d === state.year ? 10 : 5))
-        .attr('fill', (d) => (d === state.year ? '#233e33' : '#637e6d'));
+        .append('rect')
+        .attr('x', x987Start)
+        .attr('y', 104)
+        .attr('width', Math.max(20, x987End - x987Start))
+        .attr('height', 5)
+        .attr('rx', 2.5)
+        .attr('fill', '#176b53')
+        .attr('opacity', 0.8);
       svg
-        .selectAll('.year')
-        .data(years)
-        .join('text')
-        .attr('class', 'year')
-        .attr('x', (d) => point(d)!)
-        .attr('y', 109)
-        .attr('text-anchor', 'middle')
-        .attr('font-size', 20)
-        .attr('font-weight', (d) => (d === state.year ? 700 : 400))
-        .attr('fill', '#233e33')
-        .text(String);
-      evidence[state.year as 2008 | 2009 | 2010 | 2011 | 2012][state.mode as 'calendar' | 'labels'].forEach(
-        ([date, title], index) => {
-          const y = 139 + index * 117;
-          svg
-            .append('rect')
-            .attr('x', 4)
-            .attr('y', y)
-            .attr('width', width - 8)
-            .attr('height', 104)
-            .attr('fill', state.mode === 'calendar' ? '#e1e8df' : '#ede0d0');
-          const maxCharacters = Math.max(20, Math.floor((width - 38) / 10.5));
-          const dateLabel = wrap(svg, date, 18, y + 28, maxCharacters).attr('font-weight', 700);
-          const titleY = y + 40 + dateLabel.selectAll('tspan').size() * 24;
-          wrap(svg, title, 18, titleY, maxCharacters);
-        },
-      );
-      explanation.textContent = evidence[state.year as 2008 | 2009 | 2010 | 2011 | 2012].explanation;
+        .append('text')
+        .attr('x', x987Start)
+        .attr('y', 123)
+        .attr('font-size', spanFont)
+        .attr('font-weight', 600)
+        .attr('fill', '#176b53')
+        .text('987.2 ordinary');
+
+      const x981Start = px(2012) - 6;
+      const x981Right = width - 8;
+      svg
+        .append('rect')
+        .attr('x', x981Start)
+        .attr('y', 104)
+        .attr('width', Math.max(14, x981Right - x981Start))
+        .attr('height', 5)
+        .attr('rx', 2.5)
+        .attr('fill', '#ad622d');
+      svg
+        .append('text')
+        .attr('x', x981Right)
+        .attr('y', 123)
+        .attr('text-anchor', 'end')
+        .attr('font-size', spanFont)
+        .attr('font-weight', 700)
+        .attr('fill', '#ad622d')
+        .text('981');
+
+      // Rows 2 and 3: Spyder (from 2010) and Black Edition (from 2011) run concurrently,
+      // so each keeps its own lane rather than hiding the later Spyder years.
+      const xSpyder = px(2010);
+      const xBlack = px(2011);
+      svg
+        .append('rect')
+        .attr('x', xSpyder)
+        .attr('y', 132)
+        .attr('width', Math.max(20, px(2012) - xSpyder))
+        .attr('height', 4)
+        .attr('rx', 2)
+        .attr('fill', '#2165a6')
+        .attr('opacity', 0.75);
+      svg
+        .append('text')
+        .attr('x', xSpyder)
+        .attr('y', 150)
+        .attr('font-size', spanFont)
+        .attr('font-weight', 600)
+        .attr('fill', '#2165a6')
+        .text('Spyder');
+
+      svg
+        .append('rect')
+        .attr('x', xBlack)
+        .attr('y', 158)
+        .attr('width', Math.max(18, px(2012) - xBlack))
+        .attr('height', 4)
+        .attr('rx', 2)
+        .attr('fill', '#425b4f');
+      svg
+        .append('text')
+        .attr('x', xBlack)
+        .attr('y', 176)
+        .attr('font-size', spanFont)
+        .attr('font-weight', 600)
+        .attr('fill', '#425b4f')
+        .text(width >= 280 ? 'Black Edition' : 'Black Ed.');
+
+      // Dynamic height evidence cards (zero text overflow or excessive internal voids)
+      const cardX = 4;
+      const cardW = width - 8;
+      const textX = 18;
+      const cardFont = compact ? 17 : 19;
+      const lineHeight = compact ? 22 : 25;
+      const maxCharacters = Math.max(16, Math.floor((cardW - 28) / (cardFont * 0.58)));
+      const padTop = 14;
+      const ascent = Math.round(cardFont * 0.84);
+      const sectionGap = 6;
+      const padBottom = 14;
+      const cardGap = 11;
+      const cardFill = currentMode === 'calendar' ? '#e1e8df' : '#ede0d0';
+      const accentFill = currentMode === 'calendar' ? '#176b53' : '#ad622d';
+
+      let cursorY = 192;
+      for (const [date, title] of entry[currentMode]) {
+        const dateLines = splitLines(date, maxCharacters);
+        const titleLines = splitLines(title, maxCharacters);
+        const dateFirstY = cursorY + padTop + ascent;
+        const titleFirstY = dateFirstY + dateLines.length * lineHeight + sectionGap;
+        const lastBaselineY = titleFirstY + (titleLines.length - 1) * lineHeight;
+        const cardH = Math.ceil(lastBaselineY - cursorY + Math.round(cardFont * 0.32) + padBottom);
+
+        svg
+          .append('rect')
+          .attr('x', cardX)
+          .attr('y', cursorY)
+          .attr('width', cardW)
+          .attr('height', cardH)
+          .attr('rx', 5)
+          .attr('fill', cardFill);
+        svg
+          .append('rect')
+          .attr('x', cardX)
+          .attr('y', cursorY)
+          .attr('width', 5)
+          .attr('height', cardH)
+          .attr('rx', 2)
+          .attr('fill', accentFill);
+
+        const dateText = svg
+          .append('text')
+          .attr('x', textX)
+          .attr('y', dateFirstY)
+          .attr('font-size', cardFont)
+          .attr('font-weight', 700)
+          .attr('fill', '#243e34');
+        dateLines.forEach((value, i) =>
+          dateText
+            .append('tspan')
+            .attr('x', textX)
+            .attr('dy', i ? lineHeight : 0)
+            .text(value),
+        );
+
+        const titleText = svg
+          .append('text')
+          .attr('x', textX)
+          .attr('y', titleFirstY)
+          .attr('font-size', cardFont)
+          .attr('fill', '#243e34');
+        titleLines.forEach((value, i) =>
+          titleText
+            .append('tspan')
+            .attr('x', textX)
+            .attr('dy', i ? lineHeight : 0)
+            .text(value),
+        );
+
+        cursorY += cardH + cardGap;
+      }
+
+      const totalHeight = Math.max(300, Math.ceil(cursorY + 6));
+      const heightPx = `${totalHeight}px`;
+      if (stage.style.height !== heightPx) stage.style.height = heightPx;
+      svg.attr('viewBox', `0 0 ${width} ${totalHeight}`).attr('height', totalHeight);
+
+      explanation.textContent = entry.explanation;
       modeButtons
         ?.querySelectorAll('button')
         .forEach((button, index) =>
-          button.setAttribute('aria-pressed', String(state.mode === (index === 0 ? 'calendar' : 'labels'))),
+          button.setAttribute('aria-pressed', String(currentMode === (index === 0 ? 'calendar' : 'labels'))),
         );
-      Object.assign(host.dataset, { selectedYear: state.year, evidenceView: state.mode });
+      Object.assign(host.dataset, { selectedYear: currentYear, evidenceView: currentMode });
     },
     signal,
   );
-  slider(controls, {
+  yearSlider = slider(controls, {
     label: 'Calendar year',
     min: 2008,
     max: 2012,

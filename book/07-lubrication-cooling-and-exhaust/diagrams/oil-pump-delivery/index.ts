@@ -9,7 +9,7 @@ export const mount = (host: HTMLElement, context: DiagramContext) =>
     title: 'Why the oil pump can deliver less',
     description:
       'A hydraulic pressure difference moves one gear axially. Reduced engaged tooth width reduces displacement while mechanical drive continues.',
-    note: 'Key: 1 control piston; 2 sliding gear; 3 spring piston and spring. Blue is the pump-pressure connection, green the regulated side; the brown dashed line is the electrical command. This enlarged pressure section follows the factory principle drawing. Housing, internal oil passages and travel are schematic; the four scavenge sections are omitted.',
+    note: 'Key: 1 control piston; 2 sliding gear; 3 spring piston and spring. Blue shows the pump-pressure side and green the valve-regulated side; the DME commands the control valve electrically. This enlarged pressure section follows the factory principle drawing. Housing, internal oil passages and travel are schematic; the four scavenge sections are omitted.',
     frames: [state0, state1],
     narrowFrames: [narrow0, narrow1],
     labels: ['More overlap', 'Less overlap'],

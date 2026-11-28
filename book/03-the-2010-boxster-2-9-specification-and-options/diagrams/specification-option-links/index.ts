@@ -19,6 +19,7 @@ const relationships = [
     first: ['Sport Chrono Plus', 'Option 640'],
     join: 'REQUIRES ↓',
     second: ['PCM with navigation', 'P23'],
+    outcome: 'ADDS IN PCM ↓',
     resultLabel: 'ADDED WITH PLUS',
     result: ['Lap-time display', 'Personal memory in PCM'],
     explanation:
@@ -29,6 +30,7 @@ const relationships = [
     first: ['Locking rear differential', 'Option 220'],
     join: 'REQUIRES ↓',
     second: ['18- or 19-inch', 'wheel option'],
+    outcome: 'CATALOGUE NOTE ↓',
     resultLabel: 'EVIDENCE LIMIT',
     result: ['Larger wheels alone', 'do not establish option 220'],
     caution: true,
@@ -39,7 +41,9 @@ const relationships = [
 
 export function mount(host: HTMLElement, { state: saved, signal }: DiagramContext) {
   const state = initializeState(saved, { relationship: 0 });
-  state.relationship ??= 0;
+  state.relationship = Number.isFinite(state.relationship)
+    ? Math.max(0, Math.min(relationships.length - 1, Math.trunc(state.relationship)))
+    : 0;
   const { stage, controls, explanation } = panel(host, {
     title: 'Read the relationship, then check the car',
     description:
@@ -54,46 +58,76 @@ export function mount(host: HTMLElement, { state: saved, signal }: DiagramContex
     'Selected factory option relationships for the 2010 Boxster 2.9',
     (svg, { width }) => {
       svg.selectAll('*').remove();
-      const relationship = relationships[state.relationship];
+      const index = Number.isFinite(state.relationship)
+        ? Math.max(0, Math.min(relationships.length - 1, Math.trunc(state.relationship)))
+        : 0;
+      state.relationship = index;
+      const relationship = relationships[index];
       svg.attr('aria-label', `${relationship.button}: ${relationship.explanation}`);
       svg.append('title').text(relationship.button);
       svg.append('desc').text(relationship.explanation);
-      const cardWidth = Math.min(560, width - 20),
-        margin = (width - cardWidth) / 2;
-      const text = (x: number, y: number, value: string | number, size = 20, colour: string = '#233e32') =>
+      const cardWidth = Math.min(560, width - 20);
+      const margin = (width - cardWidth) / 2;
+      const narrow = width < 360;
+      const titleSize = narrow ? 20 : 22;
+      const bodySize = narrow ? 18 : 20;
+      const text = (
+        x: number,
+        y: number,
+        value: string | number,
+        size = bodySize,
+        colour: string = '#233e32',
+        weight: string | number = 400,
+      ) =>
         svg
           .append('text')
           .attr('x', x)
           .attr('y', y)
           .attr('text-anchor', 'middle')
           .attr('font-size', size)
+          .attr('font-weight', weight)
           .attr('fill', colour)
           .text(value);
-      [relationship.first, relationship.second].forEach((lines, index) => {
-        const y = 2 + index * 116;
+
+      [relationship.first, relationship.second].forEach((lines, cardIndex) => {
+        const y = 4 + cardIndex * 116;
         svg
           .append('rect')
           .attr('x', margin)
           .attr('y', y)
           .attr('width', cardWidth)
           .attr('height', 76)
-          .attr('fill', '#e1e8df');
-        text(width / 2, y + 30, lines[0], 22);
-        text(width / 2, y + 59, lines[1]);
+          .attr('rx', 6)
+          .attr('fill', '#e1e8df')
+          .attr('stroke', '#b7c7b9')
+          .attr('stroke-width', 1.5);
+        text(width / 2, y + 31, lines[0], titleSize, '#233e32', 600);
+        text(width / 2, y + 59, lines[1], bodySize, '#233e32', 400);
       });
-      text(width / 2, 104, relationship.join, 18);
-      if (relationship.outcome) text(width / 2, 224, relationship.outcome, 18);
-      const resultColour = relationship.caution ? '#233e32' : '#fff';
-      svg
+
+      text(width / 2, 106, relationship.join, 16, '#3b5649', 700);
+      text(width / 2, 223, relationship.outcome, 16, relationship.caution ? '#8c5323' : '#176b53', 700);
+
+      const resultBox = svg
         .append('rect')
         .attr('x', margin)
-        .attr('y', 242)
+        .attr('y', 238)
         .attr('width', cardWidth)
-        .attr('height', 102)
-        .attr('fill', relationship.caution ? '#e1e8df' : '#176b53');
-      text(width / 2, 264, relationship.resultLabel, 14, resultColour);
-      text(width / 2, 294, relationship.result[0], 22, resultColour);
-      text(width / 2, 325, relationship.result[1], 20, resultColour);
+        .attr('height', 104)
+        .attr('rx', 6)
+        .attr('fill', relationship.caution ? '#f4eadc' : '#176b53')
+        .attr('stroke', relationship.caution ? '#b5763c' : '#125441')
+        .attr('stroke-width', relationship.caution ? 2 : 1.5);
+      if (relationship.caution) {
+        resultBox.attr('stroke-dasharray', '6 4');
+      }
+
+      const labelColour = relationship.caution ? '#8c5323' : '#d8ece3';
+      const resultColour = relationship.caution ? '#3a2614' : '#ffffff';
+      text(width / 2, 262, relationship.resultLabel, 14, labelColour, 700);
+      text(width / 2, 293, relationship.result[0], titleSize, resultColour, 600);
+      text(width / 2, 323, relationship.result[1], bodySize, resultColour, 400);
+
       explanation.textContent = relationship.explanation;
       row
         ?.querySelectorAll('button')

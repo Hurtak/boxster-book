@@ -81,9 +81,62 @@ export function brakeAssembly() {
     box(pad, [0.005, 0.14, 0.045], steel, [Math.sign(x) * 0.01, 0, 0]);
   }
   const caliper = group('caliper', root, [0, 0, -0.13]);
-  for (const side of [-1, 1]) box(caliper, [0.04, 0.185, 0.07], black, [side * 0.064, 0, -0.005]);
-  box(caliper, [0.17, 0.055, 0.035], black, [0, 0, -0.064]);
-  for (const y of [-0.074, 0.074]) box(caliper, [0.17, 0.035, 0.04], black, [0, y, -0.054]);
+  // Curved monobloc cheeks follow the trailing disc arc, with machined piston-bore
+  // recesses on the inner faces and smooth outer bridges across the pad window.
+  const cheekShape = new THREE.Shape();
+  cheekShape.moveTo(-0.044, -0.094);
+  cheekShape.quadraticCurveTo(-0.056, -0.055, -0.058, 0);
+  cheekShape.quadraticCurveTo(-0.056, 0.055, -0.044, 0.094);
+  cheekShape.quadraticCurveTo(-0.015, 0.1, 0.024, 0.092);
+  cheekShape.quadraticCurveTo(0.036, 0.088, 0.036, 0.072);
+  cheekShape.lineTo(0.036, -0.072);
+  cheekShape.quadraticCurveTo(0.036, -0.088, 0.024, -0.092);
+  cheekShape.quadraticCurveTo(-0.015, -0.1, -0.044, -0.094);
+  const cheekGeometry = new THREE.ExtrudeGeometry(cheekShape, {
+    depth: 0.036,
+    bevelEnabled: true,
+    bevelThickness: 0.003,
+    bevelSize: 0.003,
+    bevelSegments: 3,
+    curveSegments: 24,
+  });
+  cheekGeometry.translate(0, 0, -0.018);
+  const recessMaterial = material('#16191d', 0.2, 0.7);
+  for (const side of [-1, 1]) {
+    mesh(caliper, cheekGeometry, black, [side * 0.065, 0, 0], [0, Math.PI / 2, 0]).name =
+      `caliper-cheek-${side < 0 ? 'inboard' : 'outboard'}`;
+    for (const y of [-0.043, 0.043]) {
+      // Subtle recessed bore ring on the pad-facing cheek and machined outer boss.
+      annulus(caliper, 0.027, 0.023, 0.005, black, [side * 0.045, y, 0.01]);
+      cylinder(caliper, 0.023, 0.003, recessMaterial, [side * 0.0455, y, 0.01]);
+      cylinder(caliper, 0.023, 0.005, black, [side * 0.084, y, 0.01]);
+    }
+  }
+  // Curved outer monobloc bridges tie both cheeks together as one rigid casting.
+  // Each bridge overlaps the cheeks' outer faces (z ≥ -0.039 m), so no gap
+  // suggests a bolted or floating centre piece.
+  const bridge = (name: string, widthY: number, z: number, thicknessZ: number, y = 0) => {
+    const profile = new THREE.Shape();
+    const hy = widthY / 2;
+    const hz = thicknessZ / 2;
+    profile.moveTo(-hz, -hy);
+    profile.quadraticCurveTo(-hz - 0.008, 0, -hz, hy);
+    profile.lineTo(hz, hy);
+    profile.quadraticCurveTo(hz - 0.004, 0, hz, -hy);
+    profile.closePath();
+    const geometry = new THREE.ExtrudeGeometry(profile, {
+      depth: 0.164,
+      bevelEnabled: true,
+      bevelThickness: 0.003,
+      bevelSize: 0.003,
+      bevelSegments: 2,
+      curveSegments: 16,
+    });
+    geometry.translate(0, 0, -0.082);
+    mesh(caliper, geometry, black, [0, y, z], [0, Math.PI / 2, 0]).name = name;
+  };
+  bridge('caliper-bridge-centre', 0.052, -0.059, 0.038, 0);
+  for (const y of [-0.075, 0.075]) bridge(`caliper-bridge-${y < 0 ? 'lower' : 'upper'}`, 0.032, -0.053, 0.034, y);
   const pistons = group('pistons', root, [0, 0, -0.12]);
   for (const side of [-1, 1])
     for (const y of [-0.043, 0.043]) {
@@ -151,21 +204,22 @@ export function brakeAssembly() {
     0.003,
     steel,
   );
-  tube(
-    supply,
-    [
-      [-0.17, -0.02, -0.08],
-      [-0.23, 0.05, -0.08],
-      [-0.23, 0.16, -0.05],
-      [-0.19, 0.22, 0.03],
-    ],
-    0.005,
-    black,
-  );
-  cylinder(supply, 0.008, 0.018, steel, [-0.17, -0.02, -0.08]);
-  cylinder(supply, 0.008, 0.018, steel, [-0.19, 0.22, 0.03]);
+  const hosePoints = [
+    [-0.17, -0.02, -0.08],
+    [-0.23, 0.05, -0.08],
+    [-0.23, 0.16, -0.05],
+    [-0.19, 0.22, 0.03],
+  ];
+  tube(supply, hosePoints, 0.005, black);
+  const hoseCurve = new THREE.CatmullRomCurve3(hosePoints.map((p) => new THREE.Vector3(...p)));
+  for (const t of [0.03, 0.97]) {
+    const pos = hoseCurve.getPoint(t);
+    const tangent = hoseCurve.getTangent(t).normalize();
+    const crimp = mesh(supply, new THREE.CylinderGeometry(0.008, 0.008, 0.018, 24), steel, pos.toArray());
+    crimp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
+  }
   // One bleed valve is shown on the standard front caliper; the PET's external
   // front crossover pipe is PR:450, so it is deliberately absent from this model.
-  cylinder(caliper, 0.004, 0.012, steel, [-0.064, 0.094, -0.005], [0, 0, 0]);
+  cylinder(caliper, 0.004, 0.012, steel, [-0.064, 0.102, -0.005], [0, 0, 0]);
   return root;
 }

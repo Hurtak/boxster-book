@@ -18,8 +18,20 @@ export function AbsPressureStates() {
             aria-label={`${s.name}: inlet ${s.inlet ? 'open' : 'closed'}, outlet ${s.outlet ? 'open' : 'closed'}. ${s.result}.`}
           >
             <g fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M90 35V105" stroke="#2c7895" />
-              <path d="M135 127H185V180" stroke="#ad622d" />
+              <path d="M90 35V56" stroke="#2c7895" />
+              <path d="M90 84V105" stroke="#2c7895" strokeWidth={s.inlet ? 3 : 2} strokeOpacity={s.inlet ? 1 : 0.3} />
+              <path
+                d="M135 127H185V132"
+                stroke="#ad622d"
+                strokeWidth={s.outlet ? 3 : 2.5}
+                strokeOpacity={s.outlet ? 1 : 0.55}
+              />
+              <path
+                d="M185 160V180"
+                stroke="#ad622d"
+                strokeWidth={s.outlet ? 3 : 2}
+                strokeOpacity={s.outlet ? 1 : 0.3}
+              />
               <circle cx="90" cy="70" r="14" fill="white" stroke={s.inlet ? '#176b53' : '#ad622d'} />
               <path d={s.inlet ? 'M90 60V80' : 'M80 70H100'} stroke={s.inlet ? '#176b53' : '#ad622d'} />
               <circle cx="185" cy="146" r="14" fill="white" stroke={s.outlet ? '#176b53' : '#ad622d'} />
@@ -44,7 +56,8 @@ export function AbsPressureStates() {
               <text x="207" y="167">
                 {s.outlet ? 'open' : 'closed'}
               </text>
-              <text x="185" y="201" textAnchor="middle">
+              {/* The inactive return pipe is faded; its label stays above 4.5:1 contrast. */}
+              <text x="185" y="201" textAnchor="middle" fill={s.outlet ? '#243e34' : '#526b5d'}>
                 Low-pressure return
               </text>
             </g>

@@ -1,33 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 1170" role="img" aria-labelledby="title desc" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1190" viewBox="0 0 600 1190" role="img" aria-labelledby="title desc" font-family="sans-serif">
   <title id="title">MY2010 UK Boxster: standard and optional front-light functions</title>
-  <desc id="desc">The standard main headlamps provide halogen dipped and main beams; the separate lower modules contain front fog lamps and LED position lights. Option P75 provides bi-xenon dipped and main beams, dynamic cornering, automatic beam-height adjustment and headlamp cleaning; the lower modules provide LED daytime running and position-light functions in place of front fog lamps. Horizontal and vertical arrows distinguish cornering from levelling, not beam patterns or measured lamp geometry. Detailed Porsche sources call the standard LEDs position lights; the brochure's broader daytime-running-light wording conflicts, and country-specific DRL operation is not inferred.</desc>
+  <desc id="desc">The standard main headlamps provide halogen dipped and main beams with separate reflectors and an indicator; the separate lower modules contain front fog lamps and LED position lights. Option P75 provides bi-xenon dipped and main beams from a projector lens, dynamic cornering up to 15 degrees, automatic beam-height adjustment and headlamp cleaning via a washer nozzle; the lower modules provide LED daytime running and position-light functions in place of front fog lamps. Horizontal and vertical arrows distinguish cornering from levelling, not beam patterns or measured lamp geometry. Detailed Porsche sources call the standard LEDs position lights; the brochure's broader daytime-running-light wording conflicts, and country-specific DRL operation is not inferred.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9Z" fill="#456653"/></marker>
   </defs>
-  <rect width="600" height="1170" rx="12" fill="#f8faf7"/>
+  <rect width="600" height="1190" rx="12" fill="#f8faf7"/>
   <text x="300" y="40" text-anchor="middle" font-size="28" font-weight="700" fill="#243d32">MY2010 UK · front lights</text>
   <text x="300" y="74" text-anchor="middle" font-size="24" fill="#53695b">Functions shown; lamp shapes simplified</text>
 
-  <path d="M300 103V593" stroke="#cbd6cb" stroke-width="2"/>
+  <!-- Vertical divider breaks cleanly around the shared lower-modules heading. -->
+  <path d="M300 103V364M300 416V593" stroke="#cbd6cb" stroke-width="2"/>
   <g text-anchor="middle" fill="#243d32">
     <text x="150" y="132" font-size="30" font-weight="700">Standard</text>
     <text x="450" y="132" font-size="30" font-weight="700">P75 option</text>
   </g>
-  <!-- Each outline represents an assembly, not its internal bulb count. -->
+  <!-- Simplified internal cues distinguish halogen reflectors + indicator from P75 projector + washer nozzle. -->
   <g stroke="#456653" stroke-width="3">
     <path d="M57 184Q71 153 139 161Q239 170 243 226Q230 256 130 248Q58 241 57 184Z" fill="#fff6c5"/>
     <path d="M357 184Q371 153 439 161Q539 170 543 226Q530 256 430 248Q358 241 357 184Z" fill="#e6f1f5"/>
   </g>
-  <g text-anchor="middle" fill="#243d32">
-    <text x="150" y="214" font-size="28" font-weight="700">Halogen</text>
-    <text x="450" y="214" font-size="28" font-weight="700">Bi-xenon</text>
-    <text x="150" y="290" font-size="27">Dipped +</text>
-    <text x="150" y="322" font-size="27">main beam</text>
-    <text x="450" y="290" font-size="27">Dipped +</text>
-    <text x="450" y="322" font-size="27">main beam</text>
+  <!-- Standard halogen reflectors + lower indicator bar -->
+  <g fill="#fffbe4" stroke="#8f7e43" stroke-width="2">
+    <circle cx="114" cy="202" r="24"/>
+    <circle cx="176" cy="206" r="18"/>
   </g>
-  <g stroke="#cbd6cb" stroke-width="2"><path d="M150 344V373M450 344V373"/></g>
-  <text x="300" y="400" text-anchor="middle" font-size="25" fill="#53695b">Separate lower modules</text>
+  <g fill="none" stroke="#8f7e43" stroke-width="1.5">
+    <circle cx="114" cy="202" r="9"/>
+    <path d="M114 179V192M114 212V225M91 202H104M124 202H137"/>
+    <circle cx="176" cy="206" r="6.5"/>
+  </g>
+  <rect x="148" y="232" width="44" height="9" rx="4" fill="#e8b85a" stroke="#9d6d28" stroke-width="1.5"/>
+
+  <!-- P75 bi-xenon projector lens, secondary reflector, indicator and washer nozzle -->
+  <circle cx="418" cy="202" r="26" fill="#d3e6ee" stroke="#3c6678" stroke-width="2.5"/>
+  <circle cx="418" cy="202" r="15" fill="#466c7c" stroke="#2c4b58" stroke-width="2"/>
+  <circle cx="413" cy="197" r="4" fill="#e6f4f8"/>
+  <circle cx="478" cy="207" r="16" fill="#eef6f9" stroke="#6c8c99" stroke-width="1.8"/>
+  <rect x="448" y="232" width="42" height="9" rx="4" fill="#e8b85a" stroke="#9d6d28" stroke-width="1.5"/>
+  <ellipse cx="386" cy="236" rx="11" ry="6" fill="#cfd9d3" stroke="#456653" stroke-width="2"/>
+  <path d="M393 230L403 220M389 228L395 216" fill="none" stroke="#5b8fa6" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+
+  <g text-anchor="middle" fill="#243d32">
+    <text x="150" y="286" font-size="28" font-weight="700">Halogen</text>
+    <text x="450" y="286" font-size="28" font-weight="700">Bi-xenon</text>
+    <text x="150" y="320" font-size="24">Dipped + main beam</text>
+    <text x="450" y="320" font-size="24">Dipped + main beam</text>
+  </g>
+
+  <text x="300" y="398" text-anchor="middle" font-size="25" fill="#53695b">Separate lower modules</text>
   <g stroke="#456653" stroke-width="3">
     <rect x="45" y="426" width="210" height="46" rx="12" fill="#e2e8dc"/>
     <rect x="61" y="438" width="91" height="22" rx="4" fill="#fff6c5"/>
@@ -43,27 +63,28 @@
     <text x="450" y="580" font-size="24" fill="#53695b">No front fog lamp</text>
   </g>
 
-  <rect x="22" y="612" width="556" height="348" rx="12" fill="#eaf0e6"/>
+  <rect x="22" y="612" width="556" height="368" rx="12" fill="#eaf0e6"/>
   <text x="44" y="652" font-size="28" font-weight="700" fill="#243d32">P75: two different adjustments</text>
   <!-- Arrows indicate the axis of adjustment, not a photometric beam pattern. -->
   <g fill="none" stroke="#456653" stroke-width="4">
-    <path d="M68 704H154" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-    <path d="M111 800V875" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M68 720H154" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M111 814V890" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
   </g>
   <g fill="#243d32">
-    <text x="188" y="706" font-size="28" font-weight="700">Cornering</text>
-    <text x="188" y="740" font-size="26">Swivels into a bend</text>
-    <text x="188" y="810" font-size="28" font-weight="700">Automatic levelling</text>
-    <text x="188" y="844" font-size="26">Corrects beam height</text>
-    <text x="188" y="876" font-size="26">for load and body pitch</text>
+    <text x="188" y="700" font-size="28" font-weight="700">Cornering</text>
+    <text x="188" y="734" font-size="26">Swivels into a bend</text>
+    <text x="188" y="766" font-size="24" fill="#53695b">up to 15°</text>
+    <text x="188" y="826" font-size="28" font-weight="700">Automatic levelling</text>
+    <text x="188" y="860" font-size="26">Corrects beam height</text>
+    <text x="188" y="892" font-size="26">for load and body pitch</text>
   </g>
-  <text x="44" y="931" font-size="26" fill="#243d32">Headlamp cleaning is also included.</text>
+  <text x="44" y="950" font-size="26" fill="#243d32">Headlamp cleaning is also included.</text>
 
   <g text-anchor="middle" fill="#53695b" font-size="24">
-    <text x="300" y="999">Position lights: presence + width.</text>
-    <text x="300" y="1031">DRL: daytime running light for visibility.</text>
-    <text x="300" y="1081">Standard LEDs shown as position lights.</text>
-    <text x="300" y="1111">Porsche’s DRL wording varies; operation</text>
-    <text x="300" y="1141">also depends on country specification.</text>
+    <text x="300" y="1018">Position lights: presence + width.</text>
+    <text x="300" y="1050">DRL: daytime running light for visibility.</text>
+    <text x="300" y="1100">Standard LEDs shown as position lights.</text>
+    <text x="300" y="1130">Porsche’s DRL wording varies; operation</text>
+    <text x="300" y="1160">also depends on country specification.</text>
   </g>
 </svg>
