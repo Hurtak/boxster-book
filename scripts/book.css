@@ -30,7 +30,6 @@
   --current: #dfe9e3;
   --focus: #174b3d;
   --hover: #e5eae7;
-  --current-hover: #d3e0d8;
   --button-hover: #d3dbd6;
   --focus-hover: #103b2f;
   --control-rule: #a5b2aa;
@@ -43,7 +42,7 @@
   --bar: 72px;
   --sheet-padding: 48px;
   --frame: 32px;
-  --frame-width: 1344px;
+  --frame-width: 1136px;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -56,7 +55,6 @@
   --current: #263e32;
   --focus: #9dceb4;
   --hover: #22342b;
-  --current-hover: #344d3e;
   --button-hover: #344c3e;
   --focus-hover: #b7dfc7;
   --control-rule: #647b6d;
@@ -74,7 +72,6 @@
     --current: #263e32;
     --focus: #9dceb4;
     --hover: #22342b;
-    --current-hover: #344d3e;
     --button-hover: #344c3e;
     --focus-hover: #b7dfc7;
     --control-rule: #647b6d;
@@ -108,7 +105,7 @@ html[data-reader-pending] #reader-loading {
 html.reader-enhanced[data-reader-pending] #reader-loading {
   display: none;
 }
-html.reader-enhanced[data-reader-pending] :is(.viewer-bar, .book-sidebar, .chapter-outline) {
+html.reader-enhanced[data-reader-pending] :is(.viewer-bar, .book-sidebar) {
   visibility: visible;
 }
 html.reader-enhanced[data-reader-pending] #book::before {
@@ -330,15 +327,14 @@ button:disabled {
 /* Frame */
 .reader-layout {
   display: grid;
-  grid-template-columns: 240px minmax(0, 1fr) 176px;
+  grid-template-columns: 240px minmax(0, 1fr);
   gap: 32px;
   max-width: var(--frame-width);
   margin: 0 auto;
   padding: 8px var(--frame) 0;
   align-items: start;
 }
-.book-sidebar,
-.chapter-outline {
+.book-sidebar {
   position: sticky;
   top: calc(var(--bar) + 24px);
   max-height: calc(100dvh - var(--bar) - 48px);
@@ -346,13 +342,10 @@ button:disabled {
   scrollbar-width: thin;
   font: 16px/1.4 var(--ui);
 }
-.book-sidebar h2,
-.chapter-outline h2 {
+.book-sidebar h2 {
   margin: 0;
   padding-bottom: 12px;
   font: 600 20px/1.3 var(--ui);
-}
-.book-sidebar h2 {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -412,14 +405,30 @@ nav li {
   color: var(--focus);
   font-weight: 600;
 }
+/* The current chapter is a card; its sections hang from a rule aligned with the chapter title. */
 nav > ul > li:has(> .chapter-sections) {
+  margin-block: 6px;
   padding-bottom: 8px;
-  background: var(--current);
+  border-radius: 8px;
+  background: var(--paper);
+}
+:is(.book-sidebar, .contents-dialog) nav > ul > li:has(> .chapter-sections) > a[aria-current='page'] {
+  color: var(--ink);
+  background: none;
+  border-radius: 8px 8px 0 0;
+}
+:is(.book-sidebar, .contents-dialog) nav > ul > li:has(> .chapter-sections) > a[aria-current='page']:hover {
+  background: var(--hover);
+}
+:is(.book-sidebar, .contents-dialog) .chapter-sections {
+  margin: 0 12px 0 44px;
 }
 :is(.book-sidebar, .contents-dialog) .chapter-sections a {
   min-height: 36px;
-  padding: 7px 12px 7px 60px;
+  padding: 7px 0 7px 12px;
+  border-left: 2px solid var(--rule);
   color: var(--muted);
+  font-size: 15px;
 }
 .contents-dialog .chapter-sections a {
   min-height: 44px;
@@ -427,10 +436,11 @@ nav > ul > li:has(> .chapter-sections) {
 }
 :is(.book-sidebar, .contents-dialog) .chapter-sections a:hover {
   color: var(--ink);
-  background: var(--current-hover);
+  background: none;
 }
 :is(.book-sidebar, .contents-dialog) .chapter-sections a[aria-current='location'] {
-  color: var(--ink);
+  color: var(--focus);
+  border-left-color: var(--focus);
   font-weight: 600;
 }
 #book {
@@ -731,24 +741,7 @@ th:first-child {
   }
 }
 
-/* Chapter guide and pagination */
-.chapter-outline nav a {
-  display: block;
-  padding: 8px 0;
-  color: var(--muted);
-  text-decoration: none;
-}
-.chapter-outline nav a:hover {
-  color: var(--ink);
-}
-.chapter-outline nav a[aria-current='location'] {
-  color: var(--focus);
-  font-weight: 600;
-}
-.chapter-outline .reading-progress {
-  margin-top: 24px;
-  color: var(--muted);
-}
+/* Pagination */
 .reader-enhanced .chapter-pagination:not([hidden]) {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -789,7 +782,7 @@ th:first-child {
 [data-view='cover'] .reader-layout {
   display: block;
 }
-[data-view='cover'] :is(.book-sidebar, .chapter-outline) {
+[data-view='cover'] .book-sidebar {
   display: none;
 }
 [data-view='cover']:not(.reader-enhanced) #book > :not(.book-cover) {
@@ -1025,24 +1018,9 @@ body:has(.contents-dialog[open]) {
     transition: none;
   }
 }
-@media (min-width: 1351px) {
-  .reader-enhanced .book-sidebar .chapter-sections {
-    display: none;
-  }
-  .reader-enhanced .book-sidebar nav > ul > li:has(> .chapter-sections) {
-    padding-bottom: 0;
-    background: none;
-  }
-}
 @media (max-width: 1350px) {
   :root {
     --frame-width: 1168px;
-  }
-  .reader-layout {
-    grid-template-columns: 240px minmax(0, 1fr);
-  }
-  .reader-enhanced .chapter-outline {
-    display: none;
   }
 }
 @media (min-width: 1000px) and (max-width: 1199px) {
@@ -1240,7 +1218,6 @@ body:has(.contents-dialog[open]) {
     --current: #dfe9e3;
     --focus: #174b3d;
     --hover: #e5eae7;
-    --current-hover: #d3e0d8;
     --button-hover: #d3dbd6;
     --focus-hover: #103b2f;
     --control-rule: #a5b2aa;
@@ -1265,7 +1242,6 @@ body:has(.contents-dialog[open]) {
   .viewer-bar,
   .skip-link,
   .book-sidebar,
-  .chapter-outline,
   .chapter-pagination,
   .contents-dialog,
   .planned-message,

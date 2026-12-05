@@ -1609,7 +1609,7 @@ test.each([390, 1024, 1440])(
             await page.getByRole('button', { name: 'Contents', exact: true }).click();
             return page.getByRole('dialog', { name: 'Contents', exact: true });
           }
-          return page.locator(width === 1440 ? '.chapter-outline' : '.book-sidebar');
+          return page.locator('.book-sidebar');
         };
         const link = (await openMenu()).getByRole('link', { name: 'ABS and PSM', exact: true });
         const fragment = (await link.getAttribute('href'))!;
@@ -1706,11 +1706,11 @@ test('reader navigation, sources and browser history preserve chapter context', 
     await page.waitForURL(/#book$/);
     assert.match(await chapter.locator('h1').innerText(), /Brakes and stability/);
     assert.equal(await page.locator('.book-sidebar [aria-current="page"]').count(), 1);
-    assert.ok(await page.getByRole('navigation', { name: 'Chapter sections' }).isVisible());
+    assert.ok(await page.locator('.book-sidebar .chapter-sections').isVisible());
     const notes = chapter.locator('details.chapter-notes');
     assert.equal(await notes.evaluate((element: HTMLDetailsElement) => element.open), false);
     await page
-      .getByRole('navigation', { name: 'Chapter sections' })
+      .locator('.book-sidebar .chapter-sections')
       .getByRole('link', { name: 'Notes and sources', exact: true })
       .click();
     await page.waitForFunction(

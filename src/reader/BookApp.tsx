@@ -4,7 +4,7 @@ import { Assets, ImageSizes } from '../book/context';
 import { BookImage } from '../book/Figure';
 import type { AssetMap, AssetSizes, Chapter } from '../book/types';
 import { ChapterView } from './ChapterView';
-import { ChapterNavigation, ContentsDialog, Pagination, sectionsFor } from './Navigation';
+import { ChapterNavigation, ContentsDialog, Pagination } from './Navigation';
 import { PrintBook } from './PrintBook';
 import { ThemePicker } from './ThemePicker';
 import { useReader } from './useReader';
@@ -158,20 +158,6 @@ export function BookApp({
             ))}
             <Pagination chapters={chapters} active={active} />
           </main>
-          <aside className="chapter-outline enhanced-only" aria-label="Reading guide" hidden={!active}>
-            <h2>In this chapter</h2>
-            <nav aria-label="Chapter sections" onClick={reader.navigateFromMenu}>
-              {active &&
-                sectionsFor(active).map((s) => (
-                  <a key={s.id} href={'#' + s.id} aria-current={reader.section === s.id ? 'location' : undefined}>
-                    {s.title}
-                  </a>
-                ))}
-            </nav>
-            <p className="reading-progress" aria-live="off">
-              {Math.round(reader.progress * 100)}% of chapter
-            </p>
-          </aside>
         </div>
         <ContentsDialog open={reader.dialogOpen} onClose={() => reader.setDialogOpen(false)}>
           {navigation}
