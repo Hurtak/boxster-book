@@ -432,6 +432,8 @@ button:disabled {
   top: calc(var(--bar) + 24px);
   max-height: calc(100dvh - var(--bar) - 48px);
   overflow-y: auto;
+  /* The reader positions the menu itself while a section list opens or closes. */
+  overflow-anchor: none;
   scrollbar-width: thin;
   font: 13.5px/1.4 var(--ui);
 }
@@ -507,22 +509,51 @@ nav li {
   font-weight: 600;
 }
 /* The current chapter is a card; its sections hang from a rule aligned with the chapter title. */
-nav > ul > li:has(> .chapter-sections) {
-  margin-block: 6px;
-  padding-bottom: 8px;
+:is(.book-sidebar, .contents-dialog) nav > ul > li {
   border-radius: 8px;
+}
+:is(.book-sidebar, .contents-dialog) nav > ul > li:has(> a[aria-current='page']) {
+  margin-block: 6px;
   background: var(--paper);
 }
-:is(.book-sidebar, .contents-dialog) nav > ul > li:has(> .chapter-sections) > a[aria-current='page'] {
+:is(.book-sidebar, .contents-dialog) nav > ul > li > a[aria-current='page'] {
   color: var(--ink);
   background: none;
   border-radius: 8px 8px 0 0;
 }
-:is(.book-sidebar, .contents-dialog) nav > ul > li:has(> .chapter-sections) > a[aria-current='page']:hover {
+:is(.book-sidebar, .contents-dialog) nav > ul > li > a[aria-current='page']:hover {
   background: var(--hover);
 }
+/* Every chapter's sections are present; closed lists collapse to no height and open by growing their row. */
+.chapter-sections-frame {
+  display: grid;
+  grid-template-rows: 0fr;
+  /* The row lags the frame mid-animation, so the frame itself clips the list. */
+  overflow: clip;
+  visibility: hidden;
+}
+li:has(> a[aria-current='page']) > .chapter-sections-frame {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
 :is(.book-sidebar, .contents-dialog) .chapter-sections {
+  min-height: 0;
   margin: 0 12px 0 44px;
+}
+/* The card's bottom padding lives inside the list so that it collapses with it. */
+.chapter-sections > li:last-child {
+  padding-bottom: 8px;
+}
+/* Animate only after the first chapter has settled, so a page load shows its chapter already open. */
+.reader-settled :is(.book-sidebar, .contents-dialog) nav > ul > li {
+  transition:
+    margin 0.24s ease,
+    background-color 0.24s ease;
+}
+.reader-settled .chapter-sections-frame {
+  transition:
+    grid-template-rows 0.24s ease,
+    visibility 0.24s;
 }
 :is(.book-sidebar, .contents-dialog) .chapter-sections a {
   min-height: 34px;
@@ -534,6 +565,10 @@ nav > ul > li:has(> .chapter-sections) {
 .contents-dialog .chapter-sections a {
   min-height: 44px;
   padding-block: 10px;
+}
+/* The section frame clips its overflow, so its focus ring sits inside the link. */
+.chapter-sections a:focus-visible {
+  outline-offset: -3px;
 }
 :is(.book-sidebar, .contents-dialog) .chapter-sections a:hover {
   color: var(--ink);
@@ -1204,7 +1239,9 @@ body:has(.contents-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .chapter-notes > summary::before {
+  .chapter-notes > summary::before,
+  .reader-settled :is(.book-sidebar, .contents-dialog) nav > ul > li,
+  .reader-settled .chapter-sections-frame {
     transition: none;
   }
 }

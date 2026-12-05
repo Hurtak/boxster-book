@@ -21,24 +21,28 @@ export function ChapterNavigation({
   return (
     <nav aria-label="Book chapters" onClick={onNavigate}>
       <ul>
-        {chapters.map((chapter) => (
-          <li key={chapter.id}>
-            <a href={'#' + chapter.id} aria-current={chapter === active ? 'page' : undefined}>
-              {chapter.title}
-            </a>
-            {chapter === active && (
-              <ul className="chapter-sections">
-                {sectionsFor(chapter).map((item) => (
-                  <li key={item.id}>
-                    <a href={'#' + item.id} aria-current={section === item.id ? 'location' : undefined}>
-                      {item.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
+        {chapters.map((chapter) => {
+          const current = chapter === active;
+          // Every chapter keeps its section list so that opening and closing can animate.
+          return (
+            <li key={chapter.id}>
+              <a href={'#' + chapter.id} aria-current={current ? 'page' : undefined}>
+                {chapter.title}
+              </a>
+              <div className="chapter-sections-frame" inert={!current}>
+                <ul className="chapter-sections">
+                  {sectionsFor(chapter).map((item) => (
+                    <li key={item.id}>
+                      <a href={'#' + item.id} aria-current={current && section === item.id ? 'location' : undefined}>
+                        {item.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

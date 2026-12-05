@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
 import type { Chapter } from '../book/types';
 
 export function useReader(chapters: Chapter[]) {
@@ -9,6 +10,8 @@ export function useReader(chapters: Chapter[]) {
     [place, setPlace] = useState('');
   const [dialogOpen, setDialogOpen] = useState(false);
   const [route, setRoute] = useState(0);
+  // The chapter open in the contents; a chapter switch moves it once the new chapter is ready to show.
+  const [menuId, setMenuId] = useState<string | null>(null);
   const initial = useRef(true),
     currentId = useRef<string | null>(null);
   const active = chapters.find((c) => c.id === activeId);
@@ -30,6 +33,9 @@ export function useReader(chapters: Chapter[]) {
       scrollBehavior.current = next !== null && next === currentId.current ? behavior : 'instant';
       if (next !== currentId.current || !document.documentElement.classList.contains('reader-enhanced'))
         document.documentElement.dataset.readerPending = 'true';
+      // Rendering the next chapter would stall the menu animation, so it waits for the chapter to settle.
+      if (!(next && currentId.current && document.documentElement.classList.contains('reader-settled')))
+        setMenuId(next);
       currentId.current = next;
       setActiveId(currentId.current);
       setDialogOpen(false);
@@ -103,7 +109,9 @@ export function useReader(chapters: Chapter[]) {
         scrollTo({ top: 0, left: 0, behavior });
         if (!initial.current) focus = document.querySelector('#title>:first-child');
       } else if (id === 'book') focus = document.getElementById('book');
+      flushSync(() => setMenuId(currentId.current));
       delete document.documentElement.dataset.readerPending;
+      document.documentElement.classList.add('reader-settled');
       if (focus instanceof HTMLElement) {
         if (focus.tagName !== 'SUMMARY') focus.tabIndex = -1;
         focus.focus({ preventScroll: true });
@@ -121,17 +129,28 @@ export function useReader(chapters: Chapter[]) {
     document.documentElement.classList.add('reader-enhanced');
     document.documentElement.dataset.view = active ? 'chapter' : 'cover';
     document.title = active ? `${active.title} — Porsche Boxster 2.9` : 'Porsche Boxster 2.9';
+  }, [enhanced, active]);
+
+  const menu = chapters.find((c) => c.id === menuId);
+  useLayoutEffect(() => {
+    if (!enhanced) return;
     const sidebar = document.querySelector('.book-sidebar'),
       link = sidebar?.querySelector<HTMLElement>('[aria-current="page"]');
     if (sidebar instanceof HTMLElement && link && sidebar.clientHeight) {
       const box = sidebar.getBoundingClientRect(),
-        row = link.parentElement!;
+        row = link.parentElement!,
+        rows = [...row.parentElement!.children];
+      // A closing section list may still be animating; measure the rows as they will sit once it has collapsed.
+      const above = (count: number) =>
+        rows.slice(0, count).reduce((sum, item) => sum + (item.firstElementChild as HTMLElement).offsetHeight, 0);
       const heading = sidebar.querySelector('h2')?.offsetHeight ?? 0,
-        bounds = link.getBoundingClientRect();
-      if (bounds.top < box.top + heading || bounds.bottom > box.bottom)
-        sidebar.scrollTop += (row.previousElementSibling ?? row).getBoundingClientRect().top - box.top - heading;
+        start = row.parentElement!.getBoundingClientRect().top - box.top,
+        index = rows.indexOf(row),
+        top = start + above(index);
+      if (top < heading || top + link.offsetHeight > sidebar.clientHeight)
+        sidebar.scrollTop += start + above(Math.max(0, index - 1)) - heading;
     }
-  }, [enhanced, active]);
+  }, [enhanced, menu]);
 
   useEffect(() => {
     if (!enhanced || !active) return;
@@ -217,6 +236,7 @@ export function useReader(chapters: Chapter[]) {
   return {
     enhanced,
     active,
+    menu,
     section,
     progress,
     place,

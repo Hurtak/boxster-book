@@ -1706,11 +1706,11 @@ test('reader navigation, sources and browser history preserve chapter context', 
     await page.waitForURL(/#book$/);
     assert.match(await chapter.locator('h1').innerText(), /Brakes and stability/);
     assert.equal(await page.locator('.book-sidebar [aria-current="page"]').count(), 1);
-    assert.ok(await page.locator('.book-sidebar .chapter-sections').isVisible());
+    assert.ok(await page.locator('.book-sidebar li:has(> [aria-current="page"]) .chapter-sections').isVisible());
     const notes = chapter.locator('details.chapter-notes');
     assert.equal(await notes.evaluate((element: HTMLDetailsElement) => element.open), false);
     await page
-      .locator('.book-sidebar .chapter-sections')
+      .locator('.book-sidebar li:has(> [aria-current="page"]) .chapter-sections')
       .getByRole('link', { name: 'Notes and sources', exact: true })
       .click();
     await page.waitForFunction(
@@ -1982,7 +1982,7 @@ test('chapters number their own notes, list their sections in the contents and o
     assert.match(await chapter.locator('.notes-count').innerText(), /^\d+ notes$/);
     await page.getByRole('button', { name: 'Contents', exact: true }).click();
     const dialog = page.getByRole('dialog', { name: 'Contents', exact: true });
-    const sections = dialog.locator('.chapter-sections a');
+    const sections = dialog.locator('li:has(> [aria-current="page"]) .chapter-sections a');
     assert.equal(await sections.count(), await chapter.locator(':scope > .level3, :scope > .chapter-notes').count());
     await dialog.getByRole('link', { name: 'ABS and PSM', exact: true }).click();
     await dialog.waitFor({ state: 'hidden' });

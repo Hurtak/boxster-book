@@ -26,7 +26,7 @@ export function BookApp({
   const navigation = (
     <ChapterNavigation
       chapters={chapters}
-      active={active}
+      active={reader.menu}
       section={reader.section}
       onNavigate={reader.navigateFromMenu}
     />
