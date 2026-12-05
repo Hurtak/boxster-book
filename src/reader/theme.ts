@@ -18,6 +18,6 @@ export function initializeTheme(storageKey: string, requested?: ThemePreference)
   const root = document.documentElement;
   root.dataset.theme = theme;
   root.style.colorScheme = preference === 'system' ? 'light dark' : preference;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#111815' : '#f1f3f2');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#0f1512' : '#edf0ed');
   return preference;
 }

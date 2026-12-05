@@ -220,8 +220,8 @@ test('a saved dark theme is applied before the reader bundle loads', async () =>
     await page.locator('#reader-loading').waitFor();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     assert.equal(await page.locator('html').evaluate((e) => e.classList.contains('reader-enhanced')), false);
-    assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(17, 24, 21)');
-    assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#111815');
+    assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(15, 21, 18)');
+    assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#0f1512');
     await page.screenshot({ path: resolve(previews, 'dark-before-hydration.png') });
     release();
     await page.locator('html.reader-enhanced:not([data-reader-pending])').waitFor();
@@ -254,11 +254,11 @@ test('the colour theme works without storage and the no-JavaScript and print edi
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
     await page.emulateMedia({ media: 'print' });
     assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(255, 255, 255)');
-    assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).color), 'rgb(28, 40, 35)');
+    assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).color), 'rgb(23, 32, 27)');
     assert.equal(await page.locator('#book > section.level2:visible').count(), chapterCount);
     assert.equal(await page.locator('.viewer-bar').isVisible(), false);
     await page.emulateMedia({ media: 'screen' });
-    assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(17, 24, 21)');
+    assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(15, 21, 18)');
   } finally {
     await context.close();
   }
@@ -266,7 +266,7 @@ test('the colour theme works without storage and the no-JavaScript and print edi
   try {
     const page = await staticContext.newPage();
     await page.goto(site);
-    assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(17, 24, 21)');
+    assert.equal(await page.locator('body').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(15, 21, 18)');
     assert.equal(await page.locator('#book > section.level2:visible').count(), chapterCount);
     assert.equal(await page.locator('.theme-picker').isVisible(), false);
     await page.emulateMedia({ media: 'print' });
@@ -327,8 +327,8 @@ test('the dark reader, theme picker and diagrams fit phone, tablet and desktop l
       const chapter = page.locator('#book > section.level2:not([hidden])');
       await chapter.waitFor();
       await page.locator('html:not([data-reader-pending])').waitFor();
-      assert.equal(await chapter.evaluate((e) => getComputedStyle(e).color), 'rgb(229, 236, 231)');
-      assert.equal(await page.locator('#book').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(24, 32, 28)');
+      assert.equal(await chapter.evaluate((e) => getComputedStyle(e).color), 'rgb(221, 231, 224)');
+      assert.equal(await page.locator('#book').evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(21, 28, 24)');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.screenshot({ path: resolve(previews, `dark-chapter-${width}.png`) });
       for (const name of ['brake-explorer', 'caliper-pressure']) {
@@ -2027,12 +2027,12 @@ test('cover and chapter reflow from a small phone to a wide desktop, with bundle
       assert.equal(await page.getByRole('button', { name: /(?:Increase|Decrease) text size/ }).count(), 0);
       assert.equal(
         await page.locator('body').evaluate((element: Element) => parseFloat(getComputedStyle(element).fontSize)),
-        width <= 600 ? 16 : 18,
+        width <= 600 ? 16 : 17,
         'Legacy text-size preferences must not override the responsive reading size',
       );
       assert.ok(
         await page.evaluate(
-          () => document.fonts.check('20px "Source Serif 4"') && document.fonts.check('16px "Source Sans 3"'),
+          () => document.fonts.check('17px "IBM Plex Sans"') && document.fonts.check('13px "IBM Plex Mono"'),
         ),
         'Reading fonts must be bundled with the book',
       );

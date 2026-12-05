@@ -1,17 +1,39 @@
 @font-face {
-  font-family: 'Source Serif 4';
+  font-family: 'IBM Plex Sans';
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 100 700;
   font-display: swap;
-  src: url('../assets/fonts/source-serif-4.woff2') format('woff2');
+  src: url('../assets/fonts/ibm-plex-sans.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Source Serif 4';
+  font-family: 'IBM Plex Sans';
   font-style: italic;
-  font-weight: 400 600;
+  font-weight: 100 700;
   font-display: swap;
-  src: url('../assets/fonts/source-serif-4-italic.woff2') format('woff2');
+  src: url('../assets/fonts/ibm-plex-sans-italic.woff2') format('woff2');
 }
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/ibm-plex-mono-600.woff2') format('woff2');
+}
+/* Diagram labels and controls keep the face they were drawn with. */
 @font-face {
   font-family: 'Source Sans 3';
   font-style: normal;
@@ -19,26 +41,44 @@
   font-display: swap;
   src: url('../assets/fonts/source-sans-3.woff2') format('woff2');
 }
+/* Mono Manual: an engineer's typed notebook. Monospaced labels and chrome, a plain sans reading column. */
 :root {
   color-scheme: light;
-  --ground: #f1f3f2;
-  --paper: #fff;
-  --ink: #1c2823;
-  --muted: #526159;
-  --rule: #d5dcd8;
-  --tone: #e2e7e4;
-  --current: #dfe9e3;
-  --focus: #174b3d;
-  --hover: #e5eae7;
-  --button-hover: #d3dbd6;
-  --focus-hover: #103b2f;
+  --ground: #edf0ed;
+  --paper: #fafbfa;
+  --ink: #17201b;
+  --muted: #55635b;
+  --rule: #c2ccc5;
+  --tone: #dfe5e0;
+  --current: #dcebe2;
+  --focus: #1b6a4c;
+  --hover: #e2e8e3;
+  --button-hover: #d2dbd4;
+  --focus-hover: #145139;
   --control-rule: #a5b2aa;
+  /* Hard frames around plates, tables and boxes, and the fill of small labels. */
+  --edge: #17201b;
+  --tag: #17201b;
   /* Technical artwork retains its authored ink and colour coding. */
   --illustration-paper: #f1f3f2;
   --illustration-ink: #1c2823;
-  --ui: 'Source Sans 3', system-ui, sans-serif;
-  --text: 'Source Serif 4', Georgia, serif;
-  --reading-size: 18px;
+  /* Diagrams and photographic plates keep the palette they were drawn against. */
+  --diagram-ground: #f1f3f2;
+  --diagram-paper: #fff;
+  --diagram-ink: #1c2823;
+  --diagram-muted: #526159;
+  --diagram-rule: #d5dcd8;
+  --diagram-tone: #e2e7e4;
+  --diagram-current: #dfe9e3;
+  --diagram-focus: #174b3d;
+  --diagram-hover: #e5eae7;
+  --diagram-button-hover: #d3dbd6;
+  --diagram-focus-hover: #103b2f;
+  --diagram-control-rule: #a5b2aa;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ui: var(--mono);
+  --text: 'IBM Plex Sans', system-ui, sans-serif;
+  --reading-size: 17px;
   --bar: 72px;
   --sheet-padding: 48px;
   --frame: 32px;
@@ -46,36 +86,80 @@
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --ground: #111815;
-  --paper: #18201c;
-  --ink: #e5ece7;
-  --muted: #adc0b4;
-  --rule: #3b4d42;
-  --tone: #26382f;
-  --current: #263e32;
-  --focus: #9dceb4;
-  --hover: #22342b;
-  --button-hover: #344c3e;
-  --focus-hover: #b7dfc7;
+  --ground: #0f1512;
+  --paper: #151c18;
+  --ink: #dde7e0;
+  --muted: #8fa397;
+  --rule: #2b3931;
+  --tone: #1c2722;
+  --current: #1a3025;
+  --focus: #6fcf9a;
+  --hover: #1b2620;
+  --button-hover: #26362d;
+  --focus-hover: #8fdcb1;
   --control-rule: #647b6d;
+  --edge: #8fa397;
+  --tag: #6fcf9a;
+  --diagram-ground: #111815;
+  --diagram-paper: #18201c;
+  --diagram-ink: #e5ece7;
+  --diagram-muted: #adc0b4;
+  --diagram-rule: #3b4d42;
+  --diagram-tone: #26382f;
+  --diagram-current: #263e32;
+  --diagram-focus: #9dceb4;
+  --diagram-hover: #22342b;
+  --diagram-button-hover: #344c3e;
+  --diagram-focus-hover: #b7dfc7;
+  --diagram-control-rule: #647b6d;
 }
 /* CSS alone follows the device when scripting is unavailable. */
 @media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --ground: #111815;
-    --paper: #18201c;
-    --ink: #e5ece7;
-    --muted: #adc0b4;
-    --rule: #3b4d42;
-    --tone: #26382f;
-    --current: #263e32;
-    --focus: #9dceb4;
-    --hover: #22342b;
-    --button-hover: #344c3e;
-    --focus-hover: #b7dfc7;
+    --ground: #0f1512;
+    --paper: #151c18;
+    --ink: #dde7e0;
+    --muted: #8fa397;
+    --rule: #2b3931;
+    --tone: #1c2722;
+    --current: #1a3025;
+    --focus: #6fcf9a;
+    --hover: #1b2620;
+    --button-hover: #26362d;
+    --focus-hover: #8fdcb1;
     --control-rule: #647b6d;
+    --edge: #8fa397;
+    --tag: #6fcf9a;
+    --diagram-ground: #111815;
+    --diagram-paper: #18201c;
+    --diagram-ink: #e5ece7;
+    --diagram-muted: #adc0b4;
+    --diagram-rule: #3b4d42;
+    --diagram-tone: #26382f;
+    --diagram-current: #263e32;
+    --diagram-focus: #9dceb4;
+    --diagram-hover: #22342b;
+    --diagram-button-hover: #344c3e;
+    --diagram-focus-hover: #b7dfc7;
+    --diagram-control-rule: #647b6d;
   }
+}
+.book-diagram,
+.image-plate {
+  --ground: var(--diagram-ground);
+  --paper: var(--diagram-paper);
+  --ink: var(--diagram-ink);
+  --muted: var(--diagram-muted);
+  --rule: var(--diagram-rule);
+  --tone: var(--diagram-tone);
+  --current: var(--diagram-current);
+  --focus: var(--diagram-focus);
+  --hover: var(--diagram-hover);
+  --button-hover: var(--diagram-button-hover);
+  --focus-hover: var(--diagram-focus-hover);
+  --control-rule: var(--diagram-control-rule);
+  --ui: 'Source Sans 3', system-ui, sans-serif;
 }
 :root[data-view='cover'] {
   --frame-width: 1104px;
@@ -187,20 +271,25 @@ button:disabled {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
+  border-bottom: 1px dashed var(--muted);
   background: var(--ground);
-  font: 16px/1.3 var(--ui);
+  font: 14px/1.3 var(--ui);
 }
 .book-name {
   color: var(--ink);
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   text-decoration: none;
 }
 .book-name span {
   margin-left: 16px;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 13px;
   font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .reader-tools {
   display: flex;
@@ -215,6 +304,9 @@ button:disabled {
   border: 0;
   color: var(--ink);
   background: transparent;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 .viewer-bar button:hover:not(:disabled),
 .dialog-header button:hover {
@@ -240,6 +332,9 @@ button:disabled {
   padding: 8px 12px;
   list-style: none;
   cursor: pointer;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 .theme-picker > summary::-webkit-details-marker {
   display: none;
@@ -291,10 +386,12 @@ button:disabled {
 .print-book {
   min-height: 44px;
   padding: 12px 16px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--ink);
   color: var(--ink);
   background: var(--paper);
-  font: 600 16px/1.3 var(--ui);
+  font: 600 14px/1.3 var(--ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .print-book:hover:not(:disabled) {
   border-color: var(--focus);
@@ -336,16 +433,22 @@ button:disabled {
   max-height: calc(100dvh - var(--bar) - 48px);
   overflow-y: auto;
   scrollbar-width: thin;
-  font: 16px/1.4 var(--ui);
+  font: 13.5px/1.4 var(--ui);
 }
 .book-sidebar h2 {
   margin: 0;
-  padding-bottom: 12px;
-  font: 600 20px/1.3 var(--ui);
+  padding: 4px 0 12px;
+  font: 600 13px/1.3 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   position: sticky;
   top: 0;
   z-index: 1;
   background: var(--ground);
+}
+.book-sidebar h2::before {
+  content: '// ';
+  color: var(--focus);
 }
 nav ul,
 nav ol {
@@ -367,12 +470,13 @@ nav li {
 }
 .book-sidebar nav > ul > li::before,
 .contents-dialog nav > ul > li::before {
-  content: counter(chapter);
+  content: counter(chapter, decimal-leading-zero);
   position: absolute;
   top: 10px;
   left: 4px;
   width: 28px;
   color: var(--muted);
+  font: 13.5px/21px var(--ui);
   font-variant-numeric: tabular-nums;
   text-align: right;
   pointer-events: none;
@@ -383,6 +487,7 @@ nav li {
   min-height: 44px;
   padding: 10px 12px 10px 44px;
   color: var(--muted);
+  font: 15px/1.4 var(--text);
   text-decoration: none;
 }
 .book-sidebar nav a:hover,
@@ -420,11 +525,11 @@ nav > ul > li:has(> .chapter-sections) {
   margin: 0 12px 0 44px;
 }
 :is(.book-sidebar, .contents-dialog) .chapter-sections a {
-  min-height: 36px;
-  padding: 7px 0 7px 12px;
-  border-left: 2px solid var(--rule);
+  min-height: 34px;
+  padding: 6px 0 6px 12px;
+  border-left: 1px dashed var(--muted);
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
 }
 .contents-dialog .chapter-sections a {
   min-height: 44px;
@@ -435,8 +540,10 @@ nav > ul > li:has(> .chapter-sections) {
   background: none;
 }
 :is(.book-sidebar, .contents-dialog) .chapter-sections a[aria-current='location'] {
+  padding-left: 10px;
+  border-left: 3px solid var(--focus);
   color: var(--focus);
-  border-left-color: var(--focus);
+  background: var(--current);
   font-weight: 600;
 }
 #book {
@@ -455,7 +562,7 @@ h4,
 h5,
 h6 {
   color: var(--ink);
-  font-family: var(--ui);
+  font-family: var(--text);
   font-weight: 600;
   line-height: 1.18;
   text-wrap: balance;
@@ -463,38 +570,62 @@ h6 {
 }
 h1 {
   margin: 0 0 16px;
-  font-size: 44px;
-  letter-spacing: -0.025em;
+  font-size: 42px;
+  letter-spacing: -0.02em;
 }
+/* Sections are numbered within their chapter, e.g. 5.2; each chapter resets both counters inline. */
 .level2 {
   margin-bottom: 48px;
 }
+.level3 {
+  counter-increment: book-section;
+}
 .level2 > h2 {
   margin: 0 0 16px;
-  font-size: 40px;
+  font-size: 38px;
   letter-spacing: -0.02em;
 }
 .chapter-meta {
   margin: 0 0 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--muted);
   color: var(--muted);
-  font: 16px/1.45 var(--ui);
+  font: 13px/1.45 var(--ui);
 }
 h3,
 .level3 > h2 {
   margin: 56px 0 16px;
-  font-size: 28px;
+  font-size: 26px;
   line-height: 1.3;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+}
+.level3 > :is(h2, h3):first-child {
+  padding-top: 20px;
+  border-top: 1px dashed var(--muted);
+}
+.level3 > :is(h2, h3):first-child::before {
+  content: counter(book-chapter) '.' counter(book-section);
+  display: inline-block;
+  margin-right: 14px;
+  color: var(--focus);
+  font: 500 0.6em var(--ui);
+  letter-spacing: 0;
+  vertical-align: 0.2em;
 }
 .level4 > h3 {
   margin: 32px 0 12px;
-  font-size: 22px;
+  font-size: 20px;
+}
+.level4 > :is(h3, h4):first-child::before {
+  content: '> ';
+  color: var(--focus);
+  font-family: var(--ui);
 }
 h4,
 h5,
 h6 {
   margin: 32px 0 12px;
-  font-size: 22px;
+  font-size: 19px;
   line-height: 1.4;
 }
 p,
@@ -575,47 +706,77 @@ figcaption {
   color: var(--muted);
   font: 16px/1.5 var(--ui);
 }
+/* Photographs sit in a ruled frame with a typed caption strip; diagram posters keep their own mount. */
+#book figure:not(.cover-illustration, .diagram-static) {
+  --plate-block: 24px;
+  --plate-inline: 24px;
+  padding: var(--plate-block) var(--plate-inline);
+  border: 1px solid var(--edge);
+}
+#book figure:not(.cover-illustration, .diagram-static) > figcaption {
+  margin: var(--plate-block) calc(-1 * var(--plate-inline)) calc(-1 * var(--plate-block));
+  padding: 12px 16px;
+  border-top: 1px solid var(--edge);
+  background: var(--paper);
+  font: 13px/1.6 var(--mono);
+}
 /* Manuscript source lines immediately follow their illustrated figure. */
 figure + p:has(> em:only-child) {
   margin-top: -20px;
   color: var(--muted);
-  font: 16px/1.5 var(--ui);
+  font: 13px/1.6 var(--ui);
 }
 figure + p > em:only-child {
   font-style: normal;
 }
 
+/* Fully gridded tables: a hard outer frame, light inner rules and typed column heads. */
 table {
   display: block;
+  width: fit-content;
   max-width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--edge);
   border-collapse: collapse;
-  font: 16px/1.5 var(--ui);
+  font: 14px/1.5 var(--text);
   font-variant-numeric: tabular-nums;
 }
 th,
 td {
-  padding: 12px;
+  padding: 9px 12px;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--rule);
+  border: 1px solid var(--rule);
+}
+:is(th, td):first-child {
+  border-left: 0;
+}
+:is(th, td):last-child {
+  border-right: 0;
+}
+thead th {
+  border-top: 0;
+}
+tbody tr:last-child > * {
+  border-bottom: 0;
 }
 th {
-  font-weight: 600;
-  background: var(--ground);
+  font: 500 12px/1.4 var(--ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--tone);
 }
-td:first-child,
-th:first-child {
-  padding-left: 8px;
+thead th {
+  border-bottom-color: var(--edge);
 }
 
 /* Notes */
 .chapter-notes {
   margin-top: 56px;
   padding: 0 24px;
+  border: 1px solid var(--rule);
   color: var(--muted);
-  background: var(--ground);
-  font: 16px/1.6 var(--ui);
+  font: 13px/1.65 var(--ui);
 }
 .chapter-notes > summary {
   display: flex;
@@ -651,8 +812,9 @@ th:first-child {
 .chapter-notes > summary h2 {
   margin: 0;
   color: inherit;
-  font-size: 24px;
-  line-height: 1.3;
+  font: 600 13px/1.3 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .notes-count {
   margin-left: auto;
@@ -675,14 +837,30 @@ th:first-child {
 
 /* Optional calculations and illustrated reference plates use the book's own type. */
 .technical-detail {
-  margin-block: 24px;
-  padding: 16px 20px;
-  background: var(--ground);
+  position: relative;
+  margin-block: 36px 24px;
+  padding: 20px 20px 16px;
+  border: 1px dashed var(--edge);
+}
+.technical-detail::before {
+  content: 'Technical detail';
+  position: absolute;
+  top: -11px;
+  left: 14px;
+  padding: 2px 8px;
+  color: var(--paper);
+  background: var(--tag);
+  font: 500 11.5px/1.4 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .technical-detail > summary {
   min-height: 44px;
   cursor: pointer;
-  font: 600 18px/1.45 var(--ui);
+  font: 600 16px/1.45 var(--text);
+}
+.technical-detail strong {
+  font: 500 0.92em var(--ui);
 }
 .technical-detail[open] > summary {
   margin-bottom: 16px;
@@ -700,7 +878,15 @@ th:first-child {
   min-width: 0;
   margin: 0;
   padding: 0;
+  border: 0;
   background: transparent;
+}
+#book .reference-atlas > figure > figcaption {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 13px/1.5 var(--ui);
 }
 .reference-atlas img {
   width: 100%;
@@ -710,7 +896,7 @@ th:first-child {
 .reference-atlas figcaption {
   margin-top: 8px;
   padding: 0;
-  font: 16px/1.4 var(--ui);
+  font: 13px/1.5 var(--ui);
 }
 .reference-atlas figcaption strong {
   display: block;
@@ -743,18 +929,18 @@ th:first-child {
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   margin-top: 56px;
-  font: 600 18px/1.35 var(--ui);
+  font: 600 16px/1.35 var(--text);
 }
 .chapter-pagination a {
   display: block;
   padding: 20px 24px;
+  border: 1px solid var(--edge);
   color: var(--ink);
-  background: var(--ground);
   text-decoration: none;
 }
 .chapter-pagination a:hover {
   color: var(--focus);
-  background: var(--tone);
+  background: var(--current);
 }
 .chapter-pagination .next {
   grid-column: 2;
@@ -764,8 +950,9 @@ th:first-child {
   display: block;
   margin-bottom: 6px;
   color: var(--muted);
-  font-size: 16px;
-  font-weight: 400;
+  font: 400 12px/1.4 var(--ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .planned-chapter {
   min-height: 45vh;
@@ -787,15 +974,15 @@ th:first-child {
 .book-cover h1 {
   margin-bottom: 0;
   font-family: var(--text);
-  font-size: clamp(44px, 6.4vw, 88px);
-  font-weight: 500;
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 600;
   line-height: 1.02;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
 }
 .cover-subtitle {
   margin: 16px 0 0;
   color: var(--muted);
-  font: 26px/1.35 var(--ui);
+  font: 18px/1.35 var(--ui);
 }
 /* Crop the surrounding sky and road while keeping the whole car in view. */
 .cover-illustration {
@@ -811,7 +998,7 @@ th:first-child {
 }
 .cover-intro > p:first-child {
   max-width: 40em;
-  font-size: max(var(--reading-size), 22px);
+  font-size: max(var(--reading-size), 20px);
   line-height: 1.55;
 }
 .cover-actions {
@@ -829,7 +1016,9 @@ th:first-child {
   color: var(--paper);
   background: var(--focus);
   text-decoration: none;
-  font: 600 18px/1.35 var(--ui);
+  font: 600 14px/1.35 var(--ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .start-reading:hover {
   background: var(--focus-hover);
@@ -839,12 +1028,14 @@ th:first-child {
   padding: 6px 0;
   color: var(--ink);
   text-decoration: none;
-  font: 18px/1.35 var(--ui);
+  font: 15px/1.4 var(--text);
 }
 .continue-reading span {
   display: block;
   color: var(--focus);
-  font-weight: 600;
+  font: 600 13px/1.6 var(--ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .continue-reading:hover {
   color: var(--focus);
@@ -852,7 +1043,7 @@ th:first-child {
 .book-cover .manuscript-note {
   margin: 24px 0 0;
   color: var(--muted);
-  font: 16px/1.5 var(--ui);
+  font: 13px/1.5 var(--ui);
 }
 .cover-author {
   display: flex;
@@ -862,7 +1053,7 @@ th:first-child {
   gap: 20px 32px;
   margin-top: 64px;
   padding-top: 32px;
-  border-top: 1px solid var(--rule);
+  border-top: 1px dashed var(--muted);
 }
 .cover-author-label {
   margin: 0;
@@ -884,7 +1075,7 @@ th:first-child {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  font: 500 15px/1.3 var(--ui);
+  font: 500 13px/1.3 var(--ui);
 }
 .cover-author-links a {
   display: inline-flex;
@@ -920,15 +1111,18 @@ th:first-child {
 }
 .available-chapters h2 {
   margin: 0 0 16px;
-  font-size: 28px;
-  line-height: 1.3;
+  font: 600 13px/1.3 var(--ui);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .available-chapters ol {
   columns: 2 320px;
   column-gap: 32px;
+  border-top: 1px solid var(--edge);
 }
 .available-chapters li {
   position: relative;
+  border-bottom: 1px dashed var(--rule);
   break-inside: avoid;
 }
 .available-chapters li::before {
@@ -938,7 +1132,7 @@ th:first-child {
   left: 0;
   width: 28px;
   color: var(--muted);
-  font: 18px/1.35 var(--ui);
+  font: 13px/24px var(--ui);
   font-variant-numeric: tabular-nums;
   text-align: right;
   pointer-events: none;
@@ -949,7 +1143,7 @@ th:first-child {
   padding: 12px 72px 12px 44px;
   color: var(--ink);
   text-decoration: none;
-  font: 18px/1.35 var(--ui);
+  font: 500 17px/24px var(--text);
 }
 .available-chapters a:hover {
   color: var(--focus);
@@ -960,7 +1154,7 @@ th:first-child {
   top: 12px;
   right: 12px;
   color: var(--muted);
-  font: 16px/1.5 var(--ui);
+  font: 13px/24px var(--ui);
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
@@ -1070,7 +1264,7 @@ body:has(.contents-dialog[open]) {
     padding: 6px var(--sheet-padding);
   }
   .book-name {
-    font-size: 18px;
+    font-size: 14px;
   }
   .book-name span {
     display: none;
@@ -1095,16 +1289,16 @@ body:has(.contents-dialog[open]) {
     padding-block: 32px;
   }
   .book-cover h1 {
-    font-size: 48px;
+    font-size: 44px;
   }
   .cover-subtitle {
-    font-size: 22px;
+    font-size: 16px;
   }
   .cover-illustration {
     margin-block: 24px;
   }
   .cover-intro > p:first-child {
-    font-size: max(var(--reading-size), 19px);
+    font-size: max(var(--reading-size), 18px);
   }
   .start-reading {
     width: 100%;
@@ -1126,17 +1320,17 @@ body:has(.contents-dialog[open]) {
   }
   h3,
   .level3 > h2 {
-    font-size: 25px;
+    font-size: 23px;
     margin-top: 48px;
   }
   .level4 > h3 {
-    font-size: 21px;
+    font-size: 19px;
     margin-top: 32px;
   }
   h4,
   h5,
   h6 {
-    font-size: 21px;
+    font-size: 18px;
   }
   .chapter-meta {
     margin-bottom: 28px;
@@ -1153,20 +1347,20 @@ body:has(.contents-dialog[open]) {
     margin: 24px var(--sheet-padding);
   }
   #book figure:not(.cover-illustration, .diagram-static) {
+    --plate-block: 20px;
+    --plate-inline: var(--sheet-padding);
     margin-inline: calc(-1 * var(--sheet-padding));
-    padding: 20px var(--sheet-padding);
+    border-inline: 0;
   }
   .chapter-notes {
     margin-inline: calc(-1 * var(--sheet-padding));
     padding-inline: var(--sheet-padding);
-  }
-  .chapter-notes > summary h2 {
-    font-size: 22px;
+    border-inline: 0;
   }
   .reader-enhanced .chapter-pagination:not([hidden]) {
     gap: 8px;
     margin-inline: calc(-1 * var(--sheet-padding));
-    font-size: 17px;
+    font-size: 15px;
   }
   .chapter-pagination a {
     padding: 16px var(--sheet-padding);
@@ -1197,26 +1391,40 @@ body:has(.contents-dialog[open]) {
     content: counter(page);
     color: #526159;
     font:
-      9pt 'Source Sans 3',
-      sans-serif;
+      8pt 'IBM Plex Mono',
+      monospace;
   }
 }
 @media print {
   :root,
   :root[data-theme] {
     color-scheme: light !important;
-    --ground: #f1f3f2;
+    --ground: #edf0ed;
     --paper: #fff;
-    --ink: #1c2823;
-    --muted: #526159;
-    --rule: #d5dcd8;
-    --tone: #e2e7e4;
-    --current: #dfe9e3;
-    --focus: #174b3d;
-    --hover: #e5eae7;
-    --button-hover: #d3dbd6;
-    --focus-hover: #103b2f;
+    --ink: #17201b;
+    --muted: #55635b;
+    --rule: #c2ccc5;
+    --tone: #dfe5e0;
+    --current: #dcebe2;
+    --focus: #1b6a4c;
+    --hover: #e2e8e3;
+    --button-hover: #d2dbd4;
+    --focus-hover: #145139;
     --control-rule: #a5b2aa;
+    --edge: #17201b;
+    --tag: #17201b;
+    --diagram-ground: #f1f3f2;
+    --diagram-paper: #fff;
+    --diagram-ink: #1c2823;
+    --diagram-muted: #526159;
+    --diagram-rule: #d5dcd8;
+    --diagram-tone: #e2e7e4;
+    --diagram-current: #dfe9e3;
+    --diagram-focus: #174b3d;
+    --diagram-hover: #e5eae7;
+    --diagram-button-hover: #d3dbd6;
+    --diagram-focus-hover: #103b2f;
+    --diagram-control-rule: #a5b2aa;
   }
   html,
   body {
@@ -1340,8 +1548,15 @@ body:has(.contents-dialog[open]) {
   }
   #book figure:not(.cover-illustration) {
     padding: 0;
+    border: 0;
     background: none;
     break-inside: avoid;
+  }
+  #book figure:not(.cover-illustration, .diagram-static) > figcaption {
+    margin: 8pt 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
   }
   #book figure:not(.cover-illustration) img {
     max-height: 190mm;
@@ -1376,6 +1591,7 @@ body:has(.contents-dialog[open]) {
   }
   .chapter-notes {
     padding: 0;
+    border: 0;
     background: none;
     font-size: 9.5pt;
     line-height: 1.5;
@@ -1397,8 +1613,13 @@ body:has(.contents-dialog[open]) {
     display: block;
   }
   .technical-detail {
+    margin-top: 24px;
     padding: 0;
+    border: 0;
     background: none;
+  }
+  .technical-detail::before {
+    content: none;
   }
   .technical-detail > summary {
     font-size: 11pt;

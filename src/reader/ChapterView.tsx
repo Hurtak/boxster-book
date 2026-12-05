@@ -47,6 +47,7 @@ export const ChapterView = memo(function ChapterView({
     <section
       id={chapter.id}
       className={`level2${chapter.planned ? ' planned-chapter' : ''}`}
+      style={{ counterReset: `book-chapter ${chapter.number} book-section` }}
       hidden={enhanced && !active}
     >
       <chapter.Component components={components} />

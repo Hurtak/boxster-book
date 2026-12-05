@@ -120,7 +120,7 @@ export function BookApp({
                       <li
                         key={c.id}
                         value={c.number}
-                        style={{ '--chapter-number': `"${c.number}"` } as React.CSSProperties}
+                        style={{ '--chapter-number': `"${String(c.number).padStart(2, '0')}"` } as React.CSSProperties}
                       >
                         <a href={'#' + c.id}>{c.title}</a>
                         <span className="toc-time">{c.minutes} min</span>
