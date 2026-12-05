@@ -1,6 +1,5 @@
 import { useEffect, useRef, type MouseEventHandler } from 'react';
 import type { Chapter } from '../book/types';
-import { PrintBook } from './PrintBook';
 
 export function sectionsFor(chapter: Chapter) {
   return [
@@ -81,7 +80,6 @@ export function ContentsDialog({
           Close
         </button>
       </div>
-      <PrintBook className="print-dialog" onPrepare={onClose} />
       <div className="dialog-navigation">{children}</div>
     </dialog>
   );

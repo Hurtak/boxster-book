@@ -300,10 +300,6 @@ button:disabled {
   border-color: var(--focus);
   background: var(--ground);
 }
-.print-dialog {
-  width: 100%;
-  margin-bottom: 20px;
-}
 .print-notice {
   font: 16px/1.5 var(--ui);
 }

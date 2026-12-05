@@ -1805,7 +1805,7 @@ test('chapter sources start collapsed, toggle by keyboard and expand for printin
     await page.close();
   }
 });
-test('Print whole book prepares every image from the cover and phone contents', async () => {
+test('Print whole book prepares every image from the cover on phone and desktop', async () => {
   for (const width of [390, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     try {
@@ -1823,18 +1823,17 @@ test('Print whole book prepares every image from the cover and phone contents', 
           dispatchEvent(new Event('afterprint'));
         };
       });
-      await page.goto(site + (width < 1000 ? '#brakes' : '#title'));
-      await page
-        .getByRole('heading', {
-          level: 1,
-          name: width < 1000 ? 'Brakes and stability systems' : 'Porsche Boxster 2.9',
-          exact: true,
-        })
-        .waitFor();
+      await page.goto(site + '#title');
+      await page.getByRole('heading', { level: 1, name: 'Porsche Boxster 2.9', exact: true }).waitFor();
       assert.equal(await page.locator('.viewer-bar').getByRole('button', { name: 'Print whole book' }).count(), 0);
       const title = await page.title(),
         hash = new URL(page.url()).hash;
-      if (width < 1000) await page.getByRole('button', { name: 'Contents', exact: true }).click();
+      if (width < 1000) {
+        await page.getByRole('button', { name: 'Contents', exact: true }).click();
+        const contents = page.getByRole('dialog', { name: 'Contents', exact: true });
+        assert.equal(await contents.getByRole('button', { name: 'Print whole book' }).count(), 0);
+        await contents.getByRole('button', { name: 'Close', exact: true }).click();
+      }
       await page.getByRole('button', { name: 'Print whole book', exact: true }).filter({ visible: true }).click();
       await page.waitForFunction(() => window.__bookPrint);
       const printed = await page.evaluate(() => window.__bookPrint!);

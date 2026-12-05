@@ -1,17 +1,14 @@
-import { useRef, useState, type MouseEvent } from 'react';
+import { useRef, useState } from 'react';
 
-export function PrintBook({ className = '', onPrepare }: { className?: string; onPrepare?: () => void }) {
+export function PrintBook() {
   const pending = useRef(false);
   const [preparing, setPreparing] = useState(false),
     [failed, setFailed] = useState(false);
-  const print = async (event: MouseEvent<HTMLButtonElement>) => {
+  const print = async () => {
     if (pending.current) return;
     pending.current = true;
     setPreparing(true);
     setFailed(false);
-    const dialog = event.currentTarget.closest('dialog');
-    if (dialog?.open) dialog.close();
-    onPrepare?.();
     try {
       await document.fonts.ready;
       await Promise.all(
@@ -29,13 +26,13 @@ export function PrintBook({ className = '', onPrepare }: { className?: string; o
     <>
       <button
         type="button"
-        className={`print-book enhanced-only ${className}`}
+        className="print-book enhanced-only"
         aria-label="Print whole book"
         title="Print all chapters, illustrations and sources, or choose Save as PDF"
         disabled={preparing}
         aria-busy={preparing}
-        onClick={(event) => {
-          void print(event);
+        onClick={() => {
+          void print();
         }}
       >
         {preparing ? 'Preparing…' : 'Print whole book'}
