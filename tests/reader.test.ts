@@ -8,12 +8,14 @@ declare global {
       dialog: boolean;
     };
     __THREE_DEVTOOLS__?: EventTarget;
+    __floorPlan?: HTMLCanvasElement;
     __bookFrame?: {
       count: number;
       image: string;
       camera: number[];
       objects: { name: string; matrix: number[]; visible: boolean }[];
     };
+    __bookScene?: Scene;
   }
 }
 import assert from 'node:assert/strict';
@@ -22,16 +24,36 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer, type Server } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { build } from 'esbuild';
-import { Browser, chromium, Page } from 'playwright-core';
-import type { WebGLRenderer } from 'three';
+import { Browser, chromium, type Locator, Page } from 'playwright-core';
+import type { Mesh, Scene, WebGLRenderer } from 'three';
 import { afterAll as after, afterEach, beforeAll as before, test } from 'vite-plus/test';
 import { discoverBook } from '../scripts/mdx/inventory';
+import { plainModels } from './plain-models';
 const root = resolve('dist');
 const previews = resolve(root, 'previews');
 const inventory = await discoverBook(resolve('book'), resolve('.'));
 const chapterCount = inventory.chapters.length;
 const diagramNames = Object.keys(inventory.diagrams);
+/** The tours from the whole car to the parts of a chapter. The one of the brakes has a scene of its own. */
+const componentTours = [
+  'body',
+  'engine',
+  'intake',
+  'fluids',
+  'manual',
+  'pdk',
+  'drivetrain',
+  'suspension',
+  'steering',
+  'roof',
+  'cabin',
+  'electrical',
+  'audio',
+  'protection',
+].map((name) => `${name}-explorer`);
 let browser: Browser, server: Server, preview: string, site: string;
+/** Opens pages that show the 3D figures in a look, as every reader finds them. */
+let openInLooks: Browser['newContext'];
 before(async () => {
   await mkdir(previews, { recursive: true });
   server = createServer(async (request, response) => {
@@ -77,6 +99,13 @@ before(async () => {
     headless: true,
     args: ['--enable-unsafe-swiftshader'],
   });
+  // All other pages, those of browser.newPage() too, show plain models.
+  openInLooks = browser.newContext.bind(browser);
+  browser.newContext = async (options) => {
+    const context = await openInLooks(options);
+    await plainModels(context);
+    return context;
+  };
 });
 after(async () => {
   try {
@@ -110,6 +139,19 @@ async function ready(page: Page, name: string | undefined) {
     name,
   );
   return figure;
+}
+/** Where a stage of a 3D figure stands on its slider: 0 is the whole car, 3 the exploded view. */
+async function stageMark(figure: Locator, stage: number) {
+  const { width, height } = (await figure.locator('.stage-slider').boundingBox())!;
+  return { x: 9 + (stage / 3) * (width - 18), y: height / 2 };
+}
+const pickStage = async (figure: Locator, stage: number) =>
+  figure.locator('.stage-slider').click({ position: await stageMark(figure, stage) });
+/** Chooses a style in the settings of a 3D figure, and leaves them open. */
+async function chooseStyle(figure: Locator, name: string) {
+  const cog = figure.getByRole('button', { name: 'Figure settings' });
+  if ((await cog.getAttribute('aria-expanded')) === 'false') await cog.click();
+  await figure.getByRole('group', { name: 'Style' }).getByRole('radio', { name }).check();
 }
 test('the colour theme follows the device, remembers an override and can return to automatic', async () => {
   const context = await browser.newContext({ colorScheme: 'dark', viewport: { width: 390, height: 844 } });
@@ -885,17 +927,35 @@ test.each([390, 1440].flatMap((width) => ['brake-explorer', 'roof-explorer'].map
       await page.goto(site);
       const figure = await ready(page, id);
       const tour = figure.locator('.assembly-tour');
-      const stages = tour.locator('.assembly-stages button');
-      const next = tour.locator('.assembly-next');
+      const line = tour.locator('.stage-slider');
       const slider = tour.getByRole('slider', { name: 'Explore the assembly', exact: true });
+      const back = tour.locator('.assembly-back');
+      const next = tour.locator('.assembly-next');
       const parts = tour.getByRole('group', { name: 'Inspect a component', exact: true });
-      const activate = async (button: import('playwright-core').Locator) =>
-        width < 600 ? button.tap() : button.click();
-      assert.equal(await stages.count(), 4);
-      const stageTops = await stages.evaluateAll((buttons) =>
-        buttons.map((button) => button.getBoundingClientRect().top),
-      );
-      assert.ok(Math.max(...stageTops) - Math.min(...stageTops) < 1, 'Stage controls align on one row');
+      const activate = async (target: Locator, position?: { x: number; y: number }) =>
+        width < 600 ? target.tap({ position }) : target.click({ position });
+      const stages = [
+        { value: '0', back: '', heading: 'Whole car\n1 of 4', next: 'X-ray →' },
+        { value: '30', back: '← Whole car', heading: 'X-ray\n2 of 4', next: 'Close-up →' },
+        { value: '65', back: '← X-ray', heading: 'Close-up\n3 of 4', next: 'Exploded →' },
+        { value: '100', back: '← Close-up', heading: 'Exploded\n4 of 4', next: 'Start again ↺' },
+      ];
+      const shows = async (stage: number, when: string) => {
+        const { value: _, ...row } = stages[stage];
+        const found = {
+          back: (await back.isVisible()) ? await back.innerText() : '',
+          heading: await tour.locator('.assembly-current').innerText(),
+          next: await next.innerText(),
+        };
+        assert.deepEqual(found, row, when);
+      };
+      /** How far along the line the handle stands, from 0 to 1. */
+      const handle = () =>
+        line.evaluate((element) => {
+          const { left, width } = element.getBoundingClientRect();
+          const round = element.querySelector('.stage-slider-handle')!.getBoundingClientRect();
+          return ((round.left + round.right) / 2 - left - 9) / (width - 18);
+        });
       assert.equal(await tour.locator('details, summary').count(), 0);
       assert.equal(await tour.getByRole('button', { name: 'Reset view', exact: true }).count(), 0);
       assert.equal(await parts.isVisible(), true);
@@ -911,41 +971,90 @@ test.each([390, 1440].flatMap((width) => ['brake-explorer', 'roof-explorer'].map
             Node.DOCUMENT_POSITION_FOLLOWING,
           );
         return (
-          follows('.assembly-stages', '.diagram-stage') &&
-          follows('.diagram-stage', '.assembly-navigation') &&
-          follows('.assembly-navigation', '.diagram-slider') &&
-          follows('.diagram-slider', '.assembly-caption') &&
+          follows('.diagram-stage', '.stage-slider') &&
+          follows('.stage-slider', '.assembly-navigation') &&
+          follows('.assembly-navigation', '.assembly-caption') &&
           follows('.assembly-caption', '.assembly-components')
         );
       });
       assert.equal(
         ordered,
         true,
-        'The model, navigation, slider, description and parts must follow the approved layout',
+        'The model, slider, navigation, description and parts must follow the approved layout',
       );
-      assert.equal(await slider.inputValue(), '65', 'Component tours open on their assembled subject');
+      assert.equal(await slider.inputValue(), '30', 'Component tours open on the X-ray');
+      await shows(1, 'at first');
       assert.equal(await tour.getByRole('button', { name: 'Locate this assembly in the whole car' }).count(), 0);
-      await activate(stages.first());
-      assert.equal(await slider.inputValue(), '0');
-      for (const value of ['30', '65', '100']) {
-        await activate(next);
+      for (const [stage, { value }] of stages.entries()) {
+        await activate(line, await stageMark(figure, stage));
         assert.equal(await slider.inputValue(), value);
+        assert.ok(Math.abs((await handle()) - stage / 3) < 0.005, 'The stages stand at even distances');
+        await shows(stage, 'after a tap on its mark');
+      }
+      await activate(next);
+      assert.equal(await slider.inputValue(), '0', 'The last button starts again');
+      for (const stage of [1, 2, 3]) {
+        await activate(next);
+        assert.equal(await slider.inputValue(), stages[stage].value);
         assert.equal(await next.evaluate((element) => getComputedStyle(element).backgroundColor), 'rgb(23, 75, 61)');
       }
-      assert.equal(await next.innerText(), 'Start again ↺');
-      await activate(next);
-      assert.equal(await slider.inputValue(), '0');
-      assert.equal(await tour.locator('.assembly-back').isDisabled(), true);
-      await activate(stages.nth(2));
-      assert.equal(await slider.inputValue(), '65');
-      assert.equal(await stages.nth(2).getAttribute('aria-current'), 'step');
+      for (const stage of [2, 1, 0]) {
+        await activate(back);
+        assert.equal(await slider.inputValue(), stages[stage].value);
+      }
+      assert.equal(
+        await next.evaluate((element) => element === document.activeElement),
+        true,
+        'Back leaves at the first stage and hands on the focus',
+      );
+      // A stage lasts until the next one is reached, and the last is only at the very end.
+      for (const [value, stage] of [
+        ['29.9', 0],
+        ['30.1', 1],
+        ['64.9', 1],
+        ['82', 2],
+        ['99.9', 2],
+        ['100', 3],
+      ] as const) {
+        await slider.fill(value);
+        await shows(stage, `at ${value}`);
+      }
       await slider.fill('45');
       await activate(next);
       assert.equal(await slider.inputValue(), '65', 'Next follows the current continuous slider position');
+      await slider.fill('82');
+      await activate(back);
+      assert.equal(await slider.inputValue(), '30', 'Back leads where it says');
+
+      await pickStage(figure, 2);
+      const box = (await line.boundingBox())!;
+      const start = await stageMark(figure, 2);
+      const drag = (x: number, y = 0) => page.mouse.move(box.x + x, box.y + start.y + y, { steps: 4 });
+      await drag(start.x + 5);
+      await page.mouse.down();
+      assert.equal(await slider.inputValue(), '65', 'A grip on its edge must not move the handle');
+      await drag(start.x + 5 + (box.width - 18) / 6, 30);
+      const between = Number(await slider.inputValue());
+      assert.ok(Math.abs(between - 82.5) < 1, `Halfway to the end: ${between}`);
+      await shows(2, 'while dragging on');
+      await drag(box.width - 9);
+      await shows(3, 'dragged to a few pixels before the end');
+      assert.equal(await handle(), 1);
+      await page.mouse.up();
+      await drag(start.x);
+      assert.equal(await slider.inputValue(), '100', 'Without a button the slider stays');
+      assert.equal(await slider.evaluate((element) => element === document.activeElement), true);
+      assert.equal(
+        await line.evaluate((element) => getComputedStyle(element).touchAction),
+        'pan-y',
+        'A finger that scrolls the page must be able to start on the slider',
+      );
       const part = parts.getByRole('button').last();
       await activate(part);
       assert.equal(await slider.inputValue(), '100');
       assert.equal(await part.getAttribute('aria-pressed'), 'true');
+      const name = (await part.innerText()).replace(/^\d+ /, '');
+      assert.equal(await tour.locator('.assembly-current').innerText(), name, 'A part is no stage and has no count');
       assert.equal(await tour.locator('.diagram-explanation').count(), 1);
       assert.equal(await tour.locator('.assembly-components p').count(), 0);
       const dimensions = await part.boundingBox();
@@ -1024,7 +1133,9 @@ test.each([
         assert.ok((await frame()).count > before, 'The slider must produce a fresh rendered frame');
       };
       // Capture each image after a controlled draw, before the browser clears
-      // the non-preserved WebGL back buffer for compositing.
+      // the non-preserved WebGL back buffer for compositing. Come from the far
+      // end, as the reset does: the camera ignores tiny changes of its limits.
+      await scrub('100');
       await scrub('0');
       const original = await imageHash();
       const originalFrame = await frame();
@@ -1032,14 +1143,22 @@ test.each([
       await page.clock.fastForward(20);
       assert.equal(await imageHash(), original, 'An unrelated callback must not overwrite the last rendered scene');
       assert.equal((await frame()).count, originalFrame.count, 'An unrelated callback does not render the scene');
-      await click('Exploded');
+      const handle = () =>
+        figure
+          .locator('.stage-slider')
+          .evaluate((element) => Number((element as HTMLElement).style.getPropertyValue('--at')));
+      assert.equal(await handle(), 0);
+      await pickStage(figure, 3);
       assert.equal(await stage.getAttribute('data-transitioning'), 'true');
       // Sample the required frames rather than PNG-encoding every intervening
       // software-rendered frame on the Ubuntu runner.
       await page.clock.fastForward(250);
       const halfway = await imageHash();
       assert.notEqual(halfway, original, `${id} at ${width}px must show an intermediate view`);
+      const travelled = await handle();
+      assert.ok(travelled > 0.1 && travelled < 0.9, `The handle keeps up with the picture: ${travelled}`);
       await page.clock.fastForward(450);
+      assert.equal(await handle(), 1);
       const exploded = await imageHash();
       assert.notEqual(exploded, halfway, `${id} at ${width}px must continue to the final view`);
       assert.equal(await stage.getAttribute('data-transitioning'), 'false');
@@ -1054,7 +1173,7 @@ test.each([
       await page.clock.fastForward(450);
       assert.notEqual(await imageHash(), focusHalfway, 'A component selection must animate its camera zoom');
       assert.equal(await stage.getAttribute('data-transitioning'), 'false');
-      await click('Whole car');
+      await pickStage(figure, 0);
       await page.clock.fastForward(100);
       await scrub('40');
       assert.equal(await stage.getAttribute('data-transitioning'), 'false', 'Direct slider input is immediate');
@@ -1062,8 +1181,8 @@ test.each([
       await page.clock.fastForward(700);
       assert.equal(await imageHash(), scrubbed, 'A cancelled transition must not override slider input');
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await click('Exploded');
-      await click('Start again ↺');
+      await pickStage(figure, 3);
+      await click('Start again');
       assert.equal(await stage.getAttribute('data-transitioning'), 'false');
       assert.equal(await figure.getByRole('slider').inputValue(), '0');
       await page.clock.fastForward(20);
@@ -1078,13 +1197,63 @@ test.each([
     }
   },
 );
+test.each([1, 2])(
+  'at X-ray a ghost is all that is left of the car around the subject of a tour (batch %s)',
+  { tags: ['diagram-tours'] },
+  async (batch) => {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+    try {
+      await page.addInitScript(() => {
+        // Keep the scene that the book has drawn last, without a test API in the book.
+        const devtools = (window.__THREE_DEVTOOLS__ = new EventTarget());
+        devtools.addEventListener('observe', (event) => {
+          const renderer = (event as CustomEvent<WebGLRenderer & { isWebGLRenderer?: boolean }>).detail;
+          if (!renderer.isWebGLRenderer) return;
+          const render = renderer.render.bind(renderer);
+          renderer.render = (scene, camera) => {
+            render(scene, camera);
+            if (scene.getObjectByName('reference-car')) window.__bookScene = scene as Scene;
+          };
+        });
+      });
+      await page.goto(preview);
+      /** The most that is shown of any surface of an object: 1 is solid, 0 is gone. */
+      const shown = (name: string) =>
+        page.evaluate((name) => {
+          const object = window.__bookScene!.getObjectByName(name);
+          if (!object) throw new Error(`Nothing in the scene is called ${name}`);
+          let most = 0;
+          object.traverseVisible((child) => {
+            const { material = [] } = child as Partial<Mesh>;
+            for (const { opacity } of [material].flat()) most = Math.max(most, opacity);
+          });
+          return most;
+        }, name);
+      const tours = ['brake-explorer', ...componentTours];
+      const batchSize = Math.ceil(tours.length / 2);
+      for (const name of tours.slice((batch - 1) * batchSize, batch * batchSize)) {
+        const figure = await ready(page, name);
+        assert.equal(await figure.locator('.diagram-interactive').getAttribute('data-progress'), '30');
+        const ghost = await shown('reference-car');
+        assert.ok(ghost > 0.02 && ghost < 0.2, `${name}: ${ghost} is left of some part of the car`);
+        // The brakes are a system: its lines and the brakes at the other wheels belong to the subject.
+        if (name === 'brake-explorer') assert.equal(await shown('brake-system'), 1);
+        await pickStage(figure, 2);
+        assert.equal(await shown('reference-car'), 0, `${name}: nothing is left of the car at Close-up`);
+        if (name === 'brake-explorer') assert.equal(await shown('brake-system'), 0);
+      }
+    } finally {
+      await page.close();
+    }
+  },
+);
 test('car tours can pan and stage navigation restores their original framing', async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, reducedMotion: 'reduce' });
   try {
     await page.goto(preview);
     for (const id of ['brake-explorer', 'roof-explorer']) {
       const figure = await ready(page, id);
-      await figure.getByRole('button', { name: 'Whole car', exact: true }).click();
+      await pickStage(figure, 0);
       const canvas = figure.locator('canvas');
       assert.match((await canvas.getAttribute('aria-label'))!, /Cmd\/Ctrl/);
       const imageHash = async () =>
@@ -1098,11 +1267,344 @@ test('car tours can pan and stage navigation restores their original framing', a
       await page.mouse.move(bounds.x + bounds.width / 2 + 80, bounds.y + bounds.height / 2 + 30, { steps: 5 });
       await page.mouse.up({ button: 'middle' });
       assert.notEqual(await imageHash(), original, `${id} must render the panned view`);
-      await figure.getByRole('button', { name: 'Whole car', exact: true }).click();
+      await pickStage(figure, 0);
       assert.equal(await imageHash(), original, `${id} must restore its authored view after panning`);
     }
   } finally {
     await page.close();
+  }
+});
+test.each([390, 1440])(
+  'a cog at the end of a 3D figure’s title opens its settings next to it (%i px)',
+  async (width) => {
+    const touch = width < 600;
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      hasTouch: touch,
+      isMobile: touch,
+      reducedMotion: 'reduce',
+    });
+    try {
+      const page = await context.newPage();
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.goto(preview);
+      // On a phone this title takes two lines.
+      const figure = await ready(page, 'suspension-explorer');
+      const cog = figure.getByRole('button', { name: 'Figure settings' });
+      const popup = figure.locator('.figure-settings-popup');
+      const press = (target: Locator, position?: { x: number; y: number }) =>
+        touch ? target.tap({ position }) : target.click({ position });
+      const shows = async (open: boolean, when: string) => {
+        assert.equal(await popup.isVisible(), open, when);
+        assert.equal(await cog.getAttribute('aria-expanded'), String(open), when);
+      };
+      await shows(false, 'at first');
+      await press(cog);
+      await shows(true, 'after a press on the cog');
+
+      const [title, button, drawing, settings, picture] = await Promise.all(
+        [
+          '.figure-title h4',
+          '.figure-settings button',
+          '.figure-settings svg',
+          '.figure-settings-popup',
+          '.diagram-stage',
+        ].map((part) =>
+          figure.locator(part).evaluate((element) => element.getBoundingClientRect().toJSON() as DOMRect),
+        ),
+      );
+      assert.ok(button.width >= 44 && button.height >= 44, 'The cog must leave a finger enough room');
+      assert.ok(Math.abs(drawing.right - picture.right) < 2, 'The cog must end where the picture ends');
+      assert.ok(
+        drawing.top > title.top && drawing.bottom < title.top + 28,
+        'The cog belongs on the title’s first line',
+      );
+      assert.ok(settings.left >= 0 && Math.abs(settings.right - picture.right) < 2);
+      assert.ok(
+        settings.top > title.bottom && settings.top < title.bottom + 12,
+        'The settings must open below the title',
+      );
+
+      const connections = figure.getByRole('checkbox', { name: 'Show connections' });
+      assert.equal(await figure.getByRole('group', { name: 'Style' }).getByRole('radio').count(), 4);
+      for (const words of ['Style', 'Show connections']) {
+        await press(popup.getByText(words, { exact: true }));
+        await shows(true, `after a press on ${words}`);
+      }
+      assert.equal(await connections.isChecked(), false);
+      // Safari leaves the cog without the focus when it is pressed.
+      const loseFocus = () => page.evaluate(() => (document.activeElement as HTMLElement).blur());
+      await loseFocus();
+      await shows(true, 'without the focus');
+      await page.keyboard.press('Escape');
+      await shows(false, 'after Escape');
+      assert.ok(await cog.evaluate((element) => element === document.activeElement), 'Escape leads back to the cog');
+      await page.keyboard.press('Enter');
+      await connections.focus();
+      await shows(true, 'while a setting has the focus');
+      await page.keyboard.press('Tab');
+      await shows(false, 'after the last setting');
+      await press(cog);
+      await loseFocus();
+      await press(figure.locator('canvas'), { x: 20, y: 20 });
+      await shows(false, 'after a press on the picture');
+      await press(cog);
+      await press(cog);
+      await shows(false, 'after another press on the cog');
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
+  },
+);
+test(
+  'the settings of a 3D figure give every figure another style, are remembered and leave the model as it was',
+  { timeout: 300_000 },
+  async () => {
+    const context = await openInLooks({
+      colorScheme: 'light',
+      viewport: { width: 390, height: 844 },
+      reducedMotion: 'reduce',
+    });
+    try {
+      const page = await context.newPage();
+      // A figure works out the shade around its parts for its first look, which is slow in software.
+      page.setDefaultTimeout(240_000);
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      page.on('console', (message) => {
+        // Drawing faults are only warnings. Without a graphics card there are also notes on its speed.
+        if (['error', 'warning'].includes(message.type()) && !message.text().includes('GL Driver Message'))
+          errors.push(message.text());
+      });
+      await page.goto(preview);
+      const figure = await ready(page, 'engine-explorer');
+      const picture = async (of = figure) => {
+        await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+        const canvas = of.locator('canvas');
+        return (await canvas.screenshot({ style: '.figure-settings-popup { visibility: hidden; }' })).toString(
+          'base64',
+        );
+      };
+      // A look refines its picture while nothing moves.
+      const finished = async (of: Locator) => {
+        for (let last = await picture(of); ;) {
+          const now = await picture(of);
+          if (now === last) return now;
+          last = now;
+        }
+      };
+      // Rendering in software does not repeat itself to the last bit, so rounding is allowed for.
+      const same = (a: string, b: string) =>
+        page.evaluate(
+          async (pictures) => {
+            const [a, b] = await Promise.all(
+              pictures.map(async (picture) => {
+                const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${picture}`)).blob());
+                const drawing = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+                drawing.drawImage(image, 0, 0);
+                return drawing.getImageData(0, 0, image.width, image.height).data;
+              }),
+            );
+            return a.length === b.length && a.every((value, i) => Math.abs(value - b[i]) <= 2);
+          },
+          [a, b],
+        );
+      const wearing = (look: string, tone: string) =>
+        figure.locator(`.diagram-stage[data-look="${look}"][data-tone="${tone}"]`).waitFor();
+      const chosen = (of: Locator) =>
+        of.locator('.figure-settings label:has([type="radio"]:checked)').allTextContents();
+      const plain = async (of: Locator) => {
+        await page.evaluate(() => (document.documentElement.dataset.figureLook = ''));
+        await of.locator('.diagram-stage:not([data-look])').waitFor();
+      };
+      assert.deepEqual(await chosen(figure), ['On its drawing'], 'Every reader starts with the first look');
+      await plain(figure);
+      assert.deepEqual(await chosen(figure), []);
+      // The parts have numbers here, and without the car the pictures take a fraction of the time.
+      await pickStage(figure, 2);
+      await figure.locator('.component-marker:visible').first().waitFor();
+      const model = await picture();
+      let last = model;
+      for (const { name, look, tone } of [
+        { name: 'On its drawing', look: 'plan', tone: 'light' },
+        { name: 'Comix', look: 'cel', tone: 'light' },
+        { name: 'Lamps on', look: 'lamps', tone: 'dark' },
+      ]) {
+        await chooseStyle(figure, name);
+        await wearing(look, tone);
+        assert.deepEqual(await chosen(figure), [name]);
+        const now = await picture();
+        assert.equal(await same(last, now), false, `${look} must change the picture`);
+        last = now;
+      }
+      await plain(figure);
+      assert.ok(await same(model, await picture()), 'A look must leave the model as it was');
+
+      await chooseStyle(figure, 'On its drawing');
+      await wearing('plan', 'light');
+      await page.emulateMedia({ colorScheme: 'dark' });
+      await wearing('plan', 'dark');
+      const brakes = await ready(page, 'brake-explorer');
+      assert.equal(await brakes.locator('.diagram-stage').getAttribute('data-look'), 'plan');
+      assert.deepEqual(await chosen(brakes), ['On its drawing']);
+      await page.reload();
+      const reopened = await ready(page, 'brake-explorer');
+      assert.equal(await reopened.locator('.diagram-stage').getAttribute('data-look'), 'plan');
+      assert.deepEqual(await chosen(reopened), ['On its drawing'], 'The choice must be remembered');
+      await pickStage(reopened, 2);
+      const first = await finished(reopened);
+      await plain(reopened);
+      await chooseStyle(reopened, 'On its drawing');
+      await reopened.locator('.diagram-stage[data-look="plan"]').waitFor();
+      assert.ok(
+        await same(first, await finished(reopened)),
+        'The first picture in a look must be like every later one',
+      );
+      assert.deepEqual(errors, []);
+    } finally {
+      await context.close();
+    }
+  },
+);
+test('a new reader finds the car on its drawing, which no other look changes', { timeout: 300_000 }, async () => {
+  const context = await openInLooks({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  try {
+    // Its lettering tells the drawing from everything else on the page.
+    await context.addInitScript(() => {
+      const original = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, 'fillText')!
+        .value as CanvasText['fillText'];
+      CanvasRenderingContext2D.prototype.fillText = function (...label) {
+        if (label[0] === '4,342 mm') window.__floorPlan = this.canvas;
+        original.apply(this, label);
+      };
+    });
+    const page = await context.newPage();
+    page.setDefaultTimeout(240_000);
+    await page.goto(preview);
+    const wear = async (name: string, look: string) => {
+      const figure = await ready(page, 'engine-explorer');
+      await chooseStyle(figure, name);
+      await figure.locator(`.diagram-stage[data-look="${look}"]`).waitFor();
+    };
+    // A saved look that the book does not have counts as no choice.
+    await page.evaluate(() => localStorage.setItem('boxster-figure-look', 'unknown'));
+    const opened = await ready(page, 'engine-explorer');
+    assert.equal(await opened.locator('.diagram-stage').getAttribute('data-look'), 'plan');
+    assert.ok(await opened.locator('.figure-settings [value="plan"]').isChecked());
+    const straight = await page.evaluate(() => window.__floorPlan!.toDataURL());
+    // Remembered from here on, a drawing with pens of its own is the first that the next page shows.
+    await wear('Comix', 'cel');
+    await page.reload();
+    await ready(page, 'engine-explorer');
+    assert.equal(await page.evaluate(() => window.__floorPlan), undefined);
+    await wear('On its drawing', 'plan');
+    const { different, lines } = await page.evaluate(async (straight) => {
+      const pixels = (source: CanvasImageSource, { width, height } = window.__floorPlan!) => {
+        const drawing = new OffscreenCanvas(width, height).getContext('2d')!;
+        drawing.drawImage(source, 0, 0);
+        return drawing.getImageData(0, 0, width, height).data;
+      };
+      const [before, now] = [
+        pixels(await createImageBitmap(await (await fetch(straight)).blob())),
+        pixels(window.__floorPlan!),
+      ];
+      const lit = (value: number, i: number) => i % 4 === 0 && value > 100;
+      return {
+        different: now.filter((value, i) => i % 4 === 0 && Math.abs(value - before[i]) > 60).length,
+        lines: now.filter(lit).length,
+      };
+    }, straight);
+    assert.ok(lines > 50_000, 'The drawing must show the car');
+    assert.ok(different < lines / 1000, `${different} of ${lines} points on lines have changed`);
+  } finally {
+    await context.close();
+  }
+});
+/**
+ * How far the drawing on the floor stands out from it, in steps of lightness from 0 to 100. Measured at the
+ * lower edge of the picture, between two shares of its width where no part and no shadow gets in the way.
+ */
+async function drawingContrast(figure: Locator, tone: 'light' | 'dark', [from, to]: [number, number]) {
+  const page = figure.page();
+  await figure.locator(`.diagram-stage[data-look="plan"][data-tone="${tone}"]`).waitFor();
+  await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+  const picture = (await figure.locator('canvas').screenshot()).toString('base64');
+  return page.evaluate(
+    async ({ picture, tone, from, to }) => {
+      const image = await createImageBitmap(await (await fetch(`data:image/png;base64,${picture}`)).blob());
+      const drawing = new OffscreenCanvas(image.width, image.height).getContext('2d')!;
+      drawing.drawImage(image, 0, 0);
+      const [left, width, height] = [from * image.width, (to - from) * image.width, image.height / 8].map(Math.round);
+      const { data } = drawing.getImageData(left, image.height - height, width, height);
+      const lightness = Array.from({ length: width * height }, (_, i) => {
+        const [r, g, b] = [0, 1, 2].map((channel) => ((data[i * 4 + channel] / 255 + 0.055) / 1.055) ** 2.4);
+        return 116 * Math.cbrt(0.2126 * r + 0.7152 * g + 0.0722 * b) - 16;
+      }).sort((a, b) => a - b);
+      const [darkest, floor, lightest] = [0.02, 0.5, 0.98].map(
+        (share) => lightness[Math.round(share * lightness.length)],
+      );
+      return tone === 'dark' ? lightest - floor : floor - darkest;
+    },
+    { picture, tone, from, to },
+  );
+}
+test(
+  'once the car is open, its drawing is as faint on a dark page as on a light one',
+  { timeout: 300_000 },
+  async () => {
+    const context = await openInLooks({
+      colorScheme: 'light',
+      viewport: { width: 390, height: 844 },
+      reducedMotion: 'reduce',
+    });
+    try {
+      const page = await context.newPage();
+      page.setDefaultTimeout(240_000);
+      await page.goto(preview);
+      const figure = await ready(page, 'engine-explorer');
+      const contrast = async (tone: 'light' | 'dark') => {
+        await page.emulateMedia({ colorScheme: tone });
+        return drawingContrast(figure, tone, [0, 0.4]);
+      };
+      for (const [stage, index] of [
+        ['Close-up', 2],
+        ['Exploded', 3],
+      ] as const) {
+        await pickStage(figure, index);
+        const [light, dark] = [await contrast('light'), await contrast('dark')];
+        const found = `${stage}: ${light.toFixed(1)} on the light page, ${dark.toFixed(1)} on the dark one`;
+        assert.ok(light > 2 && dark > 2, `The drawing must still be there to see. ${found}`);
+        assert.ok(dark - light < 10, `The drawing must step back. ${found}`);
+      }
+    } finally {
+      await context.close();
+    }
+  },
+);
+test('the drawing already steps back when the car turns into a ghost', { timeout: 300_000 }, async () => {
+  const context = await openInLooks({
+    colorScheme: 'dark',
+    viewport: { width: 390, height: 844 },
+    reducedMotion: 'reduce',
+  });
+  try {
+    const page = await context.newPage();
+    page.setDefaultTimeout(240_000);
+    await page.goto(preview);
+    const figure = await ready(page, 'brake-explorer');
+    const contrast = async (stage: number) => {
+      await pickStage(figure, stage);
+      return drawingContrast(figure, 'dark', [0.75, 1]);
+    };
+    const [whole, open] = [await contrast(0), await contrast(1)];
+    assert.ok(
+      open > 2 && open < whole * 0.75,
+      `${whole.toFixed(1)} around the whole car, ${open.toFixed(1)} around its ghost`,
+    );
+  } finally {
+    await context.close();
   }
 });
 test('keyboard and part controls survive leaving the page section', async () => {
@@ -1147,7 +1649,7 @@ test('keyboard and part controls survive leaving the page section', async () => 
       (await figure.getByRole('button', { name: 'Caliper body', exact: true }).getAttribute('aria-pressed'))!,
       'true',
     );
-    await figure.getByRole('button', { name: 'Start again ↺', exact: true }).click();
+    await figure.getByRole('button', { name: 'Start again', exact: true }).click();
     assert.equal(await figure.getByRole('slider').inputValue(), '0');
     assert.deepEqual(errors, []);
   } finally {
@@ -1214,7 +1716,7 @@ test('preview edition loads models on approach and reads correctly at a phone wi
     assert.equal(models.length, 0, 'Models should not load at the start of the book');
     const figure = await ready(page, 'brake-explorer');
     assert.equal(models.length, 2);
-    await figure.getByRole('button', { name: 'Exploded', exact: true }).click();
+    await pickStage(figure, 3);
     await figure.screenshot({
       path: resolve(previews, 'mobile-exploded.png'),
       style: '.viewer-bar { visibility: hidden; }',
@@ -1687,6 +2189,44 @@ test.each([390, 1024, 1440])(
     }
   },
 );
+test.each([1024, 1440])(
+  'the contents menu scrolls from the bar to the foot of the window and across to the page (%i px)',
+  async (width) => {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    try {
+      await page.goto(site + '#brakes');
+      await page.locator('html.reader-settled').waitFor();
+      const box = async (selector: string) => (await page.locator(selector).boundingBox())!;
+      const menu = await box('.book-sidebar'),
+        bar = await box('.viewer-bar'),
+        sheet = await box('#book');
+      assert.equal(menu.y, bar.y + bar.height, 'The scroll area starts at the bar');
+      assert.equal(menu.y + menu.height, 900, 'The scroll area ends at the foot of the window');
+      assert.equal(menu.x + menu.width, sheet.x, 'The scroll area reaches the page');
+      const heading = await box('.book-sidebar h2'),
+        chapter = await box('.book-sidebar [aria-current="page"]');
+      assert.ok(sheet.x - (heading.x + heading.width) >= 24, 'The menu keeps its distance from the page');
+      assert.ok(chapter.y >= heading.y + heading.height, 'The open chapter is below the heading');
+      assert.ok(chapter.y + chapter.height <= 900 - 24, 'The open chapter keeps its distance from the foot');
+
+      const links = page.locator('.book-sidebar nav a:visible');
+      await links.last().focus();
+      for (let left = await links.count(); left > 0; left--) {
+        const hidden = await page.evaluate(() => {
+          const link = document.activeElement!.getBoundingClientRect();
+          return document.querySelector('.book-sidebar h2')!.getBoundingClientRect().bottom - link.top;
+        });
+        assert.ok(hidden < 1, 'A link reached with the keyboard must not hide behind the heading');
+        await page.keyboard.press('Shift+Tab');
+      }
+
+      await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      assert.equal((await box('.book-sidebar')).y, menu.y, 'The menu stays in place at the end of the page');
+    } finally {
+      await page.close();
+    }
+  },
+);
 test('reader navigation, sources and browser history preserve chapter context', async () => {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   try {
@@ -2081,7 +2621,7 @@ test('Pages index loads interactive code and models under the project URL', asyn
     assert.equal(response.status(), 200);
     assert.equal(await page.title(), 'Porsche Boxster 2.9');
     const car = await ready(page, 'brake-explorer');
-    await car.getByRole('button', { name: 'Exploded', exact: true }).click();
+    await pickStage(car, 3);
     assert.equal(await car.getByRole('slider').inputValue(), '100');
     const energy = await ready(page, 'braking-energy');
     await energy.getByRole('slider', { name: 'Speed', exact: true }).fill('200');
@@ -2524,6 +3064,9 @@ async function checkInteractiveIllustration({ width, name }: { width: number; na
         await checkLabels();
       }
     }
+    // A 3D figure keeps this kind of control in its settings.
+    const settings = figure.getByRole('button', { name: 'Figure settings' });
+    if (await settings.count()) await settings.click();
     for (const checkbox of await figure.getByRole('checkbox').all()) {
       await checkbox.check();
       assert.ok(await checkbox.isChecked());
@@ -2570,54 +3113,52 @@ test.each([390, 1440].flatMap((width) => [1, 2].map((batch) => ({ width, batch }
   'component tours locate, connect, separate and focus their parts while retaining state across chapters ($width px, batch $batch)',
   { tags: ['diagram-tours'] },
   async ({ width, batch }) => {
-    const names = [
-      'body',
-      'engine',
-      'intake',
-      'fluids',
-      'manual',
-      'pdk',
-      'drivetrain',
-      'suspension',
-      'steering',
-      'roof',
-      'cabin',
-      'electrical',
-      'audio',
-      'protection',
-    ].map((name) => `${name}-explorer`);
     const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     try {
       (await page.goto(preview))!;
-      const batchSize = Math.ceil(names.length / 2);
-      for (const name of names.slice((batch - 1) * batchSize, batch * batchSize)) {
-        assert.ok(name, 'Every interactive figure has a diagram ID');
+      const batchSize = Math.ceil(componentTours.length / 2);
+      for (const name of componentTours.slice((batch - 1) * batchSize, batch * batchSize)) {
         const figure = await ready(page, name);
         assert.equal(await figure.locator('canvas').count(), 1);
         const host = figure.locator('.diagram-interactive');
-        for (const [label, progress] of [
-          ['Connections', '30'],
-          ['Assembly', '65'],
-          ['Exploded', '100'],
-        ]) {
-          await figure.getByRole('button', { name: label, exact: true }).click();
+        const badges = figure.locator('.component-marker:visible, .component-marker-leader:visible');
+        const listed = figure.locator('.component-part-number:visible');
+        assert.equal(await host.getAttribute('data-progress'), '30');
+        assert.equal((await badges.count()) + (await listed.count()), 0, `${name} opens without numbers`);
+        for (const [label, stage, progress, numbered] of [
+          ['Close-up', 2, '65', true],
+          ['Exploded', 3, '100', true],
+          ['X-ray', 1, '30', false],
+        ] as const) {
+          await pickStage(figure, stage);
+          assert.equal(await figure.locator('.assembly-current h5').innerText(), label);
           assert.equal((await host.getAttribute('data-progress'))!, progress);
-          await figure.locator('.component-marker:not([hidden])').first().waitFor();
+          await badges.first().waitFor({ state: numbered ? 'visible' : 'hidden' });
+          assert.equal(await listed.count(), numbered ? await figure.locator('button[data-part]').count() : 0);
           await figure.screenshot({
             path: resolve(previews, `tour-${name}-${label.toLowerCase()}-${width}.png`),
             style: '.viewer-bar, .skip-link { visibility: hidden !important; }',
           });
         }
-        const part = figure.locator('button[data-part]').last();
+        // The longest name has the least room between the two buttons.
+        const labels = (await figure.locator('button[data-part]').allInnerTexts()).map((label) => label.length);
+        const part = figure.locator('button[data-part]').nth(labels.indexOf(Math.max(...labels)));
         const selected = (await part.getAttribute('data-part'))!;
         await part.click();
+        assert.ok(
+          await figure.locator('.assembly-navigation').evaluate((row) => row.scrollWidth <= row.clientWidth),
+          `${name}: ${await figure.locator('.assembly-current').innerText()} must fit between the buttons`,
+        );
         assert.equal((await host.getAttribute('data-part'))!, selected);
         assert.equal((await part.getAttribute('aria-pressed'))!, 'true');
         assert.equal((await host.getAttribute('data-focus-part'))!, 'true');
         assert.ok((await figure.locator('.diagram-connections').textContent())!.length > 40);
-        await figure.getByRole('checkbox', { name: 'Show connections' }).uncheck();
+        const settings = figure.getByRole('button', { name: 'Figure settings' });
+        const connections = figure.getByRole('checkbox', { name: 'Show connections' });
+        await settings.click();
+        await connections.uncheck();
         await page.locator('.book-name').click();
         await figure.locator('canvas').waitFor({ state: 'detached' });
         await ready(page, name);
@@ -2627,7 +3168,8 @@ test.each([390, 1440].flatMap((width) => [1, 2].map((batch) => ({ width, batch }
           `${name}: preserve the inspected part after returning`,
         );
         assert.equal((await host.getAttribute('data-focus-part'))!, 'true');
-        assert.equal(await figure.getByRole('checkbox', { name: 'Show connections' }).isChecked(), false);
+        await settings.click();
+        assert.equal(await connections.isChecked(), false);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
       assert.deepEqual(errors, []);

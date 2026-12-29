@@ -13,6 +13,9 @@ import {
 } from '../../../../interactive/three/component-geometry.ts';
 import type { ExplorerConfig } from '../../../../interactive/types';
 
+import { pdkSelector } from '../../../../interactive/models/boxster/gear-levers.ts';
+import { palette } from '../../../../interactive/models/boxster/surfaces.ts';
+
 export const config: ExplorerConfig = {
   id: 'pdk-explorer',
   title: 'From the car to optional PDK',
@@ -25,7 +28,7 @@ export const config: ExplorerConfig = {
   exploded:
     'Separated groups expose the packs, shafts and sample gears, the housing and sump, and separate control and cooling parts. The selector cable serves the mechanical parking lock. Offsets are not a removal sequence.',
   focus: 'k1-odd',
-  hideCarParts: ['gearbox', 'gear-lever'],
+  hideCarParts: ['gearbox', 'gear-lever', 'clutch-pedal'],
   direction: [1.25, 0.85, 1.6],
   note: 'Optional CG200 PDK. Housing cutaways, counts, pipe/cable routes and positions are illustrative. Two oil volumes stay separate. PET identifies external assemblies; training establishes the internal clutch paths.',
   connections: [
@@ -210,7 +213,7 @@ export function createAssembly() {
     'Meshed gears provide possible ratios; sleeves and synchronisers select a route. The sample gears and selector rods explain the arrangement, without claiming a complete seven-speed tooth or shaft layout.',
   );
   for (const x of [-0.14, 0.14]) {
-    beam(gears, [x, -0.045, -0.29], [x, -0.045, 0.3], 0.022, m.metal);
+    beam(gears, [x, -0.045, -0.25], [x, -0.045, 0.3], 0.022, m.metal);
     for (const [i, z] of [-0.2, -0.07, 0.08].entries())
       gear(gears, 0.058 + i * 0.007, 0.028, m.metal, [x, -0.045, z], 16);
   }
@@ -222,8 +225,9 @@ export function createAssembly() {
     ring(gears, 0.058, 0.075, 0.017, [x * 0.7, -0.045, -0.005], m.warm);
     beam(gears, [x, 0.09, -0.005], [x * 0.7, 0.035, -0.005], 0.01, m.warm);
   }
-  box(gears, [0.4, 0.018, 0.61], m.dark, [0, -0.15, 0]);
-  for (const x of [-0.21, 0.21]) box(gears, [0.018, 0.09, 0.61], m.metal, [x, -0.1, 0]);
+  // The tray stops behind the ring gear, which turns in its own space ahead of it.
+  box(gears, [0.4, 0.018, 0.47], m.dark, [0, -0.15, -0.02]);
+  for (const x of [-0.21, 0.21]) box(gears, [0.018, 0.09, 0.56], m.metal, [x, -0.1, 0.025]);
 
   const finalDrive = part(
     root,
@@ -251,13 +255,13 @@ export function createAssembly() {
     root,
     'hydraulic-block',
     'Hydraulic valve block',
-    [0, 0.255, -1.58],
+    [0, 0.28, -1.535],
     [0, -0.34, -0.14],
     'The hydraulic unit sits above the oil sump and directs pressure to clutch circuits and gear actuators. It is distinct from the remote electronic ECU. Its channels and solenoids are schematic, not a valve inventory.',
   );
-  box(hydraulic, [0.35, 0.045, 0.42], m.metal);
+  box(hydraulic, [0.35, 0.045, 0.39], m.metal);
   for (let i = 0; i < 5; i++) {
-    box(hydraulic, [0.28, 0.018, 0.013], m.warm, [0, 0.035, -0.16 + i * 0.08]);
+    box(hydraulic, [0.28, 0.018, 0.013], m.warm, [0, 0.028, -0.16 + i * 0.08]);
     cylinder(hydraulic, 0.022, 0.06, m.black, [0.175, 0.015, -0.16 + i * 0.08]);
   }
   box(hydraulic, [0.08, 0.025, 0.3], m.dark, [-0.19, 0.02, 0]);
@@ -330,37 +334,40 @@ export function createAssembly() {
     beam(housing, [x, -0.03, -0.12], [x * 1.48, 0.04, -0.12], 0.022, m.metal);
     cylinder(housing, 0.043, 0.025, m.black, [x * 1.48, 0.05, -0.12], [0, 0, 0]);
   }
-  box(housing, [0.41, 0.018, 0.45], m.dark, [0, -0.255, -0.12]);
-  for (const x of [-0.21, 0.21]) box(housing, [0.018, 0.045, 0.46], m.metal, [x, -0.231, -0.12]);
-  for (const z of [-0.35, 0.11]) box(housing, [0.42, 0.045, 0.018], m.metal, [0, -0.231, z]);
+  box(housing, [0.41, 0.018, 0.38], m.dark, [0, -0.21, -0.075]);
+  for (const x of [-0.21, 0.21]) box(housing, [0.018, 0.045, 0.39], m.metal, [x, -0.186, -0.075]);
+  for (const z of [-0.265, 0.115]) box(housing, [0.42, 0.045, 0.018], m.metal, [0, -0.186, z]);
   for (const x of [-0.19, 0.19])
-    for (const z of [-0.31, -0.17, -0.03, 0.08]) cylinder(housing, 0.009, 0.014, m.warm, [x, -0.26, z], [0, 0, 0]);
+    for (const z of [-0.24, -0.13, -0.02, 0.09]) cylinder(housing, 0.009, 0.014, m.warm, [x, -0.215, z], [0, 0, 0]);
 
   const selector = part(
     root,
     'selector',
     'Selector and parking cable',
-    [0, 0.52, 0.005],
+    [0, 0, 0],
     [-0.36, 0.34, 0.18],
     'The cabin selector sends drive requests electronically. Its separate mechanical cable operates the parking-lock mechanism at the gearbox. It does not directly select each forward gear; the cable route is illustrative.',
-    [0, 0.18, 0.0075],
+    [0, 0.592, 0.263],
   );
-  selector.userData.inspectionBounds = { min: [-0.09, -0.07, -0.14], max: [0.09, 0.24, 0.13] };
-  box(selector, [0.11, 0.07, 0.19], m.dark);
-  beam(selector, [0, 0.025, 0], [0, 0.17, -0.02], 0.012, m.metal);
-  box(selector, [0.04, 0.055, 0.055], m.black, [0, 0.18, -0.02]);
+  selector.userData.inspectionBounds = { min: [-0.09, 0.41, 0.12], max: [0.09, 0.68, 0.39] };
+  pdkSelector(selector, palette());
+  // Housing below the surround, with the cable to the parking lock.
+  box(selector, [0.07, 0.05, 0.1], m.dark, [0, 0.461, 0.247]);
   tube(
     selector,
     [
-      [0.04, -0.02, -0.08],
-      [0.16, -0.05, -0.505],
-      [0.18, -0.06, -0.955],
-      [0.19, -0.04, -1.315],
+      [0.03, 0.456, 0.2],
+      // Below the tray of the centre console.
+      [0.033, 0.424, 0.15],
+      [0.04, 0.4, 0.02],
+      [0.055, 0.395, -0.5],
+      [0.16, 0.45, -0.95],
+      [0.19, 0.48, -1.31],
     ],
     0.007,
     m.black,
   );
-  beam(selector, [0.19, -0.04, -1.315], [0.19, -0.04, -1.405], 0.004, m.metal);
-  box(selector, [0.045, 0.02, 0.07], m.warm, [0.19, -0.04, -1.405]);
+  beam(selector, [0.19, 0.48, -1.31], [0.19, 0.48, -1.4], 0.004, m.metal);
+  box(selector, [0.045, 0.02, 0.07], m.warm, [0.19, 0.48, -1.4]);
   return root;
 }

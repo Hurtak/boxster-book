@@ -13,8 +13,9 @@ import {
 } from '../../../../interactive/three/component-geometry.ts';
 import type { ExplorerConfig } from '../../../../interactive/types';
 
-import { steeringWheel } from '../../../../interactive/models/boxster/cabin.ts';
+import { steeringCentre, steeringTilt, steeringWheel } from '../../../../interactive/models/boxster/steering.ts';
 import { palette } from '../../../../interactive/models/boxster/surfaces.ts';
+import { roadRim, roadTyre } from '../../../../interactive/models/boxster/wheel.ts';
 
 export const config: ExplorerConfig = {
   id: 'steering-explorer',
@@ -30,7 +31,7 @@ export const config: ExplorerConfig = {
   focus: 'rack',
   hideCarParts: ['chassis', 'wheel-fl', 'tan-steering-wheel', 'steering-column-context'],
   direction: [1.35, 1, 1.25],
-  note: 'Factory parts relationships: PET 403-000/001/003/005, 401-005 and 601-000. Rack cutaway, belt segment and fluid paths are schematic. Standard front size: 7J×17, ET55, 205/55 ZR17 tyre. Cooler, brakes, suspension arms and optional TPM are omitted; small fittings and tread are illustrative.',
+  note: 'Factory parts relationships: PET 403-000/001/003/005, 401-005 and 601-000. Rack cutaway, belt segment and fluid paths are schematic. The front-left wheel is the standard one, 7J×17 ET55 with a 205/55 ZR17 tyre; the car’s other wheels are the optional 18-inch design. Cooler, brakes, suspension arms and optional TPM are omitted; small fittings and tread are illustrative.',
   connections: [
     { from: 'column', to: 'rack', label: 'Column rotation drives the pinion', kind: 'mechanical' },
     {
@@ -104,7 +105,7 @@ function frontLink(root: THREE.Object3D, side: number, m: ReturnType<typeof mate
   const bearing = local([side * 0.74, 0.329, 1.2075]);
   annulus(object, 0.083, 0.045, 0.065, m.metal, bearing);
   cylinder(object, 0.041, 0.105, m.dark, local([side * 0.765, 0.329, 1.2075]));
-  annulus(object, 0.073, 0.033, 0.018, m.metal, local([side * 0.815, 0.329, 1.2075]));
+  annulus(object, 0.073, 0.033, 0.018, m.metal, local([side * 0.806, 0.329, 1.2075]));
   beam(object, local(outer), local([side * 0.715, 0.34, 1.17]), 0.022, m.green);
   beam(object, local([side * 0.72, 0.29, 1.21]), local([side * 0.69, 0.48, 1.2]), 0.028, m.green);
   annulus(object, 0.047, 0.029, 0.07, m.green, local([side * 0.69, 0.48, 1.2])).rotation.set(Math.PI / 2, 0, 0);
@@ -124,16 +125,15 @@ export function createAssembly() {
     'The driver turns a shaft through the steering column and articulated intermediate shaft. PET 403-005 items 1/2 identify the standard manual-car assembly; 403-004 treats optional PDK wheel controls separately. This left-hand-drive illustration reaches the pinion mechanically; the column is not an electric-assistance unit.',
   );
   steeringWheel(column, palette());
-  const joints = [
-    [0.345, 0.795, 0.225],
-    [0.3, 0.58, 0.62],
-    [0.2, 0.375, 1.06],
-  ];
+  // The upper shaft runs along the axis of the wheel.
+  const [x, y, z] = steeringCentre,
+    onAxis = (ahead: number) => [x, y - Math.tan(steeringTilt) * ahead, z + ahead];
+  const joints = [[...steeringCentre], onAxis(0.42), [0.2, 0.375, 1.06]];
   for (let i = 1; i < joints.length; i++) {
     beam(column, joints[i - 1], joints[i], 0.018, m.metal);
     sphere(column, 0.025, m.dark, joints[i]);
   }
-  box(column, [0.08, 0.06, 0.13], m.dark, [0.32, 0.64, 0.48], [-0.6, 0, 0]);
+  box(column, [0.08, 0.06, 0.13], m.dark, onAxis(0.2), [steeringTilt, 0, 0]);
 
   const rack = part(
     root,
@@ -192,7 +192,7 @@ export function createAssembly() {
     root,
     'pump',
     'Pump and reservoir',
-    [0.25, 0.6, -0.58],
+    [0.25, 0.6, -0.628],
     [0.32, 0.2, -0.25],
     'An engine-driven belt turns the hydraulic pump. The reservoir mounts directly above it, with a cover and sealed connection; PET 403-003 identifies these separately from the pulley and support. Pressure and return lines connect the rear power unit to the front steering gear. The belt shown is only a drive indication.',
   );
@@ -233,15 +233,16 @@ export function createAssembly() {
     [0, 0.3, 0.25],
     [0, -0.18, 0],
     'PET 403-001 separates the long pressure/return sections, flexible engine-end sections, holders and a pump-to-heat-exchanger return connection. Orange denotes pressure supply and blue return. The heat exchanger is omitted; line bends and locations are schematic, and UK right-hand-drive listings differ.',
-    [0.18, -0.015, 0.15],
+    [0.18, -0.06, 0.15],
   );
   tube(
     lines,
     [
-      [0.182, 0.33, -0.747],
-      [0.2, 0.08, -0.6],
-      [0.18, -0.015, -0.3],
-      [0.18, -0.015, 0.55],
+      // Down behind the wall of the cabin, then below its floor.
+      [0.182, 0.33, -0.8],
+      [0.2, 0.08, -0.77],
+      [0.18, -0.06, -0.68],
+      [0.18, -0.06, 0.5],
       [0.21, 0.045, 0.78],
       [0.22, 0.09, 0.8],
     ],
@@ -252,17 +253,18 @@ export function createAssembly() {
     lines,
     [
       [0.16, 0.09, 0.8],
-      [0.06, 0.035, 0.68],
-      [-0.12, -0.015, -0.3],
-      [-0.12, 0.03, -0.65],
-      [0.14, 0.2, -0.84],
-      [0.317, 0.33, -0.747],
+      [0.06, 0.02, 0.68],
+      [-0.12, -0.06, 0.45],
+      [-0.12, -0.06, -0.68],
+      [-0.1, 0.05, -0.77],
+      [0.14, 0.2, -0.88],
+      [0.317, 0.33, -0.8],
     ],
     0.012,
     m.blue,
   );
   for (const z of [-0.3, 0.1, 0.5])
-    for (const x of [-0.12, 0.18]) cylinder(lines, 0.017, 0.035, m.metal, [x, -0.015, z], [Math.PI / 2, 0, 0]);
+    for (const x of [-0.12, 0.18]) cylinder(lines, 0.017, 0.035, m.metal, [x, -0.06, z], [Math.PI / 2, 0, 0]);
 
   frontLink(root, 1, m);
   frontLink(root, -1, m);
@@ -273,34 +275,12 @@ export function createAssembly() {
     '17-inch front rim',
     [0.76, 0.329, 1.2075],
     [0.52, 0.06, 0.15],
-    'The standard front rim is 7J×17 ET55: 7 inches between flange faces, a 17-inch bead-seat diameter and a mounting face 55 mm outboard of its centre plane. PET 601-000 lists the wheel, valve and balance weights separately. The hub centre locates the wheel; five wheel bolts clamp it to the hub. Valve position, spoke form and balance weight are illustrative. Optional TPM sensor hardware is not shown.',
-    [0.06, 0.2, -0.1],
+    'The standard front rim is 7J×17 ET55: 7 inches between flange faces, a 17-inch bead-seat diameter and a mounting face 55 mm outboard of its centre plane. PET 601-000 lists the wheel, valve and balance weights separately. The hub centre locates the wheel; five wheel bolts clamp it to the hub. The spokes follow Porsche’s brochure photograph of the Boxster III wheel; their depth, the valve and the balance weight are illustrative. Optional TPM sensor hardware is not shown.',
+    [0.097, 0.2, -0.1],
   );
-  annulus(rim, 0.216, 0.204, 0.1778, m.metal);
-  // 7 inches is the separation of the inner flange faces, not flange centrelines.
-  for (const x of [-0.0949, 0.0949]) annulus(rim, 0.227, 0.202, 0.012, m.metal, [x, 0, 0]);
-  const face = new THREE.Shape();
-  face.absarc(0, 0, 0.076, 0, Math.PI * 2, false);
-  const centreHole = new THREE.Path();
-  centreHole.absarc(0, 0, 0.033, 0, Math.PI * 2, true);
-  face.holes.push(centreHole);
-  for (let i = 0; i < 5; i++) {
-    const angle = (i * Math.PI * 2) / 5;
-    const hole = new THREE.Path();
-    hole.absarc(Math.cos(angle) * 0.065, Math.sin(angle) * 0.065, 0.0075, 0, Math.PI * 2, true);
-    face.holes.push(hole);
-    box(rim, [0.025, 0.145, 0.035], m.metal, [0.04, Math.cos(angle) * 0.139, Math.sin(angle) * 0.139], [angle, 0, 0]);
-  }
-  const flange = new THREE.ExtrudeGeometry(face, {
-    depth: 0.02,
-    bevelEnabled: false,
-    curveSegments: 24,
-  });
-  flange.translate(0, 0, -0.01);
-  mesh(rim, flange, m.metal, [0.055, 0, 0], [0, Math.PI / 2, 0]);
-  // Ordinary valve (item 2) and an adhesive balance weight (item 3), not TPM.
-  cylinder(rim, 0.006, 0.032, m.black, [0.099, -0.153, 0.139]);
-  box(rim, [0.018, 0.01, 0.035], m.dark, [-0.055, -0.206, 0]);
+  roadRim(rim, 'standardFront', m.metal);
+  // An adhesive balance weight (item 3) inside the barrel.
+  box(rim, [0.018, 0.01, 0.035], m.dark, [-0.055, -0.2005, 0]);
 
   const tyre = part(
     root,
@@ -311,51 +291,7 @@ export function createAssembly() {
     'The nominal 205/55 front tyre seats on a 17-inch rim. Reinforced beads locate its inner edges; the sidewall flexes and the tread meets the road. This unladen geometric model does not predict loaded radius, grip or an exact footprint.',
     [0.08, 0.12, -0.3],
   );
-  // [radial distance, axial distance], in metres. Outer/inner skins meet
-  // around each bead; the air cavity is open towards the rim, not filled rubber.
-  const section = [
-    [0.216, -0.077],
-    [0.209, -0.083],
-    [0.212, -0.09],
-    [0.226, -0.096],
-    [0.265, -0.1025],
-    [0.303, -0.096],
-    [0.323, -0.075],
-    [0.32865, -0.05],
-    [0.32865, 0.05],
-    [0.323, 0.075],
-    [0.303, 0.096],
-    [0.265, 0.1025],
-    [0.226, 0.096],
-    [0.212, 0.09],
-    [0.209, 0.083],
-    [0.216, 0.077],
-    [0.226, 0.085],
-    [0.265, 0.094],
-    [0.3, 0.087],
-    [0.314, 0.068],
-    [0.316, 0.047],
-    [0.316, -0.047],
-    [0.314, -0.068],
-    [0.3, -0.087],
-    [0.265, -0.094],
-    [0.226, -0.085],
-    [0.216, -0.077],
-  ];
-  const casing = new THREE.LatheGeometry(
-    section.map(([r, x]) => new THREE.Vector2(r, x)),
-    96,
-  );
-  casing.rotateZ(-Math.PI / 2);
-  mesh(tyre, casing, m.black).name = 'hollow-tyre-casing';
-  for (const x of [-0.083, 0.083]) {
-    const bead = new THREE.TorusGeometry(0.216, 0.0045, 8, 64);
-    bead.rotateY(Math.PI / 2);
-    mesh(tyre, bead, m.warm, [x, 0, 0]);
-  }
-  for (let i = 0; i < 72; i++) {
-    const angle = (i * Math.PI * 2) / 72;
-    box(tyre, [0.16, 0.005, 0.018], m.dark, [0, Math.cos(angle) * 0.326, Math.sin(angle) * 0.326], [angle, 0, 0]);
-  }
+  // Outer and inner skins meet around each bead; the air cavity is open towards the rim, not filled rubber.
+  roadTyre(tyre, 'standardFront', undefined, true);
   return root;
 }

@@ -1,32 +1,21 @@
 {
-  "camera": [
-    { "at": 0, "position": [3.5, 2.2, 4.5], "target": [0, 0.56, 0] },
-    { "at": 30, "position": [3.4, 3.2, 4.4], "target": [0, 0.5, 0.2] },
-    { "at": 65, "position": [2.033, 1.062, 2.453], "target": [0.86, 0.329, 1.2075] },
-    { "at": 100, "position": [3.05, 1.22, 2.25], "target": [1.28, 0.22, 1.02] }
-  ],
-  "stages": [
-    {
-      "value": 0,
-      "label": "Whole car",
-      "text": "The front-left assembly is one of four hydraulic service brakes. The engine is behind the seats; the brake master cylinder is at the front."
-    },
-    {
-      "value": 30,
-      "label": "Connections",
-      "text": "Blue lines show hydraulic connectivity. Pressure from the master cylinder reaches the calipers through the ABS/PSM hydraulic unit, pipes and flexible hoses. Valves, separate circuits and actual pipe routes are omitted."
-    },
-    {
-      "value": 65,
-      "label": "At the wheel",
-      "text": "The front-left wheel is ghosted and drawn outboard to expose the assembled brake. The hub, disc and wheel rotate together; the caliper and cover plate stay with the wheel carrier. A flexible hose supplies fluid; a separate electrical lead monitors pad wear."
-    },
-    {
-      "value": 100,
-      "label": "Exploded",
-      "text": "The stack spreads along the wheel axis; the caliper, pistons and pad hardware are lifted clear for inspection. Pipe and wire groups separate without simulating bending. These offsets are neither working travel nor a workshop disassembly sequence."
-    }
-  ],
+  "installation": {
+    "id": "brake-explorer",
+    "hideCarParts": ["wheel-fl", "brake-fl"],
+    "reuseCarParts": { "brake-system": ["hydraulics", "brake-fr", "brake-rl", "brake-rr"] }
+  },
+  "camera": {
+    "car": { "position": [3.7, 3.05, 5.1], "target": [0, 0.58, 0.05] },
+    "xRay": { "position": [3.4, 3.2, 4.4], "target": [0, 0.5, 0.2] },
+    "closeUp": { "position": [1.693, 0.814, 2.055], "target": [0.856, 0.291, 1.166] },
+    "exploded": { "position": [3.05, 1.22, 2.25], "target": [1.28, 0.22, 1.02] }
+  },
+  "texts": {
+    "car": "The front-left assembly is one of four hydraulic service brakes. The engine is behind the seats; the brake master cylinder is at the front.",
+    "xRay": "Blue lines show hydraulic connectivity. Pressure from the master cylinder reaches the calipers through the ABS/PSM hydraulic unit, pipes and flexible hoses. Valves, separate circuits and actual pipe routes are omitted.",
+    "closeUp": "The front-left wheel is ghosted and drawn outboard to expose the assembled brake. The hub, disc and wheel rotate together; the caliper and cover plate stay with the wheel carrier. A flexible hose supplies fluid; a separate electrical lead monitors pad wear.",
+    "exploded": "The stack spreads along the wheel axis; the caliper, pistons and pad hardware are lifted clear for inspection. Pipe and wire groups separate without simulating bending. These offsets are neither working travel nor a workshop disassembly sequence."
+  },
   "parts": [
     {
       "name": "wheel",

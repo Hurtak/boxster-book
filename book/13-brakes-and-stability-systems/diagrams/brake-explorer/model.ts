@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { brakeHose } from '../../../../interactive/models/boxster/brake.ts';
 import { wheelBoltCircleRadius } from '../../../../interactive/models/boxster/wheel.ts';
 import { annulus, box, cylinder, group, material, mesh, tube, wheel } from '../../../../interactive/models/geometry.ts';
 
@@ -193,31 +194,7 @@ export function brakeAssembly() {
   box(wearLead, [0.023, 0.012, 0.012], black, [-0.12, 0.13, -0.15]);
   for (const side of [-1, 1]) box(wearLead, [0.008, 0.014, 0.009], black, [side * 0.029, 0.05, -0.14]);
 
-  const supply = group('brake-hose', root);
-  tube(
-    supply,
-    [
-      [-0.084, -0.04, -0.13],
-      [-0.12, -0.04, -0.13],
-      [-0.17, -0.02, -0.08],
-    ],
-    0.003,
-    steel,
-  );
-  const hosePoints = [
-    [-0.17, -0.02, -0.08],
-    [-0.23, 0.05, -0.08],
-    [-0.23, 0.16, -0.05],
-    [-0.19, 0.22, 0.03],
-  ];
-  tube(supply, hosePoints, 0.005, black);
-  const hoseCurve = new THREE.CatmullRomCurve3(hosePoints.map((p) => new THREE.Vector3(...p)));
-  for (const t of [0.03, 0.97]) {
-    const pos = hoseCurve.getPoint(t);
-    const tangent = hoseCurve.getTangent(t).normalize();
-    const crimp = mesh(supply, new THREE.CylinderGeometry(0.008, 0.008, 0.018, 24), steel, pos.toArray());
-    crimp.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tangent);
-  }
+  brakeHose(group('brake-hose', root), -1, [0.084, 0.13], steel, black);
   // One bleed valve is shown on the standard front caliper; the PET's external
   // front crossover pipe is PR:450, so it is deliberately absent from this model.
   cylinder(caliper, 0.004, 0.012, steel, [-0.064, 0.102, -0.005], [0, 0, 0]);

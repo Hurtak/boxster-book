@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Model workbench</title>
+    <link rel="stylesheet" href="/interactive/workbench/styles.css" />
+  </head>
+  <body>
+    <nav id="catalogue" aria-label="Models"></nav>
+    <main>
+      <header id="toolbar"></header>
+      <div id="stage">
+        <img id="photo" alt="" hidden />
+        <canvas id="sheet" hidden></canvas>
+      </div>
+      <footer id="status" role="status"></footer>
+    </main>
+    <aside id="inspector" aria-label="Model details"></aside>
+    <script type="module" src="/interactive/workbench/main.ts"></script>
+  </body>
+</html>

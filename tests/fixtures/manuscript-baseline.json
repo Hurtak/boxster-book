@@ -1304,10 +1304,10 @@
       "tables": [],
       "figures": [
         {
-          "alt": "The rear engine, integrated oil reservoir and oil-to-coolant exchanger connect to a belt-driven coolant pump, front radiator pair through long pipes, and a rear expansion-tank branch. Separate exhaust assemblies and silencers lead to the 2.9's single central outlet.",
+          "alt": "The rear engine, integrated oil reservoir and oil-to-coolant exchanger connect to a belt-driven coolant pump, front radiator pair through long pipes, and a rear expansion-tank branch. Separate exhaust assemblies and silencers lead to the car's optional twin sports tailpipe.",
           "width": "600",
           "style": null,
-          "captionHash": "001eabe6923019bf17fa69061a9c4b9c44024e606560b4f600a2d30ff1cdd549"
+          "captionHash": "af420228a2d53451a10f7bd73d51640e49370970525023a7122dc650ee34976a"
         },
         {
           "alt": "Four pumps return oil from the two heads; the fifth supplies the pressure circuit. The drawing groups functions and does not specify the order of every filter, cooler and gallery passage.",
@@ -1447,6 +1447,11 @@
           "textHash": "60b557e595e605d5b45e743bb46271ce4bb875ae1c97dd999d32c0e5e039c4fd"
         },
         {
+          "id": "fluids-and-exhaust/sources/fluid-sports-tailpipe",
+          "reference": "fluids-and-exhaust/references/fluid-sports-tailpipe/1",
+          "textHash": "1a20fdca0fceaedd52ee60a1d1f23f3e6db8057c3b85d9b9fac41fb93ee1f8ca"
+        },
+        {
           "id": "fluids-and-exhaust/sources/fluid-valves",
           "reference": "fluids-and-exhaust/references/fluid-valves/1",
           "textHash": "183f76fe7e27bf585ad41a04ab828d9fdf99bce1940131e91278187f11ba0193"
@@ -1478,7 +1483,7 @@
         }
       ],
       "diagrams": ["fluids-explorer", "oil-pump-delivery", "fluid-cooling-path"],
-      "textHash": "3289c683e1451e9173da51dcaed4b79d2504074ad4626e650bbc4e9d483f65a0"
+      "textHash": "2d5b14f0cdcb4dd086f3cf014e4dd4f848a5b6acfd0bdacdb0bafd613943802b"
     },
     {
       "id": "manual-transmission",

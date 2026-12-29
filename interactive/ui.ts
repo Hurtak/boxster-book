@@ -24,7 +24,7 @@ export function panel(
   host.append(heading);
   if (description) host.append(introduction);
   host.append(stage, controls, explanation, caption);
-  return { stage, controls, explanation };
+  return { heading, stage, controls, explanation };
 }
 
 export function slider(

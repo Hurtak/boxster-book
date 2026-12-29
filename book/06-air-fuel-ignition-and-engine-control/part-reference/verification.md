@@ -32,9 +32,9 @@ These are all **six SVG assets** (four static images and two posters), **two int
 | `coils-plugs` | 901-000 lists six of each. Retained direct coil-to-plug grouping, independent of fuel/air path; no distributor or central high-voltage harness. |
 | `dme` | 901-003 distinguishes BOXSTER and S part entries; only broad rear-left region is represented. Existing ME 7.8.2 label follows training. No S bracket/connector identity inferred. |
 | Whole car, slider 0 | Locates left induction opening and rear engine relative to the cabin; shared car geometry is untouched. Exact hidden coordinates remain approximate. |
-| Connections, slider 30 | All ten named edges have existing component endpoints. Airflow edges remain distinct from sensor/actuator commands; the new vacuum-control command does not depict fuel flow. |
-| Assembled, slider 65 | Six runners and injectors, connected bank pipes, MAF–throttle sleeve and vacuum apparatus supply useful assembly detail. Camera/envelope checks run locally; parent supplies final rendered inspection. |
-| Separated, slider 100 | Same eight groups with existing reversible absolute offsets. Exposure is for inspection, not operational travel or factory removal order. No invented mechanical motion is added. |
+| X-ray, slider 30 | All ten named edges have existing component endpoints. Airflow edges remain distinct from sensor/actuator commands; the new vacuum-control command does not depict fuel flow. |
+| Close-up, slider 65 | Six runners and injectors, connected bank pipes, MAF–throttle sleeve and vacuum apparatus supply useful assembly detail. Camera/envelope checks run locally; parent supplies final rendered inspection. |
+| Exploded, slider 100 | Same eight groups with existing reversible absolute offsets. Exposure is for inspection, not operational travel or factory removal order. No invented mechanical motion is added. |
 
 ## Every component-topic group in the manuscript
 

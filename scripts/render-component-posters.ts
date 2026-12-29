@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 import { layoutPosterBadges, POSTER_BADGE_RADIUS } from './poster-badge-layout.ts';
 // Render the chapter's actual procedural assembly, then add vector location and
-// part labels. Posters are source assets; the normal book build needs no browser.
+// part labels. Posters are source assets, so `npm run build:book` needs no browser.
 const root = resolve(import.meta.dirname, '..');
 const requested = new Set(process.argv.slice(2));
 const models = [];
@@ -44,6 +44,7 @@ const result = await build({
   platform: 'browser',
   format: 'iife',
   target: 'es2022',
+  define: { 'import.meta.hot': 'undefined' },
   loader: { '.glb': 'binary' },
 });
 await writeFile(

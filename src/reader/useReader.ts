@@ -146,8 +146,9 @@ export function useReader(chapters: Chapter[]) {
       const heading = sidebar.querySelector('h2')?.offsetHeight ?? 0,
         start = row.parentElement!.getBoundingClientRect().top - box.top,
         index = rows.indexOf(row),
-        top = start + above(index);
-      if (top < heading || top + link.offsetHeight > sidebar.clientHeight)
+        top = start + above(index),
+        foot = sidebar.clientHeight - parseFloat(getComputedStyle(sidebar).paddingBottom);
+      if (top < heading || top + link.offsetHeight > foot)
         sidebar.scrollTop += start + above(Math.max(0, index - 1)) - heading;
     }
   }, [enhanced, menu]);

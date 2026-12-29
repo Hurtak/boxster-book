@@ -31,7 +31,7 @@ The chapter uses the causal explanation and introduction date only. The booklet'
 
 ## Unknowns and illustration limits
 
-The inspected 2009 Technik introduction is a change-focused technical source, not the basis for a complete roof mechanism reconstruction. Use PET/owner manual/roof-specific WM instead. The evidence recovered here does not establish every roof end-switch location, exact control sequencing, travel calibration, drainage capacity or complete annual UK colour/option sequence. No workshop calibration or linkage geometry is invented. Later service commonality does not prove original assembly interchangeability.
+The inspected 2009 Technik introduction is a change-focused technical source, not the basis for a complete roof mechanism reconstruction. Use PET/owner manual/roof-specific WM instead. The evidence recovered here does not establish every roof end-switch location, exact control sequencing, travel calibration, drainage capacity or complete annual UK colour/option sequence. No workshop calibration or linkage geometry is invented. Since 29 December 2026 the visible shapes of the 3D roof are [measured from photographs](#the-3d-roof-measured-from-photographs--29-december-2026). Later service commonality does not prove original assembly interchangeability.
 
 The two interactive sequence/section diagrams use an ordinary 2010 roof, alongside the separate 3D explorer below. Opening stops separate overlapping real movements. Drainage has an expressly illustrative graphic overflow threshold; it is not a measured Boxster capacity/rainfall model. Their SVG posters and the two static SVG schematics explain the sequence, drive topology, water-management distinction and short-drop principle. Five real period photographs, extracted from the cited UK brochures, have local credits and visible manuscript source captions; their copyright is separate from this repository's MIT licence.
 
@@ -41,7 +41,7 @@ Added `diagrams/roof-explorer/` for the ordinary 2010 2.9. Nine selectable group
 
 Primary verification: fresh indexed PET extraction of illustration **811-012**, [scan pp. 410–411](https://www.porsche-preparation.com/downloaded/pet-porsche/boxster-2009-2012-type-987.pdf#page=410), establishes one motor, two pliable shafts, left/right gearboxes, rods, guide arms, levers and paired drain plates. Its factory exploded illustration was also rendered locally and visually inspected. The chapter's locally stored ordinary closed/folding photographs were inspected against the [January 2010 UK brochure, printed pp. 80–81](https://mrsportscars.com/wp-content/uploads/2019/11/Porsche-Boxster-987-Gen-2-Sales-Brochure-UK-US-2010-2011.pdf#page=38); fresh brochure text confirms the fabric/lining and heated rear glass. The existing handbook evidence above supplies manual front-latch operation.
 
-The model is a static spatial cutaway of a closed roof. Its exploded offsets do not animate the operating sequence; the separate `roof-opening` diagram retains that role. Rear glass never bends or breaks into folding sections. Frame members, bow count, pivot coordinates, section profiles, seam positions, heating-element pattern, drain-pan capacity and concealed routes are illustrative. The motor is not duplicated; paired gearboxes stay distinct from it. The Spyder's manually fitted sunshield is not represented. Door-window/regulator operation remains in the chapter's separate short-drop illustration. Shared code owns the camera, selection, lifecycle and generated poster.
+The model is a static spatial cutaway of a closed roof. Its exploded offsets do not animate the operating sequence; the separate `roof-opening` diagram retains that role. Rear glass never bends or breaks into folding sections. In this first version, frame members, bow count, pivot coordinates, section profiles, seam positions, heating-element pattern, drain-pan capacity and concealed routes are illustrative. The [rebuilt model](#the-3d-roof-measured-from-photographs--29-december-2026) says which of them are measured now. The motor is not duplicated; paired gearboxes stay distinct from it. The Spyder's manually fitted sunshield is not represented. Door-window/regulator operation remains in the chapter's separate short-drop illustration. Shared code owns the camera, selection, lifecycle and generated poster.
 
 
 ## Whole-chapter text and source audit — 10 November 2026
@@ -96,3 +96,35 @@ Unchanged copy of the already archived Porsche TI29/09 ENU5393 Figure1, SHA-2561
 Kept Stowed roof badges at least 24 screen pixels apart with component targets unchanged. Restored the handbook’s direct prohibition on high-pressure equipment/hot-wax treatment on the hood.
 
 Implementation follows the consolidated final review at revision `1adc73bfe108f885887b611c4d3668e975fb358b`. Original photographs and factory reference sheets remain unretouched. Schematic changes do not establish factory CAD dimensions or original option interchangeability. Complete annual ordinary-model UK 2011–2012 ordering evidence remains unresolved.
+
+## The 3D roof, measured from photographs — 29 December 2026
+
+The model of `roof-explorer` was rebuilt from photographs of real roofs and Porsche's exploded drawings. The first version was drawn by eye: a flat panel for the cloth, bare tubes for the frame, boxes for the mechanism. The nine groups, their ten connections and the tour stops are the same as before. Remarks about the model's shapes in the sections above describe that first version. The [model notes](../../interactive/models/boxster/README.md#closed-roof-and-rear-deck-29-december-2026) explain how the photographs were measured and how closely they agree.
+
+| Source | What it establishes |
+| --- | --- |
+| [2010 Boxster 2.9 sold through PCARMarket](https://www.pcarmarket.com/results/2010-porsche-boxster-4), photographs 1, 3, 5, 8, 10, 13, 14, 16, 18 and 33 in the order of the gallery | The closed roof from all round: three sewn panels, the folds over the main bow and the rear bow, the rear window, the strips over the door windows and the foot on the body. |
+| The same car, photographs 42, 43, 57 and 58 | 42 and 43 show the roof half open, with the underside of the cover and its guide arms. 57 and 58 are close-ups of the window: print, lettering and heating lines. |
+| Single photographs of a [grey 2010 Boxster](https://www.pcarmarket.com/results/2010-porsche-boxster-1), a [silver 2010 Boxster S](https://www.pcarmarket.com/auction/2010-porsche-boxster-s-1/) and a [white 2012 Boxster](https://www.pcarmarket.com/results/2012-porsche-boxster) | The receiver and pockets in the windscreen header, the folded roof behind the seats and the leaf-shaped covers beside it. |
+| [Complete 2009–2012 roof with its frame](https://www.redlineautoparts.com/porsche/2005-2012-boxster-cayman-997/2009-2012-porsche-987-boxster-oem-convertible-soft-top-w-frame-cocoa-brown-bc015/), photographed out of the car | From close by: the front frame with its cover, latch and centring journals; side members, bows, rods and bearings; the lining with its press studs, wires and straps. |
+| PET **811-000, 811-005, 811-010, 811-012, 811-013, 812-000**, saved in [part-reference](part-reference/README.md), and **807-005**, saved [with chapter 4](../04-body-structure-and-packaging/part-reference/pet-807-005-p306.png) | Which parts there are, how many, and what they join. On each side a slotted rod (811-012 item 4) leads from the gearbox lever to a ball stud on the main bow (811-005 item 23) and moves the roof. A heavier rod (10) turns the hinge lever (16) of the cover, whose guide arm (15) slides in a rail (24). A carpeted cover over the engine (807-005) forms the middle of the compartment's floor. |
+| [Photograph of the left drip pan](images/credits.md#roof-water-collecting-traypng) and the figure of TI 29/09, both archived earlier | The shape of the pan, and its outlet below the gearbox. |
+| design911, [guide to the roof gearboxes](https://www.design911.co.uk/uploads/pdfs/98756117903PRM.pdf) | Photographs of the housing. The guide speaks of two motors. PET lists one (811-012 item 13), and the model follows PET. |
+| Pelican Parts, [Convertible Top Repair](https://www.pelicanparts.com/techarticles/Boxster_Tech/71-BODY-Convertible_Top_Repair/71-BODY-Convertible_Top_Repair.htm) for the 986 and 987 | The motor sits in the middle of the compartment's rear wall. Second-hand: the page refused to open, and only a search engine's summary of it was read. |
+
+**Measured on the car.** Cloth, seams, bows, rear window, side strips and foot agree with the photographs within about 3 mm, and the front edge within about 5 mm. The guide arm of the cover follows photograph 43, except for its front end. Print and heating lines follow the close-ups.
+
+**Measured on the loose roof.** Latch handle, button, hook, centring journals, bow sections and lining follow its photographs. Their sizes are good to a few millimetres. Their exact places on the installed car are fitted to the measured cloth and header.
+
+**Reconstructed.**
+
+- The way the hook sits in its receiver.
+- The front end of each guide arm, the rail it slides in and the drain plate that carries the rail.
+- The front end of the leaf-shaped covers.
+- The route of the slim rod beside each side member, and the exact line of the lining's hem and strap on the installed car.
+- The shape of the carpeted engine cover. Photograph 43 suggests that it rises higher in front.
+- The curves of the drive shafts, and the drain pipes and hoses below the pans.
+
+**Left out.** The plug of the rear-window loom below the hem (811-000 item 9), the buffers of the cover (811-013 item 21) and the nuts of the rear panel trim (807-005 item 13).
+
+**Limits.** Each photograph shows one used car, and cloth stretches. The model is no source for fitting dimensions, seal sections, pivot positions or adjustment. Its separated parts show neither an opening position nor a removal sequence. The photographs belong to their owners and are not kept in this repository.

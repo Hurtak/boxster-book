@@ -1,397 +1,429 @@
 import * as THREE from 'three';
 import { group, mesh } from '../geometry.ts';
-import { centreIntakeOutline, frontDetails, frontIntakeOutline, frontLampOutline, rearDetails } from './bumpers.ts';
+import { crest } from './badges.ts';
+import { beltEdge, beltOpening, beltRegions, beltSeams } from './belt.ts';
+import { bumperRegions, frontDetails, rearDetails } from './bumpers.ts';
 import { satinSilverFinish } from './finishes.ts';
+import { fogLamp, headlamp, lampRegions, sideRepeater, tailLamp } from './lights.ts';
+import { mirror } from './mirror.ts';
 import {
-  headlamp,
-  headlampFrame,
-  headlampOutline,
-  tailLamp,
-  tailLampBandOutline,
-  tailLampLedOutline,
-  tailLampOutline,
-} from './lights.ts';
-import { archRadius, axles } from './shape.ts';
-import { rearDeck, stopLampRegions } from './rear-deck.ts';
-import type { ShellSurface, SurfaceFrame } from './shell';
-import { buildShell, frame, sdf } from './shell.ts';
+  bonnetTrace,
+  doorSeam,
+  frontWingSeam,
+  fuelFlap,
+  handleOpenings,
+  handleTrace,
+  lampBonnetSeam,
+  lampLidSeam,
+  mirrored,
+  rearWingSeam,
+  sideIntakeBlades,
+  sideIntakeLip,
+  sideIntakeTrace,
+  wheelOpenings,
+  whole,
+} from './outlines.ts';
+import { rearDeck, rearDeckRegions, rearDeckReliefs, rearDeckSeams } from './rear-deck.ts';
+import { axles } from './shape.ts';
+import {
+  around,
+  buildShell,
+  frame,
+  onSurface,
+  planFrame,
+  planOutline,
+  rolledEdge,
+  sdf,
+  sideFrame,
+  smoothOutline,
+  traced,
+  type ShellFeatures,
+  type ShellRegion,
+  type ShellRelief,
+  type ShellSurface,
+} from './shell.ts';
 import type { Palette } from './surfaces';
-import { ellipsoid, line3, patch, rounded, smooth2 } from './surfaces.ts';
+import { sheet } from './surfaces.ts';
 
-function arch(axle: number) {
-  const r = archRadius(axle);
-  return (a: number, b: number) => (b > 0.329 ? Math.hypot(a - axle, b - 0.329) - r : Math.abs(a - axle) - r);
+// Middle of the door lock [height, distance ahead].
+const lockCentre = [0.6975, -0.502] as const;
+const lockDepth = 0.0045;
+// A line around a wheel opening in side view as [z, y]. It drops straight to the
+// road from hub height; the part below the sills only closes the outline.
+function wheelOpening(axle: number, line: 'edge' | 'crease') {
+  const measured = wheelOpenings[axle > 0 ? 'front' : 'rear'][line];
+  const foot = ([ahead]: readonly [number, number], heights: number[]) => heights.map((y) => [ahead, y] as const);
+  return [
+    ...foot(measured[0], [-0.05, 0.08, 0.2]),
+    ...measured,
+    ...foot(measured[measured.length - 1], [0.2, 0.08, -0.05]),
+  ].map(([ahead, y]) => [axle + ahead, y] as const);
 }
 
-// Inner wheel-house wall so the arches never show daylight through the car.
-function wheelHouse(parent: THREE.Object3D, p: Palette, side: number, axle: number) {
-  const r = archRadius(axle) + 0.01;
-  const shape = new THREE.Shape();
-  shape.moveTo(-r, 0.16 - 0.329);
-  shape.lineTo(-r, 0);
-  shape.absarc(0, 0, r, Math.PI, 0, true);
-  shape.lineTo(r, 0.16 - 0.329);
-  shape.closePath();
-  mesh(parent, new THREE.ShapeGeometry(shape, 24), p.rubber, [side * 0.5, 0.329, axle], [0, Math.PI / 2, 0]);
-  mesh(
-    parent,
-    new THREE.CylinderGeometry(r, r, 0.34, 48, 1, true, 0, Math.PI),
-    p.rubber,
-    [side * 0.67, 0.329, axle],
-    [0, 0, Math.PI / 2],
-  );
-}
+// Front of the cabin, up to the dashboard. Beside and behind it the belt line takes over.
+const cabinOutline = planOutline([
+  [0, 0.8],
+  [0.2, 0.782],
+  [0.4, 0.724],
+  [0.55, 0.65],
+  [0.64, 0.57],
+  [0.672, 0.47],
+  [0.676, 0.25],
+  [0.676, -0.2],
+  [0.66, -0.45],
+  [0.5, -0.5],
+  [0, -0.5],
+]);
+const cowlOutline = planOutline([
+  [0, 0.926],
+  [0.16, 0.914],
+  [0.333, 0.877],
+  [0.5, 0.816],
+  [0.6, 0.766],
+  [0.66, 0.7],
+  [0.695, 0.61],
+  [0.7, 0.54],
+  [0.64, 0.5],
+  [0.4, 0.6],
+  [0, 0.68],
+]);
 
-// Outline given as approximate 3D points, projected into a frame.
-const outline = (f: SurfaceFrame, points: number[][]) =>
-  sdf.polygon(points.map((point) => f.to(new THREE.Vector3(...point))));
-const frontFrame = frame([0, 0, 0], [0, 0, 1]);
-const rearFrame = frame([0, 0, 0], [0, 0, -1]);
-const sideFrame = (side: number) => frame([0, 0, 0], [side, 0, 0]);
-const planFrame = frame([0, 0, 0], [0, 1, 0], new THREE.Vector3(0, 0, -1));
-const leftDiffuser = sdf.roundedBox(-0.58, 0.245, 0.3, 0.052, 0.033);
-const rightDiffuser = sdf.roundedBox(0.58, 0.245, 0.3, 0.052, 0.033);
-// Side elevation [z, y]. The swept scoop follows the door seam and rear arch.
-const sideInlet = [
-  [-0.758, 0.618],
-  [-0.742, 0.634],
-  [-0.65, 0.634],
-  [-0.556, 0.628],
-  [-0.532, 0.612],
-  [-0.498, 0.538],
-  [-0.456, 0.448],
-  [-0.408, 0.354],
-  [-0.422, 0.336],
-  [-0.478, 0.338],
-  [-0.532, 0.376],
-  [-0.606, 0.454],
-  [-0.682, 0.534],
-  [-0.738, 0.59],
-];
-
-function regions(p: Palette, surface: ShellSurface) {
-  const list = stopLampRegions(p, planFrame);
-  const lampBacking = p.silver.clone();
-  lampBacking.color.set('#5a6268');
-  lampBacking.roughness = 0.38;
-  lampBacking.metalness = 0.52;
+function features(p: Palette, surface: ShellSurface): ShellFeatures {
+  const regions: ShellRegion[] = [],
+    reliefs: ShellRelief[] = rearDeckReliefs();
+  const seams = [...rearDeckSeams(surface), ...beltSeams(surface)];
   for (const side of [-1, 1]) {
-    const lamp = headlampFrame(surface, side);
-    list.push({
-      name: `headlamp-cover-${side}`,
-      frame: lamp,
-      sdf: headlampOutline(side),
-      applies: (q: { z: number; x: number; y: number }) => q.z > 1.2 && q.x * side > 0.3 && q.y > 0.45,
-      // The lamp factory supplies the curved, closed cover in this opening.
-      material: null,
-      // Leave clearance for the road-facing reflectors under the sloping lens.
-      recess: { depth: 0.207, walls: p.black, floor: lampBacking },
-    });
-    const tail = frame([side * 0.7, 0.74, -1.85], [side * 0.55, 0.3, -0.8]);
-    const tailOutline = outline(tail, tailLampOutline(side));
-    const inLamp =
-      (inner: {
-        (a: number, b: number): number;
-        (a: number, b: number): number;
-        (arg0: number, arg1: number): number;
-      }) =>
-      (a: number, b: number) =>
-        Math.max(tailOutline(a, b), inner(a, b));
-    list.push({
-      name: `tail-lamp-clear-${side}`,
-      frame: tail,
-      sdf: inLamp(outline(tail, tailLampBandOutline(side))),
-      applies: (q: { z: number; x: number; y: number }) => q.z < -1.45 && q.x * side > 0.35 && q.y > 0.6,
-      material: p.tailClear,
-    });
-    list.push({
-      name: `tail-lamp-led-${side}`,
-      frame: tail,
-      sdf: inLamp(outline(tail, tailLampLedOutline(side))),
-      applies: (q: { z: number; x: number; y: number }) => q.z < -1.45 && q.x * side > 0.35 && q.y > 0.6,
-      material: p.tailLed,
-    });
-    list.push({
-      name: `tail-lamp-${side}`,
-      frame: tail,
-      sdf: tailOutline,
-      applies: (q: { z: number; x: number; y: number }) => q.z < -1.45 && q.x * side > 0.35 && q.y > 0.6,
-      material: p.red,
-    });
-    for (const axle of axles)
-      list.push({
+    regions.push(...lampRegions(p, side));
+    const f = sideFrame(side);
+    // The side frame runs along -z on the left and +z on the right of the car.
+    const inSide = (distance: (z: number, y: number) => number) => (a: number, b: number) => distance(-side * a, b);
+    for (const axle of axles) {
+      const [opening, crease] = (['edge', 'crease'] as const).map((line) =>
+        inSide(sdf.outline(smoothOutline(wheelOpening(axle, line), 260))),
+      );
+      const bounds = new THREE.Box3(
+        new THREE.Vector3(side > 0 ? 0.5 : -1, 0, axle - 0.5),
+        new THREE.Vector3(side > 0 ? 1 : -0.5, 0.86, axle + 0.5),
+      );
+      regions.push({
         name: `wheel-arch-${side}-${axle > 0 ? 'front' : 'rear'}`,
-        frame: sideFrame(side),
-        sdf: (a: number, b: number) => arch(axle)(-side * a, b),
-        applies: (q: { x: number; y: number }) => q.x * side > 0.42 && q.y < 0.8,
+        frame: f,
+        sdf: opening,
+        bounds,
         material: null,
-        recess: { depth: 0.06, walls: p.rubber },
+        edge: rolledEdge(0.0035, 0.0025),
+        recess: { depth: 0.05, walls: p.black },
       });
-    const intake = sideFrame(side);
-    list.push({
+      // The lip turns inwards from a narrow crease: slightly beside the wheel, a
+      // little more above it, where the wing leans out, and most below the ledge.
+      const soft = 0.003;
+      const fold = (y: number) =>
+        0.2 + 0.1 * THREE.MathUtils.smoothstep(y, 0.5, 0.7) + 0.2 * (1 - THREE.MathUtils.smoothstep(y, 0.27, 0.39));
+      reliefs.push({
+        frame: f,
+        sdf: crease,
+        bounds,
+        levels: [soft + 0.002, soft, 0, -soft, -0.012],
+        direction: new THREE.Vector3(-side, 0, 0),
+        depth: (a, b) => {
+          const s = soft - crease(a, b);
+          return s <= 0 ? 0 : fold(b) * (s < 2 * soft ? (s * s) / (4 * soft) : s - soft);
+        },
+      });
+    }
+    const intake = mirrored(side, sideIntakeTrace);
+    regions.push({
       name: `side-intake-${side}`,
-      frame: intake,
-      sdf: outline(
-        intake,
-        sideInlet.map(([z, y]) => [side, y, z]),
+      frame: f,
+      sdf: sdf.outline(traced(f, intake)),
+      bounds: around(intake),
+      material: null,
+      edge: rolledEdge(0.005, 0.0035),
+      recess: { depth: 0.075, walls: p.shadow, floor: p.shadow },
+    });
+    for (const [name, opening] of Object.entries(handleOpenings)) {
+      const points = mirrored(side, opening);
+      regions.push({
+        name: `door-handle-${name}-${side}`,
+        frame: f,
+        sdf: sdf.outline(traced(f, points)),
+        bounds: around(points),
+        material: null,
+        edge: rolledEdge(0.0035, 0.0025),
+        recess: { depth: 0.03, walls: p.rubber, floor: p.shadow },
+      });
+    }
+    // The lock lies at the bottom of a shallow dimple.
+    const lock = new THREE.Vector3(side * 0.868, ...lockCentre);
+    regions.push({
+      name: `door-lock-${side}`,
+      frame: f,
+      sdf: inSide((z, y) => Math.hypot(z - lock.z, y - lock.y) - 0.0122),
+      bounds: around([lock.toArray()]),
+      material: null,
+      edge: rolledEdge(0.0015, 0.001),
+      recess: {
+        depth: lockDepth,
+        walls: p.paint,
+        floor: p.silver,
+        project: (point) =>
+          new THREE.Vector3(-side * lockDepth, 0, 0)
+            .add(point)
+            .lerp(lock.clone().setX(point.x - side * lockDepth), 0.2),
+      },
+    });
+    // Between the two openings the plate swells into a rounded pull.
+    const pull = inSide((z, y) => y - 0.6973 + 0.0123 * (z + 0.47));
+    reliefs.push({
+      frame: f,
+      sdf: pull,
+      bounds: new THREE.Box3(
+        new THREE.Vector3(side > 0 ? 0.8 : -0.95, 0.672, -0.5),
+        new THREE.Vector3(side > 0 ? 0.95 : -0.8, 0.722, -0.32),
       ),
-      applies: (q: { x: number; y: number }) => q.x * side > 0.6 && q.y > 0.3 && q.y < 0.7,
-      material: null,
-      recess: { depth: 0.045, walls: p.black, floor: p.rubber },
+      levels: [-0.0145, -0.0115, -0.0075, -0.0025, 0.0025, 0.0075, 0.0115, 0.0145],
+      depth: (a, b) => {
+        const { smoothstep } = THREE.MathUtils,
+          z = -side * a,
+          t = Math.abs(pull(a, b)),
+          radius = 0.0188,
+          reach = 0.0175;
+        const ends = smoothstep(z, -0.484, -0.446) * (1 - smoothstep(z, -0.354, -0.33));
+        const round = radius - Math.sqrt(radius ** 2 - Math.min(t, reach) ** 2) - 0.003;
+        return ends * round * (1 - smoothstep(t, reach, reach + 0.004));
+      },
     });
-    // The lamp claims its faces first; its walls lean up so they never coincide
-    // with the intake walls below it.
-    list.push({
-      name: `front-lamp-${side}`,
-      frame: frontFrame,
-      sdf: outline(frontFrame, frontLampOutline(side)),
-      applies: (q: { z: number; y: number }) => q.z > 1.8 && q.y > 0.3 && q.y < 0.5,
-      material: p.lens,
-      recess: { depth: 0.03, walls: p.chrome, floor: p.silver, direction: [0, 0.2, -1] },
-    });
-    list.push({
-      name: `front-intake-${side}`,
-      frame: frontFrame,
-      sdf: outline(frontFrame, frontIntakeOutline(side)),
-      applies: (q: { z: number; y: number }) => q.z > 1.8 && q.y < 0.5,
-      material: null,
-      recess: { depth: 0.06, walls: p.black, floor: p.rubber },
-    });
+    seams.push(
+      { name: `door-seam-${side}`, points: onSurface(surface, mirrored(side, doorSeam), 0.012), width: 0.0024 },
+      {
+        name: `door-handle-seam-${side}`,
+        points: onSurface(surface, mirrored(side, handleTrace), 0.004, true),
+        closed: true,
+        width: 0.0012,
+      },
+      {
+        name: `front-wing-seam-${side}`,
+        points: onSurface(surface, mirrored(side, frontWingSeam), 0.01),
+        width: 0.0014,
+      },
+      { name: `rear-wing-seam-${side}`, points: onSurface(surface, mirrored(side, rearWingSeam), 0.01), width: 0.0014 },
+      { name: `lamp-lid-seam-${side}`, points: onSurface(surface, mirrored(side, lampLidSeam), 0.01), width: 0.0014 },
+      {
+        name: `lamp-bonnet-seam-${side}`,
+        points: onSurface(surface, mirrored(side, lampBonnetSeam), 0.01),
+        width: 0.0014,
+      },
+    );
   }
-  list.push(
-    {
-      name: 'front-centre-intake',
-      frame: frontFrame,
-      sdf: outline(frontFrame, centreIntakeOutline()),
-      applies: (q: { z: number; y: number }) => q.z > 1.9 && q.y < 0.4,
-      material: null,
-      recess: { depth: 0.06, walls: p.black, floor: p.rubber },
-    },
-    {
-      name: 'front-lower-valance',
-      frame: frontFrame,
-      sdf: (x: number, y: number) => y - (0.179 + 0.022 * (x / 0.841) ** 4),
-      applies: (q: { z: number }) => q.z > 1.66,
-      material: p.black,
-    },
+  const cabin = sdf.outline(cabinOutline);
+  regions.push(
+    ...bumperRegions(p),
     {
       name: 'cockpit',
       frame: planFrame,
-      sdf: sdf.roundedBox(0, 0.03, 0.655, 0.69, 0.16),
-      applies: (q: { y: number }) => q.y > 0.62,
+      sdf: (a, b) => Math.min(cabin(a, b), beltOpening(a, b)),
+      bounds: new THREE.Box3(new THREE.Vector3(-0.78, 0.6, -1.1), new THREE.Vector3(0.78, 1.1, 0.86)),
       material: null,
-      recess: { depth: 0.32, walls: p.black },
+      edge: beltEdge,
+      recess: { depth: 0.27, walls: p.black },
     },
     {
-      name: 'rear-plate-recess',
-      frame: rearFrame,
-      sdf: sdf.polygon([
-        [-0.343, 0.552],
-        [-0.258, 0.569],
-        [0.258, 0.569],
-        [0.343, 0.552],
-        [0.342, 0.514],
-        [0.306, 0.411],
-        [0.235, 0.394],
-        [-0.235, 0.394],
-        [-0.306, 0.411],
-        [-0.342, 0.514],
-      ]),
-      applies: (q: { z: number; y: number }) => q.z < -1.9 && q.y < 0.65,
-      material: null,
-      recess: { depth: 0.035, walls: p.paint, floor: p.paint },
-    },
-    {
-      name: 'exhaust-opening',
-      frame: rearFrame,
-      sdf: sdf.roundedBox(0, 0.285, 0.145, 0.068, 0.06),
-      applies: (q: { z: number; y: number }) => q.z < -1.9 && q.y < 0.4,
-      material: null,
-      recess: { depth: 0.12, walls: p.black, floor: p.rubber },
-    },
-    {
-      name: 'rear-diffuser',
-      frame: rearFrame,
-      sdf: (a: number, b: number) => Math.min(b - 0.2, leftDiffuser(a, b), rightDiffuser(a, b)),
-      applies: (q: { z: number }) => q.z < -1.7,
+      name: 'windscreen-cowl',
+      frame: planFrame,
+      sdf: sdf.outline(cowlOutline),
+      bounds: new THREE.Box3(new THREE.Vector3(-0.76, 0.6, 0.45), new THREE.Vector3(0.76, 1.1, 0.97)),
       material: p.black,
+      edge: rolledEdge(0.004, 0.003),
+      inset: {
+        // Starts where the rolled edge of the paint ends, so the joint is closed.
+        depth: (s) => 0.003 + 0.013 * Math.min(1, -s / 0.03),
+        slope: (s) => (s > -0.0299 ? -0.013 / 0.03 : 0),
+        levels: [-0.03],
+      },
     },
+    ...beltRegions(p),
+    ...rearDeckRegions(p),
   );
-  return list;
+  seams.push({ name: 'bonnet-seam', points: onSurface(surface, whole(bonnetTrace), 0.006, true), closed: true });
+  const flapFrame = frame(fuelFlap.centre, fuelFlap.outward),
+    inward = flapFrame.n.clone().negate().toArray();
+  const flap = Array.from({ length: 64 }, (_, i) => {
+    const a = (i / 64) * 2 * Math.PI;
+    const point = flapFrame.from(fuelFlap.halfLength * Math.cos(a), fuelFlap.halfHeight * Math.sin(a));
+    return surface.requireHit(point.toArray(), inward).point;
+  });
+  seams.push({ name: 'fuel-flap-seam', points: flap, closed: true, width: 0.0016 });
+  return { regions, reliefs, seams, gap: p.rubber, floor: p.shadow };
 }
 
-function seam(
-  surface: ShellSurface,
-  parent: THREE.Object3D,
-  points: number[][],
-  direction: number[],
-  material: THREE.Material,
-  radius = 0.0018,
-) {
-  const curve = new THREE.CatmullRomCurve3(
-    points.map((point) => new THREE.Vector3(...point)),
+// Plastic liner behind each opening, so the arches never show daylight. It
+// stands clear of the paint's edge, ends just inside the wing and reaches down to
+// the floor on both sides of the wheel.
+function wheelHouse(parent: THREE.Object3D, p: Palette, surface: ShellSurface, side: number, axle: number) {
+  const inboard = 0.5,
+    clear = 0.012;
+  const opening = wheelOpening(axle, 'edge').filter(([, y]) => y > 0.3);
+  const [front, back] = [opening[0], opening[opening.length - 1]].map(
+    ([z]) => [z, surface.requireHit([side * 0.78, 0, z], [0, 1, 0]).point.y] as const,
+  );
+  const rim = new THREE.CatmullRomCurve3(
+    [front, ...opening, back].map(([z, y]) => new THREE.Vector3(0, y, z)),
     false,
     'centripetal',
   );
-  line3(
+  const steps = 64;
+  const line = Array.from({ length: steps + 1 }, (_, i) => {
+    const point = rim.getPointAt(i / steps),
+      along = rim.getTangentAt(i / steps);
+    point.add(new THREE.Vector3(0, -along.z, along.y).multiplyScalar(clear));
+    const skin = surface.requireHit([side * 1.1, point.y, point.z], [-side, 0, 0]);
+    return { point, reach: Math.min(0.86, Math.abs(skin.point.x) - 0.03) };
+  });
+  mesh(
     parent,
-    curve.getPoints(points.length * 10).map((point) => surface.on(point.toArray(), direction, 0.0012)),
-    radius,
-    material,
+    new THREE.ShapeGeometry(new THREE.Shape(line.map(({ point }) => new THREE.Vector2(-point.z, point.y)))),
+    p.rubber,
+    [side * inboard, 0, 0],
+    [0, Math.PI / 2, 0],
+  );
+  sheet(
+    parent,
+    `wheel-arch-liner-${axle > 0 ? 'f' : 'r'}${side > 0 ? 'l' : 'r'}`,
+    (u, v) => {
+      const { point, reach } = line[Math.round(u * steps)];
+      return [side * THREE.MathUtils.lerp(inboard, reach, v), point.y, point.z];
+    },
+    steps,
+    1,
+    p.rubber,
   );
 }
 
-function sideDetails(body: THREE.Object3D, p: Palette, surface: ShellSurface, side: number) {
-  const inward = [-side, 0, 0];
-  const onSide = (z: number, y: number) => [side * 1.2, y, z];
-  seam(
-    surface,
-    body,
-    [
-      [0.705, 0.867],
-      [0.712, 0.73],
-      [0.708, 0.5],
-      [0.69, 0.38],
-      [0.65, 0.315],
-      [0.55, 0.292],
-      [-0.2, 0.292],
-      [-0.29, 0.315],
-      [-0.36, 0.38],
-      [-0.43, 0.48],
-      [-0.48, 0.59],
-      [-0.52, 0.71],
-      [-0.56, 0.82],
-      [-0.575, 0.867],
-    ].map(([z, y]) => onSide(z, y)),
-    inward,
-    p.black,
-  );
-  // The rocker has a shallow painted lower ledge that fades into the arches.
-  patch(
-    body,
-    '',
-    (u, v) => {
-      const z = -0.827 + 1.651 * u;
-      const bevel = Math.sin(Math.PI * u) ** 0.55;
-      const y = 0.255 + 0.047 * v;
-      return surface.on(onSide(z, y), inward, 0.009 * bevel * Math.sin(Math.PI * v) - 0.002);
-    },
-    64,
-    6,
-    p.paint,
-  );
-  // Flush handle in a shallow dished recess.
-  const at = surface.requireHit(onSide(-0.42, 0.72), inward);
-  const handle = group(`door-handle-${side}`, body, at.point.toArray());
-  handle.lookAt(at.point.clone().add(at.normal));
-  ellipsoid(handle, [0.12, 0.028, 0.012], p.black, [0, 0, -0.004]);
-  rounded(handle, [0.2, 0.026, 0.02], p.paint, [0, 0, 0.006], 0.012);
-  ellipsoid(handle, [0.012, 0.012, 0.004], p.silver, [side * 0.085, 0, 0.016]);
-  // Clear side indicator in the front bumper ahead of the wheel.
-  const repeater = surface.requireHit(onSide(1.635, 0.51), inward);
-  const marker = group(`clear-side-repeater-${side}`, body, repeater.point.toArray());
-  marker.lookAt(repeater.point.clone().add(repeater.normal));
-  rounded(marker, [0.17, 0.026, 0.012], p.chrome, [0, 0, 0], 0.012);
-  rounded(marker, [0.16, 0.02, 0.014], p.lens, [0, 0, 0.004], 0.009);
-  const inlet = group(`side-inlet-details-${side}`, body);
+// The shell itself forms the door handle and its lock; only the keyhole is added.
+function doorKeyhole(parent: THREE.Object3D, p: Palette, surface: ShellSurface, side: number) {
+  const { point, normal } = surface.requireHit([side * 1.1, ...lockCentre], [-side, 0, 0]);
+  const keyhole = mesh(parent, new THREE.PlaneGeometry(0.0085, 0.0016), p.rubber, point.toArray());
+  keyhole.name = `door-keyhole-${side}`;
+  keyhole.position.x -= side * (lockDepth - 0.0002);
+  keyhole.lookAt(keyhole.position.clone().add(normal));
+}
+
+function sideInlet(parent: THREE.Object3D, p: Palette, surface: ShellSurface, side: number) {
+  const inlet = group(`side-inlet-details-${side}`, parent);
   inlet.userData.carPart = true;
   const trim = p.silver.clone();
   trim.setValues({ ...satinSilverFinish, name: 'Side intake satin silver' });
-  line3(
-    inlet,
-    smooth2(sideInlet, 160).map(({ x: z, y }) => surface.on(onSide(z, y), inward, 0.001)),
-    0.0035,
-    trim,
-    true,
-  );
-  // The inner cheek slopes in from the forward edge of the scoop.
-  patch(
-    inlet,
-    '',
-    (u, v) => surface.on(onSide(-0.532 + 0.116 * u - 0.015 * v, 0.61 - 0.26 * u), inward, -0.006 - 0.026 * v),
-    24,
-    5,
-    trim,
-  );
-  for (const [y, rear, front] of [
-    [0.576, -0.728, -0.514],
-    [0.51, -0.664, -0.484],
-    [0.442, -0.598, -0.452],
-  ]) {
-    patch(
+  const inward = [-side, 0, 0];
+  const at = (z: number, y: number, lift: number) =>
+    new THREE.Vector3(...(surface.on([side * 1.1, y, z], inward, lift) as [number, number, number]));
+  const deeper = (point: THREE.Vector3, depth: number) => point.setX(point.x - side * depth).toArray();
+  const loop = (points: readonly (readonly number[])[]) =>
+    new THREE.CatmullRomCurve3(
+      points.map(([y, z]) => new THREE.Vector3(0, y, z)),
+      true,
+      'centripetal',
+    );
+  // The silver frame stands a few millimetres inside the paint. Its lip runs down
+  // to the blades; from there the walls lead straight into the black duct.
+  const outline = loop(sideIntakeTrace.map(([, y, z]) => [y, z])),
+    lip = loop(sideIntakeLip);
+  const ring = (from: number, to: number, material: THREE.Material) =>
+    sheet(
       inlet,
       '',
-      (u, v) => surface.on(onSide(rear + (front - rear) * u, y + 0.008 * v - 0.003 * u), inward, -0.01 - 0.026 * v),
-      20,
-      4,
-      trim,
+      (u, v) => {
+        const edge = outline.getPoint(u),
+          end = lip.getPoint(u),
+          along = outline.getTangent(u);
+        const across = new THREE.Vector3(0, along.z, -along.y);
+        if (across.dot(end.clone().sub(edge)) < 0) across.negate();
+        const crest = edge.clone().addScaledVector(across, 0.0058);
+        const forward = THREE.MathUtils.smoothstep(end.distanceTo(edge), 0.009, 0.0145);
+        const drop = THREE.MathUtils.lerp(0.004, 0.014, forward),
+          duct = THREE.MathUtils.lerp(0.05, 0.057, forward);
+        const rim = (inside: number, depth: number) => [edge.addScaledVector(across, inside), depth] as const,
+          slope = (t: number) => [crest.lerp(end, t), 0.0008 + (drop - 0.0008) * t ** 0.9] as const,
+          wall = (depth: number) => [end, depth] as const;
+        const [point, depth] = [
+          () => rim(0.0045, 0.03),
+          () => rim(0.0039, 0.003),
+          () => rim(0.0046, 0.0013),
+          () => slope(0),
+          () => slope(0.33),
+          () => slope(0.7),
+          () => slope(0.97),
+          () => wall(drop + 0.004),
+          () => wall((drop + duct) / 2),
+          () => wall(duct),
+        ][Math.round(THREE.MathUtils.lerp(from, to, v))]();
+        return deeper(at(point.z, point.y, -Math.min(depth, drop)), Math.max(0, depth - drop));
+      },
+      152,
+      to - from,
+      material,
+      true,
     );
+  // The outer side of the frame only shows as a dark gap beside the paint.
+  ring(0, 1, p.shadow);
+  ring(1, 9, trim);
+  // Level blades with a rounded silver edge, thickest at the tip. Behind the edge
+  // they are as dark as the duct.
+  const columns = 26;
+  for (const [y, rear, front] of sideIntakeBlades) {
+    const section = (from: number, to: number, material: THREE.Material) =>
+      sheet(
+        inlet,
+        '',
+        (u, v) => {
+          const along = (Math.round(u * columns) / columns) ** 1.7,
+            tip = Math.min(1, along / 0.045),
+            round = Math.sqrt(1 - (1 - tip) ** 2);
+          const half = THREE.MathUtils.lerp(0.0044, 0.0027, along ** 0.8) * round;
+          const nose = [-90, -60, -30, 0, 30, 60, 90].map((angle) => {
+            const a = THREE.MathUtils.degToRad(angle);
+            return [half * (1 - Math.cos(a)), half * Math.sin(a)];
+          });
+          const points = [
+            [0.042, 0],
+            [0.012, -0.6 * half],
+            [0.007, -0.92 * half],
+            ...nose,
+            [0.007, 0.98 * half],
+            [0.012, 0.8 * half],
+            [0.042, 0.003],
+          ];
+          const [back, up] = points[Math.round(THREE.MathUtils.lerp(from, to, v))];
+          const edge = at(THREE.MathUtils.lerp(front, rear, along), y, -0.013 - 0.0044 * (1 - round));
+          return deeper(edge.setY(y + up), back);
+        },
+        columns,
+        to - from,
+        material,
+      );
+    section(1, 11, trim);
+    section(0, 1, p.shadow);
+    section(11, 12, p.shadow);
   }
-  // Mirror on the door top; stalk, painted shell and a dark glass face.
-  const mirror = group(`mirror-${side}`, body, [side * 0.84, 0.914, 0.38]);
-  ellipsoid(mirror, [0.081, 0.031, 0.054], p.black, [-side * 0.04, -0.044, 0.017], [0, 0, side * 0.31]);
-  ellipsoid(mirror, [0.103, 0.046, 0.091], p.paint, [side * 0.033, 0, 0], [0, -side * 0.2, 0]);
-  ellipsoid(mirror, [0.087, 0.036, 0.006], p.chrome, [side * 0.042, 0, -0.081], [0, -side * 0.14, 0]);
+  return inlet;
 }
 
 export function exterior(parent: THREE.Object3D, p: Palette) {
   const body = group('body', parent);
-  const surface = buildShell(body, p.paint, (surface: ShellSurface) => regions(p, surface));
+  const surface = buildShell(body, p.paint, (shell) => features(p, shell));
   for (const side of [-1, 1]) {
-    for (const axle of axles) wheelHouse(body, p, side, axle);
-    headlamp(body, p, headlampFrame(surface, side), side, surface);
+    for (const axle of axles) wheelHouse(body, p, surface, side, axle);
+    headlamp(body, p, surface, side);
     tailLamp(body, p, surface, side);
-    sideDetails(body, p, surface, side);
+    fogLamp(body, p, surface, side);
+    sideRepeater(body, p, surface, side);
+    doorKeyhole(body, p, surface, side);
+    sideInlet(body, p, surface, side);
+    mirror(body, p, side);
   }
-  const down = [0, -1, 0];
-  const plan = (x: number, z: number) => [x, 1.5, z];
-  // Bonnet: front edge above the bumper, sides along the inner wing edges.
-  seam(
-    surface,
-    body,
-    [
-      [-0.6, 0.75],
-      [-0.585, 1.2],
-      [-0.55, 1.6],
-      [-0.47, 1.86],
-      [-0.4, 1.97],
-      [-0.25, 2.018],
-      [0, 2.035],
-      [0.25, 2.018],
-      [0.4, 1.97],
-      [0.47, 1.86],
-      [0.55, 1.6],
-      [0.585, 1.2],
-      [0.6, 0.75],
-    ].map(([x, z]) => plan(x, z)),
-    down,
-    p.black,
-  );
   rearDeck(body, p, surface);
-  // Fuel flap on the right front wing (-X; +X is the car's left).
-  const fuel = [];
-  for (let i = 0; i < 48; i++) {
-    const a = (i / 48) * Math.PI * 2;
-    fuel.push(surface.on([-1.2, 0.7 + 0.045 * Math.sin(a), 1.04 + 0.085 * Math.cos(a)], [1, 0, 0], 0.0012));
-  }
-  line3(body, fuel, 0.0016, p.black, true);
-  const crest = surface.requireHit(plan(0, 1.955), down);
-  const badge = group('bonnet-crest', body, crest.point.toArray());
-  badge.up.set(0, 0, -1);
-  badge.lookAt(crest.point.clone().add(crest.normal));
-  const shield = new THREE.Shape([
-    new THREE.Vector2(-0.018, 0.025),
-    new THREE.Vector2(0.018, 0.025),
-    new THREE.Vector2(0.014, -0.009),
-    new THREE.Vector2(0, -0.025),
-    new THREE.Vector2(-0.014, -0.009),
-  ]);
-  mesh(
-    badge,
-    new THREE.ShapeGeometry(shield),
-    new THREE.MeshStandardMaterial({ color: '#b69a52', metalness: 0.65, roughness: 0.28 }),
-    [0, 0, 0.002],
-  );
+  const at = surface.requireHit([0, 0.651, 1.948], [0, -0.6, -1]);
+  const badge = crest(body, 'bonnet-crest', 0.054, at.point.addScaledVector(at.normal, 0.001).toArray());
+  badge.lookAt(badge.position.clone().add(at.normal));
   frontDetails(body, p, surface);
   rearDetails(body, p, surface);
   return body;

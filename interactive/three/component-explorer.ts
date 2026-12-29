@@ -1,19 +1,16 @@
 import * as THREE from 'three';
 import { clamp, sampleTimeline, segment } from '../math.ts';
 import { initializeState, type DiagramContext, type ExplorerConfig } from '../types';
-import { assemblyTour } from '../assembly-tour';
+import { assemblyTour, cameraPath, carLeft, coverLeft, stageAt } from '../assembly-tour';
+import { ownMaterials } from '../models/own-materials.ts';
 import { installAssembly } from './installed-assembly.ts';
 import { surfaceAnchor } from './anchors';
 import { placeMarker } from './marker-layout';
-import { cameraHelp, disposeObject, isRenderable, loadModel, opacity, scene3D } from './scene.ts';
+import { cameraHelp, disposeObject, isRenderable, loadModel, scene3D } from './scene.ts';
 import { slider } from '../ui';
 
-const stops = [
-  { value: 0, label: 'Whole car' },
-  { value: 30, label: 'Connections', nextLabel: 'See the connections →' },
-  { value: 65, label: 'Assembly', nextLabel: 'See the assembly →' },
-  { value: 100, label: 'Exploded', nextLabel: 'See exploded view →' },
-];
+/** From this stage on the parts have numbers. Before, those would cover them. */
+const numbered = stageAt.closeUp;
 const connectionColours = {
   mechanical: '#6d7a80',
   fluid: '#b5763c',
@@ -22,20 +19,6 @@ const connectionColours = {
   signal: '#6b7f9b',
   structure: '#397561',
 };
-
-function isolateMaterials(root: THREE.Object3D<THREE.Object3DEventMap>) {
-  const copies = new Map();
-  root.traverse((object) => {
-    if (!isRenderable(object)) return;
-    const copy = (material: THREE.Material) => {
-      if (!copies.has(material)) copies.set(material, material.clone());
-      return copies.get(material);
-    };
-    object.material = Array.isArray(object.material) ? object.material.map(copy) : copy(object.material);
-    object.castShadow = true;
-    object.receiveShadow = true;
-  });
-}
 
 export function geometryCorners(root: THREE.Object3D<THREE.Object3DEventMap>) {
   root.updateMatrixWorld(true);
@@ -111,7 +94,7 @@ export async function mountExplorer(
   },
 ) {
   const state = initializeState(saved, {
-    progress: 65,
+    progress: stageAt.xRay,
     part: config.focus,
     showConnections: true,
     focusPart: false,
@@ -151,13 +134,15 @@ export async function mountExplorer(
     const byName = new Map(parts.map((part) => [part.object.name, part]));
     if (!byName.has(state.part)) state.part = config.focus;
     if (!byName.has(config.focus)) throw new Error(`Unknown focus part in ${config.id}`);
-    const { stage, explanation, inspection, refresh } = assemblyTour(host, {
+    const { stage, settings, explanation, inspection, refresh, follow } = assemblyTour(host, {
       title: config.title,
       note: `2010 European/UK 2.9. Blue: selected part. Dashed links: functional connections. Geometry, routes and separation are schematic.${config.note ? ` ${config.note}` : ''}`,
-      stages: stops.map((stop, i) => ({
-        ...stop,
-        text: [config.location, config.overview, config.assembled, config.exploded][i],
-      })),
+      texts: {
+        car: config.location,
+        xRay: config.overview,
+        closeUp: config.assembled,
+        exploded: config.exploded,
+      },
       parts: parts.map((part) => ({
         name: part.object.name,
         label: part.label,
@@ -205,7 +190,13 @@ export async function mountExplorer(
         const x = ((p.x + 1) * width) / 2;
         const y = ((1 - p.y) * height) / 2;
         const visible =
-          visualProgress >= 20 && p.z > -1 && p.z < 1 && x >= 14 && x <= width - 14 && y >= 14 && y <= height - 14;
+          visualProgress >= numbered &&
+          p.z > -1 &&
+          p.z < 1 &&
+          x >= 14 &&
+          x <= width - 14 &&
+          y >= 14 &&
+          y <= height - 14;
         part.marker.hidden = !visible;
         part.leader.hidden = !visible;
         if (!visible) continue;
@@ -259,9 +250,10 @@ export async function mountExplorer(
     update = (animate) => {
       const progress = state.progress;
       const selected = byName.get(state.part)!;
-      const exploded = segment(progress, 65, 100);
+      const exploded = segment(progress, stageAt.closeUp, stageAt.exploded);
       refresh();
       checkbox.checked = state.showConnections;
+      inspection.classList.toggle('is-numbered', progress >= numbered);
       const connections = links.filter((link) => link.from === state.part || link.to === state.part);
       relationship.textContent = `Connected to ${selected.label.toLowerCase()}: ${connections.map((link) => `${byName.get(link.from === state.part ? link.to : link.from)!.label} — ${link.label}`).join('; ')}.`;
       relationship.hidden = !state.focusPart;
@@ -283,16 +275,15 @@ export async function mountExplorer(
         visualProgress = THREE.MathUtils.lerp(startProgress, state.progress, amount);
         visualFocus = THREE.MathUtils.lerp(startFocus, Number(state.focusPart), amount);
         const progress = visualProgress;
-        const exploded = segment(progress, 65, 100);
-        const contextOpacity = 1 - segment(progress, 0, 55);
-        for (const subsystem of car!.children) {
-          opacity(subsystem, contextOpacity * (1 - segment(progress, 10, 30) * 0.82));
-        }
+        follow(progress);
+        const exploded = segment(progress, stageAt.closeUp, stageAt.exploded);
+        mountedView.fade(car!, carLeft(progress));
         for (const part of parts) {
           part.object.position.copy(part.initial).addScaledVector(new THREE.Vector3(...part.explode), exploded);
           const chosen = part === selected;
-          const ghost = config.ghostParts?.includes(part.object.name) ? 1 - segment(progress, 10, 45) * 0.84 : 1;
-          opacity(part.object, THREE.MathUtils.lerp(ghost, 1, visualFocus) * (chosen ? 1 : 1 - visualFocus * 0.82));
+          const ghost = config.ghostParts?.includes(part.object.name) ? coverLeft(progress) : 1;
+          const shown = THREE.MathUtils.lerp(ghost, 1, visualFocus) * (chosen ? 1 : 1 - visualFocus * 0.82);
+          mountedView.fade(part.object, shown);
           part.object.traverse((object) => {
             if (!isRenderable(object)) return;
             for (const material of [object.material].flat().filter(Boolean)) {
@@ -304,7 +295,7 @@ export async function mountExplorer(
             }
           });
         }
-        applyMotion?.((state.motion / 100) * segment(progress, 30, 55) * (1 - exploded));
+        applyMotion?.((state.motion / 100) * segment(progress, stageAt.xRay, 55) * (1 - exploded));
         model.updateMatrixWorld(true);
         for (const link of links) {
           link.line.visible = state.showConnections && progress >= 20;
@@ -316,12 +307,12 @@ export async function mountExplorer(
         }
         if (!moveCamera) return;
         const camera = mountedView.camera;
-        const timeline = [
-          { at: 0, ...frameBounds(carBox, camera, carDirection, 1.12, carCorners) },
-          { at: 30, ...frameBounds(contextBox, camera, carDirection, 1.05) },
-          { at: 65, ...frameBounds(assembledBox, camera, direction, 1.18, assembledCorners) },
-          { at: 100, ...frameBounds(explodedBox, camera, direction, 1.18, explodedCorners) },
-        ];
+        const timeline = cameraPath({
+          car: frameBounds(carBox, camera, carDirection, 1.12, carCorners),
+          xRay: frameBounds(contextBox, camera, carDirection, 1.05),
+          closeUp: frameBounds(assembledBox, camera, direction, 1.18, assembledCorners),
+          exploded: frameBounds(explodedBox, camera, direction, 1.18, explodedCorners),
+        });
         const pose = state.focusPart
           ? frameBounds(inspectionBounds(selected.object), camera, direction, 1.4)
           : sampleTimeline(progress, timeline);
@@ -336,7 +327,6 @@ export async function mountExplorer(
       }, animate);
     };
     const toggle = document.createElement('label');
-    toggle.className = 'component-connection-toggle';
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
     checkbox.checked = state.showConnections;
@@ -348,8 +338,8 @@ export async function mountExplorer(
       },
       { signal },
     );
-    toggle.append(checkbox, ' Show connections');
-    inspection.append(toggle);
+    toggle.append(checkbox, 'Show connections');
+    settings.append(toggle);
     if (motion) {
       slider(inspection, {
         label: 'Illustrative wheel movement',
@@ -361,7 +351,7 @@ export async function mountExplorer(
         format: (value) => (value === 0 ? 'Neutral' : `${Math.abs(value)}% ${value > 0 ? 'bump' : 'droop'}`),
         onChange(value) {
           state.motion = value;
-          state.progress = 65;
+          state.progress = stageAt.closeUp;
           state.focusPart = false;
           update();
         },
@@ -377,7 +367,8 @@ export async function mountExplorer(
     signal.throwIfAborted();
     car = await loadModel(reference, signal, base);
     disposeReplaced = installAssembly(car, config, model);
-    parts.forEach((part) => isolateMaterials(part.object));
+    for (const { object } of parts)
+      ownMaterials(object).traverse((piece) => Object.assign(piece, { castShadow: true, receiveShadow: true }));
     signal.addEventListener('abort', disposeReplaced, { once: true });
     assembledBox = new THREE.Box3().setFromObject(model);
     assembledCorners = geometryCorners(model);
@@ -388,12 +379,17 @@ export async function mountExplorer(
     view = scene3D(stage, { signal, onRender: projectMarkers, onResize: () => update() });
     view.controls.maxDistance = 20;
     view.renderer.domElement.setAttribute('aria-label', `${config.title}. ${config.location} ${cameraHelp}`);
-    view.scene.add(car, model);
-    links.forEach((link) => view!.scene.add(link.line));
+    const shown = view.show({
+      car,
+      assembly: model,
+      links: links.map(({ line }) => line),
+      ghosts: parts.map(({ object }) => object).filter(({ name }) => config.ghostParts?.includes(name)),
+    });
     carBox = new THREE.Box3().setFromObject(car).union(assembledBox);
     carCorners = [...geometryCorners(car), ...assembledCorners];
     contextBox = carBox.clone().union(assembledBox);
     update();
+    await shown;
     const mountedView = view;
     return () => {
       mountedView.dispose();

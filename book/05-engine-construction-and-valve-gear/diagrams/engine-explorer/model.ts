@@ -98,7 +98,8 @@ export const config: ExplorerConfig = {
   ],
 };
 
-const origin = [0, 0.49, -0.82];
+// Behind the wall at the back of the cabin.
+const origin = [0, 0.49, -0.865];
 const boreZ = (index: number, side: number) => (index - 1) * 0.18 + side * 0.024;
 const crankpin = (index: number, side: number) => {
   const angle = (index * Math.PI * 2) / 3 + (side < 0 ? Math.PI : 0);
@@ -165,15 +166,15 @@ export function createAssembly() {
     origin,
     [0, -0.58, -0.12],
     'Three exhaust ports feed one manifold assembly per bank, with its catalytic converter immediately after the branches merge. The downstream silencers continue beyond this cutaway; their flow and emissions functions are explained in the fluids and exhaust chapter.',
-    [0.34, -0.22, -0.38],
+    [0.34, -0.22, -0.335],
   );
 
   // Sectioned crankcase rails expose the crank and horizontal bores.
-  box(crankcase, [0.2, 0.055, 0.62], p.metal, [0, -0.095, 0]);
+  box(crankcase, [0.2, 0.055, 0.56], p.metal, [0, -0.095, 0]);
   for (const side of [-1, 1]) {
-    for (const y of [-0.095, 0.095]) box(crankcase, [0.24, 0.025, 0.58], p.metal, [side * 0.22, y, side * 0.024]);
+    for (const y of [-0.095, 0.095]) box(crankcase, [0.24, 0.025, 0.54], p.metal, [side * 0.22, y, side * 0.024]);
     // Open-side bridge represents continuity of the casting.
-    box(crankcase, [0.025, 0.14, 0.48], p.metal, [side * 0.365, 0, side * 0.024]);
+    box(crankcase, [0.025, 0.14, 0.46], p.metal, [side * 0.365, 0, side * 0.024]);
     for (let i = 0; i < 3; i++) {
       const z = boreZ(i, side);
       annulus(crankcase, 0.064, 0.052, 0.24, p.metal, [side * 0.25, 0, z]);
@@ -193,18 +194,18 @@ export function createAssembly() {
       cylinder(pistons, 0.009, 0.075, p.warm, pistonPin, [Math.PI / 2, 0, 0]);
     }
   }
-  cylinder(crank, 0.018, 0.65, p.dark, [0, 0, 0], [Math.PI / 2, 0, 0]);
+  cylinder(crank, 0.018, 0.64, p.dark, [0, 0, 0.01], [Math.PI / 2, 0, 0]);
   for (let i = 0; i < 8; i++) cylinder(crank, 0.027, 0.017, p.metal, [0, 0, -0.28 + i * 0.08], [Math.PI / 2, 0, 0]);
   // Front (+Z) crank pulley/damper cue and rear (-Z) flywheel flange cue.
   cylinder(crank, 0.056, 0.024, p.black, [0, 0, 0.345], [Math.PI / 2, 0, 0]).name = 'crank-pulley';
   cylinder(crank, 0.028, 0.03, p.metal, [0, 0, 0.347], [Math.PI / 2, 0, 0]);
-  cylinder(crank, 0.052, 0.018, p.metal, [0, 0, -0.335], [Math.PI / 2, 0, 0]).name = 'flywheel-flange';
-  annulus(crank, 0.042, 0.02, 0.006, p.dark, [0, 0, -0.345]).rotation.set(0, 0, 0);
+  cylinder(crank, 0.052, 0.018, p.metal, [0, 0, -0.315], [Math.PI / 2, 0, 0]).name = 'flywheel-flange';
+  annulus(crank, 0.042, 0.02, 0.006, p.dark, [0, 0, -0.325]).rotation.set(0, 0, 0);
 
   for (const [j, side] of [-1, 1].entries()) {
     const head = heads[j];
-    for (const y of [-0.095, 0.095]) box(head, [0.14, 0.025, 0.59], p.metal, [0, y, 0]);
-    for (const z of [-0.28, 0.28]) box(head, [0.14, 0.19, 0.025], p.metal, [0, 0, z]);
+    for (const y of [-0.095, 0.095]) box(head, [0.14, 0.025, 0.54], p.metal, [0, y, 0]);
+    for (const z of [-0.256, 0.256]) box(head, [0.14, 0.19, 0.025], p.metal, [0, 0, z]);
     for (let i = 0; i < 3; i++) {
       const z = (i - 1) * 0.18;
       annulus(head, 0.057, 0.047, 0.015, p.metal, [-side * 0.066, 0, z]);
@@ -231,17 +232,17 @@ export function createAssembly() {
     }
     for (const y of [-0.067, 0.067]) {
       const x = side * 0.525;
-      cylinder(cams, 0.012, 0.61, p.dark, [x, y, side * 0.024], [Math.PI / 2, 0, 0]).name = 'camshaft';
+      cylinder(cams, 0.012, 0.56, p.dark, [x, y, side * 0.024 + 0.005], [Math.PI / 2, 0, 0]).name = 'camshaft';
       // Pulley-side drive wheels: illustrative diameters, teeth and spacing.
-      const wheel = gear(cams, 0.044, y > 0 ? 0.024 : 0.012, p.warm, [x, y, 0.325 + side * 0.024], 20);
+      const wheel = gear(cams, 0.044, y > 0 ? 0.024 : 0.012, p.warm, [x, y, 0.282 + side * 0.024], 20);
       wheel.name = y > 0 ? 'inlet-phase-adjuster' : 'exhaust-chain-sprocket';
-      if (y > 0) cylinder(cams, 0.031, 0.027, p.metal, [x, y, 0.329 + side * 0.024], [Math.PI / 2, 0, 0]);
+      if (y > 0) cylinder(cams, 0.031, 0.027, p.metal, [x, y, 0.286 + side * 0.024], [Math.PI / 2, 0, 0]);
       for (let i = 0; i < 3; i++)
         for (const dz of [-0.018, 0.018]) {
           sphere(cams, 0.021, p.warm, [x + side * 0.007, y, boreZ(i, side) + dz], [1.3, 1, 0.38]);
         }
     }
-    cylinder(intake, 0.062, 0.56, p.black, [side * 0.22, 0.29, side * 0.024], [Math.PI / 2, 0, 0]);
+    cylinder(intake, 0.062, 0.5, p.black, [side * 0.22, 0.29, side * 0.024], [Math.PI / 2, 0, 0]);
     for (let i = 0; i < 3; i++) {
       const z = boreZ(i, side);
       tube(
@@ -259,14 +260,14 @@ export function createAssembly() {
         [
           [side * 0.43, -0.07, z],
           [side * 0.44, -0.2, z],
-          [side * 0.32, -0.24, -0.3],
+          [side * 0.32, -0.24, -0.255],
         ],
         0.021,
         p.warm,
       );
     }
-    cylinder(exhaust, 0.035, 0.08, p.warm, [side * 0.32, -0.24, -0.34], [Math.PI / 2, 0, 0]);
-    cylinder(exhaust, 0.06, 0.14, p.warm, [side * 0.32, -0.24, -0.43], [Math.PI / 2, 0, 0]).name = 'manifold-catalyst';
+    cylinder(exhaust, 0.035, 0.08, p.warm, [side * 0.32, -0.24, -0.295], [Math.PI / 2, 0, 0]);
+    cylinder(exhaust, 0.06, 0.14, p.warm, [side * 0.32, -0.24, -0.385], [Math.PI / 2, 0, 0]).name = 'manifold-catalyst';
   }
   // Twin-passage central distributor with reinforcement ribs and rear (-Z) throttle snout.
   tube(

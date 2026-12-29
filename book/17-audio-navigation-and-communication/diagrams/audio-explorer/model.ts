@@ -13,8 +13,9 @@ import {
 } from '../../../../interactive/three/component-geometry.ts';
 import type { ExplorerConfig } from '../../../../interactive/types';
 
-import { radioUnit } from '../../../../interactive/models/boxster/radio.ts';
-import { windscreenGlass, windscreenPoint } from '../../../../interactive/models/boxster/windscreen.ts';
+import { dashTop } from '../../../../interactive/models/boxster/dashboard.ts';
+import { consoleTilt, radioPosition, radioUnit } from '../../../../interactive/models/boxster/radio.ts';
+import { glassOutline, windscreenGlass, windscreenPoint } from '../../../../interactive/models/boxster/windscreen.ts';
 
 export const config: ExplorerConfig = {
   id: 'audio-explorer',
@@ -186,17 +187,17 @@ export function createAssembly() {
     [0, 0.08, -0.18],
     'The centre-console unit contains radio reception, the single CD drive, source selection and volume controls. The partial case exposes the source electronics; the optional six-disc changer and PCM are not shown.',
   );
-  radioUnit(head, m);
+  radioUnit(head, { ...m, light: m.metal, gap: m.black });
 
   const output = part(
     root,
     'output-stages',
     'Internal output stages',
-    [0, 0.66, 0.338],
+    [radioPosition[0], radioPosition[1] - 0.042, radioPosition[2] - 0.01],
     [0.25, -0.16, -0.04],
     'Two 25-watt output stages inside the head unit provide speaker-driving current. They use vehicle electrical energy under the programme signal’s control; this standard system has no separate BOSE or Sound Package Plus amplifier.',
   );
-  output.rotation.x = -0.2;
+  output.rotation.x = consoleTilt;
   box(output, [0.17, 0.006, 0.13], m.green);
   for (const x of [-0.047, 0.047]) {
     box(output, [0.037, 0.017, 0.028], m.black, [x, 0.012, 0.012]);
@@ -205,13 +206,15 @@ export function createAssembly() {
   }
   for (const x of [-0.064, -0.03, 0.03, 0.064]) cylinder(output, 0.009, 0.018, m.dark, [x, 0.013, -0.045], [0, 0, 0]);
 
+  // The tweeters sit just below the small grilles at the ends of the dashboard.
+  const [tweeterSide, grille, ahead] = dashTop(0.574, 0.47);
   for (const side of [-1, 1]) {
     const left = side > 0;
     const tweeter = part(
       root,
       left ? 'left-tweeter' : 'right-tweeter',
       left ? 'Left dash tweeter' : 'Right dash tweeter',
-      [side * 0.56, 0.797, 0.62],
+      [side * tweeterSide, grille - 0.036, ahead],
       [side * 0.16, 0.17, -0.02],
       'One of the standard pair of dashboard high-range speakers, retained by two clips in PET 911-005 items 1–2. Its small diaphragm moves air at high frequencies; the enlarged open section explains the coil and magnet, not exact factory construction.',
       [0, 0.03068, 0], // Existing dome apex after the driver turns towards +Y.
@@ -222,7 +225,8 @@ export function createAssembly() {
       root,
       left ? 'left-woofer' : 'right-woofer',
       left ? 'Left door woofer' : 'Right door woofer',
-      [side * 0.654, 0.5, 0.05],
+      // Behind the grille of the door trim.
+      [side * 0.682, 0.43, 0.31],
       [side * 0.26, -0.08, -0.05],
       'One of the standard pair of door low-range speakers. PET 911-005 items 7–8 distinguishes the standard bass-driver housing from Plus/BOSE variants and lists four mounting bolts per housing. The coil/magnet cutaway and mounting geometry are illustrative.',
     );
@@ -231,7 +235,8 @@ export function createAssembly() {
   }
 
   const onGlass = (u: number, v: number) => windscreenPoint(u, v).map((n, axis) => n + (axis === 1 ? 0.002 : 0));
-  const ampAt = onGlass(0.15, 0.05);
+  // Under the front of the dashboard, just behind the lower corner of the glass.
+  const ampAt = [onGlass(0.15, 0.02)[0], 0.85, 0.655];
   const aerial = part(
     root,
     'windscreen-aerial',
@@ -243,24 +248,14 @@ export function createAssembly() {
   );
   windscreenGlass(aerial, { glass: m.glass });
   // Subtle perimeter glazing trim makes the windscreen outline legible in exploded view
-  // without altering the shared curved-windscreen mesh vertices.
-  const trimPath = new THREE.Path();
-  trimPath.moveTo(0.067, 0.015);
-  trimPath.lineTo(0.933, 0.015);
-  trimPath.quadraticCurveTo(0.985, 0.015, 0.985, 0.145);
-  trimPath.lineTo(0.985, 0.855);
-  trimPath.quadraticCurveTo(0.985, 0.985, 0.933, 0.985);
-  trimPath.lineTo(0.067, 0.985);
-  trimPath.quadraticCurveTo(0.015, 0.985, 0.015, 0.855);
-  trimPath.lineTo(0.015, 0.145);
-  trimPath.quadraticCurveTo(0.015, 0.015, 0.067, 0.015);
-  const trimPoints = trimPath
-    .getPoints(16)
-    .slice(0, -1)
-    .map(({ x, y }) => new THREE.Vector3(...windscreenPoint(x, y)));
+  // without altering the shared curved-windscreen mesh vertices. It lies behind the glass,
+  // where the car's black border covers it.
+  const trimPoints = glassOutline.map(({ x, y }) =>
+    new THREE.Vector3(...windscreenPoint(x, y)).add(new THREE.Vector3(0, -0.009, 0)),
+  );
   mesh(
     aerial,
-    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(trimPoints, true), 120, 0.0045, 8, true),
+    new THREE.TubeGeometry(new THREE.CatmullRomCurve3(trimPoints, true), 280, 0.0045, 8, true),
     m.dark,
   ).name = 'windscreen-perimeter-trim';
   const pattern = [
@@ -287,7 +282,8 @@ export function createAssembly() {
   const receptionAmp = cylinder(aerial, 0.012, 0.078, m.metal, ampAt, [0, 0, Math.PI / 2]);
   receptionAmp.name = 'radio-aerial-signal-amplifier';
   box(aerial, [0.05, 0.005, 0.025], m.dark, [ampAt[0], ampAt[1] - 0.015, ampAt[2]]);
-  tube(aerial, [ampAt, [ampAt[0], 0.8, 0.68], [ampAt[0], 0.75, 0.6]], 0.003, m.black);
+  tube(aerial, [onGlass(0.15, 0.12), onGlass(0.15, 0.05), [ampAt[0], 0.863, 0.672], ampAt], 0.002, m.warm);
+  tube(aerial, [ampAt, [ampAt[0], 0.8, 0.645], [ampAt[0], 0.75, 0.6]], 0.003, m.black);
 
   const power = part(
     root,
@@ -310,8 +306,8 @@ export function createAssembly() {
     [
       [0.095, 0.105, 0],
       [0.16, 0.05, -0.1],
-      [0.14, -0.02, -0.32],
-      [0, 0.04, -0.78],
+      [0.1, -0.02, -0.28],
+      [0, -0.01, -0.48],
     ],
     0.0045,
     m.red,

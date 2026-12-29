@@ -156,9 +156,10 @@ function hubAndCarrier(parent: THREE.Object3D, side: number, m: ReturnType<typeo
       Math.sin(angle) * 0.048,
     ]);
   }
-  cylinder(parent, 0.035, 0.15, m.metal, [side * 0.025, 0, 0]);
+  // The flange fits inside the brake disc's hat, whose outer face carries the wheel.
+  cylinder(parent, 0.035, 0.17, m.metal, [side * 0.035, 0, 0]);
   const flange = new THREE.Shape();
-  flange.absarc(0, 0, 0.087, 0, Math.PI * 2, false);
+  flange.absarc(0, 0, 0.078, 0, Math.PI * 2, false);
   const centre = new THREE.Path();
   centre.absarc(0, 0, 0.032, 0, Math.PI * 2, true);
   flange.holes.push(centre);
@@ -174,8 +175,8 @@ function hubAndCarrier(parent: THREE.Object3D, side: number, m: ReturnType<typeo
     curveSegments: 24,
   });
   geometry.translate(0, 0, -0.009);
-  mesh(parent, geometry, m.metal, [side * 0.07, 0, 0], [0, Math.PI / 2, 0]);
-  mesh(parent, new THREE.CylinderGeometry(0.028, 0.028, 0.018, 6), m.dark, [side * 0.09, 0, 0], [0, 0, Math.PI / 2]);
+  mesh(parent, geometry, m.metal, [side * 0.09, 0, 0], [0, Math.PI / 2, 0]);
+  mesh(parent, new THREE.CylinderGeometry(0.028, 0.028, 0.018, 6), m.dark, [side * 0.11, 0, 0], [0, 0, Math.PI / 2]);
 }
 
 export function createAssembly() {
@@ -185,14 +186,14 @@ export function createAssembly() {
     root,
     'engine',
     'Engine',
-    [0, 0.48, -0.78],
+    [0, 0.48, -0.82],
     [0, 0.55, 0.85],
     'The flat-six sits ahead of the rear axle. Its crankshaft supplies the clutch and gearbox; the bolted engine and transmission housings move together on compliant supports.',
   );
-  box(engine, [0.48, 0.23, 0.49], m.metal);
+  box(engine, [0.48, 0.23, 0.45], m.metal);
   for (const side of [-1, 1]) {
-    box(engine, [0.12, 0.22, 0.52], m.metal, [side * 0.33, 0, 0]);
-    box(engine, [0.045, 0.19, 0.49], m.dark, [side * 0.4, 0, 0]);
+    box(engine, [0.12, 0.22, 0.48], m.metal, [side * 0.33, 0, 0]);
+    box(engine, [0.045, 0.19, 0.45], m.dark, [side * 0.4, 0, 0]);
     for (const z of [-0.16, 0, 0.16]) {
       cylinder(engine, 0.07, 0.15, m.metal, [side * 0.245, 0, z]);
       box(engine, [0.022, 0.044, 0.052], m.black, [side * 0.425, 0, z]);
@@ -203,7 +204,8 @@ export function createAssembly() {
     root,
     'front-mount',
     'Front engine mount',
-    [0, 0.48, -0.46],
+    // Just behind the wall of the cabin.
+    [0, 0.48, -0.505],
     [0, 0.25, 1.15],
     'A bracket and mounting console connect the forward engine region to the body. Two stops flank the central support, with a separate vibration damper beside it. This assembly carries weight and housing reaction; its shape and compliance are illustrative.',
   );
@@ -235,8 +237,8 @@ export function createAssembly() {
     box(transaxle, [0.035, 0.27, 0.025], m.dark, [-0.18, 0.005, z]);
     box(transaxle, [0.35, 0.035, 0.025], m.dark, [0, -0.13, z]);
   }
-  mesh(transaxle, new THREE.TorusGeometry(0.2, 0.025, 10, 40, Math.PI * 1.5), m.metal, [0, 0.015, 0.35]);
-  cylinder(transaxle, 0.13, 0.04, m.metal, [0, 0, -0.35], [Math.PI / 2, 0, 0]);
+  mesh(transaxle, new THREE.TorusGeometry(0.19, 0.025, 10, 40, Math.PI * 1.5), m.metal, [0, 0.015, 0.35]);
+  cylinder(transaxle, 0.115, 0.04, m.metal, [0, 0, -0.35], [Math.PI / 2, 0, 0]);
   cylinder(transaxle, 0.023, 0.38, m.dark, [-0.055, -0.035, -0.14], [Math.PI / 2, 0, 0]);
   for (const z of [-0.24, -0.12]) gear(transaxle, 0.066, 0.035, m.warm, [-0.055, -0.035, z], 14);
   // Schematic bevel pinion at the front end of the gearbox shaft engaging the ring gear.
@@ -277,14 +279,14 @@ export function createAssembly() {
     [0, 0.38, -0.1],
     'The final-drive ring turns the carrier. Its bevel pinions connect two side gears and output flanges, allowing different wheel speeds. This open unit omits the optional locking differential’s friction packs.',
   );
-  annulus(differential, 0.165, 0.121, 0.028, m.warm, [-0.105, 0, 0]);
+  annulus(differential, 0.145, 0.108, 0.028, m.warm, [-0.105, 0, 0]);
   for (let i = 0; i < 28; i++) {
     const angle = (i * Math.PI * 2) / 28;
     box(
       differential,
       [0.035, 0.022, 0.026],
       m.warm,
-      [-0.105, Math.cos(angle) * 0.161, Math.sin(angle) * 0.161],
+      [-0.105, Math.cos(angle) * 0.141, Math.sin(angle) * 0.141],
       [angle, 0, 0],
     );
   }
@@ -332,7 +334,7 @@ export function createAssembly() {
     root,
     'left-hub',
     'Left hub and carrier',
-    [0.76, 0.329, -1.2075],
+    [0.7, 0.329, -1.2075],
     [0.67, 0.04, 0.24],
     'The splined hub rotates with the wheel and disc. A bearing and retaining cover locate it in the stationary carrier; the nearby wheel-speed sensor measures rotation. The outer shaft nut secures the hub connection, and five flange openings receive wheel bolts.',
   );
@@ -341,7 +343,7 @@ export function createAssembly() {
     root,
     'right-hub',
     'Right hub and carrier',
-    [-0.76, 0.329, -1.2075],
+    [-0.7, 0.329, -1.2075],
     [-0.67, 0.04, -0.24],
     'The opposite hub rotates inside its wheel bearing while the carrier follows suspension movement. The retaining cover and speed sensor belong to the carrier side. The cutaway separates road-load support from the rotating torque path; discs, wheels and sensor wiring are omitted.',
   );

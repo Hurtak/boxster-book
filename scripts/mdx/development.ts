@@ -1,6 +1,7 @@
 import { resolve } from 'node:path';
 import { mergeConfig, type InlineConfig, type Plugin } from 'vite-plus';
 import { htmlDocument, root } from '../build';
+import { workbench } from '../workbench';
 import { assetUrls, collectAssets } from './assets';
 import { bookConfig } from './bundler';
 import { discoverBook } from './inventory';
@@ -39,9 +40,9 @@ export async function bookDevelopmentConfig(): Promise<InlineConfig> {
   return mergeConfig(bookConfig(book, assets, prefix, new Set()), {
     logLevel: 'info',
     appType: 'custom',
-    plugins: [html],
+    plugins: [workbench, html],
     // This SSR app has no root HTML entry for Vite's dependency scanner.
-    optimizeDeps: { entries: [resolve(root, 'src/entry-client.tsx')] },
+    optimizeDeps: { entries: [resolve(root, 'src/entry-client.tsx'), resolve(root, 'interactive/workbench/main.ts')] },
     server: { host: '127.0.0.1' },
   });
 }

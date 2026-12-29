@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { Box3, DoubleSide, Mesh, MeshPhysicalMaterial, Raycaster, Triangle, Vector3, type Intersection } from 'three';
+import { Box3, DoubleSide, Line3, Mesh, MeshPhysicalMaterial, Raycaster, Vector3, type Intersection } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { test } from 'vite-plus/test';
 import { modelPart } from './model-helpers';
@@ -43,8 +43,9 @@ test('shipped headlamps have enclosing optical covers with retained refraction',
       outline.expandByPoint(new Vector3(point.dot(long), point.dot(short), 0));
     }
     const oval = outline.getSize(new Vector3());
-    assert.ok(oval.x > 0.36 && oval.x < 0.4, `Restored oval length: ${oval.x}`);
-    assert.ok(oval.y > 0.22 && oval.y < 0.26, `Restored oval width: ${oval.y}`);
+    // Photo measurements of the green 2009 car, along the curved surface's chord.
+    assert.ok(oval.x > 0.46 && oval.x < 0.51, `Oval length: ${oval.x}`);
+    assert.ok(oval.y > 0.23 && oval.y < 0.27, `Oval width: ${oval.y}`);
     const hits = new Raycaster(centre.clone().addScaledVector(outward, 0.4), outward.clone().negate()).intersectObject(
       cover,
     );
@@ -78,35 +79,39 @@ test('the shipped cover fits the wing aperture and encloses its optical elements
       else edges.set(key, { a, b, count: 1 });
     }
   }
+  // Open edges of the paint: the lamp apertures, and the panel gaps that meet them.
+  const open: Line3[] = [];
+  for (const { a, b, count } of edges.values()) {
+    if (count === 1) open.push(new Line3(vertex(shell, a), vertex(shell, b)));
+  }
   for (const side of [-1, 1]) {
     const cover = modelPart(scene, `headlamp-cover-${side}`);
-    assert.ok(cover instanceof Mesh && cover.geometry.index);
-    const bounds = new Box3().setFromObject(cover).expandByScalar(0.008);
-    const rim = new Set<number>();
-    for (const { a, b, count } of edges.values()) {
-      if (count === 1) for (const i of [a, b]) if (bounds.containsPoint(vertex(shell, i))) rim.add(i);
+    assert.ok(cover instanceof Mesh);
+    const bounds = new Box3().setFromObject(cover);
+    const centre = bounds.getCenter(new Vector3());
+    const nearby = open.filter(({ start }) => bounds.clone().expandByScalar(0.03).containsPoint(start));
+    const outward = new Vector3(side * 0.12, 0.66, 0.74).normalize();
+    const across = new Vector3(0, 1, 0).cross(outward).normalize();
+    const up = outward.clone().cross(across);
+    // The outermost vertex of the cover's outer face in each direction, seen along the lamp axis.
+    const facing = new Vector3();
+    const rim = new Map<number, { radius: number; point: Vector3 }>();
+    for (let i = 0; i < cover.geometry.getAttribute('position').count; i++) {
+      facing.fromBufferAttribute(cover.geometry.getAttribute('normal'), i).transformDirection(cover.matrixWorld);
+      if (facing.dot(outward) < 0.2) continue;
+      const point = vertex(cover, i);
+      const from = point.clone().sub(centre);
+      const [x, y] = [from.dot(across), from.dot(up)];
+      const sector = Math.floor((Math.atan2(y, x) / Math.PI) * 36);
+      const radius = Math.hypot(x, y);
+      if (radius > (rim.get(sector)?.radius ?? 0)) rim.set(sector, { radius, point });
     }
-    assert.ok(rim.size > 30, 'The check must sample the actual painted aperture boundary');
-    const indices = cover.geometry.index;
-    const triangles: Triangle[] = [];
-    for (let i = 0; i < indices.count; i += 3) {
-      triangles.push(
-        new Triangle(
-          vertex(cover, indices.getX(i)),
-          vertex(cover, indices.getX(i + 1)),
-          vertex(cover, indices.getX(i + 2)),
-        ),
-      );
-    }
+    assert.ok(rim.size >= 72, 'The check must sample the whole cover edge');
     const closest = new Vector3();
-    for (const i of rim) {
-      const point = vertex(shell, i);
-      const gap = Math.sqrt(
-        Math.min(...triangles.map((triangle) => triangle.closestPointToPoint(point, closest).distanceToSquared(point))),
-      );
+    for (const { point } of rim.values()) {
+      const gap = Math.min(...nearby.map((edge) => edge.closestPointToPoint(point, true, closest).distanceTo(point)));
       assert.ok(gap < 0.003, `Cover separates from its painted aperture by ${gap} m`);
     }
-    const outward = new Vector3(side * 0.12, 0.66, 0.74).normalize();
     const housingBack = modelPart(scene, `headlamp-cover-${side}-floor`);
     for (const name of [
       'headlamp-optic-main',

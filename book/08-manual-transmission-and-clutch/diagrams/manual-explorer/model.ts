@@ -16,7 +16,7 @@ import {
 } from '../../../../interactive/three/component-geometry.ts';
 import type { ExplorerConfig } from '../../../../interactive/types';
 
-import { manualGearLever } from '../../../../interactive/models/boxster/cabin.ts';
+import { manualGearLever } from '../../../../interactive/models/boxster/gear-levers.ts';
 import { palette } from '../../../../interactive/models/boxster/surfaces.ts';
 
 export const config: ExplorerConfig = {
@@ -31,7 +31,7 @@ export const config: ExplorerConfig = {
   exploded:
     'Separation reveals one driven plate, pressure assembly, bearing/guide sleeve and the pedal-to-slave circuit. The synchroniser is lifted from one example gear path; offsets are not working travel or dismantling order.',
   focus: 'clutch',
-  hideCarParts: ['gearbox', 'chassis', 'gear-lever'],
+  hideCarParts: ['gearbox', 'chassis', 'gear-lever', 'clutch-pedal'],
   direction: [1.3, 0.9, -1.6],
   note: 'G87/10 concept checked against PET 102-000, 301-000/005, 302-000/005, 501-005, 701-000 and 702-000/008. Two pairs are not a six-ratio shaft plan. Geometry/routing and the LHD pedal location are illustrative; UK/RHD feed pipes differ. No S-model X-Tend is assigned.',
   connections: [
@@ -211,7 +211,7 @@ export function createAssembly() {
     root,
     'pedal-hydraulics',
     'Pedal and master',
-    [0.48, 0.43, 0.52],
+    [0.41, 0.54, 0.68],
     [0.18, 0.34, 0.1],
     'The pedal drives the master cylinder; a separate feed supplies brake-reservoir fluid and a pressure line reaches the slave. The pedal also has an assist spring. PET 702-000/008; LHD position and pipe paths are illustrative.',
     [0, 0.1, 0.16],
@@ -219,16 +219,16 @@ export function createAssembly() {
   pedal.userData.inspectionBounds = { min: [-0.09, -0.16, -0.07], max: [0.1, 0.35, 0.25] };
   beam(pedal, [0, 0.13, 0.08], [0, -0.12, -0.025], 0.012, m.metal);
   cylinder(pedal, 0.018, 0.08, m.dark, [0, 0.13, 0.08]);
-  box(pedal, [0.07, 0.055, 0.018], m.black, [0, -0.12, -0.025], [-0.25, 0, 0]);
+  box(pedal, [0.056, 0.058, 0.016], m.black, [0, -0.12, -0.032], [0.45, 0, 0]);
   beam(pedal, [0, 0.085, 0.06], [0, 0.1, 0.1], 0.006, m.metal);
   cylinder(pedal, 0.023, 0.12, m.metal, [0, 0.1, 0.16], zAxis);
-  box(pedal, [0.08, 0.06, 0.1], m.glass, [0, 0.29, 0.16]);
-  cylinder(pedal, 0.019, 0.015, m.dark, [0, 0.3275, 0.16], [0, 0, 0]);
+  box(pedal, [0.08, 0.06, 0.1], m.glass, [0, 0.275, 0.16]);
+  cylinder(pedal, 0.019, 0.015, m.dark, [0, 0.3125, 0.16], [0, 0, 0]);
   tube(
     pedal,
     [
-      [0, 0.26, 0.16],
-      [0.025, 0.21, 0.15],
+      [0, 0.245, 0.16],
+      [0.025, 0.2, 0.15],
       [0.025, 0.12, 0.14],
     ],
     0.007,
@@ -239,11 +239,14 @@ export function createAssembly() {
   tube(
     pedal,
     [
+      // Down ahead of the toe board, then back below the floor and the engine to the slave.
       [0, 0.1, 0.22],
-      [-0.06, -0.1, 0.1],
-      [-0.28, -0.13, -0.4],
-      [-0.3, -0.13, -1.6],
-      [-0.3, 0.2, -1.875],
+      [-0.03, -0.08, 0.2],
+      [-0.2, -0.27, 0.06],
+      [-0.31, -0.285, -0.2],
+      [-0.31, -0.285, -0.9],
+      [-0.23, -0.24, -1.76],
+      [-0.23, 0.09, -2.035],
     ],
     0.007,
     m.blue,
@@ -312,16 +315,22 @@ export function createAssembly() {
     [0, 0, 0],
     [0, 0.62, 0.18],
     'The cabin lever sends cross-gate and fore-and-aft commands through two cables to the gearbox selector. Brackets retain the cable housings; the inner cables move. PET 701-000 items 1, 3, 25–26; routes and joints are schematic.',
-    [0, 0.656, -0.015],
+    [0, 0.585, 0.262],
   );
   manualGearLever(selector, palette());
-  sphere(selector, 0.024, m.metal, [0, 0.57, -0.015]);
+  // The lever turns on a ball below its gaiter. The cables start beside the ball.
+  sphere(selector, 0.021, m.metal, [0, 0.452, 0.24]);
+  beam(selector, [0, 0.452, 0.24], [0, 0.53, 0.2555], 0.0065, m.metal);
+  beam(selector, [-0.034, 0.447, 0.232], [0.034, 0.447, 0.232], 0.006, m.metal);
   for (const x of [-0.034, 0.034]) {
     tube(
       selector,
       [
-        [x, 0.56, -0.075],
-        [x, 0.37, -0.18],
+        [x, 0.447, 0.236],
+        // Below the tray of the centre console.
+        [x, 0.424, 0.165],
+        [x, 0.402, 0.02],
+        [x, 0.37, -0.3],
         [x + 0.03, 0.34, -0.78],
         [0.17 + x, 0.555, -1.53],
       ],

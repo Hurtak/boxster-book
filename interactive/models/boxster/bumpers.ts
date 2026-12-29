@@ -1,299 +1,422 @@
 import * as THREE from 'three';
 import { group, mesh } from '../geometry.ts';
-import type { ShellSurface } from './shell';
+import { exhaustPanel, sportsTailpipe } from './exhaust.ts';
+import {
+  centreIntakeTrace,
+  diffuserTrace,
+  exhaustOpeningTrace,
+  mirrored,
+  outerIntakeTrace,
+  outerIntakeVanes,
+  plateRecessTrace,
+  undertrayTrace,
+  whole,
+} from './outlines.ts';
+import { registrationPlate } from './plate.ts';
+import {
+  around,
+  frame,
+  onSurface,
+  rolledEdge,
+  sdf,
+  traced,
+  type EdgeProfile,
+  type ShellRegion,
+  type ShellSurface,
+} from './shell.ts';
 import type { Palette } from './surfaces';
-import { line3, patch, rounded } from './surfaces.ts';
+import { rounded, sheet, vane } from './surfaces.ts';
 
 const ahead = [0, 0, -1],
-  behind = [0, 0, 1];
+  behind = [0, 0, 1],
+  above = [0, 1, 0];
+const frontFrame = frame([0, 0, 0], [0, 0, 1]);
+const rearFrame = frame([0, 0, 0], [0, 0, -1]);
+const plateWall = -2.055;
 
-// Registration plate standing off the bumper along the local surface normal.
-function mount(parent: THREE.Object3D, name: string, hit: NonNullable<ReturnType<ShellSurface['hit']>>, offset = 0) {
-  const root = group(name, parent, hit.point.clone().addScaledVector(hit.normal, offset).toArray());
-  root.lookAt(root.position.clone().add(new THREE.Vector3(hit.normal.x * 0.15, 0, hit.normal.z).normalize()));
+// The black diffuser insert: a dark gap behind the paint, then a bevelled frame
+// around shallow dishes that follow the bumper down and are open to the road.
+const insert = { gap: 0.004, bevel: 0.0072, frame: 0.0155, step: 0.0245, dish: 0.058, bottom: 0.2605 };
+const hollow = { step: 0.0095, dish: 0.0135 };
+const paintEdge = rolledEdge(0.004, 0.003);
+const insertEdge: EdgeProfile = {
+  depth: (s) => {
+    const d = -s;
+    const rim = 1 - Math.min(1, Math.max(0, (d - insert.gap) / (insert.bevel - insert.gap)));
+    const step = THREE.MathUtils.smoothstep(d, insert.frame, insert.step),
+      dish = THREE.MathUtils.smoothstep(d, insert.frame, insert.dish);
+    // It starts where the paint ends, so nothing shows through between them.
+    const start = 0.0025 * THREE.MathUtils.smoothstep(d, 0, 0.0015) - 0.0025;
+    return 0.0008 + 0.0047 * rim ** 2 + start + hollow.step * step + hollow.dish * dish;
+  },
+  slope: (s) => {
+    // Vertices cut at a level belong to the deeper side of it.
+    const d = 1e-4 - s,
+      bevel = insert.bevel - insert.gap;
+    if (d < insert.gap) return 0;
+    if (d < insert.bevel) return (0.0094 * (1 - (d - insert.gap) / bevel)) / bevel;
+    const fall = (end: number, depth: number) => {
+      const t = Math.min(1, Math.max(0, (d - insert.frame) / (end - insert.frame)));
+      return (depth * 6 * t * (1 - t)) / (end - insert.frame);
+    };
+    return -fall(insert.step, hollow.step) - fall(insert.dish, hollow.dish);
+  },
+  levels: [0.0015, 0.004, 0.0056, 0.0072, 0.0155, 0.0185, 0.0215, 0.0245, 0.035, 0.047].map((d) => -d),
+};
+const insertOutline = (side: number) => sdf.outline(traced(rearFrame, mirrored(side, diffuserTrace)));
+
+// The black ducts of the front intakes stand upright behind the curved bumper:
+// far back beside the centre of the car, flush with the paint at the outer ends.
+const outerDuct = (x: number) => 2.04 - 0.32 * (Math.abs(x) - 0.39),
+  centreDuct = 2.122;
+const within = (value: number) => THREE.MathUtils.clamp(value, -1, 1);
+
+export function bumperRegions(p: Palette): ShellRegion[] {
+  const list: ShellRegion[] = [];
+  const outerFrame = (side: number) => frame([side * 0.55, 0.35, 2.06], [side * 0.42, 0, 0.9]);
+  for (const side of [-1, 1]) {
+    const f = outerFrame(side),
+      points = mirrored(side, outerIntakeTrace);
+    list.push({
+      name: `front-intake-${side}`,
+      frame: f,
+      sdf: sdf.outline(traced(f, points)),
+      bounds: around(points),
+      material: null,
+      edge: rolledEdge(0.011, 0.008, [0.18, 0.4, 0.68, 1]),
+      recess: {
+        depth: 0.15,
+        walls: p.shadow,
+        floor: p.shadow,
+        direction: [-side * 0.16, 0, -1],
+        throat: {
+          material: p.shadedPaint,
+          end: (q) => {
+            const x = Math.abs(q.x),
+              depth = Math.max(0.003, q.z - outerDuct(x));
+            const inwards = 0.35 * depth * within((0.52 - x) / 0.16),
+              upwards = 0.22 * depth * within((0.345 - q.y) / 0.095);
+            return new THREE.Vector3(side * (x + inwards), q.y + upwards, q.z - depth);
+          },
+        },
+      },
+    });
+    const corner = frame([0, 0, 0], [side * 0.6, 0, 0.8]),
+      tray = mirrored(side, undertrayTrace),
+      half = around(tray);
+    // Seen from this corner, the outline is only right for its own half of the car.
+    if (side > 0) half.min.x = -0.03;
+    else half.max.x = 0.03;
+    list.push({
+      name: `front-undertray-${side}`,
+      frame: corner,
+      sdf: sdf.outline(traced(corner, tray, 260)),
+      bounds: half,
+      material: p.black,
+      skirtOnly: true,
+    });
+    const diffuser = around(mirrored(side, diffuserTrace)),
+      outline = insertOutline(side);
+    list.push(
+      {
+        // The recesses end above the painted edges on either side of them; their
+        // frame reaches almost as far down as the paint.
+        name: `rear-diffuser-opening-${side}`,
+        frame: rearFrame,
+        sdf: (a, b) => {
+          const edge = outline(a, b),
+            foot = THREE.MathUtils.mapLinear(Math.abs(a), 0.15, 0.6, 0.2455, 0.2368);
+          return Math.min(Math.max(edge + insert.frame, b - insert.bottom), Math.max(edge, b - foot));
+        },
+        bounds: diffuser,
+        material: null,
+      },
+      {
+        name: `rear-diffuser-${side}`,
+        frame: rearFrame,
+        sdf: outline,
+        bounds: diffuser,
+        material: p.black,
+        skirtOnly: true,
+        edge: paintEdge,
+        inset: insertEdge,
+      },
+    );
+  }
+  const centre = whole(centreIntakeTrace),
+    recess = whole(plateRecessTrace),
+    exhaust = whole(exhaustOpeningTrace);
+  const recessOutline = sdf.outline(traced(rearFrame, recess, 220));
+  // The floor is open as far forward as the cross pipe behind the tips. Its faces
+  // are long, so the corners of those to trim can lie well beside the opening.
+  const arch = around(exhaust).expandByVector(new THREE.Vector3(0.1, 0, 0));
+  arch.max.z = -1.8;
+  list.push(
+    {
+      name: 'front-centre-intake',
+      frame: frontFrame,
+      sdf: sdf.outline(traced(frontFrame, centre, 220)),
+      bounds: around(centre),
+      material: null,
+      edge: rolledEdge(0.009, 0.006, [0.2, 0.55, 1]),
+      recess: {
+        depth: 0.14,
+        walls: p.black,
+        floor: p.rubber,
+        throat: {
+          material: p.shadedPaint,
+          end: (q) => {
+            const upwards = THREE.MathUtils.lerp(0.008, -0.004, THREE.MathUtils.smoothstep(q.y, 0.25, 0.32));
+            return new THREE.Vector3(q.x * 0.94, q.y + upwards, Math.min(q.z - 0.004, centreDuct));
+          },
+        },
+      },
+    },
+    {
+      name: 'rear-plate-recess',
+      frame: rearFrame,
+      // The outline marks where the paint starts to turn in.
+      sdf: (a, b) => recessOutline(a, b) + 0.011,
+      bounds: around(recess),
+      material: null,
+      edge: rolledEdge(0.012, 0.008),
+      roll: new THREE.Vector3(0, 0, 1),
+      recess: {
+        depth: 0.04,
+        walls: p.paint,
+        floor: p.paint,
+        project: (q) => new THREE.Vector3(q.x * 0.975, 0.4785 + (q.y - 0.4785) * 0.95, plateWall),
+      },
+    },
+    {
+      name: 'exhaust-opening',
+      frame: rearFrame,
+      sdf: sdf.outline(traced(rearFrame, exhaust, 220)),
+      bounds: arch,
+      material: null,
+      edge: rolledEdge(0.004, 0.0035),
+      // The arch is open below, so its walls end at the bottom of the bumper.
+      // They widen towards the front to clear the cross pipe.
+      recess: {
+        depth: 0.285,
+        walls: p.shadow,
+        project: (q) => new THREE.Vector3(q.x * 1.04, 0.31 + (q.y - 0.31) * 1.25, q.z + 0.285),
+      },
+    },
+  );
+  return list;
+}
+
+// Points around a rounded rectangle, from its half width and half height.
+function roundedOutline(width: number, height: number, radius: number) {
+  const steps = 6;
+  return [0, 1, 2, 3].flatMap((corner) => {
+    const x = corner === 0 || corner === 3 ? width - radius : radius - width,
+      y = corner < 2 ? height - radius : radius - height;
+    return Array.from({ length: steps + 1 }, (_, i) => {
+      const a = ((corner + i / steps) * Math.PI) / 2;
+      return [x + radius * Math.cos(a), y + radius * Math.sin(a)];
+    });
+  });
+}
+
+function disc(
+  parent: THREE.Object3D,
+  p: Palette,
+  name: string,
+  at: { point: THREE.Vector3; normal: THREE.Vector3 },
+  r: number,
+) {
+  const root = group(name, parent, at.point.toArray());
+  root.lookAt(at.point.clone().add(at.normal));
+  mesh(root, new THREE.RingGeometry(r - 0.0007, r + 0.0009, 40), p.rubber, [0, 0, 0.0009]);
   return root;
 }
 
-// Front openings of the 987.2 bumper in front view [x, y], traced from two
-// calibrated photographs. Each outer intake is a D: a straight top edge carrying
-// the LED lamp, a rounded outboard side, and an inboard edge stepping in below
-// the lamp's pointed tip. The centre intake is a wide slot below the plate.
-const intake = [
-  [0.707, 0.416],
-  [0.627, 0.411],
-  [0.525, 0.397],
-  [0.44, 0.373],
-  [0.4, 0.35],
-  [0.365, 0.322],
-  [0.38, 0.282],
-  [0.419, 0.252],
-  [0.49, 0.239],
-  [0.58, 0.239],
-  [0.653, 0.249],
-  [0.685, 0.28],
-  [0.71, 0.323],
-  [0.723, 0.374],
-];
-// Slightly proud of the intake's top edge, so no sliver of opening shows above it.
-const lamp = [
-  [0.703, 0.445],
-  [0.63, 0.449],
-  [0.542, 0.436],
-  [0.478, 0.42],
-  [0.43, 0.404],
-  [0.395, 0.377],
-  [0.454, 0.379],
-  [0.552, 0.39],
-  [0.641, 0.397],
-  [0.718, 0.402],
-];
-const centre = [
-  [-0.25, 0.293],
-  [0, 0.298],
-  [0.25, 0.293],
-  [0.325, 0.247],
-  [0.285, 0.224],
-  [0.14, 0.217],
-  [0, 0.215],
-  [-0.14, 0.217],
-  [-0.285, 0.224],
-  [-0.325, 0.247],
-];
-const placed = (points: number[][], side: number = 1) => points.map(([x, y]) => [side * x, y, 0]);
-export const frontIntakeOutline = (side: number) => placed(intake, side);
-export const frontLampOutline = (side: number) => placed(lamp, side);
-export const centreIntakeOutline = () => placed(centre);
-
-// Horizontal span of a closed outline at height y, inset from its edges.
-function span(points: number[][], y: number, inset: number) {
-  const ring = new THREE.CatmullRomCurve3(
-    points.map((point) => new THREE.Vector3(...point)),
+export function frontDetails(parent: THREE.Object3D, p: Palette, surface: ShellSurface) {
+  registrationPlate(parent, p, 'front-registration', [0, 0.421, 2.204], 1);
+  // The flat plate stands on a black mount that follows the curved bumper.
+  const mount = roundedOutline(0.252, 0.052, 0.012);
+  sheet(
+    parent,
+    'front-plate-mount',
+    (u, v) => {
+      const [x, y] = mount[Math.round(u * mount.length) % mount.length];
+      const paint = surface.requireHit([x, 0.421 + y, 3], ahead).point.z;
+      return [x, 0.421 + y, THREE.MathUtils.lerp(2.201, paint - 0.003, v)];
+    },
+    mount.length,
+    1,
+    p.black,
     true,
-    'centripetal',
-  ).getPoints(160);
-  const xs: number[] = [];
-  ring.forEach((a, i) => {
-    const b = ring[(i + 1) % ring.length];
-    if (a.y > y !== b.y > y) xs.push(a.x + ((y - a.y) / (b.y - a.y)) * (b.x - a.x));
-  });
-  return [Math.min(...xs) + inset, Math.max(...xs) - inset];
-}
-
-function slats(
-  parent: THREE.Object3D,
-  surface: ShellSurface,
-  outline: number[][],
-  heights: number[],
-  finish: THREE.Material,
-) {
-  for (const y of heights) {
-    const [x0, x1] = span(outline, y, 0.008);
-    // Sloped vanes lead into the opening, with a rolled front edge.
-    patch(
+  );
+  const screen = p.black.clone();
+  screen.setValues({ name: 'Radiator fins', color: '#2b3033', metalness: 0.3, roughness: 0.55 });
+  for (const side of [-1, 1]) {
+    const facing = () => new THREE.Vector3(side * 0.3, 0, 0.95);
+    for (const trace of outerIntakeVanes) {
+      // Both ends dive under the paint, so the blade seems to grow out of it.
+      const nose = onSurface(surface, mirrored(side, trace), 0.012).map((point, i, points) => {
+        const dive = Math.max(0, 1 - Math.min(i, points.length - 1 - i) / 6);
+        return point.addScaledVector(facing(), -0.0035 - 0.009 * dive ** 2);
+      });
+      vane(parent, nose, facing, {
+        height: 0.0135,
+        depth: 0.05,
+        droop: -0.004,
+        material: p.paint,
+        shaded: p.shadedPaint,
+      });
+    }
+    // Radiator core seen through the outboard half, with its end tank.
+    const core = (x: number) => outerDuct(x) - 0.035;
+    for (let i = 0; i < 17; i++)
+      sheet(
+        parent,
+        '',
+        (u, v) => {
+          const x = THREE.MathUtils.lerp(0.54, 0.675, u);
+          return [side * x, 0.268 + 0.0085 * i + 0.004 * v, core(x)];
+        },
+        1,
+        1,
+        screen,
+      );
+    rounded(parent, [0.011, 0.16, 0.014], screen, [side * 0.54, 0.335, core(0.54) + 0.004], 0.003);
+    // Air deflector ahead of the wheel, between the rear edge of the undertray and
+    // the arch liner. The first and last column of its mesh close the ends.
+    const columns = 28;
+    sheet(
       parent,
       '',
-      (u, v) => surface.on([x0 + (x1 - x0) * u, y + 0.009 * Math.cos(Math.PI * v), 3], ahead, -0.016 - 0.029 * v),
-      32,
-      5,
-      finish,
-    );
-  }
-}
-
-export function frontDetails(parent: THREE.Object3D, p: Palette, surface: ShellSurface) {
-  plate(parent, p, mount(parent, 'front-registration', surface.requireHit([0, 0.4, 3], ahead), 0.008));
-  const led = new THREE.MeshStandardMaterial({
-    color: '#f4f8ff',
-    emissive: '#9aa6b8',
-    roughness: 0.3,
-  });
-  for (const side of [-1, 1]) {
-    slats(parent, surface, frontIntakeOutline(side), [0.345, 0.305, 0.267], p.paint);
-    const details = group(`lower-light-details-${side}`, parent);
-    details.userData.carPart = true;
-    // Standard halogen layout: a distinct fog reflector and an adjacent
-    // LED position-light zone, seated behind the existing curved clear cover.
-    const fog = group(`lower-fog-reflector-${side}`, details);
-    patch(
-      fog,
-      `rectangular-fog-bowl-${side}`,
       (u, v) => {
-        const x = side * (0.529 + u * 0.174);
-        const y = 0.39 + 0.012 * u + v * (0.04 + 0.001 * u);
-        const depth = -0.01 - 0.017 * Math.sin(Math.PI * u) * Math.sin(Math.PI * v);
-        return surface.on([x, y, 3], ahead, depth);
+        const column = Math.round(u * columns),
+          along = THREE.MathUtils.clamp((column - 1) / (columns - 2), 0, 1),
+          thickness = column === 0 || column === columns ? 0 : 0.005;
+        const z = THREE.MathUtils.lerp(1.558, 1.574, along),
+          low = THREE.MathUtils.lerp(0.102, 0.11, along),
+          edge = side * THREE.MathUtils.lerp(0.53, 0.788, along);
+        const high = surface.requireHit([edge, 0, 1.584], [0, 1, 0]).point.y + 0.002;
+        const section = [
+          [1.588, high],
+          [z, high],
+          [z, low + 0.002],
+          [z - 0.25 * thickness, low],
+          [z - 0.75 * thickness, low],
+          [z - thickness, low + 0.002],
+          [z - thickness, high + 0.01],
+          [1.5905, high + 0.06],
+        ];
+        const [depth, height] = section[Math.round(v * 7)];
+        // The outer edge leans in towards the bottom.
+        return [edge - side * 0.2 * along * Math.max(0, high - height), height, depth];
       },
-      24,
-      10,
-      p.chrome,
-    );
-    for (let i = 1; i <= 4; i++) {
-      const u = i / 5;
-      const x = side * (0.529 + u * 0.174);
-      line3(
-        fog,
-        [0.392 + 0.012 * u, 0.427 + 0.012 * u].map((y) => surface.on([x, y, 3], ahead, -0.008)),
-        0.0012,
-        p.silver,
-      );
-    }
-    const position = group(`lower-led-position-${side}`, details);
-    for (let i = 0; i < 4; i++) {
-      const x = side * (0.452 + i * 0.017);
-      const y = 0.388 + i * 0.004;
-      line3(
-        position,
-        [y, y + 0.014].map((height) => surface.on([x, height, 3], ahead, -0.009)),
-        0.003,
-        led,
-      );
-    }
-    line3(
-      details,
-      [0.39, 0.431].map((y) => surface.on([side * 0.526, y, 3], ahead, -0.006)),
-      0.0018,
-      p.chrome,
+      columns,
+      7,
+      p.black,
     );
   }
-  slats(parent, surface, centreIntakeOutline(), [0.27, 0.244], p.black);
+  // Louvred lower grille with a rounded black surround.
+  for (const [y, half] of [
+    [0.268, 0.286],
+    [0.2785, 0.278],
+    [0.289, 0.27],
+    [0.2995, 0.261],
+    [0.31, 0.246],
+  ]) {
+    const nose = [-half, 0, half].map((x) => new THREE.Vector3(x, y, centreDuct - 0.006));
+    vane(parent, nose, () => new THREE.Vector3(0, 0, 1), {
+      height: 0.0068,
+      depth: 0.045,
+      droop: 0.012,
+      material: p.black,
+    });
+  }
+  disc(parent, p, 'front-tow-eye-cover', surface.requireHit([-0.281, 0.441, 3], ahead), 0.021);
 }
 
 export function rearDetails(parent: THREE.Object3D, p: Palette, surface: ShellSurface) {
-  plate(parent, p, mount(parent, 'rear-registration', surface.requireHit([0, 0.49, -3], behind), -0.022));
-  const centre = surface.requireHit([0, 0.29, -3], behind).point;
-  const outlets = group('exhaust-outlets', parent);
-  outlets.userData.carPart = true;
-  for (const x of [-0.058, 0.058]) {
-    const pipe = group(`exhaust-tip-${x}`, outlets, [x, 0.288, centre.z + 0.005]);
-    mesh(
-      pipe,
-      new THREE.CylinderGeometry(0.047, 0.044, 0.14, 48, 1, true),
-      p.chrome,
-      [0, 0, 0.04],
-      [Math.PI / 2, 0, 0],
-    );
-    mesh(pipe, new THREE.CylinderGeometry(0.04, 0.04, 0.12, 48, 1, true), p.black, [0, 0, 0.05], [Math.PI / 2, 0, 0]);
-    mesh(pipe, new THREE.TorusGeometry(0.0435, 0.0045, 8, 48), p.chrome, [0, 0, -0.03]);
-    mesh(pipe, new THREE.CircleGeometry(0.04, 32), p.rubber, [0, 0, 0.05], [0, Math.PI, 0]);
-  }
+  registrationPlate(parent, p, 'rear-registration', [0, 0.4875, plateWall - 0.012], -1);
+  disc(
+    parent,
+    p,
+    'rear-tow-eye-cover',
+    { point: new THREE.Vector3(-0.285, 0.46, plateWall), normal: new THREE.Vector3(0, 0, -1) },
+    0.0185,
+  );
+  sportsTailpipe(parent, p);
+  exhaustPanel(parent, p, (x, y) => surface.requireHit([x, Math.max(y, 0.2435), -3], behind).point.z);
+  // Closes the tunnel ahead of the cross pipe.
+  mesh(parent, new THREE.PlaneGeometry(0.28, 0.17), p.shadow, [0, 0.317, -1.798]);
   // Parking sensors in the painted bumper.
-  for (const x of [-0.66, -0.4, 0.4, 0.66]) {
-    const hit = surface.requireHit([x, 0.39, -3], behind);
-    const sensor = group('parking-sensor', parent, hit.point.toArray());
-    sensor.lookAt(hit.point.clone().add(hit.normal));
-    mesh(sensor, new THREE.CircleGeometry(0.012, 24), p.paint, [0, 0, 0.0015]);
-    mesh(sensor, new THREE.TorusGeometry(0.012, 0.0014, 4, 24), p.black, [0, 0, 0.001]);
+  for (const side of [-1, 1])
+    for (const [place, x, y] of [
+      ['inner', 0.366, 0.5575],
+      ['outer', 0.683, 0.54],
+    ] as const)
+      disc(parent, p, `parking-sensor-${place}-${side}`, surface.requireHit([side * x, y, -3], behind), 0.0098);
+  for (const side of [-1, 1]) {
+    const outline = insertOutline(side);
+    const recessed = (x: number, y: number, depth = insertEdge.depth(Math.min(0, outline(-x, y)))) => {
+      const { point, normal } = surface.requireHit([x, y, -3], behind);
+      return point.addScaledVector(normal, -depth);
+    };
+    // Below the recesses the insert turns forward to meet the floor. A short
+    // upstand behind the lower edge closes the joint, which drops to the foot of
+    // the frame beside the tailpipe.
+    sheet(
+      parent,
+      `diffuser-return-${side}`,
+      (u, v) => {
+        const x = THREE.MathUtils.lerp(0.152, 0.6, u ** 1.6),
+          lower = THREE.MathUtils.lerp(0.243, insert.bottom, THREE.MathUtils.smoothstep(x, 0.152, 0.193));
+        const from = recessed(side * x, lower + (v ? 0 : 0.006)).add(new THREE.Vector3(0, 0, v ? 0.001 : 0.004));
+        const to = surface.requireHit([side * THREE.MathUtils.lerp(0.12, 0.7, u), 0, -1.84], above).point;
+        return from.lerp(to, Math.max(0, 2 * v - 1)).toArray();
+      },
+      48,
+      4,
+      p.shadow,
+    );
+    // Two upright ribs divide each insert: steep outboard, drawn out towards the
+    // tailpipe. They grow out of the dish below the frame, follow the curve of the
+    // bumper past the foot of the paint and run on forwards as a short keel.
+    const foot = 0.2435,
+      drops = 16;
+    const across = [-15, -12, -9, -6, -3, 0, 4, 9, 15, 21, 27, 33, 38];
+    const keel = [
+      [0, 0],
+      [0.007, 0.0022],
+      [0.018, 0.0034],
+      [0.032, 0.0042],
+      [0.048, 0.0046],
+    ];
+    for (const [place, centre] of [
+      ['inner', 0.317],
+      ['outer', 0.467],
+    ] as const)
+      sheet(
+        parent,
+        `diffuser-rib-${place}-${side}`,
+        (u, v) => {
+          const offset = across[Math.round(u * (across.length - 1))],
+            x = side * (centre - offset / 1000);
+          const ridge = 1 - THREE.MathUtils.smoothstep(Math.abs(offset), 0, offset < 0 ? 14 : 37);
+          const row = Math.round(v * (drops + keel.length - 1)),
+            drop = Math.min(1, row / drops),
+            y = THREE.MathUtils.lerp(0.309, insert.bottom - 0.024 * ridge, drop);
+          const dish = insertEdge.depth(Math.min(0, outline(-x, y))) + 0.0015,
+            crest = Math.min(dish, 0.0012 + 0.005 * drop ** 4);
+          // The painted surface ends here, so the rib carries its slope on.
+          const past = Math.max(0, foot - y),
+            [ahead, down] = keel[Math.max(0, row - drops)];
+          return recessed(x, y + past, THREE.MathUtils.lerp(dish, crest, ridge))
+            .add(new THREE.Vector3(0, -past - down * ridge, past + ahead * ridge))
+            .toArray();
+        },
+        across.length - 1,
+        drops + keel.length - 1,
+        p.black,
+      );
   }
-}
-
-// Registration lettering is modelled as geometry; no photograph/background is baked in.
-function plate(parent: THREE.Object3D, p: Palette, root: THREE.Object3D<THREE.Object3DEventMap>) {
-  rounded(root, [0.538, 0.12, 0.009], p.black, [0, 0, 0], 0.009);
-  rounded(root, [0.516, 0.108, 0.006], p.white, [0, 0, 0.006], 0.006);
-  const blue = new THREE.MeshStandardMaterial({
-    color: '#164b9e',
-    roughness: 0.7,
-  });
-  rounded(root, [0.045, 0.104, 0.002], blue, [-0.231, 0, 0.01], 0.001);
-  const gold = new THREE.MeshStandardMaterial({
-    color: '#d5b65c',
-    metalness: 0.4,
-    roughness: 0.5,
-  });
-  for (let i = 0; i < 12; i++) {
-    const a = (i * Math.PI) / 6;
-    mesh(root, new THREE.CircleGeometry(0.0018, 5), gold, [
-      -0.231 + 0.012 * Math.cos(a),
-      0.021 + 0.012 * Math.sin(a),
-      0.012,
-    ]);
-  }
-  const glyphs: Record<string, number[][][]> = {
-    2: [
-      [
-        [0, 1],
-        [0.65, 1],
-        [0.78, 0.85],
-        [0.78, 0.61],
-        [0, 0],
-        [0.8, 0],
-      ],
-    ],
-    1: [
-      [
-        [0.15, 0.8],
-        [0.4, 1],
-        [0.4, 0],
-      ],
-      [
-        [0.05, 0],
-        [0.75, 0],
-      ],
-    ],
-    8: [
-      [
-        [0.15, 0],
-        [0, 0.12],
-        [0, 0.87],
-        [0.15, 1],
-        [0.64, 1],
-        [0.78, 0.87],
-        [0.78, 0.12],
-        [0.64, 0],
-        [0.15, 0],
-      ],
-      [
-        [0, 0.5],
-        [0.78, 0.5],
-      ],
-    ],
-    0: [
-      [
-        [0.15, 0],
-        [0, 0.15],
-        [0, 0.85],
-        [0.15, 1],
-        [0.63, 1],
-        [0.78, 0.85],
-        [0.78, 0.15],
-        [0.63, 0],
-        [0.15, 0],
-      ],
-    ],
-    9: [
-      [
-        [0.78, 0.5],
-        [0.15, 0.5],
-        [0, 0.62],
-        [0, 0.87],
-        [0.15, 1],
-        [0.64, 1],
-        [0.78, 0.87],
-        [0.78, 0.16],
-        [0.64, 0],
-        [0.1, 0],
-      ],
-    ],
-    7: [
-      [
-        [0, 1],
-        [0.8, 1],
-        [0.2, 0],
-      ],
-    ],
-  };
-  const characters = '9872010';
-  for (let i = 0; i < characters.length; i++)
-    for (const stroke of glyphs[characters[i]]) {
-      const x = -0.184 + i * 0.06 + (i >= 3 ? 0.015 : 0);
-      // Straight stroke segments preserve the narrow registration-letter proportions.
-      for (let j = 0; j < stroke.length - 1; j++) {
-        const a = new THREE.Vector3(x + stroke[j][0] * 0.044, -0.035 + stroke[j][1] * 0.071, 0.013);
-        const b = new THREE.Vector3(x + stroke[j + 1][0] * 0.044, -0.035 + stroke[j + 1][1] * 0.071, 0.013);
-        const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, a.distanceTo(b), 6), p.black);
-        bar.position.copy(a).add(b).multiplyScalar(0.5);
-        bar.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
-        root.add(bar);
-      }
-    }
 }

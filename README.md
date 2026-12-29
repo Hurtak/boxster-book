@@ -40,12 +40,14 @@ Requires **Node 22.18+, 24.11+ or 26+**; CI uses Node 24. Install dependencies, 
 ```sh
 npm ci
 npm run build
-npm run build:preview
+npm run preview
 ```
 
-Open <http://localhost:8000/site/>. There is one production build: **`dist/site/index.html` and its `index-assets/` folder**, the same files deployed to GitHub Pages. Keep that directory together and serve it over HTTP. Diagram code and 3D models load on demand; the complete manuscript, photographs, static illustrations and sources are in the prerendered document. Fonts and styles are bundled locally. Rebuild after editing MDX or diagram code.
+Open <http://localhost:8000/boxster-book/>. There is one production build: **`dist/site/index.html` and its `index-assets/` folder**, the same files deployed to GitHub Pages. Keep that directory together and serve it over HTTP. Diagram code and 3D models load on demand; the complete manuscript, photographs, static illustrations and sources are in the prerendered document. Fonts and styles are bundled locally. Rebuild after editing MDX or diagram code.
 
-For development, `npm run dev` runs `vp dev` directly using [vite.config.ts](vite.config.ts). The book's Vite plugin prerenders the manuscript, hydrates the reader and reloads chapter/asset edits; shared React edits use Vite's development pipeline. The displayed local URL is normally <http://127.0.0.1:5173/>. Standard Vite flags work, for example `npm run dev -- --port 5174` or `npm run dev -- --host 0.0.0.0`. `npm run build:preview -- --port 8001` selects another build-preview port. The build preview also serves `/boxster-book/`, matching the published project path.
+`npm run build` exports the 3D models, redraws the static illustrations of the component tours and then builds the book, so it needs Chrome or Chromium. `npm run build:book` does only the last step: it uses the models and illustrations already in the repository and needs no browser, which is enough after editing text.
+
+For development, `npm run dev` runs `vp dev` directly using [vite.config.ts](vite.config.ts). The book's Vite plugin prerenders the manuscript, hydrates the reader and reloads chapter/asset edits; shared React edits use Vite's development pipeline. The displayed local URL is normally <http://127.0.0.1:5173/>. Standard Vite flags work, for example `npm run dev -- --port 5174` or `npm run dev -- --host 0.0.0.0`. `npm run preview` runs `vp preview` on the finished build at `/boxster-book/`, the published project path; `npm run preview -- --port 8001` selects another port. Unlike GitHub Pages, it answers a missing file with the book page instead of a 404.
 
 Builds preserve older content-hashed assets so an already open book can finish loading; use a fresh output directory when cleaning up unused assets. The HTML is replaced only after a successful build. Optional paths:
 
@@ -59,17 +61,17 @@ Default paths are relative to this project; explicit paths are relative to the w
 
 Vite+ owns the build, Vitest runner, Oxlint and Oxfmt. All authored application code, diagrams, geometry factories, build scripts and tests use TypeScript. Chapters remain MDX, and research and source notes remain Markdown.
 
-| Command                                   | Purpose                                                                                  |
-| ----------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `npm run validate`                        | Run all quality checks, build the Pages edition, then run all tests; this is the CI gate |
-| `npm run check`                           | Check formatting, lint and types with `vp check`; warnings fail the check                |
-| `npm exec -- vp check --no-fmt --no-lint` | Check strict TypeScript across the application, scripts, diagrams and tests              |
-| `npm exec -- vp lint --deny-warnings`     | Run type-aware Oxlint; warnings fail the check                                           |
-| `npm exec -- vp fmt`                      | Apply Oxfmt formatting to code and tooling documents                                     |
-| `npm exec -- vp fmt --check`              | Check formatting without writing files                                                   |
-| `npm run check:fix`                       | Apply safe formatting and lint fixes                                                     |
-| `npm test`                                | Run Vitest, including Playwright browser checks against the existing build               |
-| `npm run test:watch`                      | Watch tests during development                                                           |
+| Command                                   | Purpose                                                                     |
+| ----------------------------------------- | --------------------------------------------------------------------------- |
+| `npm run validate`                        | Run all quality checks, the full `npm run build`, then all tests            |
+| `npm run check`                           | Check formatting, lint and types with `vp check`; warnings fail the check   |
+| `npm exec -- vp check --no-fmt --no-lint` | Check strict TypeScript across the application, scripts, diagrams and tests |
+| `npm exec -- vp lint --deny-warnings`     | Run type-aware Oxlint; warnings fail the check                              |
+| `npm exec -- vp fmt`                      | Apply Oxfmt formatting to code and tooling documents                        |
+| `npm exec -- vp fmt --check`              | Check formatting without writing files                                      |
+| `npm run check:fix`                       | Apply safe formatting and lint fixes                                        |
+| `npm test`                                | Run Vitest, including Playwright browser checks against the existing build  |
+| `npm run test:watch`                      | Watch tests during development                                              |
 
 The shared configuration is [vite.config.ts](vite.config.ts). Formatting leaves the manuscript, research, provenance records, model/image assets and agent guidance unchanged. Tests do not build implicitly: run `npm run build` first after manuscript or runtime edits, or use `npm run validate`. Browser checks require Chrome or Chromium; set `BROWSER_EXECUTABLE_PATH` if it is not installed at the default location. CI installs Chromium explicitly. Task caching is disabled so validation always checks the current build and browser state.
 
@@ -83,9 +85,9 @@ The browser tests generate tagged, bookmarked PDFs in `dist/previews/` and check
 
 ## GitHub Pages
 
-The [Pages workflow](.github/workflows/pages.yml) validates the book on pushes to `main`, pull requests and manual runs. It uses Node 24 and Chromium to run the same checks as `npm run validate`. The Vitest jobs run in parallel, with separate jobs for the diagram tours and each viewport in the responsive diagram matrix. Each job builds the Pages edition for its browser tests. After all jobs pass on `main`, GitHub Actions publishes the book job’s `dist/site/` to <https://hurtak.github.io/boxster-book/>.
+The [Pages workflow](.github/workflows/pages.yml) validates the book on pushes to `main`, pull requests and manual runs. It uses Node 24 and Chromium to run the same checks and tests as `npm run validate`, but builds with `npm run build:book`, so the site gets the models and illustrations that were committed. The Vitest jobs run in parallel, with separate jobs for the diagram tours and each viewport in the responsive diagram matrix. Each job builds the Pages edition for its browser tests. After all jobs pass on `main`, GitHub Actions publishes the book job’s `dist/site/` to <https://hurtak.github.io/boxster-book/>.
 
-Relative asset URLs work under the `/boxster-book/` project path. Browser tests serve the same build at the local preview and project-prefixed URLs to check navigation, code and 3D-model loading.
+Relative asset URLs work under the `/boxster-book/` project path. Browser tests serve the same build at `/site/` and under that project path to check navigation, code and 3D-model loading.
 
 The repository's Pages source is **GitHub Actions**. The deployment uses the `github-pages` environment and GitHub's built-in token; no personal access token or committed build output is needed. The `petrhurtak.com` repository supplies the existing build/deploy pattern and owns its custom domain. This project has its own Pages address and no `CNAME` file.
 
@@ -164,25 +166,25 @@ Image dimensions are read at build time and emitted as intrinsic width/height at
 
 The brakes sample includes three working examples:
 
-- **Car to brake, in 3D:** click a stage, use Back/Next or move the visible slider through the whole car, hydraulic connections, wheel brake and exploded assembly. Start again returns to the whole car. Compact part buttons highlight and zoom in on the disc, pads, one-piece caliper, four pistons, hub or wheel. The selected part's explanation appears once, above its buttons. Drag to orbit and scroll or pinch to zoom.
+- **Car to brake, in 3D:** drag the slider, tap one of its marks or use the two buttons below it to go through the whole car, hydraulic connections, wheel brake and exploded assembly. Start again returns to the whole car. Compact part buttons highlight and zoom in on the disc, pads, one-piece caliper, four pistons, hub or wheel. The selected part's explanation appears once, above its buttons. Drag to orbit and scroll or pinch to zoom.
 - **Hydraulic clamping:** a D3 cutaway shows connected pressure chambers and four opposing pistons clamping two pads, with force increasing as relative pressure rises.
 - **Speed and energy:** D3 plots kinetic energy as speed and illustrative total mass change.
 
-Every component chapter, from body structure through occupant protection (chapters 4–18), also has a **3D location and component tour**. The fourteen additional assemblies cover the flat-six, intake and engine control, fluids and exhaust, manual clutch/gearbox, optional PDK, driveline, suspension, steering and wheels, roof, cabin and climate, electrical system, audio and restraints. All fifteen tours share the guided layout: clickable stages above the model, navigation and a slider above the description, and an always-visible component section. Numbered part buttons focus individual components; a checkbox shows their functional connections.
+Every component chapter, from body structure through occupant protection (chapters 4–18), also has a **3D location and component tour**. The fourteen additional assemblies cover the flat-six, intake and engine control, fluids and exhaust, manual clutch/gearbox, optional PDK, driveline, suspension, steering and wheels, roof, cabin and climate, electrical system, audio and restraints. All fifteen tours share the guided layout: a slider with four marks below the model, the heading of the stage between two buttons that name where they lead, a description, and an always-visible component section. They open on X-ray, which shows the subject in its place in the see-through car. Part buttons focus individual components. A cog at the end of the figure's title opens its settings: a choice of four styles for all 3D figures, which is remembered. In all tours but the brakes, the parts have numbers from Close-up on, in the picture and on their buttons, and the settings also have a checkbox for the dashed connections between the parts.
 
-[Diagram authoring and architecture](interactive/README.md) explains the boundary between shared code and chapter assets. D3 handles SVG diagrams and charts; Three.js renders GLB models and chapter-owned procedural assemblies. The component viewers share framing, selection, controls, resource handling and the reference car; each chapter owns its geometry and explanations. `npm run model:posters` regenerates their printable illustrations. All runtime dependencies are bundled locally. Dependency license notices are embedded in the HTML and also shipped as `THIRD_PARTY_NOTICES.txt` in the web assets.
+[Diagram authoring and architecture](interactive/README.md) explains the boundary between shared code and chapter assets. D3 handles SVG diagrams and charts; Three.js renders GLB models and chapter-owned procedural assemblies. The component viewers share framing, selection, controls, resource handling and the reference car; each chapter owns its geometry and explanations. `npm run build:posters` regenerates their printable illustrations. All runtime dependencies are bundled locally. Dependency license notices are embedded in the HTML and also shipped as `THIRD_PARTY_NOTICES.txt` in the web assets.
 
-Every interactive figure has a static SVG for printing, disabled JavaScript or unavailable WebGL. Its **Interactive / Static diagram** tabs also let readers choose the poster directly, including while a model downloads. The tabs sit against the diagram card and support arrow keys, Home and End. The view choice and interactive control values are retained while moving between chapters; returning to Interactive restores the controls. Static view releases the live diagram's resources. Controls use native labelled sliders and buttons. The runtime releases 3D resources offscreen while retaining control values, and renders on interaction rather than running a continuous animation loop.
+Every interactive figure has a static SVG for printing, disabled JavaScript or unavailable WebGL. Its **Interactive / Static diagram** tabs also let readers choose the poster directly, including while a model downloads. The tabs sit against the diagram card and support arrow keys, Home and End. The view choice and interactive control values are retained while moving between chapters; returning to Interactive restores the controls. Static view releases the live diagram's resources. Controls use native labelled sliders and buttons; the tours draw their slider over a native one. The runtime releases 3D resources offscreen while retaining control values, and renders on interaction rather than running a continuous animation loop.
 
-The car is an original **photo-guided model**, with deep metallic green paint, a tan cabin, curved body panels, split-spoke wheels, projector lamps and twin exhaust tips. The [model source notes](interactive/models/boxster/README.md) describe the reference choices and geometry. The mechanical assemblies remain educational schematics: the front disc has the stated nominal 318 × 28 mm envelope, while pipe routing, clearances and most other component dimensions are illustrative. `npm run model:generate` regenerates the GLBs from the TypeScript geometry sources; the book build uses the existing GLBs.
+The car is an original **photo-guided model**, with deep metallic green paint, a tan cabin, body panels measured from photographs, split-spoke wheels, projector lamps and the optional twin sports tailpipe. The [model source notes](interactive/models/boxster/README.md) describe the reference choices and geometry. The mechanical assemblies remain educational schematics: the front disc has the stated nominal 318 × 28 mm envelope, while pipe routing, clearances and most other component dimensions are illustrative. `npm run build:models` regenerates the GLBs from the TypeScript geometry sources; `npm run build:book` uses the existing GLBs.
 
-For a larger model inspection view, run `npm run model:preview`, then `npm run build:preview`, and open <http://localhost:8000/model-preview/>. Front, rear, side, low-front and cabin camera presets help compare revisions. The photographs and their backgrounds are not embedded in the model.
+To inspect or edit any 3D model, run `npm run dev` and open <http://127.0.0.1:5173/workbench/>. The [model workbench](interactive/README.md#model-workbench) builds the car, its parts and every chapter assembly directly from their TypeScript sources and updates as those files are saved. The photographs and their backgrounds are not embedded in the model.
 
 Run `npm run validate` for the complete check: formatting, lint, strict TypeScript, the Pages build, then tests. Use `npm test` to run only the tests against the existing build; rebuild first after changes to the manuscript or runtime. The tests check calculations, GLB contents, all chapters and interactive figures, cross-chapter links, local images, keyboard controls, resource cleanup, phone layout, printing and fallbacks. Browser tests use an installed Google Chrome; set `BROWSER_EXECUTABLE_PATH` to use another compatible Chromium executable. Test screenshots are written to `dist/previews/`.
 
 ## Reader design
 
-The reader follows **The page is the object** direction (seed `1298968287`): the contents acts as the book’s spine, with a white reading sheet and a green accent taken from the reference car. Source Serif 4 carries the text; Source Sans 3 carries headings and navigation. The fonts are bundled in `assets/fonts/` under the SIL Open Font License, with notices included in the reading edition. No font service is contacted while reading.
+The reader follows **The page is the object** direction (seed `1298968287`): the contents acts as the book’s spine, with a white reading sheet and a green accent taken from the reference car. IBM Plex Sans carries the text and its headings, IBM Plex Mono the navigation, and Source Sans 3 the diagrams. The fonts are bundled in `assets/fonts/` under the SIL Open Font License, with notices included in the reading edition. No font service is contacted while reading.
 
 The enhanced reader shows one chapter at a time, preserving section and footnote deep links, browser history and chapter-local notes, numbered from 1 in each chapter. The current chapter's sections are listed under it in the contents; wide desktops also show them as an outline beside the page. A bar under the header shows progress through the chapter, and the cover offers a link back to the last section read. The reading place is saved locally, and text follows the responsive typography. Photographs and drawings sit on a common plate whatever their size, and interactive panels run to the screen edges on phones. Without JavaScript, the complete document and contents remain available; printing includes every chapter and static diagrams.
 
@@ -213,8 +215,8 @@ npm exec -- vpx scripts/compare-book.ts \
   --output dist/review/index.html
 ```
 
-The comparison matches chapters and headings first, then aligns prose, tables and figures within each section. It highlights changed words while preserving inline markup, detects changed image bytes even when a caption is unchanged, and leaves an empty counterpart for additions/removals. The default filter shows changes with nearby context; turn it off to read the full comparison. Phone layouts stack each matched pair with Before/After labels. Serve `dist` with `npm run build:preview` for the full editions’ interactive modules.
+The comparison matches chapters and headings first, then aligns prose, tables and figures within each section. It highlights changed words while preserving inline markup, detects changed image bytes even when a caption is unchanged, and leaves an empty counterpart for additions/removals. The default filter shows changes with nearby context; turn it off to read the full comparison. Phone layouts stack each matched pair with Before/After labels. For the full editions’ interactive modules, serve the whole `dist` folder with `npm run preview -- --outDir dist --base /` and open <http://localhost:8000/review/>.
 
 Optional `--notes path.json` accepts diagram IDs mapped to `{ "before": "...", "after": "..." }` for behavioural changes invisible in a static poster. Optional `--screenshots folder` uses `before-DIAGRAM-ID.png` and `after-DIAGRAM-ID.png` captures of those live views. Optional `SIDE-DIAGRAM-ID-detail.png` captures appear in an expandable second-state view. The comparison never modifies either edition.
 
-Illustrations and captions remain inline in the reading column. Print uses the original static figures. Component tours start at the assembled subject, with the Whole car stage opening the full-car view.
+Illustrations and captions remain inline in the reading column. Print uses the original static figures. Component tours open on the X-ray stage.

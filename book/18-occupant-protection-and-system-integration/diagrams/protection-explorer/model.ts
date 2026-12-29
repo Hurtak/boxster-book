@@ -12,8 +12,8 @@ import {
 } from '../../../../interactive/three/component-geometry.ts';
 import type { ExplorerConfig } from '../../../../interactive/types';
 
-import { steeringWheel } from '../../../../interactive/models/boxster/cabin.ts';
-import { hoopDepth, hoopOutline, seat } from '../../../../interactive/models/boxster/seats.ts';
+import { steeringCentre, steeringTilt, steeringWheel } from '../../../../interactive/models/boxster/steering.ts';
+import { beltGuide, hoopDepth, hoopOutline, seat, seatCentre } from '../../../../interactive/models/boxster/seats.ts';
 import { palette } from '../../../../interactive/models/boxster/surfaces.ts';
 import { windscreenFrame } from '../../../../interactive/models/boxster/windscreen.ts';
 
@@ -38,7 +38,6 @@ export const config: ExplorerConfig = {
     'roll-hoop--1',
     'windscreen-frame',
     'tan-steering-wheel',
-    'steering-column-context',
     'chassis',
   ],
   direction: [1.3, 1.05, 1.65],
@@ -101,6 +100,13 @@ export const config: ExplorerConfig = {
   ],
 };
 
+// The anchorage of a belt is at the place of the car's own guide.
+const anchorage = (side: number, behind = 0) => [
+  side * (seatCentre + beltGuide[0]),
+  beltGuide[1],
+  beltGuide[2] - behind,
+];
+
 function ribbon(
   parent: THREE.Object3D<THREE.Object3DEventMap>,
   start: number[],
@@ -160,16 +166,27 @@ export function createAssembly() {
     'Floor, side and transverse structures carry the seats, restraint anchorages and cabin hardware. This open support view omits most sheet metal and trim; it is not a factory joint or repair map.',
   );
   // Main cabin floor/sills stop behind the front wheel wells; front footwell tapers inside |x| < 0.48.
-  box(cell, [1.3, 0.028, 1.15], p.metal, [0, 0, -0.055]);
-  box(cell, [0.92, 0.028, 0.24], p.metal, [0, 0, 0.6]);
+  // Everything lies below the carpet and between the trim and the outer skin.
+  box(cell, [1.3, 0.024, 1.15], p.metal, [0, -0.032, -0.055]);
+  box(cell, [0.92, 0.024, 0.24], p.metal, [0, -0.032, 0.6]);
   for (const side of [-1, 1]) {
-    box(cell, [0.1, 0.14, 1.15], p.green, [side * 0.69, 0.04, -0.055]);
-    beam(cell, [side * 0.69, 0.04, 0.5], [side * 0.45, 0.06, 0.7], 0.036, p.green);
-    beam(cell, [side * 0.7, 0.06, -0.5], [side * 0.68, 0.23, 0.52], 0.023, p.green);
-    box(cell, [0.07, 0.05, 0.08], p.metal, [side * 0.65, 0.075, -0.54]);
+    box(cell, [0.1, 0.14, 1.24], p.green, [side * 0.73, 0.03, -0.1]);
+    tube(
+      cell,
+      [
+        [side * 0.73, 0.04, 0.44],
+        [side * 0.715, 0.045, 0.56],
+        [side * 0.66, 0.055, 0.655],
+        [side * 0.45, 0.06, 0.665],
+      ],
+      0.034,
+      p.green,
+    );
+    beam(cell, [side * 0.715, 0.06, -0.5], [side * 0.7, 0.23, 0.52], 0.023, p.green);
+    box(cell, [0.07, 0.05, 0.08], p.metal, [side * 0.7, 0.075, -0.54]);
   }
-  for (const z of [-0.63, -0.2, 0.24]) box(cell, [1.4, 0.055, 0.075], p.green, [0, 0.04, z]);
-  box(cell, [0.92, 0.055, 0.075], p.green, [0, 0.05, 0.68]);
+  for (const z of [-0.68, -0.2, 0.24]) box(cell, [1.4, 0.055, 0.075], p.green, [0, -0.0265, z]);
+  box(cell, [0.92, 0.055, 0.075], p.green, [0, 0.05, 0.69]);
   box(cell, [1.22, 0.06, 0.11], p.dark, [0, 0.42, 0.55]);
 
   const frame = part(
@@ -195,11 +212,11 @@ export function createAssembly() {
   tube(
     bars,
     [
-      [-0.172, 0.91, hoopDepth(0.91)],
-      [-0.145, 0.855, hoopDepth(0.855)],
+      [-0.15, 0.91, hoopDepth(0.91)],
+      [-0.126, 0.857, hoopDepth(0.857)],
       [0, 0.828, hoopDepth(0.828)],
-      [0.145, 0.855, hoopDepth(0.855)],
-      [0.172, 0.91, hoopDepth(0.91)],
+      [0.126, 0.857, hoopDepth(0.857)],
+      [0.15, 0.91, hoopDepth(0.91)],
     ],
     0.018,
     p.green,
@@ -207,28 +224,29 @@ export function createAssembly() {
   tube(
     bars,
     [
-      [-0.155, 0.785, hoopDepth(0.785)],
+      [-0.144, 0.785, hoopDepth(0.785)],
       [0, 0.752, hoopDepth(0.752)],
-      [0.155, 0.785, hoopDepth(0.785)],
+      [0.144, 0.785, hoopDepth(0.785)],
     ],
     0.014,
     p.green,
   );
   for (const side of [-1, 1]) {
-    const x = side * 0.345;
+    const x = side * seatCentre;
     tube(
       bars,
       hoopOutline.map(([dx, y]) => [x + dx, y, hoopDepth(y)]),
       0.018,
       p.green,
     );
-    for (const dx of [-0.192, 0.192]) {
-      beam(bars, [x + dx, 0.65, hoopDepth(0.745) + 0.002], [x + dx, 0.745, hoopDepth(0.745)], 0.018, p.green);
+    for (const dx of [-0.19, 0.19]) {
+      beam(bars, [x + dx, 0.65, hoopDepth(0.745) + 0.002], [x + dx, 0.86, hoopDepth(0.86)], 0.018, p.green);
       box(bars, [0.09, 0.04, 0.1], p.metal, [x + dx, 0.65, hoopDepth(0.745) + 0.002]);
     }
     box(bars, [0.035, 0.25, 0.1], p.green, [side * 0.537, 0.78, hoopDepth(0.78)]);
-    box(bars, [0.07, 0.075, 0.025], p.metal, [side * 0.537, 1.005, hoopDepth(1.005)]);
-    cylinder(bars, 0.027, 0.03, p.warm, [side * 0.537, 1.005, hoopDepth(1.005)], [Math.PI / 2, 0, 0]);
+    // Bracket of the upper belt guide, beside the outer leg.
+    box(bars, [0.05, 0.065, 0.025], p.metal, [side * 0.545, 0.89, -0.622]);
+    cylinder(bars, 0.024, 0.024, p.warm, anchorage(side, 0.014), [Math.PI / 2, 0, 0]);
   }
 
   const seats = part(
@@ -241,7 +259,8 @@ export function createAssembly() {
   );
   for (const side of [-1, 1]) {
     seat(seats, palette(), side, { belt: false });
-    for (const dx of [-0.145, 0.145]) box(seats, [0.035, 0.035, 0.5], p.dark, [side * 0.345 + dx, 0.31, -0.115]);
+    for (const dx of [-0.18, 0.18])
+      box(seats, [0.035, 0.0465, 0.445], p.dark, [side * seatCentre + dx, 0.28175, -0.0625]);
   }
 
   const belts = part(
@@ -254,9 +273,11 @@ export function createAssembly() {
     [0.42, 0.9, -0.27], // Foreground (+X) diagonal shoulder-belt ribbon surface.
   );
   for (const side of [-1, 1]) {
-    const upper = [side * 0.537, 1.005, hoopDepth(1.005)];
-    const buckle = [side * 0.107, 0.48, -0.25];
-    const outer = [side * 0.56, 0.49, -0.1];
+    const upper = anchorage(side);
+    const buckle = [side * 0.107, 0.415, -0.13];
+    // Over the lap of an occupant, then down between the seat and the door.
+    const lap = [side * seatCentre, 0.505, -0.1];
+    const outer = [side * 0.602, 0.415, -0.155];
     const lower = [side * 0.6, 0.45, -0.65];
     ribbon(belts, lower, upper, p.dark);
     // The guide is behind the backrest. Bring the shoulder run forward over
@@ -265,13 +286,17 @@ export function createAssembly() {
     const chest = [side * 0.31, 0.77, -0.17];
     ribbon(belts, upper, shoulder, p.dark);
     ribbon(belts, shoulder, chest, p.dark);
-    ribbon(belts, chest, buckle, p.dark);
-    ribbon(belts, buckle, outer, p.dark);
-    ribbon(belts, outer, [side * 0.65, 0.36, -0.16], p.dark);
-    box(belts, [0.054, 0.08, 0.04], p.black, buckle);
-    box(belts, [0.032, 0.022, 0.044], p.red, [buckle[0], buckle[1] + 0.034, buckle[2] + 0.003]);
-    beam(belts, [side * 0.16, 0.39, -0.05], [buckle[0], buckle[1] - 0.035, buckle[2]], 0.014, p.dark);
-    cylinder(belts, 0.022, 0.025, p.metal, [side * 0.16, 0.39, -0.05], [0, 0, Math.PI / 2]);
+    const latch = [buckle[0], buckle[1] + 0.035, buckle[2]];
+    ribbon(belts, chest, latch, p.dark);
+    ribbon(belts, latch, lap, p.dark);
+    ribbon(belts, lap, outer, p.dark);
+    ribbon(belts, outer, [side * 0.628, 0.31, -0.18], p.dark);
+    box(belts, [0.027, 0.066, 0.046], p.black, buckle);
+    box(belts, [0.018, 0.012, 0.034], p.red, [buckle[0], buckle[1] + 0.03, buckle[2]]);
+    // The stalk ends at the inner side of the seat frame.
+    const foot = [side * 0.142, 0.305, -0.135];
+    beam(belts, foot, [buckle[0], buckle[1] - 0.03, buckle[2]], 0.009, p.dark);
+    cylinder(belts, 0.016, 0.02, p.metal, foot);
     box(belts, [0.1, 0.12, 0.08], p.metal, lower);
     cylinder(belts, 0.035, 0.074, p.dark, lower);
     cylinder(belts, 0.02, 0.016, p.warm, upper, [Math.PI / 2, 0, 0]);
@@ -285,29 +310,40 @@ export function createAssembly() {
     [0, 0.14, 0.72],
     'The steering-wheel centre carries one front airbag, with the steering contact unit behind it. A bracket on the dashboard support carries the passenger module. This left-hand-drive schematic reverses the two positions relative to a UK right-hand-drive car. Both packs stay folded; separation is not deployment.',
   );
-  steeringWheel(fronts, palette());
-  mesh(fronts, new THREE.TorusGeometry(0.064, 0.017, 8, 28), p.black, [0.345, 0.805, 0.235], [-0.28, 0, 0]);
-  foldedModule(fronts, p.tan, p.metal, [0.345, 0.795, 0.19], [0.1, 0.08, 0.04]);
-  foldedModule(fronts, p.tan, p.metal, [-0.35, 0.76, 0.46], [0.26, 0.13, 0.11]);
+  // The wheel's two covers are cut away to show the driver's pack and, behind it, the
+  // contact ring. Both share the wheel's axis, and the open side of the pack faces the driver.
+  const wheel = steeringWheel(fronts, palette());
+  for (const name of ['steering-wheel-cover', 'steering-wheel-back']) wheel.getObjectByName(name)!.visible = false;
+  const hub = group('driver-module', fronts, [...steeringCentre]);
+  hub.rotation.x = steeringTilt;
+  mesh(hub, new THREE.TorusGeometry(0.05, 0.013, 8, 28), p.black, [0, -0.0138, 0.024]);
+  const pack = group('', hub, [0, -0.0138, -0.033]);
+  pack.rotation.y = Math.PI;
+  foldedModule(pack, p.tan, p.metal, [0, 0, 0], [0.1, 0.08, 0.034]);
+  // The passenger's pack lies under the leather of the dashboard top.
+  foldedModule(fronts, p.tan, p.metal, [-0.35, 0.783, 0.545], [0.26, 0.13, 0.11]);
   for (const x of [-0.44, -0.26]) {
-    beam(fronts, [x, 0.695, 0.46], [x, 0.6, 0.51], 0.012, p.metal);
-    cylinder(fronts, 0.011, 0.025, p.dark, [x, 0.695, 0.46]);
+    beam(fronts, [x, 0.718, 0.545], [x, 0.683, 0.595], 0.012, p.metal);
+    cylinder(fronts, 0.011, 0.025, p.dark, [x, 0.718, 0.545]);
   }
-  box(fronts, [0.3, 0.02, 0.06], p.metal, [-0.35, 0.6, 0.51]);
+  box(fronts, [0.3, 0.05, 0.02], p.metal, [-0.35, 0.683, 0.601]);
 
   const thorax = part(
     root,
     'seat-modules',
     'Two thorax modules',
-    [0, 0.77, -0.397],
+    [0, 0.735, -0.448],
     [0, 0.47, -0.06],
     'Each thorax airbag is a separate module with a carrier and fasteners on the outer backrest frame, beneath the bolster covering. A dedicated seat wire set supplies its electrical connection. The compact packs remain folded. Sports bucket seats use their own module variants; this view shows ordinary seats.',
   );
   for (const side of [-1, 1]) {
-    foldedModule(thorax, p.tan, p.metal, [side * 0.535, 0, 0], [0.065, 0.22, 0.075]);
-    box(thorax, [0.025, 0.27, 0.045], p.dark, [side * 0.55, 0, -0.015]);
-    for (const y of [-0.09, 0.09])
-      cylinder(thorax, 0.011, 0.03, p.metal, [side * 0.55, y, -0.035], [Math.PI / 2, 0, 0]);
+    // Each module leans with the outer edge of its backrest.
+    const bolster = group('', thorax, [side * (seatCentre + 0.178), 0, 0]);
+    bolster.rotation.x = -0.56;
+    foldedModule(bolster, p.tan, p.metal, [0, 0, 0], [0.05, 0.15, 0.05]);
+    box(bolster, [0.02, 0.165, 0.03], p.dark, [side * 0.01, 0, -0.012]);
+    for (const y of [-0.06, 0.06])
+      cylinder(bolster, 0.009, 0.022, p.metal, [side * 0.01, y, -0.024], [Math.PI / 2, 0, 0]);
   }
 
   const heads = part(

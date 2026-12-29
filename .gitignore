@@ -20,3 +20,6 @@ __pycache__/
 # Local machine files and logs
 .DS_Store
 *.log
+
+# Reference photographs for the model workbench; not ours to redistribute
+/interactive/workbench/references/

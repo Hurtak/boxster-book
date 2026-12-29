@@ -1,9 +1,9 @@
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { frameBounds, geometryCorners } from '../interactive/three/component-explorer';
 import { disposeObject, loadModel, opacity } from '../interactive/three/scene';
 import { installAssembly } from '../interactive/three/installed-assembly';
 import { surfaceAnchor } from '../interactive/three/anchors';
+import { studioLighting } from '../interactive/three/studio';
 import reference from '../interactive/models/reference-car.glb';
 import type { ExplorerConfig } from '../interactive/types';
 interface PosterPart {
@@ -60,23 +60,7 @@ export function initializePosterRenderer(models: Record<string, PosterModel>) {
     const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
     renderer.setSize(900, 600);
     renderer.setPixelRatio(1);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.95;
-    const studio = new RoomEnvironment(),
-      generator = new THREE.PMREMGenerator(renderer),
-      environment = generator.fromScene(studio, 0.04);
-    scene.environment = environment.texture;
-    scene.environmentIntensity = 0.45;
-    studio.dispose();
-    generator.dispose();
-    scene.add(new THREE.HemisphereLight(0xf7f8ff, 0x7b8584, 0.85));
-    const light = new THREE.DirectionalLight(0xffffff, 2);
-    light.position.set(-3, 6, 5);
-    scene.add(light);
-    const rim = new THREE.DirectionalLight(0xffffff, 1.4);
-    rim.position.set(3, 3, -4);
-    scene.add(rim);
+    const lighting = studioLighting(renderer, scene);
     const centres = parts.map((part, i) => {
       const point = surfaceAnchor(part).project(camera);
       return {
@@ -92,7 +76,7 @@ export function initializePosterRenderer(models: Record<string, PosterModel>) {
     disposeObject(scene);
     if (car) disposeObject(car);
     disposeReplaced?.();
-    environment.dispose();
+    lighting.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
     return { config, parts: centres, installed: installed.toArray(), image };

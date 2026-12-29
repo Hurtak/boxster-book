@@ -1,15 +1,34 @@
-import { panel, slider } from './ui';
+import { figureSettings } from './figure-settings';
+import { segment } from './math.ts';
+import { stageSlider } from './stage-slider';
+import type { CameraFrame, CameraPose } from './types';
+import { panel } from './ui';
+
+/** The stages of every tour, and where each begins on its slider. Whatever fades or moves follows these. */
+export const stageAt = { car: 0, xRay: 30, closeUp: 65, exploded: 100 } as const;
+type StageName = keyof typeof stageAt;
+const stageNames: Record<StageName, string> = {
+  car: 'Whole car',
+  xRay: 'X-ray',
+  closeUp: 'Close-up',
+  exploded: 'Exploded',
+};
+const eachStage = Object.keys(stageAt) as StageName[];
+
+/** The way of the camera, from what it sees at each stage. */
+export const cameraPath = (poses: Record<StageName, CameraPose>): CameraFrame[] =>
+  eachStage.map((name) => ({ at: stageAt[name], ...poses[name] }));
+
+/** How much is left of the car around the chapter's parts: a ghost at X-ray, which is gone before Close-up. */
+export const carLeft = (progress: number) =>
+  (1 - segment(progress, stageAt.car, 55)) * (1 - segment(progress, 10, stageAt.xRay) * 0.82);
+/** And of a part that hides others, such as a wheel. It stays see-through. */
+export const coverLeft = (progress: number) => 1 - segment(progress, 10, 45) * 0.84;
 
 interface TourState {
   progress: number;
   part: string;
   focusPart: boolean;
-}
-interface TourStage {
-  value: number;
-  label: string;
-  text: string;
-  nextLabel?: string;
 }
 interface TourPart {
   name: string;
@@ -26,7 +45,7 @@ export function assemblyTour(
   {
     title,
     note,
-    stages,
+    texts,
     parts,
     initialPart,
     state,
@@ -36,7 +55,8 @@ export function assemblyTour(
   }: {
     title: string;
     note: string;
-    stages: readonly TourStage[];
+    /** What each stage explains. */
+    texts: Record<StageName, string>;
     parts: readonly TourPart[];
     initialPart: string;
     state: TourState;
@@ -46,68 +66,51 @@ export function assemblyTour(
   },
 ) {
   host.classList.add('assembly-tour');
-  const { stage, controls, explanation } = panel(host, { title, note });
+  const { heading: name, stage, controls, explanation } = panel(host, { title, note });
+  const settings = figureSettings(name, signal);
+  const stages = eachStage.map((id) => ({ value: stageAt[id], label: stageNames[id], text: texts[id] }));
   state.progress = Number.isFinite(state.progress) ? Math.max(0, Math.min(100, state.progress)) : 0;
   if (!parts.some((part) => part.name === state.part)) state.part = initialPart;
-  const selectStage = (stop: TourStage) => {
+  const selectStage = (stop: (typeof stages)[number]) => {
     state.progress = stop.value;
     state.focusPart = false;
     onChange(true);
   };
-  const steps = document.createElement('ol');
-  steps.className = 'assembly-stages';
-  steps.setAttribute('aria-label', 'Choose a view');
-  const stageButtons = stages.map((stop) => {
-    const item = document.createElement('li');
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = stop.label;
-    button.addEventListener('click', () => selectStage(stop), { signal });
-    item.append(button);
-    steps.append(item);
-    return button;
+  const progress = stageSlider(controls, {
+    label: 'Explore the assembly',
+    values: stages.map((stop) => stop.value),
+    signal,
+    onMove(value) {
+      state.progress = value;
+      state.focusPart = false;
+      onChange(false);
+    },
+    onPick: (index) => selectStage(stages[index]),
   });
-  stage.before(steps);
+  // Both buttons name the stage they lead to, and the heading of this one stands between them.
   const navigation = document.createElement('div');
   navigation.className = 'assembly-navigation';
   const back = document.createElement('button');
   back.type = 'button';
   back.className = 'assembly-back';
-  back.textContent = '← Back';
+  const current = document.createElement('div');
+  current.className = 'assembly-current';
+  const heading = document.createElement('h5');
+  const count = document.createElement('span');
+  current.append(heading, count);
   const next = document.createElement('button');
   next.type = 'button';
   next.className = 'assembly-next';
-  navigation.append(back, next);
+  navigation.append(back, current, next);
   controls.append(navigation);
-  const progress = slider(controls, {
-    label: 'Explore the assembly',
-    value: state.progress,
-    format: (value) => `${value}%`,
-    signal,
-    onChange(value) {
-      state.progress = value;
-      state.focusPart = false;
-      onChange(false);
-    },
-  });
-  const detents = document.createElement('datalist');
-  detents.id = `assembly-stops-${++sequence}`;
-  for (const stop of stages) detents.append(new Option(stop.label, String(stop.value)));
-  progress.input.setAttribute('list', detents.id);
-  controls.append(detents);
   const caption = document.createElement('div');
   caption.className = 'assembly-caption';
-  const current = document.createElement('div');
-  current.className = 'assembly-current';
-  const count = document.createElement('span');
-  const heading = document.createElement('h5');
-  current.append(count, heading);
   explanation.before(caption);
-  caption.append(current, explanation);
+  caption.append(explanation);
   const inspection = document.createElement('section');
   inspection.className = 'assembly-components';
   const inspectionHeading = document.createElement('h5');
-  inspectionHeading.id = `assembly-parts-${sequence}`;
+  inspectionHeading.id = `assembly-parts-${++sequence}`;
   inspectionHeading.textContent = 'Inspect a component';
   inspection.setAttribute('aria-labelledby', inspectionHeading.id);
   const partRow = document.createElement('div');
@@ -141,12 +144,12 @@ export function assemblyTour(
   });
   inspection.append(inspectionHeading, partRow);
   caption.after(inspection);
-  const before = () => [...stages].reverse().find((stop) => stop.value < state.progress);
-  const after = () => stages.find((stop) => stop.value > state.progress);
+  /** A stage lasts from its own stop until the next one is reached, so the last is only at the very end. */
+  const reached = () => stages.filter((stop) => stop.value <= state.progress).length - 1;
   back.addEventListener(
     'click',
     () => {
-      const stop = before();
+      const stop = stages[reached() - 1];
       if (stop) selectStage(stop);
     },
     { signal },
@@ -154,7 +157,7 @@ export function assemblyTour(
   next.addEventListener(
     'click',
     () => {
-      const stop = after();
+      const stop = stages[reached() + 1];
       if (stop) selectStage(stop);
       else {
         state.progress = stages[0].value;
@@ -167,31 +170,28 @@ export function assemblyTour(
     { signal },
   );
   const refresh = () => {
-    const index =
-      state.progress > stages.at(-2)!.value
-        ? stages.length - 1
-        : Math.max(0, stages.filter((stop) => stop.value <= state.progress).length - 1);
-    const stop = stages[index];
+    const index = reached();
+    const [previous, stop, following] = [stages[index - 1], stages[index], stages[index + 1]];
     const selected = parts.find((part) => part.name === state.part)!;
-    progress.set(state.progress, false);
-    progress.input.setAttribute('aria-valuetext', `${state.progress}% · ${stop.label}`);
-    back.disabled = !before();
-    const destination = after();
-    next.textContent = destination
-      ? (destination.nextLabel ?? `See ${destination.label.toLowerCase()} →`)
-      : 'Start again ↺';
-    count.textContent = `${index + 1} of ${stages.length}`;
+    progress.set(state.progress, `${Math.floor(state.progress)}% · ${stop.label}`);
+    // At the first stage the button leaves, but the focus of a keyboard stays in the row.
+    if (!previous && document.activeElement === back) next.focus({ preventScroll: true });
+    back.hidden = !previous;
+    back.textContent = previous ? `← ${previous.label}` : '';
+    back.setAttribute('aria-label', previous ? `Back to ${previous.label}` : 'Back');
+    next.textContent = following ? `${following.label} →` : 'Start again ↺';
+    next.setAttribute('aria-label', following ? `Next: ${following.label}` : 'Start again');
     heading.textContent = state.focusPart ? selected.label : stop.label;
+    count.textContent = `${index + 1} of ${stages.length}`;
+    // A part is no stage, and its longer name takes the room.
+    count.hidden = state.focusPart;
     explanation.textContent = state.focusPart ? selected.description : stop.text;
-    stageButtons.forEach((button, i) => {
-      if (i === index) button.setAttribute('aria-current', 'step');
-      else button.removeAttribute('aria-current');
-      button.classList.toggle('is-complete', i < index);
-    });
     partButtons.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(state.focusPart && parts[i].name === state.part));
     });
   };
   refresh();
-  return { stage, explanation, inspection, refresh };
+  /** Shows on the slider how far the picture has come while it eases to the chosen place. */
+  const { follow } = progress;
+  return { stage, settings, explanation, inspection, refresh, follow };
 }

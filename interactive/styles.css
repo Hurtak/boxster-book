@@ -139,7 +139,7 @@
   gap: 4px 12px;
   font-size: 16px;
 }
-.diagram-slider + .diagram-slider {
+:is(.diagram-slider, .assembly-parts) + .diagram-slider {
   margin-top: 16px;
 }
 .diagram-slider label {
@@ -242,19 +242,26 @@
 .component-marker.is-selected {
   background: #2165a6;
 }
+/* A chosen look draws the ground itself. */
+.diagram-stage[data-look] {
+  background: transparent;
+}
+.diagram-stage[data-tone='dark'] .component-marker {
+  color: #14201b;
+  background: #eef3f0;
+}
+.diagram-stage[data-tone='dark'] .component-marker.is-selected {
+  color: #fff;
+  background: #2f7fd0;
+}
+.diagram-stage[data-tone='dark'] .component-marker-leader {
+  background: #d5dfda;
+}
 .component-part-number {
   opacity: 0.8;
 }
-.component-connection-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-}
-.component-connection-toggle input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--focus);
+.assembly-components:not(.is-numbered) .component-part-number {
+  display: none;
 }
 .diagram-connections {
   font: 16px/1.5 var(--ui);
@@ -262,72 +269,170 @@
 .assembly-tour .diagram-stage-3d {
   height: 360px;
 }
-.assembly-stages {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
-  list-style: none;
-}
-#book .assembly-stages {
-  margin: 16px 0 8px;
-  padding: 0;
-}
-.assembly-stages li {
-  min-width: 0;
-  margin: 0;
-}
-.book-diagram .assembly-stages button {
+/* A figure's settings: a cog that ends the title's line, and a popup that opens below it. */
+.figure-title {
   display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  width: 100%;
-  min-height: 44px;
-  padding: 0 0 8px;
-  border: 0;
-  color: var(--muted);
-  background: transparent;
-  text-align: left;
-  font: 500 13px/1.4 var(--ui);
-}
-.assembly-stages button::before {
-  content: '';
-  display: block;
-  height: 3px;
-  margin-bottom: 8px;
-  background: var(--tone);
-}
-.book-diagram .assembly-stages button:hover {
-  color: var(--focus);
-}
-.book-diagram .assembly-stages button[aria-current] {
-  color: var(--ink);
-  font-weight: 650;
-}
-.assembly-stages button:is([aria-current], .is-complete)::before {
-  background: var(--focus);
-}
-.assembly-tour .diagram-controls {
-  margin-top: 16px;
-}
-.assembly-navigation {
-  display: flex;
-  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 14px;
+}
+.book-diagram .figure-title h4 {
+  margin: 0;
+}
+.figure-settings {
+  position: relative;
+  flex: none;
+}
+/* The margins give a finger room without making the line taller, and end the cog where the picture ends. */
+.book-diagram .figure-settings button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  margin: -8px -12px -9px 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  background: none;
+}
+.book-diagram .figure-settings button:is(:hover, [aria-expanded='true']) {
+  color: var(--ink);
+}
+.figure-settings button:focus-visible {
+  outline-offset: -5px;
+}
+.figure-settings-popup {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 8px);
+  right: 0;
+  width: max-content;
+  padding: 12px 20px 8px 16px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  font: 15px/1.3 var(--ui);
+}
+.figure-settings-popup fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.figure-settings-popup legend {
+  margin-bottom: 4px;
+  padding: 0;
+  font-weight: 600;
+}
+.figure-settings-popup label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.figure-settings-popup fieldset + label {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+.figure-settings-popup input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--focus);
+}
+@media (pointer: coarse) {
+  .figure-settings-popup label {
+    min-height: 44px;
+  }
+}
+.assembly-tour .diagram-controls {
+  margin: 2px 0 8px;
+}
+/* The line is filled up to the handle, whose middle runs from one end of it to the other. */
+.stage-slider {
+  position: relative;
+  height: 44px;
+  background:
+    linear-gradient(var(--focus) 0 0) 9px / calc(var(--at) * (100% - 18px)) 4px no-repeat,
+    linear-gradient(var(--tone) 0 0) 9px / calc(100% - 18px) 4px no-repeat;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.stage-slider > * {
+  position: absolute;
+  pointer-events: none;
+}
+/* Borders draw the marks and the handle: forced colours would take a background away. */
+.stage-slider-mark {
+  top: 17px;
+  left: calc(4px + var(--at) * (100% - 18px));
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--control-rule);
+  border-radius: 50%;
+  background: var(--ground);
+}
+.stage-slider-mark.is-passed {
+  border: 5px solid var(--focus);
+}
+.stage-slider-handle {
+  top: 13px;
+  left: calc(var(--at) * (100% - 18px));
+  width: 18px;
+  height: 18px;
+  border: 9px solid var(--focus);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--ground);
+}
+.stage-slider input {
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+}
+.stage-slider input:focus-visible + .stage-slider-handle {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+/* The buttons keep their names on one line. A long heading wraps between them. */
+.assembly-navigation {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: -4px;
+  text-align: center;
 }
 .book-diagram .assembly-navigation button {
   font-size: 15px;
 }
 .book-diagram .assembly-back {
+  grid-column: 1;
+  justify-self: start;
   border: 0;
   padding-inline: 0;
   background: transparent;
   color: var(--muted);
 }
-.assembly-back:disabled {
-  opacity: 0.4;
-  cursor: default;
+.book-diagram .assembly-back:hover {
+  color: var(--ink);
+}
+.assembly-current {
+  grid-column: 2;
+  color: var(--muted);
+  font: 13px/1.4 var(--ui);
+}
+.book-diagram .assembly-current h5 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 min(18px, 5vw) / 1.2 var(--ui);
+  text-wrap: balance;
+}
+.assembly-next {
+  grid-column: 3;
+  justify-self: end;
 }
 /* Touch browsers may retain :hover after a tap. Keep the primary action green. */
 .book-diagram .assembly-next,
@@ -342,21 +447,7 @@
   font: 400 14px/1.5 var(--ui);
 }
 .assembly-caption {
-  padding-block: 8px 16px;
-}
-.assembly-current {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-.assembly-current > span {
-  color: var(--muted);
-  font-size: 13px;
-}
-.book-diagram .assembly-current h5 {
-  margin: 0;
-  font: 600 18px/1.3 var(--ui);
+  padding-bottom: 16px;
 }
 .assembly-caption .diagram-explanation {
   min-height: 0;
@@ -393,11 +484,6 @@
   border-color: var(--focus);
   color: var(--paper);
 }
-.assembly-components .component-connection-toggle {
-  margin-top: 8px;
-  min-height: 36px;
-  font-size: 14px;
-}
 .assembly-tour .diagram-note {
   font-size: 14px;
 }
@@ -432,12 +518,6 @@
   }
   .assembly-tour .diagram-stage-3d {
     height: 300px;
-  }
-  .assembly-stages {
-    gap: 8px;
-  }
-  .book-diagram .assembly-stages button {
-    font-size: 12px;
   }
   .book-diagram .assembly-navigation button {
     font-size: 14px;

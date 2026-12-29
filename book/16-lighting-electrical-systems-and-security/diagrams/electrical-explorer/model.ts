@@ -6,6 +6,7 @@ import {
   box,
   cylinder,
   gear,
+  group,
   materials,
   mesh,
   part,
@@ -13,6 +14,7 @@ import {
   tube,
 } from '../../../../interactive/three/component-geometry.ts';
 import type { ExplorerConfig } from '../../../../interactive/types';
+import { dialTilt, ignitionLock, lightSwitch } from '../../../../interactive/models/boxster/dashboard.ts';
 
 export const config: ExplorerConfig = {
   id: 'electrical-explorer',
@@ -225,8 +227,10 @@ export function createAssembly() {
     [
       [0.115, 0.5, 1.145],
       [0.16, 0.24, 0.9],
-      [0.18, 0.015, 0.55],
-      [0.18, 0.015, -0.55],
+      // Down ahead of the toe board, then back below the cabin floor.
+      [0.17, 0.03, 0.84],
+      [0.18, -0.045, 0.68],
+      [0.18, -0.045, -0.55],
       [0.13, 0.18, -0.95],
     ],
     0.011,
@@ -246,8 +250,8 @@ export function createAssembly() {
     positive,
     [
       [0.13, 0.18, -0.95],
-      [0.16, 0.21, -0.7],
-      [0.12, 0.35, -0.55],
+      [0.16, 0.21, -0.8],
+      [0.12, 0.35, -0.65],
     ],
     0.009,
     m.red,
@@ -259,7 +263,7 @@ export function createAssembly() {
     lug(positive, p, m.metal);
     box(positive, [0.05, 0.04, 0.035], m.red, [p[0], p[1] - 0.025, p[2]]);
   }
-  for (const z of [-0.55, 0, 0.55]) ringZ(positive, 0.017, 0.012, 0.012, m.black, [0.18, 0.015, z]);
+  for (const z of [-0.55, 0, 0.55]) ringZ(positive, 0.017, 0.012, 0.012, m.black, [0.18, -0.045, z]);
   // PET 902-005 identifies the distributor/fuse links, not their exact mounting coordinates.
   box(positive, [0.13, 0.15, 0.045], m.black, [0.16, 0.24, 0.9]);
   box(positive, [0.11, 0.11, 0.015], m.dark, [0.16, 0.24, 0.928]);
@@ -275,7 +279,8 @@ export function createAssembly() {
     root,
     'distribution',
     'Protection and distribution',
-    [0.57, 0.44, 0.62],
+    // Behind the lining at the driver's side of the footwell.
+    [0.745, 0.44, 0.63],
     [0.28, 0.17, 0.15],
     'The driver-footwell fuse panel protects individual circuits. This small set of coloured fuse shapes illustrates protected branches, not the actual fuse count, assignments or ratings. The starter feed is shown separately.',
   );
@@ -292,8 +297,8 @@ export function createAssembly() {
       distribution,
       [
         [side * 0.05, -0.1, 0.01],
-        [side * 0.06, -0.15, 0.01],
-        [side * 0.09, -0.18, 0],
+        [side * 0.055, -0.15, 0.01],
+        [side * 0.075, -0.18, 0],
       ],
       0.006,
       side > 0 ? m.red : m.black,
@@ -308,17 +313,18 @@ export function createAssembly() {
     'Battery negative connects to the body, and a separate earth strap joins the engine to the body. Conductive joints complete return paths. The visible rails stand for body continuity, not dedicated return cables running their full length.',
     [0.42, 0.04, -0.87],
   );
-  // Thin schematic continuity rails emphasize body conductivity rather than heavy cables.
-  for (const x of [-0.54, 0.54]) beam(earth, [x, 0, -1.2], [x, 0, 1.15], 0.0075, m.metal);
-  beam(earth, [-0.54, 0, 0.7], [0.54, 0, 0.7], 0.0075, m.metal);
-  beam(earth, [-0.54, 0, -0.9], [0.54, 0, -0.9], 0.0075, m.metal);
+  // Thin schematic continuity rails emphasize body conductivity rather than heavy cables. They
+  // pass inboard of the wheel housings.
+  for (const x of [-0.48, 0.48]) beam(earth, [x, 0, -1.2], [x, 0, 1.15], 0.0075, m.metal);
+  beam(earth, [-0.48, 0, 0.7], [0.48, 0, 0.7], 0.0075, m.metal);
+  beam(earth, [-0.48, 0, -0.9], [0.48, 0, -0.9], 0.0075, m.metal);
   tube(
     earth,
     [
       [-0.115, 0.53, 1.145],
       [-0.21, 0.33, 1.09],
       [-0.38, 0.05, 1.07],
-      [-0.54, 0, 1.07],
+      [-0.48, 0, 1.07],
     ],
     0.012,
     m.black,
@@ -328,7 +334,7 @@ export function createAssembly() {
     tube(
       earth,
       [
-        [0.54, dy, -0.88],
+        [0.48, dy, -0.88],
         [0.42, 0.04 + dy, -0.87],
         [0.28, 0.13 + dy, -0.87],
       ],
@@ -336,8 +342,8 @@ export function createAssembly() {
       m.warm,
     );
   for (const p of [
-    [-0.54, 0, 1.07],
-    [0.54, 0, -0.88],
+    [-0.48, 0, 1.07],
+    [0.48, 0, -0.88],
     [0.28, 0.13, -0.87],
   ] as const) {
     box(earth, [0.036, 0.022, 0.036], m.dark, [p[0], p[1] - 0.006, p[2]]);
@@ -393,7 +399,8 @@ export function createAssembly() {
     root,
     'alternator-drive',
     'Alternator and belt drive',
-    [0.12, 0.65, -0.57],
+    // The belt side stands just behind the wall of the cabin.
+    [0.12, 0.65, -0.662],
     [-0.42, 0.3, -0.15],
     'The engine belt turns the alternator pulley and rotor. Windings generate AC; rectification supplies DC to the vehicle. This cutaway omits most casing and shows only part of the accessory belt circuit.',
   );
@@ -451,39 +458,44 @@ export function createAssembly() {
     root,
     'request-controls',
     'Ignition and lighting controls',
-    [0.43, 0.7, 0.51],
+    ignitionLock,
     [0.48, 0.24, -0.14],
     'The ignition system checks the code in the key’s transponder before permitting starting; a separate circuit requests cranking. The lighting switch requests a lighting mode. These controls and symbolic electronics do not depict module brackets, CAN topology or security procedures.',
   );
-  cylinder(controls, 0.028, 0.035, m.metal, [0, 0, 0], longitudinal);
-  box(controls, [0.013, 0.008, 0.05], m.metal, [0, 0, 0.04]);
-  sphere(controls, 0.03, m.black, [0, 0, 0.076], [1, 0.72, 0.33]);
-  box(controls, [0.018, 0.01, 0.009], m.blue, [0, 0, 0.086]);
-  box(controls, [0.085, 0.065, 0.025], m.dark, [0.13, 0, 0]);
-  cylinder(controls, 0.024, 0.02, m.black, [0.13, 0, 0.025], longitudinal);
-  box(controls, [0.008, 0.019, 0.005], m.metal, [0.13, 0.005, 0.037]);
-  for (const x of [0.103, 0.13, 0.157]) box(controls, [0.004, 0.005, 0.003], m.metal, [x, 0.026, 0.017]);
-  box(controls, [0.11, 0.055, 0.035], m.blue, [0.055, -0.075, -0.03]);
-  for (let i = 0; i < 5; i++) box(controls, [0.009, 0.009, 0.013], m.metal, [0.02 + i * 0.017, -0.11, -0.03]);
-  tube(
-    controls,
-    [
-      [0, 0, -0.02],
-      [0.015, -0.04, -0.035],
-      [0.035, -0.075, -0.035],
-    ],
-    0.004,
-    m.blue,
-  );
-  tube(
-    controls,
-    [
-      [0.13, -0.035, 0],
-      [0.11, -0.055, -0.02],
-      [0.075, -0.075, -0.035],
-    ],
-    0.004,
-    m.blue,
-  );
+  // Both sit in the leaning leather and face the driver, at the places of the car's own lock and switch.
+  const [lock, dial] = [ignitionLock, lightSwitch].map((place) => {
+    const face = group(
+      '',
+      controls,
+      place.map((value, axis) => value - ignitionLock[axis]),
+    );
+    face.rotation.x = dialTilt;
+    return face;
+  });
+  cylinder(lock, 0.0175, 0.06, m.metal, [0, 0, 0.036], longitudinal);
+  box(lock, [0.0022, 0.0085, 0.032], m.metal, [0, 0, -0.018]);
+  sphere(lock, 0.024, m.black, [0, 0, -0.05], [0.3, 0.75, 1]);
+  box(lock, [0.0155, 0.009, 0.013], m.blue, [0, 0, -0.05]);
+  box(dial, [0.066, 0.058, 0.05], m.dark, [0, 0, 0.037]);
+  cylinder(dial, 0.032, 0.006, m.black, [0, 0, -0.0024], longitudinal);
+  box(dial, [0.012, 0.05, 0.015], m.black, [0, 0, -0.0072], [0, 0, 0.5]);
+  box(dial, [0.0022, 0.017, 0.002], m.metal, [-0.0077, 0.0142, -0.0147], [0, 0, 0.5]);
+  // Symbolic control unit inside the dashboard.
+  box(controls, [0.11, 0.055, 0.035], m.blue, [0.05, -0.05, 0.1]);
+  for (let i = 0; i < 5; i++) box(controls, [0.009, 0.009, 0.013], m.metal, [0.015 + i * 0.017, -0.081, 0.1]);
+  for (const [from, to] of [
+    [0, 0.03],
+    [0.091, 0.075],
+  ])
+    tube(
+      controls,
+      [
+        [from, -0.026, 0.058],
+        [(from + to) / 2, -0.033, 0.074],
+        [to, -0.045, 0.088],
+      ],
+      0.004,
+      m.blue,
+    );
   return root;
 }

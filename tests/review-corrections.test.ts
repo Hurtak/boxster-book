@@ -12,6 +12,17 @@ import { inspectionBounds } from '../interactive/three/component-explorer';
 import { disposeObject } from '../interactive/three/scene';
 import { modelPart } from './model-helpers';
 
+/** What a closed mesh holds. It is less than nothing when its faces look inwards. */
+function volume({ geometry, matrixWorld }: Mesh) {
+  const { index } = geometry;
+  const position = geometry.getAttribute('position');
+  const corner = (i: number) =>
+    new Vector3().fromBufferAttribute(position, index ? index.getX(i) : i).applyMatrix4(matrixWorld);
+  let sum = 0;
+  for (let i = 0; i < (index ?? position).count; i += 3) sum += corner(i).dot(corner(i + 1).cross(corner(i + 2))) / 6;
+  return sum;
+}
+
 test('front calipers trail their axle while the rear proxies remain on the leading side', () => {
   const brake = brakeAssembly(),
     car = referenceCar();
@@ -30,9 +41,10 @@ test('front calipers trail their axle while the rear proxies remain on the leadi
         ['f', 1.2075, -1],
         ['r', -1.2075, 1],
       ] as const) {
-        const proxy = modelPart(car, `brake-${axle}${side}`);
-        const z = new Box3().setFromObject(proxy.children[1]).getCenter(new Vector3()).z;
+        const proxy = modelPart(car, `brake-${axle}${side}-caliper`);
+        const z = new Box3().setFromObject(proxy).getCenter(new Vector3()).z;
         assert.ok((z - centre) * direction > 0);
+        assert.ok(proxy instanceof Mesh && volume(proxy) > 0, `The faces of ${proxy.name} look outwards`);
       }
     }
   } finally {

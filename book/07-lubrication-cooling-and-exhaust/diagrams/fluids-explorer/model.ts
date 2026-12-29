@@ -24,7 +24,8 @@ export const config: ExplorerConfig = {
   exploded:
     'The separated groups reveal three distinct systems: oil supply and collection, coolant circulation, and exhaust treatment. Connections are functional; the offsets do not describe a removal sequence.',
   focus: 'engine-jackets',
-  hideCarParts: ['engine', 'exhaust-outlets'],
+  hideCarParts: ['engine'],
+  reuseCarParts: { 'sports-tailpipe': ['exhaust-outlets'] },
   direction: [1.2, 1.2, 1.5],
   note: 'Factory plates guide assembly identities and attachments; sizes, routing, pump internals and all offsets remain illustrative. Front pair shown; centre radiator, PDK cooler, heater branch and sports-exhaust actuators omitted.',
   connections: [
@@ -100,17 +101,17 @@ export function createAssembly() {
     root,
     'engine-jackets',
     'Engine coolant jackets',
-    [0, 0.52, -0.82],
+    [0, 0.52, -0.87],
     [0, 0.32, 0],
     'Coolant absorbs heat from the cylinders and heads behind the cabin. Blue bands locate jacket regions; they do not reproduce internal cast passages.',
   );
-  box(engine, [0.48, 0.26, 0.68], m.metal);
+  box(engine, [0.48, 0.26, 0.44], m.metal);
   for (const side of [-1, 1]) {
-    box(engine, [0.2, 0.24, 0.66], m.blue, [side * 0.43, 0, 0]);
-    box(engine, [0.025, 0.2, 0.7], m.metal, [side * 0.545, 0, 0]);
+    box(engine, [0.17, 0.24, 0.43], m.blue, [side * 0.4, 0, 0]);
+    box(engine, [0.025, 0.2, 0.46], m.metal, [side * 0.486, 0, 0]);
     for (let i = 0; i < 3; i++) {
-      cylinder(engine, 0.083, 0.23, m.metal, [side * 0.28, 0, -0.21 + i * 0.21]);
-      box(engine, [0.17, 0.024, 0.08], m.blue, [side * 0.42, 0.135, -0.21 + i * 0.21]);
+      cylinder(engine, 0.066, 0.23, m.metal, [side * 0.28, 0, -0.145 + i * 0.145]);
+      box(engine, [0.17, 0.024, 0.07], m.blue, [side * 0.4, 0.135, -0.145 + i * 0.145]);
     }
   }
 
@@ -169,7 +170,7 @@ export function createAssembly() {
   cylinder(oil, 0.012, 0.12, m.dark, [-0.21, 0.015, -0.13], [0, 0, 0]);
   box(oil, [0.055, 0.025, 0.045], m.black, [-0.21, -0.065, -0.13]);
   for (const side of [-1, 1])
-    for (const z of [-0.17, 0.17]) {
+    for (const z of [-0.2, 0.1]) {
       tube(
         oil,
         [
@@ -211,7 +212,7 @@ export function createAssembly() {
     [
       [-0.1, -0.015, -0.1],
       [-0.4, 0.01, -0.4],
-      [-0.55, 0.08, -0.89],
+      [-0.5, 0.07, -0.89],
     ],
     0.018,
     m.black,
@@ -221,7 +222,8 @@ export function createAssembly() {
     root,
     'coolant-pump',
     'Pump and thermostat',
-    [-0.37, 0.49, -0.44],
+    // At the front of the engine, behind the wall of the cabin.
+    [-0.37, 0.49, -0.578],
     [-0.48, 0.14, 0.42],
     'The pulley drives a separate coolant pump on the bank 1–3 (right) side of the crankcase. A distinct thermostat insert sits in its own neighbouring housing, connected by water guides and pipes. The impeller is shown outside the pump casing; a cutaway sector in the thermostat housing reveals its internal spring. Vane count and routing are schematic.',
   );
@@ -272,7 +274,7 @@ export function createAssembly() {
     root,
     'front-radiators',
     'Front radiators and fans',
-    [0, 0.36, 1.63],
+    [0, 0.36, 1.7],
     [0, 0.25, 0.5],
     'Each front module combines a coolant radiator, rear fan and fan shroud with separate air guides. Supply and return hoses join the coolant pipes. The A/C condenser is a separate neighbouring circuit, omitted here, as is the conditional centre radiator.',
   );
@@ -321,12 +323,14 @@ export function createAssembly() {
     'Separate supply and return distributor tubes connect the front pair in parallel to the long tunnel pipes. Flexible couplings, retaining clips and pipe brackets join and support them. Manual and PDK pipe listings differ; the shown routes and side assignments are illustrative.',
   );
   for (const side of [-1, 1]) {
-    const height = side > 0 ? 0.18 : 0.02;
+    const [height, end] = side > 0 ? [0.18, 0.215] : [0.02, 0.035];
     tube(
       pipes,
       [
         [side * 0.34, 0.18, -1.03],
         [side * 0.3, 0, -0.78],
+        [side * 0.3, 0, -0.68],
+        [side * 0.3, 0, 0.62],
         [side * 0.3, 0, 0.72],
         [side * 0.3, height, 1.09],
         [side * 0.15, height, 1.2],
@@ -338,11 +342,11 @@ export function createAssembly() {
     tube(
       pipes,
       [
-        [-0.55, height, 1.23],
-        [-0.38, height, 1.2],
+        [-0.345, end, 1.272],
+        [-0.25, height, 1.2],
         [0, height, 1.2],
-        [0.38, height, 1.2],
-        [0.55, height, 1.23],
+        [0.25, height, 1.2],
+        [0.345, end, 1.272],
       ],
       0.022,
       m.blue,
@@ -354,7 +358,7 @@ export function createAssembly() {
     root,
     'expansion-tank',
     'Tank and service caps',
-    [-0.43, 0.63, -1.42],
+    [-0.38, 0.63, -1.42],
     [-0.4, 0.38, -0.12],
     'The moulded expansion tank has a bleed valve, level switch and several hose connections. A separate rear service cup carries distinct oil and coolant filler caps; a hose links its coolant neck to the tank. Vent lines and the expansion branch do not carry all radiator return flow. Shapes and hose endpoints are schematic.',
   );
@@ -369,14 +373,14 @@ export function createAssembly() {
     [
       [0.11, 0.07, -0.015],
       [0.17, 0.1, -0.1],
-      [0.1, 0.16, -0.2],
+      [0.1, 0.15, -0.2],
     ],
     0.023,
     m.blue,
   );
-  box(tank, [0.21, 0.02, 0.12], m.dark, [0.055, 0.15, -0.2]);
-  cylinder(tank, 0.033, 0.035, m.black, [0.01, 0.178, -0.2], [0, 0, 0]);
-  cylinder(tank, 0.035, 0.035, m.blue, [0.1, 0.178, -0.2], [0, 0, 0]);
+  box(tank, [0.21, 0.02, 0.12], m.dark, [0.055, 0.14, -0.2]);
+  cylinder(tank, 0.033, 0.035, m.black, [0.01, 0.168, -0.2], [0, 0, 0]);
+  cylinder(tank, 0.035, 0.035, m.blue, [0.1, 0.168, -0.2], [0, 0, 0]);
   tube(
     tank,
     [
@@ -391,7 +395,7 @@ export function createAssembly() {
     tank,
     [
       [-0.1, 0.07, 0.025],
-      [-0.15, 0.04, 0.12],
+      [-0.105, 0.04, 0.12],
       [-0.08, -0.12, 0.25],
     ],
     0.008,
@@ -404,16 +408,16 @@ export function createAssembly() {
     'Converters and silencers',
     [0, 0.24, -1.22],
     [-0.18, -0.22, -0.68],
-    'Each bank has a manifold-integrated converter with two bricks, two oxygen-sensor positions and a rear silencer. Flanged joints, catalyst heat shields and a rear retainer locate the installed assemblies. Connecting pipes lead to the 2.9’s single outlet; the open shells are teaching cutaways, not factory sections.',
+    'Each bank has a manifold-integrated converter with two bricks, two oxygen-sensor positions and a rear silencer. Flanged joints, catalyst heat shields and a rear retainer locate the installed assemblies. Both silencers feed one tailpipe unit. This car wears the optional twin sports tailpipe; the standard 2.9 has a single outlet. The open shells are teaching cutaways, not factory sections.',
   );
   for (const side of [-1, 1]) {
     for (let i = 0; i < 3; i++)
       tube(
         exhaust,
         [
-          [side * 0.45, 0.17, 0.19 + i * 0.21],
-          [side * 0.57, 0.04, 0.14 + i * 0.13],
-          [side * 0.62, 0, 0.1],
+          [side * 0.45, 0.17, 0.205 + i * 0.145],
+          [side * 0.47, 0.07, 0.15 + i * 0.1],
+          [side * 0.42, 0.035, 0.1],
         ],
         0.022,
         m.warm,
@@ -423,98 +427,66 @@ export function createAssembly() {
       exhaust,
       new THREE.CylinderGeometry(0.077, 0.077, 0.3, 32, 1, true, 0, Math.PI),
       m.metal,
-      [side * 0.62, 0, -0.05],
+      [side * 0.42, 0.035, -0.05],
       zAxis,
     );
-    for (const z of [0.025, -0.115]) cylinder(exhaust, 0.061, 0.085, m.warm, [side * 0.62, 0, z], zAxis);
-    for (const z of [0.125, -0.045]) cylinder(exhaust, 0.012, 0.07, m.dark, [side * 0.62, 0.06, z], [0, 0, 0]);
+    for (const z of [0.025, -0.115]) cylinder(exhaust, 0.061, 0.085, m.warm, [side * 0.42, 0.035, z], zAxis);
+    for (const z of [0.125, -0.045]) cylinder(exhaust, 0.012, 0.07, m.dark, [side * 0.42, 0.095, z], [0, 0, 0]);
     tube(
       exhaust,
       [
-        [side * 0.62, 0, -0.2],
-        [side * 0.66, 0, -0.3],
-        [side * 0.52, 0.01, -0.4],
+        [side * 0.42, 0.035, -0.2],
+        [side * 0.43, 0.06, -0.3],
+        [side * 0.44, 0.1, -0.41],
       ],
       0.026,
       m.metal,
     );
-    box(exhaust, [0.16, 0.014, 0.27], m.metal, [side * 0.62, 0.1, -0.035]);
-    cylinder(exhaust, 0.04, 0.014, m.dark, [side * 0.62, 0, -0.21], zAxis);
-    const silencer = cylinder(exhaust, 0.14, 0.36, m.metal, [side * 0.43, 0.015, -0.44]);
-    silencer.scale.y = 0.65;
+    box(exhaust, [0.16, 0.014, 0.27], m.metal, [side * 0.42, 0.135, -0.035]);
+    cylinder(exhaust, 0.04, 0.014, m.dark, [side * 0.42, 0.035, -0.21], zAxis);
+    const silencer = cylinder(exhaust, 0.14, 0.36, m.metal, [side * 0.43, 0.12, -0.53]);
+    // The cylinder lies across the car, so its own X is the height that makes it oval.
+    silencer.scale.x = 0.65;
+    // Each silencer's outlet is clamped to one end of the tailpipe's cross pipe.
     tube(
       exhaust,
       [
-        [side * 0.3, 0.015, -0.45],
-        [side * 0.16, -0.015, -0.56],
-        [0, -0.015, -0.63],
+        [side * 0.27, 0.12, -0.54],
+        [side * 0.2, 0.1, -0.6],
+        [side * 0.155, 0.0825, -0.631],
+        [side * 0.1, 0.0825, -0.631],
       ],
-      0.027,
+      0.026,
       m.metal,
     );
+    annulus(exhaust, 0.034, 0.027, 0.022, m.dark, [side * 0.106, 0.0825, -0.631]);
   }
   tube(
     exhaust,
     [
-      [-0.47, 0.015, -0.33],
-      [0, 0.015, -0.27],
-      [0.47, 0.015, -0.33],
+      [-0.42, 0.09, -0.41],
+      [0, 0.015, -0.31],
+      [0.42, 0.09, -0.41],
     ],
     0.022,
     m.metal,
   );
-  box(exhaust, [0.85, 0.035, 0.055], m.dark, [0, 0.17, -0.44]);
+  box(exhaust, [0.85, 0.035, 0.055], m.dark, [0, 0.255, -0.53]);
   for (const side of [-1, 1]) {
-    const strap = annulus(exhaust, 0.147, 0.139, 0.025, m.dark, [side * 0.43, 0.015, -0.44]);
+    const strap = annulus(exhaust, 0.147, 0.139, 0.025, m.dark, [side * 0.43, 0.12, -0.53]);
     strap.scale.y = 0.65;
     tube(
       exhaust,
       [
-        [side * 0.43, 0.13, -0.44],
-        [side * 0.39, 0.17, -0.44],
+        [side * 0.43, 0.21, -0.53],
+        [side * 0.39, 0.255, -0.53],
       ],
       0.012,
       m.dark,
     );
   }
-  // Rounded trapezoidal contour follows the standard 2.9 outlet in brochure p. 38.
-  // Wall, depth and dimensions remain schematic.
-  const outletShape = new THREE.Shape();
-  outletShape.moveTo(-0.067, 0.04);
-  outletShape.lineTo(0.067, 0.04);
-  outletShape.quadraticCurveTo(0.08, 0.04, 0.083, 0.027);
-  outletShape.lineTo(0.094, -0.027);
-  outletShape.quadraticCurveTo(0.096, -0.04, 0.081, -0.04);
-  outletShape.lineTo(-0.081, -0.04);
-  outletShape.quadraticCurveTo(-0.096, -0.04, -0.094, -0.027);
-  outletShape.lineTo(-0.083, 0.027);
-  outletShape.quadraticCurveTo(-0.08, 0.04, -0.067, 0.04);
-  const outletHole = new THREE.Path();
-  outletHole.moveTo(-0.061, 0.028);
-  outletHole.lineTo(0.061, 0.028);
-  outletHole.quadraticCurveTo(0.069, 0.028, 0.071, 0.019);
-  outletHole.lineTo(0.08, -0.02);
-  outletHole.quadraticCurveTo(0.081, -0.028, 0.071, -0.028);
-  outletHole.lineTo(-0.071, -0.028);
-  outletHole.quadraticCurveTo(-0.081, -0.028, -0.08, -0.02);
-  outletHole.lineTo(-0.071, 0.019);
-  outletHole.quadraticCurveTo(-0.069, 0.028, -0.061, 0.028);
-  outletShape.holes.push(outletHole);
-  mesh(
-    exhaust,
-    new THREE.ExtrudeGeometry(outletShape, { depth: 0.11, bevelEnabled: false, curveSegments: 8 }),
-    m.metal,
-    [0, 0.048, -0.9294],
-  ).name = 'standard-2-9-outlet';
-  tube(
-    exhaust,
-    [
-      [0, -0.015, -0.63],
-      [0, 0.048, -0.82],
-      [0, 0.048, -0.87],
-    ],
-    0.027,
-    m.metal,
-  );
+  // The car's own tailpipe replaces this placeholder, which marks the space it fills.
+  const tailpipe = group('sports-tailpipe', exhaust);
+  box(tailpipe, [0.2, 0.1, 0.26], m.metal, [0, 0.0545, -0.75]);
   return root;
 }

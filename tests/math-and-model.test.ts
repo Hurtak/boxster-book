@@ -9,7 +9,10 @@ import {
   openDifferentialTorque,
 } from '../book/10-differential-driveshafts-and-mounts/diagrams/drivetrain-open-differential/model.ts';
 import { gripBudget } from '../book/12-steering-wheels-and-tyres/diagrams/tyre-grip-budget/index.ts';
+import { cameraPath } from '../interactive/assembly-tour.ts';
 import { kineticEnergy, sampleTimeline } from '../interactive/math.ts';
+import { seatCentre } from '../interactive/models/boxster/seats.ts';
+import type { Lamp, SurfaceKind } from '../interactive/models/boxster/surfaces.ts';
 import { modelPart } from './model-helpers';
 test('the tyre force envelope shares capacity and distinguishes requests beyond the limit', () => {
   assert.deepEqual(gripBudget(60, 80, 100), { resultant: 100, remainingLateral: 80, within: true });
@@ -72,23 +75,19 @@ test('the energy example uses SI units, speed squared and total mass', () => {
   }
 });
 test('the camera follows authored positions and stops at the ends of the timeline', () => {
-  const { camera } = config;
+  const camera = cameraPath(config.camera);
   for (const frame of camera) {
     const sampled = sampleTimeline(frame.at, camera);
-    for (const key of ['position', 'target']) {
-      sampled[key as 'position' | 'target'].forEach((number: number, i: string | number) =>
-        assert.ok(Math.abs(number - frame[key][i]) < 1e-12),
-      );
-    }
+    for (const key of ['position', 'target'] as const)
+      sampled[key].forEach((number, i) => assert.ok(Math.abs(number - frame[key][i]) < 1e-12));
   }
   assert.deepEqual(sampleTimeline(-1, camera), sampleTimeline(0, camera));
   assert.deepEqual(sampleTimeline(101, camera), sampleTimeline(100, camera));
   const middle = sampleTimeline(15, camera);
-  for (const key of ['position', 'target']) {
-    middle[key as 'position' | 'target'].forEach((number: number, i: string | number) =>
+  for (const key of ['position', 'target'] as const)
+    middle[key].forEach((number, i) =>
       assert.ok(Math.abs(number - (camera[0][key][i] + camera[1][key][i]) / 2) < 1e-12),
     );
-  }
 });
 test('the actual shipped GLB has the named parts and the stated front-disc envelope', async () => {
   const source = await readFile(
@@ -130,6 +129,10 @@ test('the photo-guided car keeps the complete book interface and valid detailed 
     'wheel-fr',
     'wheel-rl',
     'wheel-rr',
+    'brake-fl',
+    'brake-fr',
+    'brake-rl',
+    'brake-rr',
     'driver-seat',
     'passenger-seat',
     'curved-windscreen',
@@ -194,6 +197,22 @@ test('the photo-guided car keeps the complete book interface and valid detailed 
     JSON.stringify(dimensions),
   );
 });
+test('the exported car names every part once and tells the looks what they treat in their own way', async () => {
+  const source = await readFile(new URL('../interactive/models/reference-car.glb', import.meta.url));
+  // A GLB begins with its description: twelve bytes of header, then the length of the JSON, its type and the JSON itself.
+  const { nodes, materials } = JSON.parse(source.toString('utf8', 20, 20 + source.readUInt32LE(12))) as {
+    nodes: { name?: string; extras?: { lamp?: Lamp } }[];
+    materials: { extras?: { surface?: SurfaceKind } }[];
+  };
+  // The loader would rename the second of two, so the file itself has to be looked at.
+  const names = nodes.flatMap(({ name }) => name ?? []);
+  assert.deepEqual([...new Set(names.filter((name, i) => names.indexOf(name) < i))], []);
+  const surfaces = new Set(materials.map(({ extras }) => extras?.surface));
+  for (const kind of ['paint', 'lamp cover', 'pane', 'print'] satisfies SurfaceKind[])
+    assert.ok(surfaces.has(kind), kind);
+  for (const kind of ['head', 'day', 'tail'] satisfies Lamp[])
+    assert.equal(nodes.filter(({ extras }) => extras?.lamp === kind).length, 2, `${kind} lamps on both sides`);
+});
 test('the exported car retains its dimensions and the reference side-profile landmarks', async () => {
   const source = await readFile(new URL('../interactive/models/reference-car.glb', import.meta.url));
   const { scene } = await new GLTFLoader().parseAsync(
@@ -239,7 +258,8 @@ test('the exported car retains its dimensions and the reference side-profile lan
   // Openings in the shipped face expose the bolts and divide each spoke pair.
   for (let i = 0; i < 5; i++) {
     const boltAngle = (i * 2 * Math.PI) / 5;
-    const [bolt] = throughWheel(boltAngle, 0.065);
+    // Just off the bolt axis, where a ray would only graze the hexagon's centre vertex.
+    const [bolt] = throughWheel(boltAngle, 0.063, 0.002);
     assert.ok(bolt && bolt.point.x - front.x < 0.08, `Recessed bolt ${i}`);
     const forkAngle = boltAngle + Math.PI / 5;
     assert.equal(throughWheel(forkAngle, 0.16).length, 0, `Open slot ${i}`);
@@ -251,11 +271,11 @@ test('the exported car retains its dimensions and the reference side-profile lan
   // These broad silhouette bands are photo-guided modelling guards, not
   // factory fitting dimensions. Ray-sample the shipped mesh, not metadata.
   const shoulder = new Raycaster(new Vector3(0.78, 2, 0), new Vector3(0, -1, 0)).intersectObject(shell)[0];
-  const rocker = new Raycaster(new Vector3(0.81, -1, 0), new Vector3(0, 1, 0)).intersectObject(shell)[0];
-  assert.ok(shoulder && shoulder.point.y > 0.86 && shoulder.point.y < 0.89, 'Door shoulder height');
-  assert.ok(rocker && rocker.point.y > 0.205 && rocker.point.y < 0.255, 'Outer sill steps above the underfloor');
+  const rocker = new Raycaster(new Vector3(0.85, -1, 0), new Vector3(0, 1, 0)).intersectObject(shell)[0];
+  assert.ok(shoulder && shoulder.point.y > 0.84 && shoulder.point.y < 0.87, 'Door shoulder height');
+  assert.ok(rocker && rocker.point.y > 0.19 && rocker.point.y < 0.23, 'Outer sill steps above the underfloor');
   const glass = new Box3().setFromObject(modelPart(scene, 'curved-windscreen')).getSize(new Vector3());
-  assert.ok(glass.z > 0.52 && glass.z < 0.56, `Windscreen fore/aft span: ${glass.z}`);
+  assert.ok(glass.z > 0.63 && glass.z < 0.69, `Windscreen fore/aft span: ${glass.z}`);
   const seat = new Box3().setFromObject(modelPart(scene, 'driver-seat'));
   const hoop = new Box3().setFromObject(modelPart(scene, 'roll-hoop-1'));
   const gap = seat.min.z - hoop.min.z;
@@ -301,7 +321,7 @@ test('the bonnet forms an outward crown between the front wings', async () => {
   };
   // Test the exported painted surface, rather than its authoring parameters or lighting.
   // The small tolerance allows mesh interpolation; this is not a factory dimension.
-  for (const z of [0.85, 1.1, 1.35, 1.55]) {
+  for (const z of [0.95, 1.1, 1.35, 1.55]) {
     for (const x of [0.08, 0.16, 0.24]) {
       const indentation = (height(-x, z) + height(x, z)) / 2 - height(0, z);
       assert.ok(
@@ -329,26 +349,27 @@ test('the rear boot seam wraps down the rear shoulder with a straight lower edge
   scene.updateMatrixWorld(true);
   const seam = modelPart(scene, 'rear-boot-seam');
   const bounds = new Box3().setFromObject(seam);
-  assert.ok(bounds.min.y < 0.745 && bounds.min.z < -2.02, 'The lid edge must wrap onto the rear face');
+  assert.ok(bounds.min.y < 0.745 && bounds.min.z < -1.92, 'The lid edge must wrap onto the rear face');
   const edge = new Box3();
   seam.traverse((object) => {
     if (!(object instanceof Mesh)) return;
     const positions = object.geometry.attributes.position;
     for (let i = 0; i < positions.count; i++) {
       const point = new Vector3().fromBufferAttribute(positions, i).applyMatrix4(object.matrixWorld);
-      if (point.z < -2.02 && Math.abs(point.x) < 0.4) edge.expandByPoint(point);
+      if (point.z < -1.9 && Math.abs(point.x) < 0.4) edge.expandByPoint(point);
     }
   });
   assert.ok(edge.getSize(new Vector3()).x > 0.65 && edge.getSize(new Vector3()).y < 0.015);
-  const shell = modelPart(scene, 'body-shell');
+  const painted = [modelPart(scene, 'body-shell'), modelPart(scene, 'roof-compartment-cover')];
   const height = (x: number, z: number) => {
-    const hit = new Raycaster(new Vector3(x, 2, z), new Vector3(0, -1, 0)).intersectObject(shell)[0];
-    assert.ok(hit);
+    const hit = new Raycaster(new Vector3(x, 2, z), new Vector3(0, -1, 0)).intersectObjects(painted)[0];
+    assert.ok(hit, `Missing painted rear deck at ${x}, ${z}`);
     return hit.point.y;
   };
-  for (const z of [-1.25, -1.5, -1.68])
+  // The cover over the folded roof, and the lid behind the hollow of the brake lamp.
+  for (const z of [-1.15, -1.2, -1.28, -1.6, -1.68, -1.75])
     for (const x of [0.12, 0.24, 0.4])
-      assert.ok(height(0, z) >= (height(-x, z) + height(x, z)) / 2 - 0.0001, `Recessed rear lid at ${x}, ${z}`);
+      assert.ok(height(0, z) >= (height(-x, z) + height(x, z)) / 2 - 0.0001, `Hollow rear deck at ${x}, ${z}`);
   for (const x of [-0.2, 0, 0.2])
     for (const z of [-1.72, -1.8, -1.88, -1.96])
       assert.ok(
@@ -356,7 +377,7 @@ test('the rear boot seam wraps down the rear shoulder with a straight lower edge
         `Rear roll reverses at ${x}, ${z}`,
       );
 });
-test('the centre brake lamp is set into the rear lid and faces approaching traffic', async () => {
+test('the centre brake lamp stands in a step behind the roof cover and faces approaching traffic', async () => {
   const source = await readFile(new URL('../interactive/models/reference-car.glb', import.meta.url));
   const { scene } = await new GLTFLoader().parseAsync(
     source.buffer.slice(source.byteOffset, source.byteOffset + source.byteLength),
@@ -364,24 +385,30 @@ test('the centre brake lamp is set into the rear lid and faces approaching traff
   );
   scene.updateMatrixWorld(true);
   const shell = modelPart(scene, 'body-shell');
+  const cover = modelPart(scene, 'roof-compartment-cover');
   const lens = modelPart(modelPart(scene, 'high-mounted-stop-lamp'), 'stop-lamp-lens');
   const bounds = new Box3().setFromObject(lens);
   const fromAbove = (x: number, z: number) =>
-    new Raycaster(new Vector3(x, 2, z), new Vector3(0, -1, 0)).intersectObjects([shell, lens])[0];
-  const lip = fromAbove(0, -0.958);
-  const pocket = fromAbove(0, -1.002);
-  const lid = fromAbove(0, -1.149);
-  assert.ok(lip && pocket && lid && [lip, pocket, lid].every((hit) => hit.object === shell));
+    new Raycaster(new Vector3(x, 2, z), new Vector3(0, -1, 0)).intersectObjects([shell, cover, lens])[0];
+  // The lamp fills a step: the edge of the roof cover above it, the lid of the boot below.
+  const lip = fromAbove(0, -1.28);
+  const pocket = fromAbove(0, -1.3);
+  assert.ok(lip?.object === cover && pocket?.object === shell);
   assert.ok(bounds.max.y < lip.point.y, 'The whole lens sits below the painted lip');
-  assert.ok(lid.point.y - pocket.point.y > 0.018, 'The painted recess opens aft of the lens');
+  assert.ok(lip.point.y - pocket.point.y > 0.045, 'The lid drops below the lip');
+  for (let z = -1.3; z > -1.64; z -= 0.02)
+    assert.ok(
+      fromAbove(0, z - 0.02).point.y < fromAbove(0, z).point.y + 0.001,
+      `The step runs out behind the lens without a rear wall at z=${z}`,
+    );
   const width = bounds.getSize(new Vector3()).x;
   assert.ok(width > 0.39 && width < 0.46, 'The lens spans the centre of the lid');
   for (const x of [-0.16, 0, 0.16]) {
-    const face = fromAbove(x, -0.978);
-    assert.equal(face?.object, lens, `The deck exposes the lens at x=${x}`);
-    const rear = new Vector3(x, 1.25, -2.45);
-    const visible = new Raycaster(rear, face.point.clone().sub(rear).normalize()).intersectObjects([shell, lens])[0];
-    assert.equal(visible?.object, lens, `The recess leaves the lens visible from behind at x=${x}`);
+    // The eye height of a following driver, five metres behind the lamp.
+    const rear = new Vector3(x, 1.25, bounds.min.z - 5);
+    const middle = new Vector3(x, (bounds.min.y + bounds.max.y) / 2, (bounds.min.z + bounds.max.z) / 2);
+    const visible = new Raycaster(rear, middle.sub(rear).normalize()).intersectObjects([shell, cover, lens])[0];
+    assert.equal(visible?.object, lens, `The step leaves the lens visible from behind at x=${x}`);
     assert.ok((visible.normal?.z ?? 0) < -0.6, 'The lens wall faces rearward');
   }
 });
@@ -398,7 +425,7 @@ test('roll hoops have rounded crowns, tan cabin faces and satin silver rear face
     const seat = new Box3().setFromObject(modelPart(scene, side > 0 ? 'driver-seat' : 'passenger-seat'));
     const clearance = envelope.max.y - seat.max.y;
     // Broad photo-guided bands, not Porsche fitting or safety dimensions.
-    assert.ok(clearance > 0.075 && clearance < 0.13, `Hoop/headrest clearance: ${clearance}`);
+    assert.ok(clearance > 0.06 && clearance < 0.11, `Hoop/headrest clearance: ${clearance}`);
     const shell = modelPart(hoop, `roll-hoop-shell-${side}`);
     const crown = new Box3();
     shell.traverse((object) => {
@@ -410,22 +437,22 @@ test('roll hoops have rounded crowns, tan cabin faces and satin silver rear face
       }
     });
     const crownWidth = crown.getSize(new Vector3()).x;
-    assert.ok(crownWidth > 0.13 && crownWidth < 0.23, `Rounded crown width: ${crownWidth}`);
+    assert.ok(crownWidth > 0.1 && crownWidth < 0.17, `Rounded crown width: ${crownWidth}`);
     for (const [dx, y] of [
-      [-0.058, envelope.max.y - 0.017],
-      [0, envelope.max.y - 0.017],
-      [0.058, envelope.max.y - 0.017],
-      [-0.18, 1.03],
+      [-0.058, envelope.max.y - 0.032],
+      [0, envelope.max.y - 0.032],
+      [0.058, envelope.max.y - 0.032],
+      [-0.156, 1.03],
       [-0.142, 1.03],
       [0.142, 1.03],
-      [0.18, 1.03],
+      [0.156, 1.03],
     ]) {
       for (const [z, material] of [
         [0.4, 'Tan leather'],
         [-1.4, 'Satin silver rear hoop trim'],
       ] as const) {
         const [hit] = new Raycaster(
-          new Vector3(side * 0.345 + dx, y, z),
+          new Vector3(side * seatCentre + dx, y, z),
           new Vector3(0, 0, -Math.sign(z)),
         ).intersectObject(shell, true);
         assert.ok(hit?.object instanceof Mesh, `Missing hoop cover at ${dx}, ${y}`);
@@ -433,7 +460,7 @@ test('roll hoops have rounded crowns, tan cabin faces and satin silver rear face
       }
     }
     const screen = new Box3().setFromObject(modelPart(hoop, `roll-hoop-screen-${side}`));
-    assert.ok(screen.max.y > seat.max.y + 0.03 && screen.max.y < envelope.max.y - 0.02);
+    assert.ok(screen.max.y > seat.max.y + 0.01 && screen.max.y < envelope.max.y - 0.02);
   }
   const centre = modelPart(scene, 'centre-windbreak-pane');
   assert.ok(centre instanceof Mesh && !Array.isArray(centre.material));
@@ -460,7 +487,8 @@ test('the shipped car has smooth lid centrelines and proportioned mirrored lamps
       return hit.point.y;
     };
     assert.ok(Math.abs(height(0.02) - height(0)) < limit, `A sharp centre ridge returned at z=${z}`);
-    assert.ok(Math.abs(height(0.02) - height(-0.02)) < 1e-6, `The lid is not mirrored at z=${z}`);
+    // Both halves may each differ by the hundredth of a millimetre that the export allows.
+    assert.ok(Math.abs(height(0.02) - height(-0.02)) < 2e-5, `The lid is not mirrored at z=${z}`);
   }
   const left = new Box3().setFromObject(modelPart(scene, 'headlamp-cover-1'));
   const right = new Box3().setFromObject(modelPart(scene, 'headlamp-cover--1'));

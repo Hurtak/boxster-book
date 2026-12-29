@@ -1,385 +1,550 @@
-import { profile } from './surfaces.ts';
-
-// The shell is one lofted surface. Between the bumpers every station is a
-// half-section from the bonnet or deck centreline, over the wing crest, down the
-// flank and under the sill. Ahead of `noseStart` and behind `tailStart` each
-// longitudinal line curves round in plan and closes on the centreline profile of
-// the nose or tail, so the bumpers are part of the same continuous surface.
-// Section heights are visual approximations guided by the reference photographs.
-export const noseStart = 1.66,
-  tailStart = -1.74;
+// The painted body is one lofted surface through a net of measured points.
+//
+// Each station is a ring from the top centreline, over the wing crest, down the
+// flank and under the sill. The first and last rings collapse onto the centre
+// plane, so the bumpers belong to the same surface as the wings. Longitudinal
+// and transverse interpolation are both cubic splines with continuous
+// curvature; reflections flow across the panels without facets or flat spots.
+//
+// The points are photo measurements of one green 987.2, not factory dimensions
+// (see README.md). The tail comes from a joint solution of thirteen photographs
+// and the rest from an earlier one of eight. Scale is the published 2,415 mm
+// wheelbase and the 520 mm plate. Everything behind the rear axle is lengthened
+// by 5 %, because the photographs alone make the car shorter than published.
+// The deck between the wings, from the tail lamps to the roof, comes from nine
+// photographs of a blue 987.2, with the roof up and down. Those from the side
+// show its height, which the others only see at a grazing angle. Its middle was
+// then moved by up to 2.5 mm, so that the panels are crowned without a dip.
 export const axles = [1.2075, -1.2075];
-export const archRadius = (axle: number) => (axle > 0 ? 0.368 : 0.365);
 
-const table = (rows: number[][]) => (z: number) => profile(rows, z);
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-// Restore the raised haunches and front wings seen in the level side reference.
-// Lift the lid and crest together so the bonnet keeps its outward crown.
-const upperLift = table([
-  [-1.74, 0.005],
-  [-1.5, 0.03],
-  [-1.25, 0.045],
-  [-0.95, 0.04],
-  [-0.7, 0.035],
-  [0, 0.03],
-  [0.6, 0.03],
-  [0.95, 0.04],
-  [1.2, 0.045],
-  [1.45, 0.03],
-  [1.66, 0.01],
-]);
-const centreBase = table([
-  [-1.74, 0.785],
-  [-1.5, 0.818],
-  [-1.25, 0.838],
-  [-0.95, 0.85],
-  [-0.7, 0.85],
-  [0, 0.83],
-  // A shallow crown between the wings, falling smoothly towards the nose.
-  // The lower centreline formerly turned these sections into a recessed valley.
-  [0.7, 0.835],
-  [0.95, 0.823],
-  [1.2, 0.801],
-  [1.45, 0.768],
-  [1.66, 0.733],
-]);
-// One continuous longitudinal crown avoids inflections from several independently
-// interpolated station tables. The original wing heights remain outside the lid.
-const rearLidHeight = (z: number) => 0.935 - 0.18 * (z + 1.05) ** 2;
-const centre = (z: number) => lerp(rearLidHeight(z), centreBase(z) + upperLift(z), smooth(-0.95, -0.7, z));
+type Point = readonly [x: number, y: number, z: number];
 
-// The centre brake light sits in the front wall of a painted pocket in the lid.
-// The wall follows the leading edge in plan, with a shallow ramp running aft.
-const stopLampPocketHalfWidth = 0.255;
-const stopLampPocketLength = 0.183;
-export const stopLampWallLength = 0.027;
-export const stopLampWallStart = (x: number) => -0.959 - 0.012 * (x / stopLampPocketHalfWidth) ** 2;
-const stopLampPocketRear = stopLampWallStart(stopLampPocketHalfWidth) - stopLampPocketLength;
-const stopLampPocketFront = stopLampWallStart(0) + 0.055;
+// Lines of the net, from the top centreline outwards and down:
+//   0 centre   1 mid lid   2 lid edge   3 wing crest   4 shoulder   5 waist
+//   6 lower flank   7 ledge, inner corner   8 ledge, outer edge   9 skirt edge
+const net: readonly (readonly Point[])[] = [
+  // Tail, on the centre plane.
+  [
+    [0, 0.6881, -2.0781],
+    [0, 0.6806, -2.0852],
+    [0, 0.6648, -2.0967],
+    [0, 0.6545, -2.1024],
+    [0, 0.6292, -2.1125],
+    [0, 0.5298, -2.1288],
+    [0, 0.423, -2.105],
+    [0, 0.392, -2.094],
+    [0, 0.363, -2.114],
+    [0, 0.242, -2.053],
+  ],
+  [
+    [0, 0.714, -2.0478],
+    [0.1058, 0.7074, -2.0482],
+    [0.2088, 0.6876, -2.0569],
+    [0.2736, 0.6674, -2.0635],
+    [0.3025, 0.6246, -2.0919],
+    [0.3186, 0.5328, -2.1074],
+    [0.312, 0.424, -2.092],
+    [0.312, 0.393, -2.084],
+    [0.314, 0.362, -2.093],
+    [0.306, 0.241, -2.032],
+  ],
+  [
+    [0, 0.7657, -1.9587],
+    [0.1958, 0.7596, -1.9518],
+    [0.3704, 0.7241, -1.9606],
+    [0.4824, 0.695, -1.9627],
+    [0.5502, 0.6468, -1.9935],
+    [0.5804, 0.5348, -2.0297],
+    [0.574, 0.422, -2.023],
+    [0.571, 0.391, -2.013],
+    [0.577, 0.36, -2.028],
+    [0.557, 0.235, -1.971],
+  ],
+  [
+    [0, 0.82, -1.827],
+    [0.245, 0.805, -1.831],
+    [0.473, 0.764, -1.835],
+    [0.614, 0.763, -1.849],
+    [0.703, 0.68, -1.859],
+    [0.745, 0.549, -1.898],
+    [0.738, 0.422, -1.903],
+    [0.735, 0.384, -1.895],
+    [0.739, 0.353, -1.91],
+    [0.707, 0.222, -1.871],
+  ],
+  [
+    [0, 0.8715, -1.659],
+    [0.263, 0.854, -1.661],
+    [0.517, 0.825, -1.666],
+    [0.676, 0.844, -1.689],
+    [0.778, 0.729, -1.687],
+    [0.838, 0.567, -1.719],
+    [0.836, 0.425, -1.739],
+    [0.827, 0.37, -1.738],
+    [0.829, 0.345, -1.747],
+    [0.788, 0.207, -1.713],
+  ],
+  [
+    [0, 0.9155, -1.472],
+    [0.272, 0.9025, -1.473],
+    [0.546, 0.876, -1.478],
+    [0.697, 0.887, -1.482],
+    [0.835, 0.776, -1.488],
+    [0.9005, 0.602, -1.502],
+    [0.879, 0.427, -1.515],
+    [0.869, 0.359, -1.515],
+    [0.87, 0.336, -1.517],
+    [0.826, 0.191, -1.508],
+  ],
+  [
+    [0, 0.969, -1.23],
+    [0.28, 0.9555, -1.23],
+    [0.567, 0.912, -1.23],
+    [0.698, 0.903, -1.23],
+    [0.845, 0.803, -1.24],
+    [0.903, 0.625, -1.25],
+    [0.897, 0.439, -1.25],
+    [0.883, 0.335, -1.25],
+    [0.888, 0.318, -1.25],
+    [0.845, 0.168, -1.25],
+  ],
+  [
+    [0, 0.987, -0.99],
+    [0.29, 0.981, -0.99],
+    [0.605, 0.935, -0.99],
+    [0.771, 0.87, -0.99],
+    [0.853, 0.794, -0.98],
+    [0.897, 0.625, -0.969],
+    [0.89, 0.428, -0.96],
+    [0.862, 0.31, -0.95],
+    [0.88, 0.294, -0.95],
+    [0.846, 0.147, -0.95],
+  ],
+  [
+    [0, 0.952, -0.65],
+    [0.3, 0.943, -0.65],
+    [0.605, 0.923, -0.65],
+    [0.752, 0.86, -0.65],
+    [0.844, 0.787, -0.65],
+    [0.877, 0.63, -0.65],
+    [0.868, 0.424, -0.65],
+    [0.844, 0.301, -0.65],
+    [0.867, 0.286, -0.65],
+    [0.842, 0.143, -0.65],
+  ],
+  [
+    [0, 0.928, -0.25],
+    [0.3, 0.92, -0.25],
+    [0.602, 0.891, -0.25],
+    [0.768, 0.8585, -0.25],
+    [0.845, 0.7865, -0.25],
+    [0.874, 0.625, -0.25],
+    [0.857, 0.419, -0.25],
+    [0.836, 0.296, -0.25],
+    [0.86, 0.28, -0.25],
+    [0.838, 0.149, -0.25],
+  ],
+  [
+    [0, 0.914, 0.2],
+    [0.3, 0.907, 0.2],
+    [0.59, 0.876, 0.2],
+    [0.752, 0.866, 0.2],
+    [0.838, 0.783, 0.2],
+    [0.869, 0.615, 0.2],
+    [0.852, 0.415, 0.2],
+    [0.829, 0.289, 0.2],
+    [0.853, 0.273, 0.2],
+    [0.832, 0.153, 0.2],
+  ],
+  [
+    [0, 0.912, 0.6],
+    [0.3, 0.906, 0.6],
+    [0.6, 0.881, 0.6],
+    [0.735, 0.855, 0.6],
+    [0.832, 0.787, 0.6],
+    [0.867, 0.605, 0.6],
+    [0.85, 0.411, 0.6],
+    [0.826, 0.284, 0.6],
+    [0.848, 0.267, 0.6],
+    [0.826, 0.159, 0.6],
+  ],
+  [
+    [0, 0.9, 0.92],
+    [0.3, 0.889, 0.92],
+    [0.626, 0.855, 0.92],
+    [0.726, 0.848, 0.92],
+    [0.83, 0.797, 0.92],
+    [0.873, 0.59, 0.92],
+    [0.862, 0.401, 0.92],
+    [0.838, 0.278, 0.921],
+    [0.852, 0.263, 0.921],
+    [0.826, 0.163, 0.921],
+  ],
+  [
+    [0, 0.876, 1.2],
+    [0.29, 0.859, 1.2],
+    [0.599, 0.812, 1.2],
+    [0.717, 0.84, 1.2],
+    [0.826, 0.792, 1.2],
+    [0.885, 0.57, 1.2],
+    [0.875, 0.385, 1.2],
+    [0.854, 0.272, 1.2],
+    [0.857, 0.256, 1.2],
+    [0.832, 0.164, 1.2],
+  ],
+  [
+    [0, 0.835, 1.45],
+    [0.265, 0.811, 1.45],
+    [0.55, 0.756, 1.449],
+    [0.7, 0.812, 1.438],
+    [0.818, 0.75, 1.433],
+    [0.869, 0.55, 1.42],
+    [0.859, 0.375, 1.41],
+    [0.85, 0.285, 1.4],
+    [0.848, 0.2575, 1.4],
+    [0.838, 0.164, 1.4],
+  ],
+  [
+    [0, 0.775, 1.66],
+    [0.234, 0.752, 1.659],
+    [0.493, 0.699, 1.659],
+    [0.667, 0.77, 1.636],
+    [0.806, 0.695, 1.638],
+    [0.862, 0.533, 1.606],
+    [0.847, 0.364, 1.592],
+    [0.8468, 0.285, 1.585],
+    [0.8505, 0.2545, 1.587],
+    [0.833, 0.164, 1.573],
+  ],
+  [
+    [0, 0.709, 1.825],
+    [0.189, 0.694, 1.822],
+    [0.406, 0.648, 1.82],
+    [0.587, 0.68, 1.787],
+    [0.701, 0.622, 1.792],
+    [0.803, 0.519, 1.8],
+    [0.805, 0.354, 1.791],
+    [0.793, 0.281, 1.784],
+    [0.807, 0.239, 1.798],
+    [0.794, 0.17, 1.743],
+  ],
+  [
+    [0, 0.657, 1.94],
+    [0.14, 0.648, 1.938],
+    [0.3, 0.62, 1.929],
+    [0.443, 0.621, 1.901],
+    [0.539, 0.572, 1.93],
+    [0.622, 0.493, 2.003],
+    [0.633, 0.345, 2.014],
+    [0.622, 0.275, 1.997],
+    [0.638, 0.231, 2.015],
+    [0.62, 0.174, 1.91],
+  ],
+  [
+    [0, 0.61, 2.01],
+    [0.08, 0.604, 2.012],
+    [0.165, 0.588, 2.021],
+    [0.238, 0.577, 2.03],
+    [0.29, 0.537, 2.066],
+    [0.32, 0.456, 2.137],
+    [0.321, 0.342, 2.147],
+    [0.32, 0.268, 2.142],
+    [0.328, 0.2265, 2.176],
+    [0.32, 0.173, 2.009],
+  ],
+  // Nose, on the centre plane.
+  [
+    [0, 0.594, 2.031],
+    [0, 0.587, 2.04],
+    [0, 0.573, 2.056],
+    [0, 0.555, 2.075],
+    [0, 0.522, 2.109],
+    [0, 0.442, 2.17],
+    [0, 0.338, 2.179],
+    [0, 0.26, 2.18],
+    [0, 0.226, 2.212],
+    [0, 0.172, 2.05],
+  ],
+];
+const flankLines = 8; // Lines 0–7 share one spline; the ledge below stays crisp.
 
-function stopLampLidRelief(x: number, z: number) {
-  const distance = stopLampWallStart(x) - z;
-  const width = stopLampPocketHalfWidth - 0.039 * smooth(stopLampWallLength, stopLampPocketLength, distance);
-  const across = 1 - smooth(width - 0.046, width, x);
-  const wall = smooth(0, stopLampWallLength, distance);
-  const lip = 0.006 * smooth(-0.055, 0, distance) * (1 - wall);
-  const pocket = 0.028 * wall * (1 - smooth(stopLampWallLength, stopLampPocketLength, distance));
-  return across * (lip - pocket);
-}
-
-const crestX = table([
-  [-1.74, 0.64],
-  [-1.5, 0.665],
-  [-1.25, 0.69],
-  [-0.95, 0.725],
-  [-0.65, 0.765],
-  [0, 0.78],
-  [0.6, 0.75],
-  [0.95, 0.69],
-  [1.2, 0.665],
-  [1.45, 0.645],
-  [1.66, 0.625],
-]);
-const crestBase = table([
-  [-1.74, 0.8],
-  [-1.6, 0.84],
-  [-1.45, 0.867],
-  [-1.28, 0.882],
-  [-1.1, 0.877],
-  [-0.9, 0.862],
-  [-0.68, 0.846],
-  [-0.3, 0.84],
-  [0.4, 0.84],
-  [0.74, 0.837],
-  [0.86, 0.827],
-  [1.03, 0.808],
-  [1.2, 0.786],
-  [1.37, 0.761],
-  [1.5, 0.744],
-  [1.66, 0.726],
-]);
-const crestY = (z: number) => crestBase(z) + upperLift(z);
-// The wings crest separately above each side of the shallow bonnet crown.
-const frontWingLift = table([
-  [0.72, 0],
-  [0.93, 0.012],
-  [1.2, 0.028],
-  [1.42, 0.03],
-  [1.56, 0.02],
-  [1.66, 0.006],
-]);
-const half = table([
-  [-1.74, 0.857],
-  [-1.5, 0.898],
-  [-1.25, 0.905],
-  [-0.95, 0.895],
-  [-0.65, 0.873],
-  [-0.2, 0.865],
-  [0.3, 0.867],
-  [0.8, 0.881],
-  [1.2, 0.891],
-  [1.45, 0.873],
-  [1.66, 0.841],
-]);
-const waistY = table([
-  [-1.74, 0.56],
-  [-1.25, 0.61],
-  [-0.65, 0.57],
-  [0, 0.55],
-  [0.8, 0.53],
-  [1.2, 0.52],
-  [1.66, 0.47],
-]);
-const sillX = table([
-  [-1.74, 0.79],
-  [-1.25, 0.83],
-  [-0.65, 0.8],
-  [0.6, 0.8],
-  [1.2, 0.82],
-  [1.66, 0.78],
-]);
-const bottom = table([
-  [-1.74, 0.235],
-  [-1.5, 0.21],
-  [-1.2, 0.17],
-  [-0.8, 0.14],
-  [0.8, 0.14],
-  [1.2, 0.152],
-  [1.45, 0.15],
-  [1.66, 0.135],
-]);
-// Hermite tangent scale across the shoulder: round wings, a tighter door top.
-const shoulderRound = table([
-  [-1.74, 1.45],
-  [-1.25, 1.55],
-  [-0.65, 1.25],
-  [0, 1.15],
-  [0.6, 1.3],
-  [1.2, 1.55],
-  [1.66, 1.5],
-]);
-
-export const counts = [20, 16, 16, 5];
-export const marks = counts.reduce((list, n) => [...list, list.at(-1)! + n], [0]);
-export const columns = marks.at(-1)! + 1;
-
-function hermite(a: number[], ta: number[], b: number[], tb: number[], t: number) {
-  const t2 = t * t,
-    t3 = t2 * t;
-  const h00 = 2 * t3 - 3 * t2 + 1,
-    h10 = t3 - 2 * t2 + t,
-    h01 = -2 * t3 + 3 * t2,
-    h11 = t3 - t2;
-  return [h00 * a[0] + h10 * ta[0] + h01 * b[0] + h11 * tb[0], h00 * a[1] + h10 * ta[1] + h01 * b[1] + h11 * tb[1]];
-}
-
-// Half-section [x, y] points at a station; index 0 is the top centreline.
-export function section(z: number) {
-  // The outer rocker turns in above the lower floor. Extending the door flank
-  // down to the floor gave the old model a deep rectangular side silhouette.
-  const rockerStep = 0.093 * smooth(-1, -0.8, z) * (1 - smooth(0.8, 1, z));
-  const wingLift = z < 0.72 ? 0 : frontWingLift(z);
-  const lidCrest = crestY(z);
-  const p0 = [0, centre(z)],
-    p1 = [crestX(z), lidCrest + wingLift],
-    p2 = [half(z), waistY(z)],
-    p3 = [sillX(z), bottom(z) + rockerStep],
-    p4 = [0, bottom(z)];
-  const k = shoulderRound(z);
-  const segments = [
-    [p0, [p1[0] * 1.15, 0], p1, [p1[0] * 1.15, 0]],
-    [p1, [k * (p2[0] - p1[0]), 0], p2, [0, -k * (p1[1] - p2[1])]],
-    [p2, [0, -1.5 * (p2[1] - p3[1])], p3, [-1.5 * (p2[0] - p3[0]), 0]],
-    [p3, [-p3[0], 0], p4, [-p3[0], 0]],
-  ];
-  const points = [p0];
-  const lid = smooth(0.55, 0.8, z);
-  segments.forEach(([a, ta, b, tb], s) => {
-    for (let i = 1; i <= counts[s]; i++) {
-      const point = hermite(a, ta, b, tb, i / counts[s]);
-      if (s === 0 && lid > 0) {
-        // Keep the inner bonnet convex, then rise onto the headlamp-bearing wing.
-        const u = i / counts[s];
-        const y = p0[1] + (lidCrest - p0[1]) * Math.sin((Math.PI * u) / 2) ** 2 + wingLift * smooth(0.61, 1, u);
-        point[0] = lerp(point[0], p1[0] * u, lid);
-        point[1] = lerp(point[1], y, lid);
-      }
-      if (s === 0 && z < -0.7) {
-        const weight = (1 - smooth(-0.95, -0.7, z)) * (1 - smooth(0.4, 0.6, point[0]));
-        point[1] = lerp(point[1], rearLidHeight(z) - 0.04 * point[0] ** 2, weight);
-      }
-      points.push(point);
-    }
-  });
-  if (z > stopLampPocketRear && z < stopLampPocketFront) {
-    for (let i = 0; i <= counts[0]; i++) points[i][1] += stopLampLidRelief(points[i][0], z);
+// Cubic spline with continuous curvature. A null end slope is a free end.
+function spline(knots: readonly number[], values: readonly number[], start: number | null, end: number | null) {
+  const n = knots.length;
+  const lower = new Array<number>(n).fill(0),
+    main = new Array<number>(n).fill(1),
+    upper = new Array<number>(n).fill(0),
+    rhs = new Array<number>(n).fill(0);
+  const step = (i: number) => knots[i + 1] - knots[i];
+  const rise = (i: number) => (values[i + 1] - values[i]) / step(i);
+  for (let i = 1; i < n - 1; i++) {
+    lower[i] = step(i - 1);
+    main[i] = 2 * (step(i - 1) + step(i));
+    upper[i] = step(i);
+    rhs[i] = 6 * (rise(i) - rise(i - 1));
   }
+  if (start !== null) {
+    main[0] = 2 * step(0);
+    upper[0] = step(0);
+    rhs[0] = 6 * (rise(0) - start);
+  }
+  if (end !== null) {
+    lower[n - 1] = step(n - 2);
+    main[n - 1] = 2 * step(n - 2);
+    rhs[n - 1] = 6 * (end - rise(n - 2));
+  }
+  for (let i = 1; i < n; i++) {
+    const factor = lower[i] / main[i - 1];
+    main[i] -= factor * upper[i - 1];
+    rhs[i] -= factor * rhs[i - 1];
+  }
+  const bend = new Array<number>(n).fill(0);
+  for (let i = n - 1; i >= 0; i--) bend[i] = (rhs[i] - (i < n - 1 ? upper[i] * bend[i + 1] : 0)) / main[i];
+  return (t: number) => {
+    let i = 0;
+    while (i < n - 2 && t > knots[i + 1]) i++;
+    const h = step(i),
+      a = (knots[i + 1] - t) / h,
+      b = (t - knots[i]) / h;
+    return a * values[i] + b * values[i + 1] + (((a ** 3 - a) * bend[i] + (b ** 3 - b) * bend[i + 1]) * h * h) / 6;
+  };
+}
+
+const chord = (a: Point, b: Point) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const accumulate = (steps: number[]) => steps.reduce((sum, step) => [...sum, sum[sum.length - 1] + step], [0]);
+// Knots follow the mean distance between neighbouring rings and lines.
+const alongKnots = accumulate(
+  net.slice(1).map((ring, s) => {
+    const outer = [3, 4, 5, 6];
+    return outer.reduce((sum, i) => sum + chord(ring[i], net[s][i]), 0) / outer.length;
+  }),
+);
+const acrossKnots = accumulate(
+  Array.from({ length: flankLines - 1 }, (_, i) => {
+    const rings = net.slice(4, -4);
+    return rings.reduce((sum, ring) => sum + chord(ring[i], ring[i + 1]), 0) / rings.length;
+  }),
+);
+const lines = net[0].map((_, i) =>
+  [0, 1, 2].map((axis) =>
+    spline(
+      alongKnots,
+      net.map((ring) => ring[i][axis]),
+      // Both end rings meet their mirror image without a ridge.
+      axis === 0 ? null : 0,
+      axis === 0 ? null : 0,
+    ),
+  ),
+);
+
+// The painted flank between the centreline and the ledge, one curve per axis.
+const flankCurve = (at: number[][]) =>
+  [0, 1, 2].map((axis) =>
+    spline(
+      acrossKnots,
+      at.slice(0, flankLines).map((point) => point[axis]),
+      // Meet the other half of the lid with a level tangent.
+      axis === 0 ? null : 0,
+      null,
+    ),
+  );
+
+// Columns across the half ring. They stand closer together wherever any ring
+// bends more, so the flat facets never cut far below the curved surface.
+const facetDepth = 0.00022;
+const widestColumn = 0.026;
+const flankSamples = (() => {
+  const last = acrossKnots[flankLines - 1],
+    slices = 260,
+    step = last / slices;
+  const rings = Array.from({ length: 80 }, (_, k) => {
+    const t = (alongKnots[net.length - 1] * (k + 0.5)) / 80;
+    return flankCurve(lines.map((line) => line.map((axis) => axis(t))));
+  });
+  const needed = Array.from({ length: slices }, (_, i) => {
+    const v = Math.min(last - step, Math.max(step, (i + 0.5) * step));
+    const bend = Math.max(
+      ...rings.map((flank) => {
+        const along = flank.map((axis) => (axis(v + step) - axis(v - step)) / (2 * step)),
+          turn = flank.map((axis) => (axis(v + step) - 2 * axis(v) + axis(v - step)) / step ** 2);
+        const share =
+          along.reduce((sum, value, axis) => sum + value * turn[axis], 0) /
+          along.reduce((sum, value) => sum + value ** 2, 0);
+        return Math.hypot(...turn.map((value, axis) => value - share * along[axis]));
+      }),
+    );
+    return Math.max(1 / widestColumn, Math.sqrt(bend / (8 * facetDepth)));
+  });
+  // Even out the density, so neighbouring columns never differ much in width.
+  const reach = Math.round(0.04 / step);
+  const density = needed.map((_, i) => {
+    const near = needed.slice(Math.max(0, i - reach), i + reach + 1);
+    return near.reduce((sum, value) => sum + value, 0) / near.length;
+  });
+  const sums = accumulate(density.map((value) => value * step)),
+    total = sums[slices],
+    count = Math.ceil(total);
+  let slice = 0;
+  return Array.from({ length: count + 1 }, (_, i) => {
+    if (i === count) return last;
+    const target = (total * i) / count;
+    while (sums[slice + 1] < target) slice++;
+    return step * (slice + (target - sums[slice]) / (sums[slice + 1] - sums[slice]));
+  });
+})();
+const ledgeSteps = [0.12, 0.25, 0.38, 0.51, 0.64, 0.77, 0.89, 1];
+const skirtSteps = [0.04, 0.1, 0.2, 0.32, 0.45, 0.58, 0.7, 0.81, 0.91, 1];
+// Close columns around half the width give the wheel arches a clean inner edge.
+const floorSteps = [0.06, 0.2, 0.34, 0.385, 0.43, 1];
+// The last columns close the floor under the skirt.
+export const floorColumns = floorSteps.length;
+export const columns = flankSamples.length + ledgeSteps.length + skirtSteps.length + floorSteps.length;
+
+const smoothstep = (value: number, from: number, to: number) => {
+  const s = Math.min(1, Math.max(0, (value - from) / (to - from)));
+  return s * s * (3 - 2 * s);
+};
+const heading = (from: readonly number[], to: readonly number[]) => {
+  const step = from.map((value, axis) => to[axis] - value),
+    length = Math.hypot(...step) || 1;
+  return step.map((value) => value / length);
+};
+// How far the rear bumper has tucked under at a given share of its height. It
+// swells a little below the ledge before it rolls towards the road, most of all
+// beside the tailpipe.
+function roll(x: number, s: number) {
+  const beside = 1 - smoothstep(x, 0.125, 0.185),
+    swell = 0.1 + 0.32 * beside;
+  return (1 + swell) * s ** (2.2 + 0.2 * beside) - swell * s;
+}
+const rollFade = [alongKnots[3], alongKnots[5]];
+// The lip under the nose runs back almost to the front wheels, where it fades out.
+const lipEnd = [13, 14, 15.05, 15.5].map((ring) => {
+  const s = Math.floor(ring);
+  return alongKnots[s] + (alongKnots[s + 1] - alongKnots[s]) * (ring - s);
+});
+
+function ringPoints(t: number): number[][] {
+  const at = lines.map((line) => line.map((axis) => axis(t)));
+  const flank = flankCurve(at);
+  const points = flankSamples.map((v) => flank.map((axis) => axis(v)));
+  const [inner, outer, skirt] = at.slice(7);
+  const mix = (a: number[], b: number[], s: number) => a.map((value, axis) => value + (b[axis] - value) * s);
+  const tail = 1 - smoothstep(t, rollFade[0], rollFade[1]),
+    nose = smoothstep(t, lipEnd[0], lipEnd[1]);
+  // The skirt bows slightly outwards before it turns under the floor. Behind the
+  // rear wheels it is a full roll instead.
+  const under = (s: number) => {
+    const point = mix(outer, skirt, s),
+      rolled = mix(outer, skirt, roll(outer[0], s));
+    const bow = 0.012 * Math.sin(Math.PI * Math.min(1, s * 1.15)) * (1 - s * 0.4);
+    const reach = Math.hypot(point[0], 0.6) || 1;
+    point[0] += (bow * point[0]) / reach;
+    return [mix(point, rolled, tail)[0], point[1], mix(point, rolled, tail)[2]];
+  };
+  // At both ends the flank hollows out into the ledge, without a corner.
+  const last = acrossKnots[flankLines - 1],
+    down = heading(
+      flank.map((axis) => axis(last - 0.004)),
+      inner,
+    );
+  const hollow = 0.028 * tail + 0.04 * nose;
+  const over = (s: number) =>
+    mix(inner, outer, s).map(
+      (value, axis) => value + s * (1 - s) * ((tail + nose) * (inner[axis] - outer[axis]) + hollow * down[axis]),
+    );
+  // The ledge itself is a soft edge: a parabola replaces its corner.
+  const soft = 0.009 * tail,
+    before = heading(outer, over(0.85)),
+    after = heading(outer, under(0.05));
+  const eased = (point: number[]) => {
+    const gap = Math.hypot(...point.map((value, axis) => value - outer[axis]));
+    if (gap >= soft) return point;
+    const above = point[1] > outer[1] ? gap : -gap,
+      u = (soft - above) / (2 * soft);
+    return outer.map((value, axis) => value + soft * ((1 - u) ** 2 * before[axis] + u ** 2 * after[axis]));
+  };
+  // Beside the front wheels the flank curves straight on to the skirt edge.
+  const bare = nose - smoothstep(t, lipEnd[2], lipEnd[3]),
+    height = inner[1] - skirt[1];
+  const plain = (point: number[]) => {
+    const s = (inner[1] - point[1]) / height;
+    const middle = inner.map((value, axis) => value - (down[axis] / down[1]) * (height / 2));
+    const bend = inner.map(
+      (value, axis) => (1 - s) ** 2 * value + 2 * s * (1 - s) * middle[axis] + s ** 2 * skirt[axis],
+    );
+    return mix(point, bend, bare);
+  };
+  for (const s of ledgeSteps) points.push(plain(eased(over(s))));
+  for (const s of skirtSteps) points.push(plain(eased(under(s))));
+  // The floor climbs behind the rear bumper, so the car is hollow underneath there.
+  const climb = 0.05 - 0.038 * smoothstep(t, alongKnots[3], alongKnots[4]);
+  for (const s of floorSteps) points.push([skirt[0] * (1 - s), skirt[1] + climb * Math.min(1, s * 2), skirt[2]]);
+  for (const point of points) point[0] = Math.max(0, point[0]);
   return points;
 }
 
-// Continue the lid's slope into a short rounded shoulder before the bumper
-// turns down. Without that shared tangent the loft forms a pointed corner at
-// its top centre, even when the two mirrored halves have matching normals.
-function endTangent(from: number, to: number, startTangent: number) {
-  // A quadratic roll keeps each lid turning outwards all the way to its edge.
-  // Ending at the average slope makes a cubic flatten and reverse curvature.
-  return 2 * (to - from) - startTangent;
-}
-
-function roundLidCorner(rows: number[][], start: number, run: number, tau: number, isNose = false) {
-  const [, y, z] = rows[0];
-  const inside = start + (isNose ? -0.015 : 0.015);
-  const tangent = ((centre(start) - centre(inside)) / (start - inside)) * (z - start);
-  const slope = endTangent(centre(start), y, tangent) / (z - start);
-  return [rows[0], [tau, y + slope * run, z + run], ...rows.slice(1)];
-}
-
-// Centreline profiles [tau, y, z]; tau 0 is the bonnet or lid edge, 1 the underside.
-const noseProfile = roundLidCorner(
-  [
-    [0, 0.605, 2.005],
-    [0.1, 0.553, 2.085],
-    // Keep this panel convex: recessing the station creates an S-bend whose
-    // reflected highlight closes into a dented ring above the number plate.
-    [0.22, 0.48, 2.14],
-    [0.38, 0.415, 2.16],
-    [0.5, 0.35, 2.175],
-    [0.68, 0.26, 2.17],
-    [0.85, 0.16, 2.145],
-    [1, 0.125, 2.04],
-  ],
-  noseStart,
-  0.035,
-  0.04,
-  true,
-);
-const tailProfile = roundLidCorner(
-  [
-    [0, 0.768, -1.985],
-    [0.1, 0.733, -2.052],
-    [0.18, 0.7, -2.077],
-    [0.34, 0.6, -2.102],
-    [0.5, 0.48, -2.12],
-    [0.7, 0.37, -2.125],
-    [0.85, 0.235, -2.1],
-    [1, 0.215, -1.97],
-  ],
-  tailStart,
-  -0.035,
-  0.035,
-);
-const along = (rows: number[][], tau: number, column: number) =>
-  profile(
-    rows.map((row) => [row[0], row[column]]),
-    tau,
-  );
-// Section index to centreline-profile position.
-function tauOf(i: number) {
-  const stops = [0, 0.22, 0.5, 0.86, 1];
-  const s = marks.findIndex((mark, j) => i <= marks[j + 1]);
-  const span = marks[s + 1] - marks[s],
-    t = (i - marks[s]) / span;
-  const slope = (j: number) =>
-    j === 0 || j === marks.length - 1 ? 0 : (stops[j + 1] - stops[j - 1]) / (marks[j + 1] - marks[j - 1]);
-  // Both top and underside meet their mirror with a horizontal tangent.
-  // A linear endpoint mapping leaves a V-shaped ridge along the lid centre.
-  return hermite([stops[s], 0], [slope(s) * span, 0], [stops[s + 1], 0], [slope(s + 1) * span, 0], t)[0];
-}
-const ramp = (rows: number[][], i: number) => profile(rows, i / (columns - 1));
-
-// Rounded bumper corners in plan; the height blend below retains the side
-// profile's tangent instead of joining the bonnet to a second inflated shape.
-function endLine(i: number, isNose: boolean) {
-  return isNose
-    ? {
-        squareness: ramp(
-          [
-            [0, 3.1],
-            [0.3, 3.1],
-            [0.6, 3.0],
-            [1, 2.8],
-          ],
-          i,
-        ),
-      }
-    : {
-        squareness: ramp(
-          [
-            [0, 3.2],
-            [0.3, 3.3],
-            [0.6, 3.2],
-            [1, 2.8],
-          ],
-          i,
-        ),
-      };
-}
-
-export function endPoint(i: number, start: number[], theta: number, isNose: boolean) {
-  const [x0, y0] = start;
-  const tau = tauOf(i);
-  const rows = isNose ? noseProfile : tailProfile;
-  const yEnd = along(rows, tau, 1),
-    zEnd = along(rows, tau, 2),
-    z0 = isNose ? noseStart : tailStart;
-  const { squareness } = endLine(i, isNose);
-  const c = Math.cos(theta),
-    s = Math.sin(theta);
-  const w = Math.pow(Math.max(0, s), 2 / squareness);
-  const x = x0 * Math.pow(Math.max(0, c), 2 / squareness);
-  const inside = section(z0 + (isNose ? -0.015 : 0.015))[i];
-  const slope = (y0 - inside[1]) / (isNose ? 0.015 : -0.015);
-  const tangent = slope * (zEnd - z0);
-  // Keep the lid roll inside the painted panel, fading before the lamp-bearing wings.
-  const roll = 1 - smooth(isNose ? 0.35 : 0.65, isNose ? 0.7 : 1, i / counts[0]);
-  const finish = lerp(yEnd - y0, endTangent(y0, yEnd, tangent), roll);
-  const y =
-    (2 * w ** 3 - 3 * w * w + 1) * y0 +
-    (w ** 3 - 2 * w * w + w) * tangent +
-    (-2 * w ** 3 + 3 * w * w) * yEnd +
-    (w ** 3 - w * w) * finish;
-  // The painted lower lip sweeps round the corners of the facelift bumper.
-  const lip = isNose
-    ? 0.022 * smooth(0.16, 0.213, y) * (1 - smooth(0.228, 0.289, y))
-    : -0.018 * smooth(0.202, 0.258, y) * (1 - smooth(0.279, 0.338, y));
-  return [x, y, z0 + (zEnd - z0) * w + lip * Math.sin(Math.PI * w)];
-}
-
-export const stations = { tail: 48, middle: 156, nose: 48 };
-
-// Concentrate rows at both ends of the rounded caps. Uniform angular steps
-// become widely spaced, visibly straight facets near a superellipse's poles.
-const endAngle = (t: number) => (0.5 - 0.5 * Math.cos(Math.PI * t)) * (Math.PI / 2);
-
-// Rows of half-section points [x, y, z] from the tail tip to the nose tip.
-export function grid() {
-  const rows = [];
-  const tailStartSection = section(tailStart),
-    noseStartSection = section(noseStart);
-  for (let k = stations.tail; k >= 1; k--) {
-    const theta = endAngle(k / stations.tail);
-    rows.push(tailStartSection.map((point, i) => endPoint(i, point, theta, false)));
+// Least-squares fit of a height over two directions, mirrored across the first.
+function smoothPatch(samples: readonly (readonly [a: number, b: number, height: number])[]) {
+  const terms = (a: number, b: number) => [1, b, b ** 2, b ** 3, b ** 4, a ** 2, a ** 2 * b, a ** 2 * b ** 2, a ** 4];
+  const size = terms(0, 0).length;
+  const matrix = Array.from({ length: size }, () => new Array<number>(size + 1).fill(0));
+  for (const [a, b, height] of samples) {
+    const row = [...terms(a, b), height];
+    for (let i = 0; i < size; i++) for (let j = 0; j <= size; j++) matrix[i][j] += row[i] * row[j];
   }
-  const spacing = (noseStart - tailStart) / stations.middle;
-  for (let k = 0; k <= stations.middle; k++) {
-    const z = lerp(tailStart, noseStart, k / stations.middle);
-    rows.push(section(z).map(([x, y]) => [x, y, z]));
-    // Extra stations resolve the narrow lamp wall without densifying the rest of the car.
-    if (z + spacing > stopLampPocketRear && z < stopLampPocketFront) {
-      for (let i = 1; i < 4; i++) {
-        const sample = z + (spacing * i) / 4;
-        rows.push(section(sample).map(([x, y]) => [x, y, sample]));
-      }
+  // The system is symmetric and positive, so it needs no pivoting.
+  for (let i = 0; i < size; i++)
+    for (let k = 0; k < size; k++) {
+      if (k === i) continue;
+      const factor = matrix[k][i] / matrix[i][i];
+      for (let j = i; j <= size; j++) matrix[k][j] -= factor * matrix[i][j];
     }
+  const weights = matrix.map((row, i) => row[size] / row[i]);
+  return (a: number, b: number) => terms(a, b).reduce((sum, term, i) => sum + term * weights[i], 0);
+}
+// An end row and the centreline meet at a slight angle, which would leave a dimple.
+// A smooth patch through the surface around that point replaces it.
+function fairEnd(rows: number[][][], end: number, step: number) {
+  const inner = 0.012,
+    outer = 0.06,
+    pole = [...rows[end][0]];
+  const away = (point: number[]) => Math.hypot(...point.map((value, axis) => value - pole[axis]));
+  const above = rows.map((_, k) => rows[end + step * k]?.[0]).find((point) => point && away(point) > outer)!,
+    below = rows[end].find((point) => away(point) > outer)!;
+  const [, up, ahead] = heading(above, below);
+  const near: { point: number[]; a: number; b: number; height: number; reach: number }[] = [];
+  for (let k = 0; away(rows[end + step * k][0]) < 0.1; k++)
+    for (const point of rows[end + step * k].slice(0, flankSamples.length)) {
+      const y = point[1] - pole[1],
+        z = point[2] - pole[2];
+      const a = point[0] / outer,
+        b = (y * up + z * ahead) / outer;
+      near.push({ point, a, b, height: z * up - y * ahead, reach: outer * Math.hypot(a, b) });
+    }
+  const patch = smoothPatch(
+    near.filter(({ reach }) => reach > inner && reach < 1.3 * outer).map(({ a, b, height }) => [a, b, height]),
+  );
+  for (const { point, a, b, height, reach } of near) {
+    const move = (patch(a, b) - height) * (1 - smoothstep(reach, inner, outer));
+    point[1] -= move * ahead;
+    point[2] += move * up;
   }
-  for (let k = 1; k <= stations.nose; k++) {
-    const theta = endAngle(k / stations.nose);
-    rows.push(noseStartSection.map((point, i) => endPoint(i, point, theta, true)));
-  }
-  return rows;
 }
 
-function smooth(a: number, b: number, t: number) {
-  const s = Math.min(1, Math.max(0, (t - a) / (b - a)));
-  return s * s * (3 - 2 * s);
+// Rings from the tail to the nose, closer together where the plan view turns.
+export function grid() {
+  const rows: number[][][] = [];
+  const ends = [4, net.length - 5];
+  for (let s = 0; s < net.length - 1; s++) {
+    const length = alongKnots[s + 1] - alongKnots[s];
+    const spacing = s < ends[0] || s >= ends[1] ? 0.019 : 0.028;
+    const steps = Math.ceil(length / spacing);
+    for (let k = 0; k < steps; k++) rows.push(ringPoints(alongKnots[s] + (length * k) / steps));
+  }
+  rows.push(ringPoints(alongKnots[net.length - 1]));
+  for (const row of [rows[0], rows[rows.length - 1]]) for (const point of row) point[0] = 0;
+  fairEnd(rows, 0, 1);
+  fairEnd(rows, rows.length - 1, -1);
+  return rows;
 }

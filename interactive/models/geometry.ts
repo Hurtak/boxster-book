@@ -10,6 +10,12 @@ export function group(name: string, parent?: THREE.Object3D, position: readonly 
   parent?.add(result);
   return result;
 }
+/** Ends every name in a copy with what tells it from the others, such as its side. */
+export function nameCopy(copy: THREE.Object3D, place: string | number) {
+  copy.traverse((object) => {
+    if (object.name) object.name += `-${place}`;
+  });
+}
 export function mesh<G extends THREE.BufferGeometry, M extends THREE.Material | THREE.Material[]>(
   parent: THREE.Object3D,
   geometry: G,
@@ -44,9 +50,10 @@ export function tube(
   points: readonly (readonly number[])[],
   radius: number,
   surface: THREE.Material | THREE.Material[],
+  [along, around]: readonly [number, number] = [40, 6],
 ) {
   const curve = new THREE.CatmullRomCurve3(points.map((point) => new THREE.Vector3().fromArray(point)));
-  return mesh(parent, new THREE.TubeGeometry(curve, 40, radius, 6, false), surface);
+  return mesh(parent, new THREE.TubeGeometry(curve, along, radius, around, false), surface);
 }
 
 export function wheel(
@@ -57,6 +64,22 @@ export function wheel(
   axle?: RoadWheelAxle,
 ) {
   return roadWheel(parent, name, position, surface, axle);
+}
+
+/** A profile of [radius, place along the axis], turned around +Y. */
+export function lathe(profile: readonly (readonly number[])[], segments: number) {
+  return new THREE.LatheGeometry(
+    profile.map(([radius, along]) => new THREE.Vector2(radius, along)),
+    segments,
+  );
+}
+/** Triangles between points, smooth wherever they share one. */
+export function triangulated(positions: number[], indices?: number[]) {
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  if (indices) geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
 }
 
 export function annulus(

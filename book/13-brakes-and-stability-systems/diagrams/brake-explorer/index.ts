@@ -1,24 +1,25 @@
 import * as THREE from 'three';
 import { sampleTimeline, segment } from '../../../../interactive/math.ts';
+import { group } from '../../../../interactive/models/geometry.ts';
+import { ownMaterials } from '../../../../interactive/models/own-materials.ts';
 import reference from '../../../../interactive/models/reference-car.glb';
 import { installAssembly } from '../../../../interactive/three/installed-assembly.ts';
-import { disposeObject, loadModel, opacity, scene3D } from '../../../../interactive/three/scene.ts';
+import { disposeObject, loadModel, scene3D } from '../../../../interactive/three/scene.ts';
 import { initializeState, type DiagramContext } from '../../../../interactive/types';
-import { assemblyTour } from '../../../../interactive/assembly-tour';
+import { assemblyTour, cameraPath, carLeft, coverLeft, stageAt } from '../../../../interactive/assembly-tour';
 import assembly from './brake.glb';
 import config from './scene.json';
 
+const path = cameraPath(config.camera);
+
 export async function mount(host: HTMLElement, { state: saved, signal, whenVisible }: DiagramContext) {
-  const state = initializeState(saved, { progress: 65, part: 'disc', focusPart: false });
+  const state = initializeState(saved, { progress: stageAt.xRay, part: 'disc', focusPart: false });
   state.progress ??= 0;
   state.part ??= 'disc';
   const tour = assemblyTour(host, {
     title: 'From the car to the front brake',
     note: '2010 2.9 layout with a photo-guided green and tan car. Selected parts are blue; the wheel is ghosted to expose the brake. Factory PET plates 602-000, 604-010 and 401-005 identify the parts. Mechanical geometry, pipe and wire routing, colours, clearances and exploded distances are illustrative.',
-    stages: config.stages.map((stop, i) => ({
-      ...stop,
-      nextLabel: ['', 'See the connections →', 'Look at the wheel →', 'See exploded view →'][i],
-    })),
+    texts: config.texts,
     parts: config.parts.map((part) => ({ ...part, description: part.text })),
     initialPart: 'disc',
     state,
@@ -32,7 +33,7 @@ export async function mount(host: HTMLElement, { state: saved, signal, whenVisib
   let paint = (_animate = false) => {};
   const update = (animate = false) => {
     const p = state.progress,
-      exploded = segment(p, 65, 100);
+      exploded = segment(p, stageAt.closeUp, stageAt.exploded);
     tour.refresh();
     host.dataset.progress = String(p);
     host.dataset.exploded = exploded.toFixed(3);
@@ -65,18 +66,11 @@ export async function mount(host: HTMLElement, { state: saved, signal, whenVisib
     disposeObject(brake);
     throw error;
   }
-  view.scene.add(car, brake);
   brake.position.set(0.76, 0.329, 1.2075);
-  const disposeReplaced = installAssembly(car, {
-    id: 'brake-explorer',
-    hideCarParts: ['wheel-fl', 'brake-fl'],
-  });
+  // The brake lines and the other three brakes stay when the car around them turns into a ghost.
+  const system = group('brake-system', brake.getObjectByName('disc')!.parent!);
+  const disposeReplaced = installAssembly(car, config.installation, brake);
   signal.addEventListener('abort', disposeReplaced, { once: true });
-  const body = car.getObjectByName('body')!;
-  const faded = ['chassis', 'interior', 'engine', 'gearbox', 'wheel-fr', 'wheel-rl', 'wheel-rr'].map((name) =>
-    car.getObjectByName(name)!,
-  );
-  const lines = car.getObjectByName('hydraulics')!;
   const wheelAxis = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-0.24, 0, 0), new THREE.Vector3(1.2, 0, 0)]),
     new THREE.LineDashedMaterial({
@@ -87,20 +81,18 @@ export async function mount(host: HTMLElement, { state: saved, signal, whenVisib
     }),
   );
   wheelAxis.computeLineDistances();
-  brake.add(wheelAxis);
+  wheelAxis.position.copy(brake.position);
   const parts = config.parts.map((part) => {
     const object = brake.getObjectByName(part.name);
     if (!object) throw new Error(`Missing named model part: ${part.name}`);
-    const surfaces = new Map();
-    object.traverse((mesh) => {
-      if (!(mesh instanceof THREE.Mesh)) return;
-      const clone = (material: THREE.Material) => {
-        if (!surfaces.has(material)) surfaces.set(material, material.clone());
-        return surfaces.get(material);
-      };
-      mesh.material = Array.isArray(mesh.material) ? mesh.material.map(clone) : clone(mesh.material);
-    });
+    ownMaterials(object);
     return { ...part, object, initial: object.position.clone() };
+  });
+  const shown = view.show({
+    car,
+    assembly: brake,
+    links: [wheelAxis],
+    ghosts: [brake.getObjectByName('wheel')!],
   });
   paint = (animate) => {
     const startProgress = visualProgress;
@@ -111,16 +103,16 @@ export async function mount(host: HTMLElement, { state: saved, signal, whenVisib
       visualProgress = THREE.MathUtils.lerp(startProgress, state.progress, amount);
       visualFocus = THREE.MathUtils.lerp(startFocus, Number(state.focusPart), amount);
       const p = visualProgress;
-      const pose = sampleTimeline(p, config.camera);
-      opacity(body, 1 - segment(p, 5, 52));
-      faded.forEach((object) => opacity(object, 1 - segment(p, 35, 65)));
-      opacity(lines, 1 - segment(p, 35, 60));
-      const exploded = segment(p, 65, 100);
+      tour.follow(p);
+      const pose = sampleTimeline(p, path);
+      view.fade(car, carLeft(p));
+      view.fade(system, 1 - segment(p, 35, 60));
+      const exploded = segment(p, stageAt.closeUp, stageAt.exploded);
       wheelAxis.visible = exploded > 0 && visualFocus < 1;
       wheelAxis.material.opacity = exploded * 0.6;
       for (const part of parts) {
         part.object.position.copy(part.initial).addScaledVector(new THREE.Vector3(...part.offset), exploded);
-        if (part.name === 'wheel' && p > 30) part.object.position.x += segment(p, 30, 65) * 0.18;
+        if (part.name === 'wheel') part.object.position.x += segment(p, stageAt.xRay, stageAt.closeUp) * 0.18;
         part.object.traverse((object) => {
           if (!(object instanceof THREE.Mesh)) return;
           for (const material of [object.material].flat()) {
@@ -130,8 +122,8 @@ export async function mount(host: HTMLElement, { state: saved, signal, whenVisib
             }
           }
         });
-        const ghost = part.name === 'wheel' && state.part !== 'wheel' ? 1 - segment(p, 45, 65) * 0.85 : 1;
-        opacity(part.object, THREE.MathUtils.lerp(ghost, part.name === state.part ? 1 : 0.08, visualFocus));
+        const ghost = part.name === 'wheel' && state.part !== 'wheel' ? coverLeft(p) : 1;
+        view.fade(part.object, THREE.MathUtils.lerp(ghost, part.name === state.part ? 1 : 0.08, visualFocus));
       }
       const selected = parts.find((part) => part.name === state.part)!;
       if (!moveCamera) return;
@@ -158,6 +150,7 @@ export async function mount(host: HTMLElement, { state: saved, signal, whenVisib
     }, animate);
   };
   update();
+  await shown;
   return () => {
     view.dispose();
     disposeReplaced();

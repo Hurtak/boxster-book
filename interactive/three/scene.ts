@@ -1,8 +1,11 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clamp, smooth } from '../math';
+import { chosenLook } from './looks/choice.ts';
+import { dressing } from './looks/dressing.ts';
+import type { Figure } from './looks/stage.ts';
+import { studioLighting } from './studio.ts';
 
 export const cameraHelp = 'Drag to rotate; Cmd/Ctrl + drag or middle-drag to move the view; pinch or scroll to zoom.';
 
@@ -97,6 +100,12 @@ export async function loadModel(source: string | Uint8Array, signal: AbortSignal
   return gltf.scene;
 }
 
+// An assembly's direct children, or those of the one group that wraps them.
+function members(root: THREE.Object3D): THREE.Object3D[] {
+  const { children } = root;
+  return children.length === 1 && !isRenderable(children[0]) ? members(children[0]) : [...children];
+}
+
 export function scene3D(
   host: HTMLElement,
   {
@@ -117,16 +126,7 @@ export function scene3D(
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.95;
-  const studio = new RoomEnvironment();
-  const generator = new THREE.PMREMGenerator(renderer);
-  const environment = generator.fromScene(studio, 0.04);
-  scene.environment = environment.texture;
-  scene.environmentIntensity = 0.45;
-  studio.dispose();
-  generator.dispose();
+  const lighting = studioLighting(renderer, scene);
   renderer.domElement.setAttribute('aria-label', `3D diagram. ${cameraHelp}`);
   renderer.domElement.setAttribute('role', 'img');
   renderer.domElement.addEventListener(
@@ -148,20 +148,20 @@ export function scene3D(
   controls.mouseButtons.MIDDLE = THREE.MOUSE.PAN;
   controls.minDistance = 0.35;
   controls.maxDistance = 10;
-  scene.add(new THREE.HemisphereLight(0xf7f8ff, 0x7b8584, 0.85));
-  const key = new THREE.DirectionalLight(0xffffff, 2);
-  key.position.set(-3, 6, 5);
+  const { key } = lighting;
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
   Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 0.5, far: 18 });
   key.shadow.bias = -0.00015;
   key.shadow.normalBias = 0.006;
-  scene.add(key);
-  const rim = new THREE.DirectionalLight(0xffffff, 1.4);
-  rim.position.set(3, 3, -4);
-  scene.add(rim);
   let frame = 0;
+  let changed = false;
   let disposed = false;
+  // A look is another way of drawing the same scene.
+  let look: ReturnType<typeof dressing> | undefined;
+  let held = false;
+  let drawn = () => {};
+  const presence = new Map<THREE.Object3D, number>();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let animation:
     | { start: number; update: (amount: number, moveCamera: boolean) => void; moveCamera: boolean }
@@ -169,8 +169,8 @@ export function scene3D(
   const setAnimating = (active: boolean) => {
     host.dataset.transitioning = String(active);
   };
-  const render = () => {
-    if (disposed || frame) return;
+  const schedule = () => {
+    if (disposed || frame || held) return;
     frame = requestAnimationFrame((now) => {
       if (disposed) return;
       if (animation) {
@@ -181,11 +181,26 @@ export function scene3D(
           setAnimating(false);
         }
       }
-      renderer.render(scene, camera);
-      onRender({ camera, renderer });
+      // Follow the viewing distance, so thin layers such as badges do not flicker.
+      const near = clamp(camera.position.distanceTo(controls.target) * 0.03, 0.01, 0.4);
+      if (Math.abs(near - camera.near) > 0.001) {
+        camera.near = near;
+        camera.updateProjectionMatrix();
+      }
+      let unfinished = false;
+      if (look?.worn) unfinished = look.worn.draw(changed);
+      else renderer.render(scene, camera);
+      if (changed) onRender({ camera, renderer });
+      changed = false;
       frame = 0;
+      drawn();
       if (animation) render();
+      else if (unfinished) schedule();
     });
+  };
+  const render = () => {
+    changed = true;
+    schedule();
   };
   // A new destination starts at the currently displayed state. Direct gestures
   // take ownership of the camera while the parts finish moving into place.
@@ -218,23 +233,71 @@ export function scene3D(
     render();
   });
   resize.observe(host);
+  // Takes the car, the chapter's parts where they are installed, and the links
+  // between them. Settles once they can be seen in the chosen look.
+  const show = async ({
+    car,
+    assembly,
+    links = [],
+    ghosts = [],
+  }: Pick<Figure, 'car' | 'assembly'> & Partial<Pick<Figure, 'links' | 'ghosts'>>) => {
+    for (const root of [car, assembly, ...links]) if (root && !root.parent) scene.add(root);
+    look?.dispose();
+    presence.clear();
+    const installed = new Map(members(assembly).map((part) => [part, part.position.clone()]));
+    const groups = car ? members(car) : [];
+    look = dressing(
+      { host, scene, camera, renderer, controls, car, groups, assembly, installed, ghosts, links, presence },
+      { plain: () => presence.forEach((amount, root) => opacity(root, amount)), redraw: render },
+    );
+    if (!chosenLook()) return;
+    held = true;
+    await look.ready;
+    held = false;
+    if (disposed) return;
+    await new Promise<void>((resolve) => {
+      drawn = resolve;
+      render();
+    });
+  };
+  // Shows a part, or a group of the car, by this much.
+  const fade = (root: THREE.Object3D, amount: number) => {
+    presence.set(root, amount);
+    if (look?.worn) look.worn.fade(root, amount);
+    else opacity(root, amount);
+  };
   const dispose = () => {
     if (disposed) return;
     disposed = true;
     animation = undefined;
     setAnimating(false);
     cancelAnimationFrame(frame);
+    drawn();
     resize.disconnect();
     controls.dispose();
+    look?.dispose();
     disposeObject(scene);
-    environment.dispose();
+    lighting.dispose();
     key.shadow.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
     renderer.domElement.remove();
   };
   signal.addEventListener('abort', dispose, { once: true });
-  return { scene, camera, controls, renderer, render, transition, dispose };
+  return {
+    scene,
+    camera,
+    controls,
+    renderer,
+    render,
+    transition,
+    show,
+    fade,
+    get look() {
+      return look;
+    },
+    dispose,
+  };
 }
 
 export function opacity(root: THREE.Object3D, amount: number) {

@@ -1,4 +1,4 @@
-import { Vector3 } from 'three';
+import { Group, Vector3 } from 'three';
 import {
   annulus,
   assembly,
@@ -25,15 +25,16 @@ export const config: ExplorerConfig = {
     'The intake, fuel-metering and ignition parts separate for inspection. The offsets expose their relationships; they do not show operating travel or a removal sequence.',
   focus: 'plenum-runners',
   hideCarParts: ['engine'],
-  reuseCarParts: { 'left-inlet': ['side-inlet-details-1', 'side-intake-1-walls'] },
+  reuseCarParts: { 'left-inlet': ['side-inlet-details-1'] },
   finishInstallation(model) {
     const inlet = model.getObjectByName('left-inlet')!,
       p = materials();
     model.updateMatrixWorld(true);
+    // The duct starts behind the dark floor of the opening, which stays with the body.
     const points = [
-      [0.815, 0.55, -0.58],
-      [0.72, 0.615, -0.63],
-      [0.61, 0.64, -0.715],
+      [0.77, 0.545, -0.6],
+      [0.72, 0.53, -0.64],
+      [0.64, 0.535, -0.7],
     ];
     tube(
       inlet,
@@ -121,28 +122,33 @@ export function createAssembly() {
     root,
     'air-cleaner',
     'Air cleaner',
-    [0.63, 0.64, -0.93],
+    [0.63, 0.67, -0.8],
     [0.52, 0.18, -0.2],
     'The factory drawing shows a cylindrical pleated element inside the side airbox, with a separate cover and retaining plate. The cutaway exposes that element before the MAF; the housing is simplified, not drawn in a service position.',
     [0, 0.06, 0],
   );
-  box(cleaner, [0.25, 0.06, 0.43], p.black, [0, -0.085, 0]);
-  for (const x of [-0.115, 0.115]) box(cleaner, [0.018, 0.13, 0.43], p.dark, [x, -0.025, 0]);
-  box(cleaner, [0.25, 0.13, 0.025], p.dark, [0, -0.025, -0.2]);
+  // The airbox leans over the front of the wheel housing: its own +Z points forwards and down.
+  const housing = new Group();
+  housing.rotation.x = (50 * Math.PI) / 180;
+  cleaner.add(housing);
+  box(housing, [0.25, 0.06, 0.3], p.black, [0, -0.085, 0]);
+  for (const x of [-0.115, 0.115]) box(housing, [0.018, 0.13, 0.3], p.dark, [x, -0.025, 0]);
+  box(housing, [0.25, 0.13, 0.025], p.dark, [0, -0.025, -0.1375]);
   // PET 106-000 item 8 is cylindrical, rather than a flat panel filter.
-  annulus(cleaner, 0.068, 0.043, 0.31, p.tan).rotation.set(0, 0, 0);
+  annulus(housing, 0.068, 0.043, 0.2, p.tan).rotation.set(0, 0, 0);
   for (let i = 0; i < 40; i++) {
     const angle = (i * Math.PI * 2) / 40;
-    box(cleaner, [0.011, 0.004, 0.3], p.tan, [Math.cos(angle) * 0.069, Math.sin(angle) * 0.069, 0], [0, 0, angle]);
+    box(housing, [0.011, 0.004, 0.19], p.tan, [Math.cos(angle) * 0.069, Math.sin(angle) * 0.069, 0], [0, 0, angle]);
   }
-  for (const z of [-0.16, 0.16]) annulus(cleaner, 0.076, 0.043, 0.014, p.dark, [0, 0, z]).rotation.set(0, 0, 0);
-  // Rear-inboard outlet duct routes filtered air toward the rear (-Z) MAF and throttle snout.
+  for (const z of [-0.1, 0.1]) annulus(housing, 0.076, 0.043, 0.014, p.dark, [0, 0, z]).rotation.set(0, 0, 0);
+  // The outlet duct leads filtered air inboard and back (-Z) to the MAF and throttle snout.
   tube(
     cleaner,
     [
-      [-0.08, 0, -0.15],
-      [-0.15, 0.01, -0.21],
-      [-0.25, 0.02, -0.23],
+      [-0.06, 0.077, -0.064],
+      [-0.13, 0.1, -0.12],
+      [-0.2, 0.06, -0.25],
+      [-0.25, -0.01, -0.36],
     ],
     0.055,
     p.black,
@@ -209,13 +215,13 @@ export function createAssembly() {
         plenums,
         [
           [side * 0.29, 0.03, z],
-          [side * 0.39, 0.015, z],
-          [side * 0.47, -0.12, z],
+          [side * 0.37, 0.015, z],
+          [side * 0.44, -0.12, z],
         ],
         0.043,
         p.dark,
       );
-      cylinder(plenums, 0.055, 0.014, p.metal, [side * 0.47, -0.13, z], [0, 0, 0]);
+      cylinder(plenums, 0.055, 0.014, p.metal, [side * 0.44, -0.13, z], [0, 0, 0]);
     }
   }
   // Ribbed dual-passage centre distributor (PET 107-010) with oval sleeve/clamp joints.
@@ -290,16 +296,16 @@ export function createAssembly() {
     [0, 0.56, -0.85],
     [-0.32, 0.02, 0.22],
     'One connected fuel collection-pipe assembly supplies all six EV14 port injectors. Each injector has a retaining clip and seals at its fuel-pipe and inlet-port ends. The pipes and feed stub are schematic; the 2.9 has no engine-driven DFI high-pressure pump.',
-    [0.47, 0.06, 0.2],
+    [0.44, 0.06, 0.2],
   );
   // Front (+Z) crossover and inboard feed stub (PET 107-007), clear of the left intake air duct.
   tube(
     injectors,
     [
-      [-0.47, 0.08, 0.26],
+      [-0.44, 0.08, 0.26],
       [-0.3, 0.07, 0.3],
       [0.3, 0.07, 0.3],
-      [0.47, 0.08, 0.26],
+      [0.44, 0.08, 0.26],
     ],
     0.013,
     p.warm,
@@ -315,14 +321,14 @@ export function createAssembly() {
     p.warm,
   );
   for (const side of [-1, 1]) {
-    beam(injectors, [side * 0.47, 0.08, -0.26], [side * 0.47, 0.08, 0.26], 0.019, p.warm);
+    beam(injectors, [side * 0.44, 0.08, -0.26], [side * 0.44, 0.08, 0.26], 0.019, p.warm);
     for (const z of [-0.2, 0, 0.2]) {
-      cylinder(injectors, 0.048, 0.023, p.metal, [side * 0.47, -0.02, z], [0, 0, 0]);
-      cylinder(injectors, 0.018, 0.085, p.warm, [side * 0.47, 0.025, z], [0, 0, 0]);
+      cylinder(injectors, 0.048, 0.023, p.metal, [side * 0.44, -0.02, z], [0, 0, 0]);
+      cylinder(injectors, 0.018, 0.085, p.warm, [side * 0.44, 0.025, z], [0, 0, 0]);
       for (const y of [-0.008, 0.061])
-        annulus(injectors, 0.022, 0.017, 0.008, p.black, [side * 0.47, y, z]).rotation.set(Math.PI / 2, 0, 0);
-      box(injectors, [0.045, 0.008, 0.033], p.metal, [side * 0.47, 0.072, z]);
-      box(injectors, [0.031, 0.03, 0.033], p.blue, [side * 0.495, 0.034, z]);
+        annulus(injectors, 0.022, 0.017, 0.008, p.black, [side * 0.44, y, z]).rotation.set(Math.PI / 2, 0, 0);
+      box(injectors, [0.045, 0.008, 0.033], p.metal, [side * 0.44, 0.072, z]);
+      box(injectors, [0.031, 0.03, 0.033], p.blue, [side * 0.465, 0.034, z]);
     }
   }
 
@@ -333,14 +339,14 @@ export function createAssembly() {
     [0, 0.47, -0.85],
     [-0.38, -0.24, 0.3],
     'Each cylinder has its own coil directly at its spark plug. The plug acts in the combustion chamber after the inlet charge has entered; it is not an injector or part of the air passage.',
-    [0.57, 0.01, 0.2],
+    [0.42, 0.01, 0.2],
   );
   for (const side of [-1, 1]) {
     for (const z of [-0.2, 0, 0.2]) {
-      cylinder(ignition, 0.025, 0.12, p.black, [side * 0.57, 0, z]);
-      cylinder(ignition, 0.013, 0.065, p.metal, [side * 0.48, 0, z]);
-      cylinder(ignition, 0.018, 0.035, p.tan, [side * 0.51, 0, z]);
-      box(ignition, [0.032, 0.043, 0.043], p.blue, [side * 0.635, 0.007, z]);
+      cylinder(ignition, 0.025, 0.12, p.black, [side * 0.42, 0, z]);
+      cylinder(ignition, 0.013, 0.065, p.metal, [side * 0.33, 0, z]);
+      cylinder(ignition, 0.018, 0.035, p.tan, [side * 0.36, 0, z]);
+      box(ignition, [0.032, 0.043, 0.043], p.blue, [side * 0.485, 0.007, z]);
     }
   }
 
@@ -348,7 +354,7 @@ export function createAssembly() {
     root,
     'dme',
     'DME controller',
-    [0.49, 0.67, -1.55],
+    [0.49, 0.67, -1.56],
     [0.32, 0.06, -0.58],
     'Bosch ME 7.8.2 combines sensor information with driver and system requests. It commands throttle, injection and ignition. The rear-left electronics region is shown approximately; no connector pinout or bracket position is specified.',
     [0, 0, 0.02],
