@@ -100,9 +100,10 @@ test('a cold Vite+ development server hydrates once and loads car diagrams witho
   });
 });
 
-test('the model workbench builds every model from its source without errors', async () => {
+// Six of the models need the whole car, which takes the publishing machine about 20 seconds each time.
+test('the model workbench builds every model from its source without errors', { timeout: 300_000 }, async () => {
   await withServer(async (url, browser) => {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
+    const page = await browser.newPage({ viewport: { width: 600, height: 400 } });
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {
@@ -121,17 +122,14 @@ test('the model workbench builds every model from its source without errors', as
         await window.workbench.set({ item });
         await window.workbench.ready();
         const status = document.querySelector('#status')!;
-        return { state: status.getAttribute('data-state'), text: status.textContent };
+        const parts = document.querySelector('.parts')!.textContent;
+        return { state: status.getAttribute('data-state'), text: status.textContent, parts };
       }, id);
       assert.equal(shown.state, 'ready', `${id}: ${shown.text}`);
       assert.match(shown.text, /[1-9][\d,]* triangles/, id);
+      if (id === 'fluids-explorer')
+        assert.match(shown.parts, /exhaust-outlets/, "The exhaust tour shows the car's own tailpipe, as in the book");
     }
-    const parts = await page.evaluate(async () => {
-      await window.workbench.set({ item: 'fluids-explorer' });
-      await window.workbench.ready();
-      return document.querySelector('.parts')!.textContent;
-    });
-    assert.match(parts, /exhaust-outlets/, "The exhaust tour shows the car's own tailpipe, as in the book");
     assert.deepEqual(errors, []);
   });
 });
